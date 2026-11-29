@@ -108,6 +108,7 @@ local Act1bMikeFlag = "MMM_Act1b_Mike_e0c88f29-8176-4b2c-ab41-412607a99ed0"
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
+local PreparedBoost = Helpers.PreparedBoost
 
 --  ==================================== Stuff ====================================
 
@@ -731,8 +732,6 @@ local function DawnmasterExecution()
 end
 
 Ext.Events.SessionLoaded:Subscribe(function()
-    --Prepared Boost
-    PrepareDuration = 0
     --Counters
     MountainTrigger = 0
     DawnmasterTally = 0
@@ -747,15 +746,6 @@ Ext.Events.SessionLoaded:Subscribe(function()
     MadHandPun7 = 0
     DawnmasterRollResult = 0
 end)
-
-local function PreparedBoost()
-    for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-        local charIDprepared = v.Uuid.EntityUuid
-        if Osi.IsTagged(charIDprepared, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
-            Osi.ApplyStatus(charIDprepared, "MMM_PREPARED", PrepareDuration, 1, charIDprepared)
-        end
-    end
-end
 
 --  ==================================== Listeners ====================================
 
@@ -1076,8 +1066,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- "There are Gith on that Gondola! Prepare yourselves!""
                 Channels.LogToPlayerOverhead:Broadcast(Osi.ResolveTranslatedString("hb8227ba6g2f82g424dga330gb3817681a77a"))
-                PrepareDuration = 30
-                PreparedBoost()
+                PreparedBoost(30)
             end
         end
         --Gish'ra detect roll
@@ -1085,8 +1074,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- "I feel eyes staring at me..."
                 Channels.LogToPlayerOverhead:SendToClient(Osi.ResolveTranslatedString("ha66b6be6g4799g4e71g97fag8eb6156541e6"), Osi.GetReservedUserID(roller))
-                PrepareDuration = 18
-                PreparedBoost()
+                PreparedBoost(18)
                 Osi.RemoveStatus(CrecheGishra1, "INVISIBLE", "")
                 Osi.RemoveStatus(CrecheGishra2, "INVISIBLE", "")
             elseif resultType == 0 then

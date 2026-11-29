@@ -3,7 +3,7 @@
 
 local Helpers = {}
 
--- ==================================== Overhead dialogue
+-- ==================================== Helpers - Overhead dialogue
 -- TODO: This could be more robust than just checking SG_Silenced.
 
 function Helpers.SpeakOverhead(character, speakOverheadStatus)
@@ -19,6 +19,18 @@ end
 
 function Helpers.UUID(guid)
     return guid and string.sub(guid, -36) or nil
+end
+
+-- ==================================== Helpers - Prepared
+-- Gives the party MMM_PREPARED for the given number of turns, for when they spot an ambush coming
+
+function Helpers.PreparedBoost(duration)
+    for _, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
+        local character = v.Uuid.EntityUuid
+        if Osi.IsTagged(character, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+            Osi.ApplyStatus(character, "MMM_PREPARED", duration, 1, character)
+        end
+    end
 end
 
 return Helpers

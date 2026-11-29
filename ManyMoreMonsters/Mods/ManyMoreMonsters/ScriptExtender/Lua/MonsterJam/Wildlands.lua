@@ -161,6 +161,7 @@ local DrowAmbush3Tag = "MMM_Act1_DrowAmbush3_fcfcbe25-ff6b-4848-abec-2050bc89626
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
+local PreparedBoost = Helpers.PreparedBoost
 
 --  ==================================== Stuff ====================================
 
@@ -1551,8 +1552,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- TODO: Localise?
                 ShowNotification(GetHostCharacter(), "You hear heavy footsteps approaching.")
-                PrepareDuration = 24;
-                PreparedBoost()
+                PreparedBoost(24)
             elseif resultType == 0 then
                 return
             end
@@ -1564,8 +1564,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- TODO: Localise?
                 ShowNotification(GetHostCharacter(), "You hear heavy footsteps approaching.")
-                PrepareDuration = 30;
-                PreparedBoost()
+                PreparedBoost(30)
             elseif resultType == 0 then
                 return
             end
@@ -1575,8 +1574,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- TODO: Localise?
                 ShowNotification(GetHostCharacter(), "You hear something approaching, get ready!")
-                PrepareDuration = 24;
-                PreparedBoost()
+                PreparedBoost(24)
                 Ext.Timer.WaitFor(6000, function()
                     CaveIn()
                 end)

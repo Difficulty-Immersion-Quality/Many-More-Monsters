@@ -74,6 +74,7 @@ local Act3MikeFlag = "MMM_Act3_Mike_73c1a7d3-f348-43e8-b689-7f17abb1b05a"
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
+local PreparedBoost = Helpers.PreparedBoost
 
 --  ==================================== Stuff ====================================
 
@@ -397,8 +398,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- TODO: Localise?
                 Osi.ShowNotification(roller, "You notice something moving in the water.")
-                PrepareDuration = 12
-                PreparedBoost()
+                PreparedBoost(12)
             elseif resultType == 2 then
                 return
             end
@@ -407,8 +407,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- TODO: Localise?
                 Osi.ShowNotification(roller, "You notice something moving in the water.")
-                PrepareDuration = 12
-                PreparedBoost()
+                PreparedBoost(12)
             elseif resultType == 2 then
                 return
             end
@@ -417,8 +416,7 @@ Ext.Osiris.RegisterListener("RollResult", 6, "after",
             if resultType == 1 then
                 -- TODO: Localise?
                 Osi.ShowNotification(roller, "You see the book emitting magic.")
-                PrepareDuration = 12
-                PreparedBoost()
+                PreparedBoost(12)
             elseif resultType == 2 then
                 return
             end

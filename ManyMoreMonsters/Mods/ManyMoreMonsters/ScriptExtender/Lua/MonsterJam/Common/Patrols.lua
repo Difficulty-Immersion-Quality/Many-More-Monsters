@@ -243,7 +243,7 @@ local function PatrolDeezNuts(patrol, index, token)
         if left and lastLeft and lastLeft - left >= patrolProgressMin then
             stalled = 0
         else
-            stalled = stalled + 1000
+            stalled = stalled + 1000 -- one more second without getting closer
         end
         lastLeft = left
         -- Arrived, or stuck

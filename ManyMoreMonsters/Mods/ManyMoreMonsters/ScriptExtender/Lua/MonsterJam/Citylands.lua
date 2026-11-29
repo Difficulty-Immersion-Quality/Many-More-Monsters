@@ -195,20 +195,6 @@ local function PrisonBreak()
     end)
 end
 
---Prepared Boost
-Ext.Events.SessionLoaded:Subscribe(function()
-    PrepareDuration = 0
-end)
-
-local function PreparedBoost()
-    for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-        local charIDprepared = v.Uuid.EntityUuid
-        if Osi.IsTagged(charIDprepared, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
-            Osi.ApplyStatus(charIDprepared, "MMM_PREPARED", PrepareDuration, 1, charIDprepared)
-        end
-    end
-end
-
 --  ==================================== Listeners ====================================
 
 --What to run on loading level
