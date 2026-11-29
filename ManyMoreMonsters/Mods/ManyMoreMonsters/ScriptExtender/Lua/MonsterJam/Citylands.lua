@@ -236,14 +236,14 @@ end)
 --Use item listener
 Ext.Osiris.RegisterListener("UseStarted", 2, "after", function(character, item)
     if Osi.HasActiveStatus(item, "MMM_MIMIC3B") == 1 then
-        TurnIntoMimic2(item, character)
+        TurnIntoMimic3B(item, character)
     end
 end)
 
 --Destroy object listener
 Ext.Osiris.RegisterListener("DestroyedBy", 4, "before", function(item, destroyer, destroyerOwner, storyActionID)
     if Osi.HasActiveStatus(item, "MMM_MIMIC3B") == 1 then
-        TurnIntoMimic2(item, destroyer)
+        TurnIntoMimic3B(item, destroyer)
     end
 end)
 
