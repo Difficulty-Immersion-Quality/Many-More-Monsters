@@ -370,7 +370,7 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "before", function(object, statu
     if status == "MMM_DETECTION_SAHUAGIN2" and
         Osi.GetFlag(Act3SeaCreatures2Flag, Null) == 0 then
         Osi.SetFlag(Act3SeaCreatures2Flag, Null, 0, 1)
-        Osi.RemoveStatus(SeaCreatureMound, "MMM_DETECTION_SAHUAGIN2_AURA")
+        Osi.RemoveStatus(SeaCreatureChest, "MMM_DETECTION_SAHUAGIN2_AURA")
         local CWEntity = Ext.Entity.Get(SeaCreature201)
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
