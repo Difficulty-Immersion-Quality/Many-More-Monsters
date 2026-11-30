@@ -156,7 +156,13 @@ local function TeamTrajectileBoss()
     end)
 end
 
+local trajectileLeaving = false
+
 local function TeamTrajectileLoss()
+    if trajectileLeaving then
+        return
+    end
+    trajectileLeaving = true
     ApplyStatus_SpeakOverhead(Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
     Ext.Timer.WaitFor(3200, function()
         Osi.UseSpellAtPosition(Adam3b, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
