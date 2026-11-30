@@ -151,6 +151,10 @@ local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
+local NeverAppeared = Helpers.NeverAppeared
+local CountDead = Helpers.CountDead
+local AllDead = Helpers.AllDead
+local InList = Helpers.InList
 
 --  ==================================== Stuff ====================================
 

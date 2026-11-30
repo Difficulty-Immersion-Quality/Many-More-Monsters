@@ -33,4 +33,35 @@ function Helpers.PreparedBoost(duration)
     end
 end
 
+-- ==================================== Helpers - Checks for Events
+
+function Helpers.NeverAppeared(character)
+    return Osi.IsOnStage(character) == 0 and Osi.IsDead(character) == 0
+end
+
+function Helpers.CountDead(list)
+    local dead = 0
+    for _, character in ipairs(list) do
+        if Osi.IsDead(character) == 1 then
+            dead = dead + 1
+        end
+    end
+    return dead
+end
+
+function Helpers.AllDead(list)
+    return Helpers.CountDead(list) == #list
+end
+
+function Helpers.InList(list, character)
+    for _, member in ipairs(list) do
+        if Helpers.UUID(member) == Helpers.UUID(character) then
+            return true
+        end
+    end
+    return false
+end
+
+-- ==================================== Helpers - Return
+
 return Helpers

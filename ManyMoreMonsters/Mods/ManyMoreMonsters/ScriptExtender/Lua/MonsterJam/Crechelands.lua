@@ -1,4 +1,4 @@
---  ==================================== Helpers ====================================
+-- ==================================== Helpers ====================================
 
 --Why did I make so many things oh god
 local Null = "NULL_00000000-0000-0000-0000-000000000000"
@@ -109,6 +109,10 @@ local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
+local NeverAppeared = Helpers.NeverAppeared
+local CountDead = Helpers.CountDead
+local AllDead = Helpers.AllDead
+local InList = Helpers.InList
 
 --  ==================================== Stuff ====================================
 

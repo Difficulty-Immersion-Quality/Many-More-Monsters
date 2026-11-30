@@ -65,6 +65,11 @@ local Act3TrajectileJail = "MMM_Act3_TrajectileJail_75220041-b369-468a-a488-7fc3
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
+local PreparedBoost = Helpers.PreparedBoost
+local NeverAppeared = Helpers.NeverAppeared
+local CountDead = Helpers.CountDead
+local AllDead = Helpers.AllDead
+local InList = Helpers.InList
 
 --  ==================================== Stuff ====================================
 

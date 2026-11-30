@@ -16,6 +16,11 @@ local MountainGob1 = "MMM_MOUNTAINGOBS_68304a4f-95ae-4a67-8626-5daf30725d5e"
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
+local PreparedBoost = Helpers.PreparedBoost
+local NeverAppeared = Helpers.NeverAppeared
+local CountDead = Helpers.CountDead
+local AllDead = Helpers.AllDead
+local InList = Helpers.InList
 
 --  ==================================== Stuff ====================================
 
