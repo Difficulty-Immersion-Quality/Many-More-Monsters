@@ -354,6 +354,90 @@
 	<!-- "MMM_DETECTION_AURA_TEMPLATE" --> 	<content contentuid="h5c144b87gc7f4g4d26ga1e2g33a473163ee7" version="1">Detection Aura</content>
 	<!-- "MMM_DETECTION_TEMPLATE" --> 		<content contentuid="h6ea255a3g2862g42f0gb4d7gee5781a76a62" version="1">Detection Condition</content>
 
+	<!-- ==================================== MCM ==================================== -->
+
+	<!-- "Tab general" --> <content contentuid="h4905ddc7g4485g4fa0ga74eg9def61412d09" version="1">General</content>
+	<!-- "debug" --> <content contentuid="h6219276cg2747g49a1gb71cg8d17493e3aad" version="1">Debug logging</content>
+	<!-- "debug" --> <content contentuid="h97df2a25gc342g4741g842dg0bf8e1519769" version="1">Writes everything the mod's doing to log.txt in %localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\ManyMoreMonsters.</content>
+
+	<!-- "Encounter toggles" --> <content contentuid="h77e96929gf7b8g4736g8254g6c202ff28e00" version="1">Toggle off to disable encounter.</content>
+
+	<!-- "Tab WLD" --> <content contentuid="hd7b8167ag0ed8g4005g938cg81be35eefb93" version="1">Act 1</content>
+	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Changes apply next time you load into the level.</content>
+	<!-- "WLD_1" --> <content contentuid="hb498605cg17dcg4177gbfe7g082cb08da26b" version="1">1. Lost Intellect Devourer</content>
+	<!-- "WLD_3" --> <content contentuid="ha4b5556eg6aa1g4edbg8985gca364528716c" version="1">3. Team Trajectile event #1</content>
+	<!-- "WLD_5" --> <content contentuid="h492a9258gfaa5g4565g9935gc1c2c0707e72" version="1">5. Mind flayer ambush</content>
+	<!-- "WLD_6" --> <content contentuid="hc05b53adgc880g4a66gaedegc090d8b46260" version="1">6. Goblin scout ambush</content>
+	<!-- "WLD_9" --> <content contentuid="hda6bdf10gf2b9g4a5dgb563g02b6152c045b" version="1">9. Oof the clumsy ogre</content>
+	<!-- "WLD_17" --> <content contentuid="h4f1e111dg7bdfg4ff6g81a7gaf4988102ab0" version="1">17. Troll under the bridge</content>
+	<!-- "WLD_18" --> <content contentuid="he08dd118g83a4g4b00g82eagb609e8a2f859" version="1">18. Bugbear champion</content>
+	<!-- "WLD_21" --> <content contentuid="h04969edcg0da4g460agaea5g49049959a3e4" version="1">21. It's Complicated</content>
+	<!-- "WLD_24" --> <content contentuid="h1d797f93gb728g43c7g93cdg745dde41d24e" version="1">24. Mama bear and baby bear</content>
+	<!-- "WLD_28" --> <content contentuid="h61afb30fg94d0g4966g895ag3da52e0537ff" version="1">28. Chicken run</content>
+	<!-- "WLD_30" --> <content contentuid="hcccb3149g8f30g491fg9e12g6de0fe57de97" version="1">30. Defiled temple spiders</content>
+	<!-- "WLD_31" --> <content contentuid="hb171dc7dg1d00g4169g8e32gaa444d86d67a" version="1">31. Gnoll backdoor</content>
+	<!-- "WLD_32" --> <content contentuid="h101cc030g7a50g41a0g8c57g9deccaf9fd48" version="1">32. Drow assassins</content>
+	<!-- "WLD_33" --> <content contentuid="h1df75ae0g14acg4292g9346g38267aec3dd7" version="1">33. Juvenile red dragon</content>
+	<!-- "WLD_34" --> <content contentuid="h1d7f4fc9g4b30g4234gbc09g80c1c940399a" version="1">34. Alpha Minotaur</content>
+	<!-- "WLD_36" --> <content contentuid="h97cf351cgb337g4aa3g8518g5b02c7706f72" version="1">36. Duergar patrol</content>
+	<!-- "WLD_37" --> <content contentuid="hc5da81a0g7786g4a3cgb852g53059799e565" version="1">37. Cave-in</content>
+	<!-- "WLD_38" --> <content contentuid="hb0f4c0eeg39feg4c07gb440gec28f0a4ba1c" version="1">38. Duergar on the other dock</content>
+	<!-- "WLD_39" --> <content contentuid="hec39349dgfe6fg455cg9a59g2213d3141618" version="1">39. Bulette nest</content>
+	<!-- "WLD_40" --> <content contentuid="hfb205295g4a33g4ddega092g38bd0a8a0f43" version="1">40. Mega Mimic</content>
+	<!-- "WLD_41" --> <content contentuid="h9cc59a4dg457bg475ega44egec9b80dbbb5d" version="1">41. Lava elemental</content>
+	<!-- "WLD_43" --> <content contentuid="h5177e495gc184g475cgb978g87245415d01c" version="1">43. Grym upgrade</content>
+	<!-- "WLD_Boss1" --> <content contentuid="heaf29fe9g52cag4561g91edg7eac2f7dbdd9" version="1">Boss #1. Ol' Gregg</content>
+	<!-- "WLD_Boss2" --> <content contentuid="hf40dbea2gbe95g436dgbd1dg5e71269a3ddb" version="1">Boss #2. Servants of Lolth</content>
+
+	<!-- "Tab CRE" --> <content contentuid="h04ba3737g6899g4b41gab23g4c92ff3e2386" version="1">Act 1b</content>
+	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Changes apply next time you load into the level.</content>
+	<!-- "CRE_1" --> <content contentuid="h9ffa7e67g9875g4ff9gba06g9b5106c6e130" version="1">1. Mountain goblins</content>
+	<!-- "CRE_2" --> <content contentuid="h19e99db7gf631g45cfg987eg271a7d8ec4c1" version="1">2. Three-way battlefield</content>
+	<!-- "CRE_3" --> <content contentuid="hf43eca3agdb83g47ecg9a09gd14bda60b3d6" version="1">3. The darkness encroaches</content>
+	<!-- "CRE_4" --> <content contentuid="h795c5da4gbb48g44c0ga735ga4c5eba7de8d" version="1">4. Gondola gith</content>
+	<!-- "CRE_5" --> <content contentuid="h54d43e24g2d5eg4635gb05dg5d091aa88b91" version="1">5. Team Trajectile event #2</content>
+	<!-- "CRE_6" --> <content contentuid="h762af556g65a0g4986ga989g8851536d4f6b" version="1">6. Harpies</content>
+	<!-- "CRE_7" --> <content contentuid="h8dead620gc502g4d9dg8827gc5e40f35f3f6" version="1">7. Kobold picnic</content>
+	<!-- "CRE_8" --> <content contentuid="ha91765b9gaaa3g43d4gaee5gd613b560049e" version="1">8. Gish'ra in the Creche</content>
+	<!-- "CRE_9" --> <content contentuid="h2d656836g08f9g481bgb84ag1c9bee33a234" version="1">9. Spiritual weapons</content>
+	<!-- "CRE_10" --> <content contentuid="he8220d38gec73g4ed1gbac5g841cfbc114bd" version="1">10. Gith prisoners</content>
+	<!-- "CRE_11" --> <content contentuid="haaf8a085g5a55g4546g85a0g66c244fce417" version="1">11. Mad Hand sorcerer</content>
+	<!-- "CRE_12" --> <content contentuid="ha7258e93g6631g4dcdgbc27g9c5171907048" version="1">12. Dawnmaster Vaseid</content>
+
+	<!-- "Tab SCL" --> <content contentuid="hec128fe2g051eg41b4gb5a9gceb3e5d94928" version="1">Act 2</content>
+	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Changes apply next time you load into the level.</content>
+	<!-- "SCL_1" --> <content contentuid="haf7dc645ga877g4e19gbc76g2b8aefa8ab5c" version="1">1. Shadowcursed Githyanki</content>
+	<!-- "SCL_2" --> <content contentuid="h2390359cg3f05g4e59g9aefg1788ea82620f" version="1">2. Shadow-cursed on the toilet</content>
+	<!-- "SCL_3" --> <content contentuid="h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3" version="1">3. Shadowcursed family</content>
+	<!-- "SCL_4" --> <content contentuid="h9a79ff8bg9917g4b02g9d34gf3ea1adc2a63" version="1">4. Restless druids and Harpers</content>
+	<!-- "SCL_5" --> <content contentuid="h9a60e23agbe0eg4580g9348gb461dc5885ff" version="1">5. Shadowcursed druids and Harpers</content>
+	<!-- "SCL_6" --> <content contentuid="h80282472gac31g49e4g961dgcadf8cfd588b" version="1">6. Meazel ambush</content>
+	<!-- "SCL_7" --> <content contentuid="hb7492450g89d6g48d9g874bg1321c638021b" version="1">7. A lost child</content>
+	<!-- "SCL_8" --> <content contentuid="h1ce03dd2g0798g4c9cg8766g79edf66a55f4" version="1">8. Crazed squirrel chest</content>
+	<!-- "SCL_9" --> <content contentuid="h0a564956g35aag4f5fga957g9a9f6b887baf" version="1">9. Shadar-kai</content>
+	<!-- "SCL_10" --> <content contentuid="h595a70f6gbe63g4b4fgaa87g614407d097f8" version="1">10. Ellie May's ring</content>
+	<!-- "SCL_11" --> <content contentuid="hfe5cd5b5g422cg4279g8669g67edbf8c20ca" version="1">11. Balthazar event #1</content>
+	<!-- "SCL_12" --> <content contentuid="he15b8bd3gba71g4a89ga4c6ge61d4ec2e799" version="1">12. Spider King</content>
+	<!-- "SCL_13" --> <content contentuid="h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8" version="1">13. Balthazar event #2</content>
+	<!-- "SCL_14" --> <content contentuid="hed7b4c3bg9655g4d56g9776gdc3eb4cf385c" version="1">14. Team Trajectile event #3</content>
+
+	<!-- "Tab BGO" --> <content contentuid="h47135a8egc729g4085ga80cg87fbdaa54048" version="1">Act 3</content>
+	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Changes apply next time you load into the level.</content>
+	<!-- "BGO_1" --> <content contentuid="h841d8f6ag1246g4dbfg99e0g4faf384ea68f" version="1">1. Team Trajectile event #4</content>
+	<!-- "BGO_2" --> <content contentuid="h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7" version="1">2. Hill giant and the chicken</content>
+	<!-- "BGO_3" --> <content contentuid="h8a6e9cf8gd295g4448g8480gc5bc00389064" version="1">3. Sea creatures on the beach</content>
+	<!-- "BGO_4" --> <content contentuid="hd79a9abdg69d1g42d2g89d8g0a8377694856" version="1">4. Sea creatures at the wreck</content>
+	<!-- "BGO_6" --> <content contentuid="h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1" version="1">6. BODE</content>
+	<!-- "BGO_7" --> <content contentuid="h2fd999c3g7d94g4966gac99gb822a1f1e5af" version="1">7. Githyanki patrol</content>
+
+	<!-- "Tab CTY" --> <content contentuid="ha67e807bg926cg452fgbe05g1fcbcbe92884" version="1">Act 3b</content>
+	<!-- "Tab CTY" --> <content contentuid="h48647ea5gae06g43c1g9741gd88cb2b6aa32" version="1">Lower City. Changes apply next time you load into the level.</content>
+	<!-- "CTY_1" --> <content contentuid="hc039d873g377dg4dc9gbf21g09c31db7e59f" version="1">1. Team Trajectile event #5</content>
+
+	<!-- "Tab END" --> <content contentuid="h05793df0gc1b1g460eg9049g7a6351231192" version="1">Act 3c</content>
+	<!-- "Tab END" --> <content contentuid="he4a0c94ag8c71g49a2gb563g6f5544919c86" version="1">Upper City. Changes apply next time you load into the level.</content>
+	<!-- "END_2" --> <content contentuid="h1ae4af2fga01fg4a06g9e82g0f04a1c3f639" version="1">2. Team Trajectile event #6</content>
+
 	<!-- ==================================== ... ==================================== -->
 
 	<!-- "" --> <content contentuid="" version="1"></content>
