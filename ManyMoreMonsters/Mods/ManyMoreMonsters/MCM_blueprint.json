@@ -19,6 +19,17 @@
                         "NameHandle": "h6219276cg2747g49a1gb71cg8d17493e3aad",
                         "DescriptionHandle": "h97df2a25gc342g4741g842dg0bf8e1519769"
                     }
+                },
+                {
+                    "Id": "TeamTrajectile",
+                    "Name": "Team Trajectile",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Toggle off to disable all six Team Trajectile events, across every act.",
+                    "Handles": {
+                        "NameHandle": "hf1b1e9a8g174bg4480gbb65gf69329af56e5",
+                        "DescriptionHandle": "hbaa5fee5g27bdg41c6g9aeag3a9e3ea752f9"
+                    }
                 }
             ]
         },
@@ -39,17 +50,6 @@
                     "Description": "Toggle off to disable encounter.",
                     "Handles": {
                         "NameHandle": "hb498605cg17dcg4177gbfe7g082cb08da26b",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
-                    }
-                },
-                {
-                    "Id": "WLD_3",
-                    "Name": "3. Team Trajectile event #1",
-                    "Type": "checkbox",
-                    "Default": true,
-                    "Description": "Toggle off to disable encounter.",
-                    "Handles": {
-                        "NameHandle": "ha4b5556eg6aa1g4edbg8985gca364528716c",
                         "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
                     }
                 },
@@ -351,17 +351,6 @@
                     }
                 },
                 {
-                    "Id": "CRE_5",
-                    "Name": "5. Team Trajectile event #2",
-                    "Type": "checkbox",
-                    "Default": true,
-                    "Description": "Toggle off to disable encounter.",
-                    "Handles": {
-                        "NameHandle": "h54d43e24g2d5eg4635gb05dg5d091aa88b91",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
-                    }
-                },
-                {
                     "Id": "CRE_6",
                     "Name": "6. Harpies",
                     "Type": "checkbox",
@@ -591,17 +580,6 @@
                         "NameHandle": "h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8",
                         "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
                     }
-                },
-                {
-                    "Id": "SCL_14",
-                    "Name": "14. Team Trajectile event #3",
-                    "Type": "checkbox",
-                    "Default": true,
-                    "Description": "Toggle off to disable encounter.",
-                    "Handles": {
-                        "NameHandle": "hed7b4c3bg9655g4d56g9776gdc3eb4cf385c",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
-                    }
                 }
             ]
         },
@@ -614,17 +592,6 @@
                 "DescriptionHandle": "he4d139dag093ag4571gb9c7ga6f92a2c9d38"
             },
             "Settings": [
-                {
-                    "Id": "BGO_1",
-                    "Name": "1. Team Trajectile event #4",
-                    "Type": "checkbox",
-                    "Default": true,
-                    "Description": "Toggle off to disable encounter.",
-                    "Handles": {
-                        "NameHandle": "h841d8f6ag1246g4dbfg99e0g4faf384ea68f",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
-                    }
-                },
                 {
                     "Id": "BGO_2",
                     "Name": "2. Hill giant and the chicken",
@@ -677,50 +644,6 @@
                     "Description": "Toggle off to disable encounter.",
                     "Handles": {
                         "NameHandle": "h2fd999c3g7d94g4966gac99gb822a1f1e5af",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
-                    }
-                }
-            ]
-        },
-        {
-            "TabId": "CTY",
-            "TabName": "Act 3b",
-            "TabDescription": "Lower City. Changes apply next time you load into the level.",
-            "Handles": {
-                "NameHandle": "ha67e807bg926cg452fgbe05g1fcbcbe92884",
-                "DescriptionHandle": "h48647ea5gae06g43c1g9741gd88cb2b6aa32"
-            },
-            "Settings": [
-                {
-                    "Id": "CTY_1",
-                    "Name": "1. Team Trajectile event #5",
-                    "Type": "checkbox",
-                    "Default": true,
-                    "Description": "Toggle off to disable encounter.",
-                    "Handles": {
-                        "NameHandle": "hc039d873g377dg4dc9gbf21g09c31db7e59f",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
-                    }
-                }
-            ]
-        },
-        {
-            "TabId": "END",
-            "TabName": "Act 3c",
-            "TabDescription": "Upper City. Changes apply next time you load into the level.",
-            "Handles": {
-                "NameHandle": "h05793df0gc1b1g460eg9049g7a6351231192",
-                "DescriptionHandle": "he4a0c94ag8c71g49a2gb563g6f5544919c86"
-            },
-            "Settings": [
-                {
-                    "Id": "END_2",
-                    "Name": "2. Team Trajectile event #6",
-                    "Type": "checkbox",
-                    "Default": true,
-                    "Description": "Toggle off to disable encounter.",
-                    "Handles": {
-                        "NameHandle": "h1ae4af2fga01fg4a06g9e82g0f04a1c3f639",
                         "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
                     }
                 }
