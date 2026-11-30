@@ -1117,8 +1117,8 @@ local function StartDuergarMarch(march, trigger, cause, rollName)
         if Osi.IsTagged(DuergarTag, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
             local distance = Osi.GetDistanceTo(trigger, DuergarTag)
             if distance and distance <= 20 then
-                Osi.RequestPassiveRoll(DuergarTag, cause, "", "Perception",
                 Log("%s rolls Perception for the duergar", DuergarTag)
+                Osi.RequestPassiveRoll(DuergarTag, cause, "", "Perception",
                     "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", 0, rollName)
             end
         end
