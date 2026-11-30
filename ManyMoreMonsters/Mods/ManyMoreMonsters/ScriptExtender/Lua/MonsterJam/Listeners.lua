@@ -3,12 +3,12 @@
 -- Only the functions for the level you're on get called, and each one just returns if the event isn't for it.
 
 local Mimics = Ext.Require("MonsterJam/Common/Mimics.lua")
-local WLD    = Ext.Require("MonsterJam/Wildlands.lua")      -- Act 1: Wilderness, Underdark, Grymforge
-local CRE    = Ext.Require("MonsterJam/Crechelands.lua")    -- Act 1b: Mountain Pass and Creche
-local SCL    = Ext.Require("MonsterJam/Shadowlands.lua")    -- Act 2: Shadow-Cursed Lands
-local BGO    = Ext.Require("MonsterJam/Rivingtonlands.lua") -- Act 3: Rivington
-local CTY    = Ext.Require("MonsterJam/Citylands.lua")      -- Act 3b: Lower City
-local END    = Ext.Require("MonsterJam/Brainlands.lua")     -- Act 3c: Upper City
+local WLD    = Ext.Require("MonsterJam/Levels/Wildlands.lua")      -- Act 1: Wilderness, Underdark, Grymforge
+local CRE    = Ext.Require("MonsterJam/Levels/Crechelands.lua")    -- Act 1b: Mountain Pass and Creche
+local SCL    = Ext.Require("MonsterJam/Levels/Shadowlands.lua")    -- Act 2: Shadow-Cursed Lands
+local BGO    = Ext.Require("MonsterJam/Levels/Rivingtonlands.lua") -- Act 3: Rivington
+local CTY    = Ext.Require("MonsterJam/Levels/Citylands.lua")      -- Act 3b: Lower City
+local END    = Ext.Require("MonsterJam/Levels/Brainlands.lua")     -- Act 3c: Upper City
 
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua") or {}
