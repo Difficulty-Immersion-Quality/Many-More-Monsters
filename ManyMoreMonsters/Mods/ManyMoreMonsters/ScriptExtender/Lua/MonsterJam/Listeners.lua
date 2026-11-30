@@ -1,14 +1,7 @@
 -- ==================================== Listeners ====================================
 -- Every Osiris event the mod cares about, registered once for the whole mod.
 
-local Mimics = Ext.Require("MonsterJam/Common/Mimics.lua")
-local WLD    = Ext.Require("MonsterJam/Levels/Wildlands.lua")      -- Act 1: Wilderness, Underdark, Grymforge
-local CRE    = Ext.Require("MonsterJam/Levels/Crechelands.lua")    -- Act 1b: Mountain Pass and Creche
-local SCL    = Ext.Require("MonsterJam/Levels/Shadowlands.lua")    -- Act 2: Shadow-Cursed Lands
-local BGO    = Ext.Require("MonsterJam/Levels/Rivingtonlands.lua") -- Act 3: Rivington
-local CTY    = Ext.Require("MonsterJam/Levels/Citylands.lua")      -- Act 3b: Lower City
-local END    = Ext.Require("MonsterJam/Levels/Brainlands.lua")     -- Act 3c: Upper City
-
+local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua") or {}
 local UUID       = Helpers.UUID
@@ -16,12 +9,12 @@ local Log        = Helpers.Logger("Listeners")
 local LogEntity  = Helpers.Logger("Entities")
 
 local LEVEL_MODULES = {
-    WLD_Main_A = WLD,
-    CRE_Main_A = CRE,
-    SCL_Main_A = SCL,
-    BGO_Main_A = BGO,
-    CTY_Main_A = CTY,
-    END_Main   = END,
+    WLD_Main_A = Ext.Require("MonsterJam/Levels/Wildlands.lua"),      -- Act 1: Wilderness, Underdark, Grymforge
+    CRE_Main_A = Ext.Require("MonsterJam/Levels/Crechelands.lua"),    -- Act 1b: Mountain Pass and Creche
+    SCL_Main_A = Ext.Require("MonsterJam/Levels/Shadowlands.lua"),    -- Act 2: Shadow-Cursed Lands
+    BGO_Main_A = Ext.Require("MonsterJam/Levels/Rivingtonlands.lua"), -- Act 3: Rivington
+    CTY_Main_A = Ext.Require("MonsterJam/Levels/Citylands.lua"),      -- Act 3b: Lower City
+    END_Main   = Ext.Require("MonsterJam/Levels/Brainlands.lua"),     -- Act 3c: Upper City
 }
 
 -- The level you're on. Set every time a level finishes loading
@@ -48,7 +41,7 @@ end
 -- ==================================== Loading ====================================
 
 Ext.Events.SessionLoaded:Subscribe(function()
-    CRE.ResetCounters()
+    LEVEL_MODULES.CRE_Main_A.ResetCounters()
     Log("Session loaded")
 end)
 
