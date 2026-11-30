@@ -339,7 +339,7 @@ end
 
 function SCL.ChildWraithSeen(character, targetcharacter)
     if UUID(character) == UUID(ChildWraithKid) and
-        Osi.IsTagged(targetcharacter, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+        Osi.IsTagged(targetcharacter, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
         ChildWraithSpotted()
     end
 end
@@ -821,7 +821,7 @@ end
 -- When the trigger spots a party member
 function SCL.MausoleumSeen(character, targetcharacter)
     if UUID(character) == UUID(BalthazerTrigger2) and
-        Osi.IsTagged(targetcharacter, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+        Osi.IsTagged(targetcharacter, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
         BalthazarEventMausoleum()
     end
 end

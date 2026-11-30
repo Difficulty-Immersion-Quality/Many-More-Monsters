@@ -218,7 +218,7 @@ local function SeaCreatureAmbush1()
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
             Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsTagged(Playeruuid, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+            if Osi.IsTagged(Playeruuid, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
                 local CWtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
@@ -265,7 +265,7 @@ local function SeaCreatureAmbush2()
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
             Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsTagged(Playeruuid, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+            if Osi.IsTagged(Playeruuid, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
                 local CWtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
@@ -353,7 +353,7 @@ end
 -- ==================================== 7. Githyanki patrol ====================================
 
 function BGO.PatrolSeen(character, targetcharacter)
-    if UUID(character) == UUID(RivingtonPatrol1) and Osi.IsTagged(targetcharacter, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+    if UUID(character) == UUID(RivingtonPatrol1) and Osi.IsTagged(targetcharacter, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
         Log("Githyanki patrol spotted %s", targetcharacter)
         ApplyStatus_SpeakOverhead(RivingtonPatrol1, "MMM_RIVINGTONPATROLSPEAK")
     end

@@ -435,7 +435,7 @@ local function GishraAmbush()
     Log("Gish'ra ambush triggered")
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
         local GishraTag = entity.Uuid.EntityUuid
-        if Osi.IsTagged(GishraTag, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+        if Osi.IsTagged(GishraTag, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
             local distance = Osi.GetDistanceTo(GishCrechTrigger, GishraTag)
             if distance and distance <= 20 then
                 Log("%s rolls Perception for Gish'ra", GishraTag)
