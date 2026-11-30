@@ -385,19 +385,28 @@ function BGO.OnSaw(character, targetcharacter)
     BGO.PatrolSeen(character, targetcharacter) -- 7
 end
 
+local StatusHandlers = {
+    MMM_DETECTION_SAHUAGIN1 = function() BGO.SeaCreatureAmbush1() end, -- 3
+    MMM_DETECTION_SAHUAGIN2 = function() BGO.SeaCreatureAmbush2() end, -- 4
+}
+
 function BGO.OnStatusApplied(object, status, cause)
-    if status == "MMM_DETECTION_SAHUAGIN1" then     -- 3
-        BGO.SeaCreatureAmbush1()
-    elseif status == "MMM_DETECTION_SAHUAGIN2" then -- 4
-        BGO.SeaCreatureAmbush2()
+    local handler = StatusHandlers[status]
+    if handler then
+        handler(object, cause)
     end
 end
 
+local RollHandlers = {
+    SeaCreature1Roll = function(roller, resultType) BGO.SeaCreatureRollResult(roller, resultType) end, -- 3
+    SeaCreature2Roll = function(roller, resultType) BGO.SeaCreatureRollResult(roller, resultType) end, -- 4
+    BODERoll         = function(roller, resultType) BGO.BodeRollResult(roller, resultType) end,        -- 6
+}
+
 function BGO.OnRollResult(eventName, roller, rollsubject, resultType)
-    if eventName == "SeaCreature1Roll" or eventName == "SeaCreature2Roll" then -- 3, 4
-        BGO.SeaCreatureRollResult(roller, resultType)
-    elseif eventName == "BODERoll" then                                        -- 6
-        BGO.BodeRollResult(roller, resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
     end
 end
 

@@ -160,7 +160,6 @@ local function GetEventState(key)
     return saved and saved[key]
 end
 
--- We get a copy of the saved table, so edit it and put the whole thing back or it won't save
 local function SetEventState(key, value)
     local vars = Ext.Vars.GetModVariables(ModuleUUID)
     local saved = vars.WildlandsEvents or {}
@@ -1620,41 +1619,38 @@ function WLD.OnSaw(character, targetcharacter)
     WLD.DrowAmbushSpring(character, targetcharacter)     -- 32
 end
 
+local StatusHandlers = {
+    MMM_DETECTION_CRASH    = function(object, cause) WLD.GoblinAmbushRoll(object, cause) end,  -- 6
+    MMM_DETECTION_DROW1    = function(object, cause) WLD.DrowAmbushRoll(1, object, cause) end, -- 32
+    MMM_DETECTION_DROW2    = function(object, cause) WLD.DrowAmbushRoll(2, object, cause) end,
+    MMM_DETECTION_DROW3    = function(object, cause) WLD.DrowAmbushRoll(3, object, cause) end,
+    MMM_DETECTION_DUERGAR1 = function(_, cause) WLD.DuergarMarch(1, cause) end,                -- 36
+    MMM_DETECTION_DUERGAR2 = function(_, cause) WLD.DuergarMarch(2, cause) end,
+    MMM_DETECTION_BULETTE  = function() WLD.BuletteHatch() end,                                -- 39
+    BURNING                = function(object) WLD.CandleLit(object) end,                       -- Boss 2
+}
+
 function WLD.OnStatusApplied(object, status, cause)
-    if status == "MMM_DETECTION_CRASH" then        -- 6
-        WLD.GoblinAmbushRoll(object, cause)
-    elseif status == "MMM_DETECTION_DROW1" then    -- 32
-        WLD.DrowAmbushRoll(1, object, cause)
-    elseif status == "MMM_DETECTION_DROW2" then
-        WLD.DrowAmbushRoll(2, object, cause)
-    elseif status == "MMM_DETECTION_DROW3" then
-        WLD.DrowAmbushRoll(3, object, cause)
-    elseif status == "MMM_DETECTION_DUERGAR1" then -- 36
-        WLD.DuergarMarch(1, cause)
-    elseif status == "MMM_DETECTION_DUERGAR2" then
-        WLD.DuergarMarch(2, cause)
-    elseif status == "MMM_DETECTION_BULETTE" then  -- 39
-        WLD.BuletteHatch()
-    elseif status == "BURNING" then                -- Boss 2
-        WLD.CandleLit(object)
+    local handler = StatusHandlers[status]
+    if handler then
+        handler(object, cause)
     end
 end
 
+local RollHandlers = {
+    AMBUSHROLL   = function(_, resultType) WLD.GoblinAmbushRollResult(resultType) end,  -- 6
+    DROWROLL1    = function(_, resultType) WLD.DrowAmbushRollResult(1, resultType) end, -- 32
+    DROWROLL2    = function(_, resultType) WLD.DrowAmbushRollResult(2, resultType) end,
+    DROWROLL3    = function(_, resultType) WLD.DrowAmbushRollResult(3, resultType) end,
+    DUERGARROLL1 = function(_, resultType) WLD.DuergarRollResult(1, resultType) end,    -- 36
+    DUERGARROLL2 = function(_, resultType) WLD.DuergarRollResult(2, resultType) end,
+    CAVEINROLL   = function(_, resultType) WLD.CaveInRollResult(resultType) end,        -- 37
+}
+
 function WLD.OnRollResult(eventName, roller, rollsubject, resultType)
-    if eventName == "AMBUSHROLL" then       -- 6
-        WLD.GoblinAmbushRollResult(resultType)
-    elseif eventName == "DROWROLL1" then    -- 32
-        WLD.DrowAmbushRollResult(1, resultType)
-    elseif eventName == "DROWROLL2" then
-        WLD.DrowAmbushRollResult(2, resultType)
-    elseif eventName == "DROWROLL3" then
-        WLD.DrowAmbushRollResult(3, resultType)
-    elseif eventName == "DUERGARROLL1" then -- 36
-        WLD.DuergarRollResult(1, resultType)
-    elseif eventName == "DUERGARROLL2" then
-        WLD.DuergarRollResult(2, resultType)
-    elseif eventName == "CAVEINROLL" then   -- 37
-        WLD.CaveInRollResult(resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
     end
 end
 

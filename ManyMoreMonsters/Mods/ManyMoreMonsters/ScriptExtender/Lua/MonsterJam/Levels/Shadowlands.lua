@@ -987,21 +987,32 @@ function SCL.OnSaw(character, targetcharacter)
     SCL.MausoleumSeen(character, targetcharacter)   -- 13
 end
 
+local StatusHandlers = {
+    MMM_DETECTION_UNDEADDRUIDS   = function() SCL.RaiseDruids() end,        -- 4
+    MMM_DETECTION_MEAZELS        = function() SCL.MeazelsAmbush() end,      -- 6
+    MMM_DETECTION_BALTHAZAR      = function() SCL.BalthazarEventTown() end, -- 11
+    MMM_DETECTION_THIEFTRIOPIXIE = function(object)                         -- 14
+        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+            SCL.ThiefPixieLeaves()
+        end
+    end,
+}
+
 function SCL.OnStatusApplied(object, status, cause)
-    if status == "MMM_DETECTION_UNDEADDRUIDS" then                                                                             -- 4
-        SCL.RaiseDruids()
-    elseif status == "MMM_DETECTION_MEAZELS" then                                                                              -- 6
-        SCL.MeazelsAmbush()
-    elseif status == "MMM_DETECTION_BALTHAZAR" then                                                                            -- 11
-        SCL.BalthazarEventTown()
-    elseif status == "MMM_DETECTION_THIEFTRIOPIXIE" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then -- 14
-        SCL.ThiefPixieLeaves()
+    local handler = StatusHandlers[status]
+    if handler then
+        handler(object, cause)
     end
 end
 
+local RollHandlers = {
+    ChildWrathRoll = function(roller, resultType) SCL.ChildWraithRollResult(roller, resultType) end, -- 7
+}
+
 function SCL.OnRollResult(eventName, roller, rollsubject, resultType)
-    if eventName == "ChildWrathRoll" then -- 7
-        SCL.ChildWraithRollResult(roller, resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
     end
 end
 

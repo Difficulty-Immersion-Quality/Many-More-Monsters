@@ -1148,26 +1148,31 @@ function CRE.OnDied(character)
     CRE.DawnmasterDied(character)      -- 12
 end
 
+local StatusHandlers = {
+    MMM_DETECTION_MOUNTAINBATTLEFIELD  = function() CRE.MountainArmyMarch() end, -- 2
+    MMM_DETECTION_MOUNTAINBATTLEFIELD2 = function() CRE.MountainArmyMarch() end,
+    MMM_DETECTION_MOUNTAINSHADOWCURSED = function() CRE.ShadowKnightDoor() end,  -- 3
+    MMM_DETECTION_GISHRA               = function() CRE.GishraAmbush() end,      -- 8
+    MMM_DETECTION_DAWNMASTER           = function() CRE.DawnmasterTrigger() end, -- 12
+}
+
 function CRE.OnStatusApplied(object, status, cause)
-    if status == "MMM_DETECTION_MOUNTAINBATTLEFIELD" or
-        status == "MMM_DETECTION_MOUNTAINBATTLEFIELD2" then    -- 2
-        CRE.MountainArmyMarch()
-    elseif status == "MMM_DETECTION_MOUNTAINSHADOWCURSED" then -- 3
-        CRE.ShadowKnightDoor()
-    elseif status == "MMM_DETECTION_GISHRA" then               -- 8
-        CRE.GishraAmbush()
-    elseif status == "MMM_DETECTION_DAWNMASTER" then           -- 12
-        CRE.DawnmasterTrigger()
+    local handler = StatusHandlers[status]
+    if handler then
+        handler(object, cause)
     end
 end
 
+local RollHandlers = {
+    GondolaRoll      = function(_, resultType) CRE.GondolaRollResult(resultType) end,             -- 4
+    GishraDetectRoll = function(roller, resultType) CRE.GishraRollResult(roller, resultType) end, -- 8
+    DawnmasterRoll   = function(_, resultType) CRE.DawnmasterRollResult(resultType) end,          -- 12
+}
+
 function CRE.OnRollResult(eventName, roller, rollsubject, resultType, isActiveRoll)
-    if eventName == "GondolaRoll" then                       -- 4
-        CRE.GondolaRollResult(resultType)
-    elseif eventName == "GishraDetectRoll" then              -- 8
-        CRE.GishraRollResult(roller, resultType)
-    elseif eventName == "DawnmasterRoll" then                -- 12
-        CRE.DawnmasterRollResult(resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
     end
 
     -- Vanilla roll on the hidden door, so it's matched on what was rolled against rather than the name

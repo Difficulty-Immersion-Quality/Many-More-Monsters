@@ -89,9 +89,18 @@ end
 
 -- ==================================== Listeners ====================================
 
+local StatusHandlers = {
+    MMM_DETECTION_THIEFTRIOEND = function(object) -- 2
+        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+            END.TrioArrives(object)
+        end
+    end,
+}
+
 function END.OnStatusApplied(object, status, cause)
-    if status == "MMM_DETECTION_THIEFTRIOEND" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then -- 2
-        END.TrioArrives(object)
+    local handler = StatusHandlers[status]
+    if handler then
+        handler(object, cause)
     end
 end
 

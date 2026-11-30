@@ -173,11 +173,23 @@ function CTY.OnTurnStarted(object)
     CTY.TeamTrajectileLoss(object) -- 1
 end
 
+local StatusHandlers = {
+    MMM_DETECTION_THIEFTRIOBOSS = function(object) -- 1
+        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+            CTY.TeamTrajectileBoss()
+        end
+    end,
+    MMM_DETECTION_THIEFTRIOJAIL = function(object) -- 1
+        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+            CTY.TrajectileJailTaunt()
+        end
+    end,
+}
+
 function CTY.OnStatusApplied(object, status, cause)
-    if status == "MMM_DETECTION_THIEFTRIOBOSS" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then     -- 1
-        CTY.TeamTrajectileBoss()
-    elseif status == "MMM_DETECTION_THIEFTRIOJAIL" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then -- 1
-        CTY.TrajectileJailTaunt()
+    local handler = StatusHandlers[status]
+    if handler then
+        handler(object, cause)
     end
 end
 
