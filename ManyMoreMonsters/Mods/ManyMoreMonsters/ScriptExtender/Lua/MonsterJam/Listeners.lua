@@ -10,17 +10,38 @@ local BGO    = Ext.Require("MonsterJam/Rivingtonlands.lua") -- Act 3: Rivington
 local CTY    = Ext.Require("MonsterJam/Citylands.lua")      -- Act 3b: Lower City
 local END    = Ext.Require("MonsterJam/Brainlands.lua")     -- Act 3c: Upper City
 
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua") or {}
+local UUID       = Helpers.UUID
+local Log        = Helpers.Logger("Listeners")
+local LogEntity  = Helpers.Logger("Entities")
+
 -- The level you're on. Set every time a level finishes loading
 local level
+
+-- Anything in the encounter list or named MMM_ gets logged
+local function LogEntityEvent(what, object)
+    if type(object) ~= "string" then
+        return
+    end
+    local entry = Encounters[UUID(object)]
+    if entry then
+        LogEntity("%s: [%s] %s (%s)", what, entry.encounter, entry.name, object)
+    elseif string.find(object, "^MMM_") then
+        LogEntity("%s: %s", what, object)
+    end
+end
 
 -- ==================================== Loading ====================================
 
 Ext.Events.SessionLoaded:Subscribe(function()
     CRE.ResetCounters()
+    Log("Session loaded")
 end)
 
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
     level = level_name
+    Log("Level loaded: %s", level_name)
     Mimics.Create(level_name)
     if level == "WLD_Main_A" then
         WLD.Load()
@@ -40,6 +61,7 @@ end)
 -- ==================================== Combat ====================================
 
 Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(object, combat)
+    LogEntityEvent("Entered combat", object)
     if level == "WLD_Main_A" then
         WLD.FlayerAmbushFight(object)            -- 5
         WLD.GoblinAmbushFight(object)            -- 6
@@ -107,6 +129,7 @@ Ext.Osiris.RegisterListener("CombatEnded", 1, "after", function(combatGuid)
 end)
 
 Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
+    LogEntityEvent("Died", character)
     if level == "WLD_Main_A" then
         WLD.TrajectileDied(character)      -- 3
         WLD.SpiderHordeDied(character)     -- 30
@@ -123,6 +146,10 @@ Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
     elseif level == "BGO_Main_A" then
         BGO.TrajectileDied(character)      -- 1
     end
+end)
+
+Ext.Osiris.RegisterListener("Resurrected", 1, "after", function(character)
+    LogEntityEvent("Resurrected", character)
 end)
 
 -- ==================================== Seeing things ====================================
@@ -353,6 +380,7 @@ Ext.Osiris.RegisterListener("EntityEvent", 2, "before", function(object, event)
 end)
 
 Ext.Osiris.RegisterListener("WentOnStage", 2, "after", function(object, isOnStageNow)
+    LogEntityEvent(isOnStageNow == 1 and "On stage" or "Off stage", object)
     if level == "WLD_Main_A" then
         WLD.GrymOnStage(object) -- 43
     end

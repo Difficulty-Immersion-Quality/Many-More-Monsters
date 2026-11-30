@@ -100,6 +100,7 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead = Helpers.CountDead
 local AllDead = Helpers.AllDead
 local InList = Helpers.InList
+local Log = Helpers.Logger("CRE")
 
 local CRE = {}
 local running = {}
@@ -147,6 +148,7 @@ end
 --If Gith are hostile
 local function HostileGith()
     if (Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
+        Log("Gith are hostile, switching factions")
         Osi.SetFaction(GithTroop1, FHostileGith)
         Osi.SetFaction(GithTroop2, FHostileGith)
         Osi.SetFaction(GithTroop3, FHostileGith)
@@ -230,6 +232,7 @@ end
 function CRE.MountainChickenFight(object)
     if UUID(object) == UUID(MountainGob1) then
         MountainChickenTracker = MountainChickenTracker + 1;
+        Log("Mountain goblins in combat, chicken bolts")
         Osi.CharacterMoveToPosition(MountainChicken, -103.09066009521, 67.4404296875, -203.5530090332, "Sprint", "", 0)
         Ext.Timer.WaitFor(3000, function()
             Osi.SetOnStage(MountainChicken, 0)
@@ -245,6 +248,7 @@ local function MountainArmyMarch()
         return
     end
     running.MountainMarch = true
+    Log("Gith troops march on the Death Shepherd")
     Osi.SetOnStage(MountainTrigger1, 0)
     Osi.SetOnStage(MountainTrigger2, 0)
     Osi.CharacterMoveToPosition(GithTroop1, -75.302528381348, 60.90625, -113.02704620361, "Sprint", "", 0)
@@ -264,6 +268,7 @@ local function AbsoluteMarch()
         return
     end
     running.AbsoluteMarch = true
+    Log("Absolute troops join on round 3")
     Osi.CharacterMoveToPosition(AbsoluteTroop1, -91.041519165039, 65.4560546875, -119.41915893555, "Run", "", 0)
     Osi.CharacterMoveToPosition(AbsoluteTroop2, -90.889595031738, 65.4453125, -114.77012634277, "Run", "", 0)
     Osi.CharacterMoveToPosition(AbsoluteTroop3, -89.532600402832, 65.25390625, -116.68051147461, "Run", "", 0)
@@ -280,6 +285,7 @@ CRE.AbsoluteMarch = AbsoluteMarch
 -- ==================================== 3. The darkness encroaches ====================================
 
 function CRE.ShadowKnightDoor()
+    Log("Shadow knight comes through the door")
     Osi.CharacterMoveToPosition(ShadowSpawnDoor, -142.17744445801, 51.1376953125, -142.08139038086, "Walk", "", 0)
     Osi.SetOnStage(MountainTriggerDoor, 0)
 end
@@ -312,6 +318,7 @@ local function GondolaArrives()
     end
     Osi.SetFlag(GithGondolaFlag, Null, 0, 1)
     GondolaDisembark()
+    Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
         Osi.RequestPassiveRoll(Osi.GetHostCharacter(), GithGondola1, "SkillCheckRoll", "Perception",
             "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", 0, "GondolaRoll")
@@ -327,11 +334,13 @@ end
 --Gondola Flag Set
 function CRE.GondolaFight(object)
     if UUID(object) == UUID(GithGondola1) then
+        Log("Gondola gith in combat")
         Osi.SetFlag(GithGondolaFlag, Null, 0, 1)
     end
 end
 
 function CRE.GondolaRollResult(resultType)
+    Log("Gondola roll: %s", resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- "There are Gith on that Gondola! Prepare yourselves!""
         Channels.LogToPlayerOverhead:Broadcast(Osi.ResolveTranslatedString("hb8227ba6g2f82g424dga330gb3817681a77a"))
@@ -345,6 +354,7 @@ end
 function CRE.TrajectileDied(character)
     if UUID(character) == UUID(Adam1b) then
         Osi.SetFlag(Act1bAdamFlag, Null, 0, 1)
+        Log("Team Trajectile: Adam goes down and runs for it")
         Osi.SetCanFight(Adam1b, 0)
         Osi.Resurrect(Adam1b, "", 0)
         Osi.AddBoosts(Adam1b, "Invulnerable", "", Adam1b)
@@ -365,6 +375,7 @@ function CRE.TrajectileDied(character)
     end
     if UUID(character) == UUID(Liam1b) then
         Osi.SetFlag(Act1bLiamFlag, Null, 0, 1)
+        Log("Team Trajectile: Liam goes down and runs for it")
         Osi.SetCanFight(Liam1b, 0)
         Osi.Resurrect(Liam1b, "", 0)
         Osi.AddBoosts(Liam1b, "Invulnerable", "", Liam1b)
@@ -385,6 +396,7 @@ function CRE.TrajectileDied(character)
     end
     if UUID(character) == UUID(Mike1b) then
         Osi.SetFlag(Act1bMikeFlag, Null, 0, 1)
+        Log("Team Trajectile: Mike goes down and runs for it")
         Osi.SetCanFight(Mike1b, 0)
         Osi.Resurrect(Mike1b, "", 0)
         Osi.AddBoosts(Mike1b, "Invulnerable", "", Mike1b)
@@ -420,11 +432,13 @@ local function GishraAmbush()
     -- Turn it off first so it can't go again even if something below breaks
     Osi.SetOnStage(GishCrechTrigger, 0)
     Osi.SetFlag(GishraFlag, Null, 0, 1)
+    Log("Gish'ra ambush triggered")
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
         local GishraTag = entity.Uuid.EntityUuid
         if Osi.IsTagged(GishraTag, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
             local distance = Osi.GetDistanceTo(GishCrechTrigger, GishraTag)
             if distance and distance <= 20 then
+                Log("%s rolls Perception for Gish'ra", GishraTag)
                 Osi.RequestPassiveRoll(GishraTag, CrecheGishra1, "", "Perception",
                     "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", 0, "GishraDetectRoll")
             end
@@ -435,6 +449,7 @@ end
 CRE.GishraAmbush = GishraAmbush
 
 function CRE.GishraRollResult(roller, resultType)
+    Log("Gish'ra roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- "I feel eyes staring at me..."
         Channels.LogToPlayerOverhead:SendToClient(Osi.ResolveTranslatedString("ha66b6be6g4799g4e71g97fag8eb6156541e6"), Osi.GetReservedUserID(roller))
@@ -448,6 +463,7 @@ end
 
 --Lathander Stealing Summon Spiritweapons
 local function LathanderStealing()
+    Log("Blood of Lathander stolen, spiritual weapons summoned")
     for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
         local charIDstealing = v.Uuid.EntityUuid
         if Osi.IsPlayer(charIDstealing) == 1 then
@@ -499,6 +515,7 @@ end
 -- They join in when the checkpoint fight kicks off
 function CRE.PrisonBreakFight(object)
     if UUID(object) == UUID(CrecheCheckpoint) then
+        Log("Checkpoint fight, gith prisoners break out")
         Osi.SetFaction(Prisoner1, FAbsoluteUndead)
         Osi.SetFaction(Prisoner2, FAbsoluteUndead)
         Osi.SetFaction(Prisoner3, FAbsoluteUndead)
@@ -730,6 +747,7 @@ CRE.MadHandPunRound = MadHandPunRound
 -- TODO: Actually, make a pool and have them used randomly.
 function CRE.MadHandTurn(object)
     if UUID(object) == UUID(MadHandSorc) then
+        Log("Mad Hand's turn, puns queued: %s %s %s %s %s %s %s", MadHandPun1, MadHandPun2, MadHandPun3, MadHandPun4, MadHandPun5, MadHandPun6, MadHandPun7)
         if MadHandPun1 == 1 then
             ApplyStatus_SpeakOverhead(MadHandSorc, "MMM_HANDPUN5")
             Ext.Timer.WaitFor(3000, function()
@@ -864,6 +882,7 @@ local function DawnmasterCheck()
     --Tally all
     Ext.Timer.WaitFor(100, function()
         -- print("TOTAL DAWNMASTER SCORE - " .. DawnmasterTally)
+        Log("Dawnmaster tally: %s, 4 or more and he fights", DawnmasterTally)
         if DawnmasterTally >= 4 then
             for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
                 Ext.Timer.WaitFor(100, function()
@@ -901,6 +920,7 @@ end
 
 --Dawnmaster Execution
 local function DawnmasterExecution()
+    Log("Dawnmaster strikes, %s Arcana passes", DawnmasterRollResult)
     if DawnmasterRollResult >= 1 then
         DawnmasterSelector = Ext.Math.Random(1, 2)
         if DawnmasterSelector == 1 then
@@ -1000,6 +1020,7 @@ end
 
 -- Judges you when you walk in, and calls on Lathander at half HP
 function CRE.DawnmasterTrigger()
+    Log("Walked in on the Dawnmaster, judging")
     DawnmasterCheck()
     -- print("Entered dawnmaster checker")
     Osi.RemoveStatus(Dawnmaster, "MMM_DETECTION_DAWNMASTER_AURA", "")
@@ -1008,6 +1029,7 @@ end
 function CRE.DawnmasterTurn(object)
     if UUID(object) == UUID(Dawnmaster) and Osi.GetHitpoints(Dawnmaster) <= 200 and DawnmasterOff == 0 then
         DawnmasterOff = DawnmasterOff + 1;
+        Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, Dawnmaster)
         local DMEntity = Ext.Entity.Get(Dawnmaster)
         local DMpos = DMEntity.Transform.Transform.Translate
@@ -1027,6 +1049,7 @@ function CRE.DawnmasterTurn(object)
 end
 
 function CRE.DawnmasterRollResult(resultType)
+    Log("Dawnmaster roll: %s", resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         DawnmasterRollResult = DawnmasterRollResult + 1;
         Ext.Timer.WaitFor(100, function()
@@ -1060,6 +1083,7 @@ end
 
 function CRE.DawnmasterDied(character)
     if UUID(character) == UUID(Dawnmaster) then
+        Log("Dawnmaster died")
         Osi.PlayEffect(Dawnmaster, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
         Osi.SetOnStage(Dawnmaster, 0)
     end
@@ -1104,6 +1128,7 @@ end
 function CRE.Load()
     if Osi.GetFlag(InitiateAct1b, Null) == 0 then
         Osi.SetFlag(InitiateAct1b, Null, 0, 1)
+        Log("First visit, setting up")
         InitiateMonstersCreche()
         RemoveItemsCreche()
     end

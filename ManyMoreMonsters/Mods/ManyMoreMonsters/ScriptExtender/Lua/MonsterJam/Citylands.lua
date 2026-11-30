@@ -36,6 +36,7 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead = Helpers.CountDead
 local AllDead = Helpers.AllDead
 local InList = Helpers.InList
+local Log = Helpers.Logger("CTY")
 
 local CTY = {}
 local running = {}
@@ -79,6 +80,7 @@ local function TeamTrajectileBoss()
         return
     end
     running.BossIntro = true
+    Log("Team Trajectile boss intro")
     ApplyStatus_SpeakOverhead(Mike3b, "MMM_TRAJECTILEBOSSSPEAK")
     Ext.Timer.WaitFor(1500, function()
         ApplyStatus_SpeakOverhead(Liam3b, "MMM_TRAJECTILEBOSSSPEAK2")
@@ -102,6 +104,7 @@ local function TeamTrajectileLoss(character)
         return
     end
     running.Leaving = true
+    Log("%s under 50 HP, Team Trajectile bail", character)
     ApplyStatus_SpeakOverhead(Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
     Ext.Timer.WaitFor(3200, function()
         Osi.UseSpellAtPosition(Adam3b, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
@@ -112,6 +115,7 @@ local function TeamTrajectileLoss(character)
             Osi.SetOnStage(Liam3b, 0)
             Osi.SetOnStage(Mike3b, 0)
             Osi.SetFlag(Act3TrajectileBoss, Null, 0, 1)
+            Log("Team Trajectile thrown in the cell")
             Osi.SetOnStage(Adam3j, 1)
             Osi.SetOnStage(Liam3j, 1)
             Osi.SetOnStage(Mike3j, 1)
@@ -128,6 +132,7 @@ local function PrisonBreak()
     end
     ApplyStatus_SpeakOverhead(Liam3j, "MMM_TRAJECTILEJAILSPEAK2")
     Osi.SetFlag(Act3TrajectileJail, Null, 0, 1)
+    Log("Cell door opened, Team Trajectile escape")
     Ext.Timer.WaitFor(500, function()
         Osi.CharacterMoveToPosition(Adam3j, -1256.0815429688, 5.4235373681877, 742.35620117188, "Sprint", "", 0)
         Osi.CharacterMoveToPosition(Liam3j, -1256.0815429688, 5.4235373681877, 742.35620117188, "Sprint", "", 0)
@@ -168,6 +173,7 @@ end
 function CTY.Load()
     if Osi.GetFlag(InitiateAct3B, Null) == 0 then
         Osi.SetFlag(InitiateAct3B, Null, 0, 1)
+        Log("First visit, setting up")
         InitiateMonstersCitylands()
     end
     ModifyMonstersCity()

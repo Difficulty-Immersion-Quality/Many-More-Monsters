@@ -118,6 +118,7 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead = Helpers.CountDead
 local AllDead = Helpers.AllDead
 local InList = Helpers.InList
+local Log = Helpers.Logger("SCL")
 
 local SCL = {}
 local running = {}
@@ -199,6 +200,7 @@ end
 -- Open the door on him and he's not happy about it
 function SCL.ToiletDoorUsed(character, item)
     if UUID(item) == UUID(ShadowToiletDoor) then
+        Log("Toilet door opened, he's not happy")
         Ext.Timer.WaitFor(2000, function()
             Osi.SetHostileAndEnterCombat(FShadowCreature, FPlayer, ShadowToiletGuy, character)
         end)
@@ -214,6 +216,7 @@ local function RaiseDruids()
         return
     end
     running.Druids = true
+    Log("Restless druids rising")
     Osi.SetOnStage(HarperDruidTrigger1, 0)
     Ext.Timer.WaitFor(5000, function()
         Osi.SetOnStage(HarperDruid1, 1)
@@ -266,6 +269,7 @@ local function MeazelsAmbush()
         return
     end
     running.Meazels = true
+    Log("Meazel ambush")
     Osi.SetOnStage(MeazelAmbushTrigger, 0)
     Osi.SetOnStage(MeazelAmbush1, 1)
     Osi.PlayEffect(MeazelAmbush1, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
@@ -294,6 +298,7 @@ local function ChildWraithEvent()
         return
     end
     running.ChildWraith = true
+    Log("Child wraith turning")
     Ext.Timer.WaitFor(1500, function()
         ApplyStatus_SpeakOverhead(ChildWraithKid, "MMM_CHILDWRAITHSPEAK1")
         Ext.Timer.WaitFor(2500, function()
@@ -324,6 +329,7 @@ local function ChildWraithSpotted()
             local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                 (CWpos[3] - CWtarget[3]) ^ 2)
             if distance <= 30 then
+                Log("%s rolls Arcana for the child wraith", Playeruuid)
                 Osi.RequestPassiveRoll(Playeruuid, ChildWraithKid, "", "Arcana",
                     "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "ChildWrathRoll")
             end
@@ -339,6 +345,7 @@ function SCL.ChildWraithSeen(character, targetcharacter)
 end
 
 function SCL.ChildWraithRollResult(roller, resultType)
+    Log("Child wraith roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(roller, "You sense evil magic at work in the child.")
@@ -355,6 +362,7 @@ local function CrazedSquirrelEvent()
         return
     end
     running.Squirrels = true
+    Log("Crazed squirrels")
     Ext.Timer.WaitFor(200, function()
         Osi.SetOnStage(CrazedSquirrel1, 1)
         Osi.SetOnStage(CrazedSquirrel10, 1)
@@ -395,6 +403,7 @@ end
 
 --Ring Event
 local function ReturnRingEvent()
+    Log("Ring returned, Ellie May appears")
     Osi.RequestDelete(RobberWifeRing)
     Osi.PlayLoopEffect(EllieMay, "f9cb7d16-55b6-2ee4-8de6-0ca66c63b3c4", "", 1)
     Osi.PlayLoopEffect(EllieMay, "ada1f190-ea49-4d38-a89a-3d86ccbafae9", "", 1)
@@ -425,6 +434,7 @@ end
 
 function SCL.EllieMayTalk(target, player)
     if UUID(target) == UUID(EllieMay) then
+        Log("Talked to Ellie May, blessing given")
         Osi.ApplyStatus(player, "MMM_ELLIEMAYBLESSING", -1, 1)
         Osi.SetOnStage(EllieMay, 0)
     end
@@ -441,6 +451,7 @@ local function BalthazarEventTown()
         return
     end
     running.BalthazarTown = true
+    Log("Balthazar event #1 started")
     Osi.SetOnStage(BalthazerTrigger1, 0)
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(BalthazarEvent1, 1)
@@ -651,6 +662,7 @@ local function StartZombieChatter()
         return
     end
     running.ZombieChatter = true
+    Log("Zombie chatter started")
     ZombieSpeakSelector1()
     ZombieSpeakSelector2()
     ZombieSpeakSelector3()
@@ -668,6 +680,7 @@ local function RelightGraveyardTorches()
         return
     end
     vars.GraveyardTorchesRelit = true
+    Log("All Balthazar's zombies dead, torches relit")
     Osi.ApplyStatus(GraveyardTorch1, "BURNING", -1, 1)
     Osi.ApplyStatus(GraveyardTorch2, "BURNING", -1, 1)
     Osi.ApplyStatus(GraveyardTorch3, "BURNING", -1, 1)
@@ -683,6 +696,7 @@ SCL.RelightGraveyardTorches = RelightGraveyardTorches
 -- He's not there to fight, hitting him just loses you your turn
 function SCL.BalthazarAttacked(defender, attackerOwner)
     if UUID(defender) == UUID(BalthazarEvent1) then
+        Log("%s attacked Balthazar and loses their turn", attackerOwner)
         Osi.UseSpell(BalthazarEvent1, "CURSE_SKIP_TURN", attackerOwner)
     end
 end
@@ -701,11 +715,13 @@ local function SpiderKingTransform()
         return
     end
     Osi.SetFlag(Act2SpiderKingFlag, Null, 0, 1)
+    Log("Spider King turns into the chestburster")
     local x, y, z = Osi.GetPosition(SpiderKing)
     if Osi.IsDead(SpiderKing) == 0 then
         Osi.Die(SpiderKing, 5, Null, 0, 1, 500)
     end
-    Osi.CreateAt(SpiderKingChestburster, x, y, z, 0, 1, "")
+    local burster = Osi.CreateAt(SpiderKingChestburster, x, y, z, 0, 1, "")
+    Log("Chestburster spawned: %s", burster)
 end
 
 -- Plouf calls in more spiders every turn, and turns into the chestburster under 100 HP
@@ -719,7 +735,8 @@ local SpiderKingSpawnPoints = {
 local function SummonTinySpiders(count)
     for i = 1, count do
         local point = SpiderKingSpawnPoints[i]
-        Osi.CreateAt(SpiderKingSummon, point[1], point[2], point[3], 0, 1, "")
+        local spider = Osi.CreateAt(SpiderKingSummon, point[1], point[2], point[3], 0, 1, "")
+        Log("Tiny spider spawned: %s", spider)
     end
 end
 
@@ -730,13 +747,16 @@ local function SpiderKingTurn()
     if Osi.IsInCombat(SpiderKing) == 1 then
         if Osi.GetFlag(Act2SpiderKingWave1Flag, Null) == 0 then
             Osi.SetFlag(Act2SpiderKingWave1Flag, Null, 0, 1)
+            Log("Spider King: more spiders")
             ApplyStatus_SpeakOverhead(SpiderKing, "MMM_MORESPIDERS")
             SummonTinySpiders(4)
         elseif Osi.GetFlag(Act2SpiderKingWave2Flag, Null) == 0 then
             Osi.SetFlag(Act2SpiderKingWave2Flag, Null, 0, 1)
+            Log("Spider King: even more spiders")
             ApplyStatus_SpeakOverhead(SpiderKing, "MMM_EVENMORESPIDERS")
             SummonTinySpiders(4)
         else
+            Log("Spider King: two more")
             SummonTinySpiders(2)
         end
     end
@@ -768,6 +788,7 @@ local function BalthazarEventMausoleum()
         return
     end
     running.BalthazarMausoleum = true
+    Log("Balthazar event #2 started")
     Osi.SetOnStage(BalthazerTrigger2, 0)
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(BalthazarEvent2, 1)
@@ -825,6 +846,7 @@ local function ThiefPixieLeaves()
         return
     end
     running.Pixie = true
+    Log("Pixie says her bit and poofs")
     ApplyStatus_SpeakOverhead(ThiefPixie, "MMM_THIEFPIXIESPEAK2")
     Ext.Timer.WaitFor(3000, function()
         Osi.PlayEffect(ThiefPixie, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
@@ -840,6 +862,7 @@ SCL.ThiefPixieLeaves = ThiefPixieLeaves
 function SCL.TrajectileDied(character)
     if UUID(character) == UUID(Adam2) then
         Osi.SetFlag(Act2AdamFlag, Null, 0, 1)
+        Log("Team Trajectile: Adam goes down and runs for it")
         Osi.SetCanFight(Adam2, 0)
         Osi.Resurrect(Adam2, "", 0)
         Osi.AddBoosts(Adam2, "Invulnerable", "", Adam2)
@@ -860,6 +883,7 @@ function SCL.TrajectileDied(character)
     end
     if UUID(character) == UUID(Liam2) then
         Osi.SetFlag(Act2LiamFlag, Null, 0, 1)
+        Log("Team Trajectile: Liam goes down and runs for it")
         Osi.SetCanFight(Liam2, 0)
         Osi.Resurrect(Liam2, "", 0)
         Osi.AddBoosts(Liam2, "Invulnerable", "", Liam2)
@@ -880,6 +904,7 @@ function SCL.TrajectileDied(character)
     end
     if UUID(character) == UUID(Mike2) then
         Osi.SetFlag(Act2MikeFlag, Null, 0, 1)
+        Log("Team Trajectile: Mike goes down and runs for it")
         Osi.SetCanFight(Mike2, 0)
         Osi.Resurrect(Mike2, "", 0)
         Osi.AddBoosts(Mike2, "Invulnerable", "", Mike2)
@@ -940,6 +965,7 @@ end
 function SCL.Load()
     if Osi.GetFlag(InitiateAct2, Null) == 0 then
         Osi.SetFlag(InitiateAct2, Null, 0, 1)
+        Log("First visit, setting up")
         InitiateMonstersShadowlands()
     end
     ModifyMonstersShadowlands()

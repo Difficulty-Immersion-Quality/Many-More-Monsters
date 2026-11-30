@@ -59,6 +59,7 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead = Helpers.CountDead
 local AllDead = Helpers.AllDead
 local InList = Helpers.InList
+local Log = Helpers.Logger("BGO")
 
 local BGO = {}
 
@@ -108,6 +109,7 @@ end
 
 function BGO.TrajectileFight(object)
     if UUID(object) == UUID(Adam3) then
+        Log("Team Trajectile fight started")
         ApplyStatus_SpeakOverhead(Adam3, "MMM_ADAMCOMBAT")
     end
 end
@@ -116,6 +118,7 @@ end
 function BGO.TrajectileDied(character)
     if UUID(character) == UUID(Adam3) then
         Osi.SetFlag(Act3AdamFlag, Null, 0, 1)
+        Log("Team Trajectile: Adam goes down and runs for it")
         Osi.SetCanFight(Adam3, 0)
         Osi.Resurrect(Adam3, "", 0)
         Osi.AddBoosts(Adam3, "Invulnerable", "", Adam3)
@@ -136,6 +139,7 @@ function BGO.TrajectileDied(character)
     end
     if UUID(character) == UUID(Liam3) then
         Osi.SetFlag(Act3LiamFlag, Null, 0, 1)
+        Log("Team Trajectile: Liam goes down and runs for it")
         Osi.SetCanFight(Liam3, 0)
         Osi.Resurrect(Liam3, "", 0)
         Osi.AddBoosts(Liam3, "Invulnerable", "", Liam3)
@@ -156,6 +160,7 @@ function BGO.TrajectileDied(character)
     end
     if UUID(character) == UUID(Mike3) then
         Osi.SetFlag(Act3MikeFlag, Null, 0, 1)
+        Log("Team Trajectile: Mike goes down and runs for it")
         Osi.SetCanFight(Mike3, 0)
         Osi.Resurrect(Mike3, "", 0)
         Osi.AddBoosts(Mike3, "Invulnerable", "", Mike3)
@@ -183,6 +188,7 @@ local function HillGiantAttack()
         return
     end
     Osi.SetFlag(Act3HillGiantFlag, Null, 0, 1)
+    Log("Dead chicken looted, hill giant attacks")
     Osi.SetOnStage(HillGiant, 1)
     Osi.UseSpellAtPosition(HillGiant, "Projectile_Jump", 104.91307067871, 55.8115234375, -54.232204437256, 1)
     Ext.Timer.WaitFor(1500, function()
@@ -206,6 +212,7 @@ local function SeaCreatureAmbush1()
     -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
     if Osi.GetFlag(Act3SeaCreatures1Flag, Null) == 0 then
         Osi.SetFlag(Act3SeaCreatures1Flag, Null, 0, 1)
+        Log("Sea creatures on the beach triggered")
         Osi.RemoveStatus(SeaCreatureMound, "MMM_DETECTION_SAHUAGIN1_AURA")
         local CWEntity = Ext.Entity.Get(SeaCreature101)
         local CWpos = CWEntity.Transform.Transform.Translate
@@ -216,6 +223,7 @@ local function SeaCreatureAmbush1()
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
                 if distance <= 30 then
+                    Log("%s rolls Perception for the beach sea creatures", Playeruuid)
                     Osi.RequestPassiveRoll(Playeruuid, SeaCreature101, "", "Perception",
                         "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "SeaCreature1Roll")
                 end
@@ -224,6 +232,7 @@ local function SeaCreatureAmbush1()
         Ext.Timer.WaitFor(3000, SeaCreatureAmbush1)
         return
     end
+    Log("Sea creatures on the beach jump out")
     Osi.SetOnStage(SeaCreature101, 1)
     Osi.SetOnStage(SeaCreature102, 1)
     Osi.SetOnStage(SeaCreature103, 1)
@@ -250,6 +259,7 @@ local function SeaCreatureAmbush2()
     -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
     if Osi.GetFlag(Act3SeaCreatures2Flag, Null) == 0 then
         Osi.SetFlag(Act3SeaCreatures2Flag, Null, 0, 1)
+        Log("Sea creatures at the wreck triggered")
         Osi.RemoveStatus(SeaCreatureChest, "MMM_DETECTION_SAHUAGIN2_AURA")
         local CWEntity = Ext.Entity.Get(SeaCreature201)
         local CWpos = CWEntity.Transform.Transform.Translate
@@ -260,6 +270,7 @@ local function SeaCreatureAmbush2()
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
                 if distance <= 30 then
+                    Log("%s rolls Perception for the wreck sea creatures", Playeruuid)
                     Osi.RequestPassiveRoll(Playeruuid, SeaCreature201, "", "Perception",
                         "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "SeaCreature2Roll")
                 end
@@ -268,6 +279,7 @@ local function SeaCreatureAmbush2()
         Ext.Timer.WaitFor(3000, SeaCreatureAmbush2)
         return
     end
+    Log("Sea creatures at the wreck jump out")
     Osi.SetOnStage(SeaCreature201, 1)
     Osi.SetOnStage(SeaCreature202, 1)
     Osi.SetOnStage(SeaCreature203, 1)
@@ -290,6 +302,7 @@ BGO.SeaCreatureAmbush1 = SeaCreatureAmbush1
 BGO.SeaCreatureAmbush2 = SeaCreatureAmbush2
 
 function BGO.SeaCreatureRollResult(roller, resultType)
+    Log("Sea creature roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(roller, "You notice something moving in the water.")
@@ -302,6 +315,7 @@ end
 -- Read the book and something comes out of it
 function BGO.BodeClosed(item, character)
     if UUID(item) == UUID(BODE) then
+        Log("BODE read by %s", character)
         local CWEntity = Ext.Entity.Get(character)
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
@@ -322,11 +336,13 @@ function BGO.BodeClosed(item, character)
             Osi.SetCombatGroupID(RaunchySuc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
             RandyInc = Osi.CreateAtObject(IncubusRoot, character, 0, 1, "", 0)
             Osi.SetCombatGroupID(RandyInc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
+            Log("BODE demons are out: %s, %s", RaunchySuc, RandyInc)
         end)
     end
 end
 
 function BGO.BodeRollResult(roller, resultType)
+    Log("BODE roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(roller, "You see the book emitting magic.")
@@ -338,6 +354,7 @@ end
 
 function BGO.PatrolSeen(character, targetcharacter)
     if UUID(character) == UUID(RivingtonPatrol1) and Osi.IsTagged(targetcharacter, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+        Log("Githyanki patrol spotted %s", targetcharacter)
         ApplyStatus_SpeakOverhead(RivingtonPatrol1, "MMM_RIVINGTONPATROLSPEAK")
     end
 end
@@ -360,6 +377,7 @@ end
 function BGO.Load()
     if Osi.GetFlag(InitiateAct3, Null) == 0 then
         Osi.SetFlag(InitiateAct3, Null, 0, 1)
+        Log("First visit, setting up")
         InitiateMonstersRivingtonlands()
     end
     ModifyMonstersRivington()

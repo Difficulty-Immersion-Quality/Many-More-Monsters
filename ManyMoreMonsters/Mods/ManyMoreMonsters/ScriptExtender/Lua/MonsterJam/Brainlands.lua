@@ -24,6 +24,7 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead = Helpers.CountDead
 local AllDead = Helpers.AllDead
 local InList = Helpers.InList
+local Log = Helpers.Logger("END")
 
 local END = {}
 
@@ -48,6 +49,7 @@ end
 --On Load
 local function InitiateMonstersBrainlands()
     if Osi.GetFlag(Act3TrajectileJail, Null) == 1 then
+        Log("Team Trajectile were freed, putting them out")
         Osi.SetOnStage(Adam3c, 1)
         Osi.SetOnStage(Mike3c, 1)
         Osi.SetOnStage(Liam3c, 1)
@@ -69,6 +71,7 @@ end
 -- They turn up to help, talk to them and they join you.
 
 function END.TrioArrives(object)
+    Log("Team Trajectile turn up to help")
     Osi.RemoveStatus(Liam3c, "MMM_DETECTION_THIEFTRIOEND_AURA")
     Osi.OpenMessageBox(object, Osi.ResolveTranslatedString("hdeb59186gf202g4468gac92gf1542bae1d28"))
 end
@@ -79,6 +82,7 @@ function END.TrioJoins(target, player)
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
             SetJoined(trio)
+            Log("%s joined the party", trio)
         end
     end
 end
