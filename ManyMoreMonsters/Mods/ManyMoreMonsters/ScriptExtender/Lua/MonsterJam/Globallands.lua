@@ -1,4 +1,4 @@
---  ==================================== Helpers ====================================
+-- ==================================== Helpers ====================================
 
 local Karlach = "S_Player_Karlach_2c76687d-93a2-477b-8b18-8a14b549304c"
 local Minsc = "S_Player_Minsc_0de603c5-42e2-4811-9dad-f652de080eba"
@@ -22,7 +22,7 @@ local CountDead = Helpers.CountDead
 local AllDead = Helpers.AllDead
 local InList = Helpers.InList
 
---  ==================================== Stuff ====================================
+-- ==================================== Stuff ====================================
 
 -- Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function (object, combat)
 --     --Remove Ambush from enemies in combat
