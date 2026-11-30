@@ -167,6 +167,24 @@ function CTY.PrisonDoorOpened(item)
     end
 end
 
+-- ==================================== Listeners ====================================
+
+function CTY.OnTurnStarted(object)
+    CTY.TeamTrajectileLoss(object) -- 1
+end
+
+function CTY.OnStatusApplied(object, status, cause)
+    if status == "MMM_DETECTION_THIEFTRIOBOSS" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then     -- 1
+        CTY.TeamTrajectileBoss()
+    elseif status == "MMM_DETECTION_THIEFTRIOJAIL" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then -- 1
+        CTY.TrajectileJailTaunt()
+    end
+end
+
+function CTY.OnOpened(item)
+    CTY.PrisonDoorOpened(item) -- 1
+end
+
 -- ==================================== Load ====================================
 
 -- Everything to run when the level loads

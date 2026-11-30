@@ -87,6 +87,18 @@ function END.TrioJoins(target, player)
     end
 end
 
+-- ==================================== Listeners ====================================
+
+function END.OnStatusApplied(object, status, cause)
+    if status == "MMM_DETECTION_THIEFTRIOEND" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then -- 2
+        END.TrioArrives(object)
+    end
+end
+
+function END.OnDialogStartRequested(target, player)
+    END.TrioJoins(target, player) -- 2
+end
+
 -- ==================================== Load ====================================
 
 -- Everything to run when the level loads

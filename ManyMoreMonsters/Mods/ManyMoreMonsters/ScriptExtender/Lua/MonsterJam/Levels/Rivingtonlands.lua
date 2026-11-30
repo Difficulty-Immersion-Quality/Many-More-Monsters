@@ -371,6 +371,44 @@ local function ResumeInterruptedEvents()
     end
 end
 
+-- ==================================== Listeners ====================================
+
+function BGO.OnEnteredCombat(object, combat)
+    BGO.TrajectileFight(object) -- 1
+end
+
+function BGO.OnDied(character)
+    BGO.TrajectileDied(character) -- 1
+end
+
+function BGO.OnSaw(character, targetcharacter)
+    BGO.PatrolSeen(character, targetcharacter) -- 7
+end
+
+function BGO.OnStatusApplied(object, status, cause)
+    if status == "MMM_DETECTION_SAHUAGIN1" then     -- 3
+        BGO.SeaCreatureAmbush1()
+    elseif status == "MMM_DETECTION_SAHUAGIN2" then -- 4
+        BGO.SeaCreatureAmbush2()
+    end
+end
+
+function BGO.OnRollResult(eventName, roller, rollsubject, resultType)
+    if eventName == "SeaCreature1Roll" or eventName == "SeaCreature2Roll" then -- 3, 4
+        BGO.SeaCreatureRollResult(roller, resultType)
+    elseif eventName == "BODERoll" then                                        -- 6
+        BGO.BodeRollResult(roller, resultType)
+    end
+end
+
+function BGO.OnCharacterLootedCharacter(player, lootedCharacter)
+    BGO.ChickenLooted(lootedCharacter) -- 2
+end
+
+function BGO.OnGameBookInterfaceClosed(item, character)
+    BGO.BodeClosed(item, character) -- 6
+end
+
 -- ==================================== Load ====================================
 
 -- Everything to run when the level loads

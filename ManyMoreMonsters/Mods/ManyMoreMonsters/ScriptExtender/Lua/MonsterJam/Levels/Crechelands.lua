@@ -1122,6 +1122,66 @@ function CRE.ResetCounters()
     DawnmasterRollResult = 0
 end
 
+-- ==================================== Listeners ====================================
+
+function CRE.OnEnteredCombat(object, combat)
+    CRE.MountainChickenFight(object) -- 1
+    CRE.GondolaFight(object)         -- 4
+    CRE.PrisonBreakFight(object)     -- 10
+end
+
+function CRE.OnCombatRoundStarted(combatGuid, round)
+    if round == 3 then
+        CRE.AbsoluteMarch()    -- 2
+    end
+    CRE.MadHandPunRound(round) -- 11
+end
+
+function CRE.OnTurnStarted(object)
+    CRE.MadHandTurn(object)    -- 11
+    CRE.DawnmasterTurn(object) -- 12
+end
+
+function CRE.OnDied(character)
+    CRE.TrajectileDied(character)      -- 5
+    CRE.SpiritualWeaponDied(character) -- 9
+    CRE.DawnmasterDied(character)      -- 12
+end
+
+function CRE.OnStatusApplied(object, status, cause)
+    if status == "MMM_DETECTION_MOUNTAINBATTLEFIELD" or
+        status == "MMM_DETECTION_MOUNTAINBATTLEFIELD2" then    -- 2
+        CRE.MountainArmyMarch()
+    elseif status == "MMM_DETECTION_MOUNTAINSHADOWCURSED" then -- 3
+        CRE.ShadowKnightDoor()
+    elseif status == "MMM_DETECTION_GISHRA" then               -- 8
+        CRE.GishraAmbush()
+    elseif status == "MMM_DETECTION_DAWNMASTER" then           -- 12
+        CRE.DawnmasterTrigger()
+    end
+end
+
+function CRE.OnRollResult(eventName, roller, rollsubject, resultType, isActiveRoll)
+    if eventName == "GondolaRoll" then                       -- 4
+        CRE.GondolaRollResult(resultType)
+    elseif eventName == "GishraDetectRoll" then              -- 8
+        CRE.GishraRollResult(roller, resultType)
+    elseif eventName == "DawnmasterRoll" then                -- 12
+        CRE.DawnmasterRollResult(resultType)
+    end
+
+    -- Vanilla roll on the hidden door, so it's matched on what was rolled against rather than the name
+    CRE.LathanderRoll(rollsubject, resultType, isActiveRoll) -- 9
+end
+
+function CRE.OnFlagSet(flag)
+    CRE.FerryFlagSet(flag) -- 4
+end
+
+function CRE.OnEntityEvent(object, event)
+    CRE.DawnmasterTargeting(object, event) -- 12
+end
+
 -- ==================================== Load ====================================
 
 -- Everything to run when the level loads

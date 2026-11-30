@@ -959,6 +959,69 @@ local function ResumeInterruptedEvents()
     end
 end
 
+-- ==================================== Listeners ====================================
+
+function SCL.OnEnteredCombat(object, combat)
+    SCL.ZombieChatterFight(object) -- 11
+end
+
+function SCL.OnTurnStarted(object)
+    SCL.SpiderKingTurnStarted(object) -- 12
+end
+
+function SCL.OnAttackedBy(defender, attackerOwner)
+    SCL.BalthazarAttacked(defender, attackerOwner) -- 11
+end
+
+function SCL.OnCombatEnded(combatGuid)
+    SCL.RelightGraveyardTorches() -- 11
+end
+
+function SCL.OnDied(character)
+    SCL.SpiderKingDied(character) -- 12
+    SCL.TrajectileDied(character) -- 14
+end
+
+function SCL.OnSaw(character, targetcharacter)
+    SCL.ChildWraithSeen(character, targetcharacter) -- 7
+    SCL.MausoleumSeen(character, targetcharacter)   -- 13
+end
+
+function SCL.OnStatusApplied(object, status, cause)
+    if status == "MMM_DETECTION_UNDEADDRUIDS" then                                                                             -- 4
+        SCL.RaiseDruids()
+    elseif status == "MMM_DETECTION_MEAZELS" then                                                                              -- 6
+        SCL.MeazelsAmbush()
+    elseif status == "MMM_DETECTION_BALTHAZAR" then                                                                            -- 11
+        SCL.BalthazarEventTown()
+    elseif status == "MMM_DETECTION_THIEFTRIOPIXIE" and Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then -- 14
+        SCL.ThiefPixieLeaves()
+    end
+end
+
+function SCL.OnRollResult(eventName, roller, rollsubject, resultType)
+    if eventName == "ChildWrathRoll" then -- 7
+        SCL.ChildWraithRollResult(roller, resultType)
+    end
+end
+
+function SCL.OnUseStarted(character, item)
+    SCL.ToiletDoorUsed(character, item) -- 2
+    SCL.SquirrelChest(item)             -- 8
+end
+
+function SCL.OnDestroyedBy(item, destroyer)
+    SCL.SquirrelChest(item) -- 8
+end
+
+function SCL.OnAddedTo(object, inventoryHolder)
+    SCL.RingReturned(object, inventoryHolder) -- 10
+end
+
+function SCL.OnDialogStartRequested(target, player)
+    SCL.EllieMayTalk(target, player) -- 10
+end
+
 -- ==================================== Load ====================================
 
 -- Everything to run when the level loads

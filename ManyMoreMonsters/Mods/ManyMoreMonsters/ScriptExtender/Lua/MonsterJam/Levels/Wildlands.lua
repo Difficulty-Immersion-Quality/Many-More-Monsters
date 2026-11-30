@@ -1579,6 +1579,120 @@ local function ResumeInterruptedEvents()
     end
 end
 
+-- ==================================== Listeners ====================================
+-- Listeners.lua passes events here while you're on this level
+
+function WLD.OnEnteredCombat(object, combat)
+    WLD.FlayerAmbushFight(object)            -- 5
+    WLD.GoblinAmbushFight(object)            -- 6
+    WLD.BugbearChampionFight(object, combat) -- 18
+    WLD.GnollBackdoorCancel(object)          -- 31
+    WLD.DrowAmbushFight(object)              -- 32
+    WLD.DragonJoinsFight(object)             -- 33
+    WLD.DuergarMarchFight(object)            -- 36
+end
+
+function WLD.OnCombatRoundStarted(combatGuid, round)
+    if round == 2 then
+        WLD.ZakrugReinforcements() -- 9
+        WLD.ItsComplicated()       -- 21
+    elseif round == 3 then
+        WLD.SpawnOof()             -- 9
+    end
+end
+
+function WLD.OnTurnStartedAfter(object)
+    WLD.OofTurn(object) -- 9
+end
+
+function WLD.OnDied(character)
+    WLD.TrajectileDied(character)  -- 3
+    WLD.SpiderHordeDied(character) -- 30
+    WLD.MimicBossDied(character)   -- 40
+    WLD.GrymDied(character)        -- 43
+    WLD.GreggDied(character)       -- Boss 1
+end
+
+function WLD.OnSaw(character, targetcharacter)
+    WLD.GoblinAmbushSpring(character, targetcharacter)   -- 6
+    WLD.ChickenRunSpotted(character, targetcharacter)    -- 28
+    WLD.GnollBackdoorSpotted(character, targetcharacter) -- 31
+    WLD.DrowAmbushSpring(character, targetcharacter)     -- 32
+end
+
+function WLD.OnStatusApplied(object, status, cause)
+    if status == "MMM_DETECTION_CRASH" then        -- 6
+        WLD.GoblinAmbushRoll(object, cause)
+    elseif status == "MMM_DETECTION_DROW1" then    -- 32
+        WLD.DrowAmbushRoll(1, object, cause)
+    elseif status == "MMM_DETECTION_DROW2" then
+        WLD.DrowAmbushRoll(2, object, cause)
+    elseif status == "MMM_DETECTION_DROW3" then
+        WLD.DrowAmbushRoll(3, object, cause)
+    elseif status == "MMM_DETECTION_DUERGAR1" then -- 36
+        WLD.DuergarMarch(1, cause)
+    elseif status == "MMM_DETECTION_DUERGAR2" then
+        WLD.DuergarMarch(2, cause)
+    elseif status == "MMM_DETECTION_BULETTE" then  -- 39
+        WLD.BuletteHatch()
+    elseif status == "BURNING" then                -- Boss 2
+        WLD.CandleLit(object)
+    end
+end
+
+function WLD.OnRollResult(eventName, roller, rollsubject, resultType)
+    if eventName == "AMBUSHROLL" then       -- 6
+        WLD.GoblinAmbushRollResult(resultType)
+    elseif eventName == "DROWROLL1" then    -- 32
+        WLD.DrowAmbushRollResult(1, resultType)
+    elseif eventName == "DROWROLL2" then
+        WLD.DrowAmbushRollResult(2, resultType)
+    elseif eventName == "DROWROLL3" then
+        WLD.DrowAmbushRollResult(3, resultType)
+    elseif eventName == "DUERGARROLL1" then -- 36
+        WLD.DuergarRollResult(1, resultType)
+    elseif eventName == "DUERGARROLL2" then
+        WLD.DuergarRollResult(2, resultType)
+    elseif eventName == "CAVEINROLL" then   -- 37
+        WLD.CaveInRollResult(resultType)
+    end
+end
+
+function WLD.OnOpened(item)
+    WLD.VoyeurBarrelOpened(item) -- 21
+end
+
+function WLD.OnUseStarted(character, item)
+    WLD.BossMarkerUsed(character, item) -- 33, 43
+end
+
+function WLD.OnDestroyedBy(item, destroyer)
+    WLD.VoyeurBarrelBroken(item)          -- 21
+    WLD.BossMarkerBroken(item)            -- 33, 43
+    WLD.CaveInRockBroken(item, destroyer) -- 37
+    WLD.MithralVeinBroken(item)           -- 41
+end
+
+function WLD.OnUsingSpellOnTarget(caster, target, spell)
+    if spell == "MMM_Target_CONSUMEBULETTE" then
+        WLD.ConsumeBulette(target) -- 39
+    end
+end
+
+function WLD.OnFlagSet(flag)
+    WLD.GreggFlagSet(flag) -- Boss 1
+end
+
+function WLD.OnEntityEvent(object, event)
+    if event == "DEN_RaidingParty_ZevlorUsedHorn" then
+        WLD.GroveGuardians() -- 9
+    end
+end
+
+function WLD.OnWentOnStage(object, isOnStageNow)
+    WLD.GrymOnStage(object) -- 43
+end
+
 -- ==================================== Load ====================================
 
 -- Everything to run when the level loads
