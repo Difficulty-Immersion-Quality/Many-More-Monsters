@@ -1010,6 +1010,7 @@
 					<attribute id="LevelName" type="FixedString" value="" />
 					<attribute id="MapKey" type="FixedString" value="d218e838-3e04-4e99-b0cb-47dbb4184e3e" />
 					<attribute id="Name" type="LSString" value="MMM_GRYMNANO" />
+					<!-- TODO: Cloth floats like a big wiggly willie at this scale. -->
 					<attribute id="Scale" type="float" value="0.1" />
 					<attribute id="SpellSet" type="FixedString" value="CommonSummonActions" />
 					<attribute id="Stats" type="FixedString" value="MMM_GRYMNANO" />
@@ -1017,6 +1018,7 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115209550692654" />
 					<children>
+                    <!-- TODO: Tried overwriting FootStepInfos and SoundInitEvent but it seemingly didn't do shit. -->
 						<node id="LayerList">
 							<children>
 								<node id="Layers">
