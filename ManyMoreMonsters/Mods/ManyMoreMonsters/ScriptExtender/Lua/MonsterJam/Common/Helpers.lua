@@ -27,7 +27,7 @@ end
 function Helpers.PreparedBoost(duration)
     for _, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
         local character = v.Uuid.EntityUuid
-        if Osi.IsTagged(character, "25bf5042-5bf6-4360-8df8-ab107ccb0d37") == 1 then
+        if Osi.IsTagged(character, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
             Osi.ApplyStatus(character, "MMM_PREPARED", duration, 1, character)
         end
     end
