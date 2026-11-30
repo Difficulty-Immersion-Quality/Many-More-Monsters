@@ -390,7 +390,6 @@ local function ID2WalkAround()
     end
 end
 
-
 --Defiled Spider moving randomly
 local function SpiderWalkAround()
     if ((Osi.IsDead(DSpider0) == 0) and Osi.IsInCombat(DSpider0) == 0) then
@@ -985,14 +984,6 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(object, combat
         Osi.RemoveBoosts("82d1b843-9e8c-48a5-9d87-caddea5c193c", "Invulnerable", 0, "",
             "82d1b843-9e8c-48a5-9d87-caddea5c193c")                                                    --Aradin
     end
-    --Start Summon Ex Countdown
-    if (UUID(object) == UUID(Buthir)) then
-        Ext.Osiris.RegisterListener("CombatRoundStarted", 2, "after", function(combatGuid, round)
-            if (round == 2) then
-                ItsComplicated()
-            end
-        end)
-    end
     --Remove BURNING immunity from patrolling Intellect Devourers
     if UUID(object) == UUID("MMM_FLAYERAMBUSH_998da1c1-b588-4d92-b673-7bad5c71095e") then
         Osi.RemoveBoosts(AmbushID1, "StatusImmunity(BURNING)", 0, "", AmbushID1)
@@ -1021,6 +1012,11 @@ Ext.Osiris.RegisterListener("CombatRoundStarted", 2, "after", function(combatGui
         and Osi.IsInCombat(Zevlor) == 1 then
         SpawnOof()
         OofSpawnTrigger = 1
+    end
+
+    -- Bogsnap shows up (was nested in EnteredCombat, round 2)
+    if round == 2 and Osi.IsInCombat(Buthir) == 1 then
+        ItsComplicated()
     end
 end)
 
