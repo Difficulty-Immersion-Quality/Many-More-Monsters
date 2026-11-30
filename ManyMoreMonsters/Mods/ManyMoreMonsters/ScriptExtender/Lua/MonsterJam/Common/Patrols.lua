@@ -8,6 +8,7 @@
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Data = Ext.Require("MonsterJam/Common/Data.lua")
 local UUID = Helpers.UUID
+local Log = Helpers.Logger("Patrols")
 
 local WLD = Data.WLD_Main_A
 local BGO = Data.BGO_Main_A
@@ -248,6 +249,9 @@ local function PatrolDeezNuts(patrol, index, token)
         lastLeft = left
         -- Arrived, or stuck
         if arrived or stalled >= patrolStallTimeout then
+            if not arrived then
+                Log("Patrol %s stuck, skipping point %s", patrol.members[1], index)
+            end
             Ext.Timer.WaitFor(point.pause or patrol.pause, function()
                 PatrolDeezNuts(patrol, index % #patrol.points + 1, token)
             end)
@@ -263,6 +267,7 @@ end
 -- Yeet previous and start fresh
 local function StartPatrol(patrol)
     patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
+    Log("Patrol starting: %s, heading for point %s", patrol.members[1], StoredPatrolDestination(patrol))
     PatrolDeezNuts(patrol, StoredPatrolDestination(patrol), patrolTokens[patrol])
 end
 
@@ -330,6 +335,7 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, comba
     local id = UUID(object)
     local patrol = activePatrols[id]
     if patrol then
+        Log("Patrol %s in combat, stopping", object)
         patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
     end
     if patrol or activeCancels[id] then

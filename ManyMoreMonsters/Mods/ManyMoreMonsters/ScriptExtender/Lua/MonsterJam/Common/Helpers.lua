@@ -62,6 +62,22 @@ function Helpers.InList(list, character)
     return false
 end
 
+-- ==================================== Helpers - Logging
+-- local Log = Helpers.Logger("WLD"), then Log("Oof spawned on round %s", round). Goes to log.txt only
+
+function Helpers.Logger(tag)
+    return function(message, ...)
+        local args = table.pack(...)
+        local i = 0
+        -- Fills each %s by hand, so a nil or a missing value prints as nil instead of erroring
+        local text = string.gsub(message, "%%s", function()
+            i = i + 1
+            return tostring(args[i])
+        end)
+        Logger:BasicDebug("%s", "[" .. tag .. "] " .. text)
+    end
+end
+
 -- ==================================== Helpers - Return
 
 return Helpers
