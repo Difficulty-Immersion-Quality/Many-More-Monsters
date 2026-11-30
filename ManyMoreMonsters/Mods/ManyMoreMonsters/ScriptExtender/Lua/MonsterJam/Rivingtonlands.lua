@@ -196,6 +196,22 @@ local function HillGiantAttack()
     end)
 end
 
+--  ==================================== Events ====================================
+
+local function NeverAppeared(character)
+    return Osi.IsOnStage(character) == 0 and Osi.IsDead(character) == 0
+end
+
+-- Failsafes for events getting interrupted by saving/loading.
+local function ResumeInterruptedEvents()
+    if Osi.GetFlag(Act3SeaCreatures1Flag, Null) == 1 and NeverAppeared(SeaCreature101) then
+        SeaCreature1Attack()
+    end
+    if Osi.GetFlag(Act3SeaCreatures2Flag, Null) == 1 and NeverAppeared(SeaCreature201) then
+        SeaCreature2Attack()
+    end
+end
+
 --  ==================================== Listeners ====================================
 
 --What to run on loading level
@@ -212,6 +228,8 @@ Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_n
         InitiateMonstersRivingtonlands()
     end
     ModifyMonstersRivington()
+    -- Pick up anything a save cut off halfway
+    ResumeInterruptedEvents()
     -- Note: Patrols moved to Patrols.lua
     -- -- GithPatrolRoute()
     -- GithPatrolReset()
