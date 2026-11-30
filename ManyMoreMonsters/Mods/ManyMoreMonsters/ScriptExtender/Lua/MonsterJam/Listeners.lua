@@ -19,11 +19,8 @@ local LogEntity  = Helpers.Logger("Entities")
 -- The level you're on. Set every time a level finishes loading
 local level
 
--- Anything in the encounter list or named MMM_ gets logged
+-- TODO: Scrap the regex after putting all the dudes into SE.
 local function LogEntityEvent(what, object)
-    if type(object) ~= "string" then
-        return
-    end
     local entry = Encounters[UUID(object)]
     if entry then
         LogEntity("%s: [%s] %s (%s)", what, entry.encounter, entry.name, object)
