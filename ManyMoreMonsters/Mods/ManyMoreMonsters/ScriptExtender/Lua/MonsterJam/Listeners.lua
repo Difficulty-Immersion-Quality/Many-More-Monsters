@@ -36,22 +36,23 @@ Ext.Events.SessionLoaded:Subscribe(function()
     Log("Session loaded")
 end)
 
+local LEVEL_MODULES = {
+    WLD_Main_A = WLD,
+    CRE_Main_A = CRE,
+    SCL_Main_A = SCL,
+    BGO_Main_A = BGO,
+    CTY_Main_A = CTY,
+    END_Main   = END
+}
+
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
     level = level_name
     Log("Level loaded: %s", level_name)
     Mimics.Create(level_name)
-    if level == "WLD_Main_A" then
-        WLD.Load()
-    elseif level == "CRE_Main_A" then
-        CRE.Load()
-    elseif level == "SCL_Main_A" then
-        SCL.Load()
-    elseif level == "BGO_Main_A" then
-        BGO.Load()
-    elseif level == "CTY_Main_A" then
-        CTY.Load()
-    elseif level == "END_Main" then
-        END.Load()
+
+    local module = LEVEL_MODULES[level_name]
+    if module then
+        module.Load()
     end
 end)
 
