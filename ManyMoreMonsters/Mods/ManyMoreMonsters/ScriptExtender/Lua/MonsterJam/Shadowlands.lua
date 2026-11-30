@@ -653,6 +653,51 @@ end
 --     end
 -- end
 
+--  ==================================== Events ====================================
+
+local BalthyZombies = { BalthazarZombie1, BalthazarZombie2, BalthazarZombie3, BalthazarZombie4, BalthazarZombie5 }
+
+local function NeverAppeared(character)
+    return Osi.IsOnStage(character) == 0 and Osi.IsDead(character) == 0
+end
+
+local function AllDead(list)
+    for _, character in ipairs(list) do
+        if Osi.IsDead(character) == 0 then
+            return false
+        end
+    end
+    return true
+end
+
+-- Failsafes for events getting interrupted by saving/loading.
+local function ResumeInterruptedEvents()
+    if Osi.IsOnStage(HarperDruidTrigger1) == 0 and NeverAppeared(HarperDruid7) then
+        RaiseDruids()
+    end
+    if Osi.IsOnStage(MeazelAmbushTrigger) == 0 and NeverAppeared(MeazelAmbush4) then
+        MeazelsAmbush()
+    end
+    if Osi.IsOnStage(BalthazerTrigger1) == 0 and NeverAppeared(BalthazarZombie5) then
+        BalthazarEventTown()
+    end
+    if Osi.IsOnStage(BalthazerTrigger2) == 0 and NeverAppeared(BalthazarSkeletonBoss) then
+        BalthazarEventMausoleum()
+    end
+    if Osi.IsOnStage(BalthazarSkeletonBoss) == 1 and Osi.IsDead(BalthazarSkeletonBoss) == 0 then
+        Osi.SetCanFight(BalthazarSkeletonBoss, 1)
+    end
+    if not NeverAppeared(CrazedSquirrel1) and NeverAppeared(CrazedSquirrel14) then
+        CrazedSquirrelEvent()
+    end
+    if Osi.GetFlag(Act2ChildWraithFlag, Null) == 1 and NeverAppeared(ChildWraithUndead) then
+        ChildWraithEvent()
+    end
+    if Osi.IsOnStage(EllieMay) == 1 then
+        Osi.SetHasDialog(EllieMay, 1)
+    end
+end
+
 --  ==================================== Listeners ====================================
 
 --What to run on loading level
@@ -671,6 +716,7 @@ Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_n
     ModifyMonstersShadowlands()
     ToiletGuyTrigger()
     -- PixieTalking()
+    ResumeInterruptedEvents()
 end)
 
 --Enter Combat Listener
