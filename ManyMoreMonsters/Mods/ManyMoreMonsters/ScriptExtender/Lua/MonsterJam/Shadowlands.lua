@@ -673,11 +673,9 @@ Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_n
     -- PixieTalking()
 end)
 
-local BaltZombieFightID
 --Enter Combat Listener
 Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(object, combatGuid)
     if UUID(object) == UUID(BalthazarZombie1) then
-        BaltZombieFightID = combatGuid
         ZombieSpeakSelector1()
         ZombieSpeakSelector2()
         ZombieSpeakSelector3()
@@ -806,9 +804,13 @@ Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
     end
 end)
 
+Ext.Vars.RegisterModVariable(ModuleUUID, "GraveyardTorchesRelit", { Server = true, Client = false, SyncToClient = false, Persistent = true })
+
 --End Combat Listener
 Ext.Osiris.RegisterListener("CombatEnded", 1, "after", function(combatGuid)
-    if combatGuid == BaltZombieFightID then
+    local vars = Ext.Vars.GetModVariables(ModuleUUID)
+    if not vars.GraveyardTorchesRelit and AllDead(BalthyZombies) then
+        vars.GraveyardTorchesRelit = true
         Osi.ApplyStatus(GraveyardTorch1, "BURNING", -1, 1)
         Osi.ApplyStatus(GraveyardTorch2, "BURNING", -1, 1)
         Osi.ApplyStatus(GraveyardTorch3, "BURNING", -1, 1)
