@@ -64,6 +64,12 @@ function Helpers.InList(list, character)
     return false
 end
 
+-- ==================================== Helpers - Level
+
+function Helpers.OnLevel(level)
+    return Osi.GetRegion(Osi.GetHostCharacter()) == level
+end
+
 -- ==================================== Helpers - Display name
 -- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
 

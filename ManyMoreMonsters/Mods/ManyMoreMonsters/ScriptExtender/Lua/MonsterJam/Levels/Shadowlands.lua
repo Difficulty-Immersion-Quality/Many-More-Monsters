@@ -20,6 +20,7 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local Log           = Helpers.Logger("SCL")
 
 local SCL = {}

@@ -20,6 +20,7 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local OnLevel       = Helpers.OnLevel("END_Main")
 local Log           = Helpers.Logger("END")
 
 local END = {}
@@ -68,6 +69,10 @@ end
 -- They turn up to help, talk to them and they join you.
 
 function END.TrioArrives(object)
+    if running.TrioArrived then
+        return
+    end
+    running.TrioArrived = true
     Log("Team Trajectile turn up to help")
     Osi.RemoveStatus(E.Liam3c, "MMM_DETECTION_THIEFTRIOEND_AURA")
     Osi.OpenMessageBox(object, Osi.ResolveTranslatedString("hdeb59186gf202g4468gac92gf1542bae1d28"))

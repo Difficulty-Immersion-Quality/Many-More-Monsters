@@ -20,6 +20,7 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local Log           = Helpers.Logger("WLD")
 
 local WLD = {}
@@ -243,6 +244,9 @@ end
 
 --Intellect devourer 1 moving randomly
 local function ID1WalkAround()
+    if not OnLevel() then
+        return
+    end
     if ((Osi.IsDead(E.AmbushID1) == 0) and Osi.IsInCombat(E.AmbushID1) == 0) then
         local ID1RandomNumber = Ext.Math.Random(1, 6)
         if ID1RandomNumber == 1 then
@@ -289,6 +293,9 @@ end
 
 --Intellect devourer 2 moving randomly
 local function ID2WalkAround()
+    if not OnLevel() then
+        return
+    end
     if ((Osi.IsDead(E.AmbushID2) == 0) and Osi.IsInCombat(E.AmbushID2) == 0) then
         local ID1RandomNumber = Ext.Math.Random(1, 6)
         if ID1RandomNumber == 1 then
@@ -608,6 +615,10 @@ end
 
 --Kill chicken event
 local function ChickenKiller()
+    if running.ChickenKilled then
+        return
+    end
+    running.ChickenKilled = true
     Osi.SetOnStage(E.Chickenguard, 0)
     Osi.ApplyDamage(E.Chickenrunner, 200, "Piercing", "")
     Osi.ApplyDamage(E.Chicken1, 200, "Piercing", "")
@@ -637,6 +648,9 @@ end
 
 --Defiled Spider moving randomly
 local function SpiderWalkAround()
+    if not OnLevel() then
+        return
+    end
     if ((Osi.IsDead(E.DSpider0) == 0) and Osi.IsInCombat(E.DSpider0) == 0) then
         local SpiderRandomNumber = Ext.Math.Random(1, 7)
         if SpiderRandomNumber == 1 then
@@ -867,7 +881,9 @@ end
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
     if Osi.IsPlayer(character) == 1 and
         UUID(targetcharacter) == UUID("MMM_CAVEBACKDOOR_31da9358-a6a4-4a98-a199-85e09dea5b0e") and
-        Osi.IsDestroyed("S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99") == 0 then
+        Osi.IsDestroyed("S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99") == 0 and
+        not running.GnollBackdoor then
+        running.GnollBackdoor = true
         Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 49.923347473145, 28.5263671875, 563.97900390625, "Walk", "", 0)
         Log("Gnoll backdoor: they're breaking in")
         Ext.Timer.WaitFor(4000, function()

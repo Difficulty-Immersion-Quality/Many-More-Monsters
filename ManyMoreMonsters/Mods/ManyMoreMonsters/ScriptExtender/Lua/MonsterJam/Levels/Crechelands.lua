@@ -20,6 +20,7 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local OnLevel       = Helpers.OnLevel("CRE_Main_A")
 local Log           = Helpers.Logger("CRE")
 
 local CRE = {}
@@ -93,6 +94,9 @@ local MountainChickenTracker = 0
 
 --Chicken Event 2
 local function MountainChickenSoccer()
+    if not OnLevel() then
+        return
+    end
     if MountainChickenTracker == 0 and
         Osi.IsDead(E.MountainGob1) == 0 and
         Osi.IsDead(E.MountainChicken) == 0 then
@@ -141,9 +145,14 @@ end
 
 --Chicken Kill Timer
 local function ChickenKillTimer()
+    if running.ChickenKill then
+        return
+    end
     if Osi.IsDead(E.MountainGob1) == 0 then
+        running.ChickenKill = true
         Ext.Timer.WaitFor(1800000, function()
-            if Osi.IsDead(E.MountainGob1) == 0 then
+            running.ChickenKill = nil
+            if OnLevel() and Osi.IsDead(E.MountainGob1) == 0 then
                 Osi.ApplyDamage(E.MountainChicken, 40, "Piercing", E.MountainGob1)
             end
         end)
@@ -451,6 +460,9 @@ local MadHandPun1, MadHandPun2, MadHandPun3, MadHandPun4, MadHandPun5, MadHandPu
 
 --Mad Hands Running Around
 local function MadHand1Running()
+    if not OnLevel() then
+        return
+    end
     if Osi.IsDead(E.MadHand1) == 0 and Osi.IsInCombat(E.MadHand1) == 0 then
         Ext.Timer.WaitFor(1300, function()
             local MadHand1Roller = Ext.Math.Random(1, 9)
@@ -486,6 +498,9 @@ local function MadHand1Running()
     end
 end
 local function MadHand2Running()
+    if not OnLevel() then
+        return
+    end
     if Osi.IsDead(E.MadHand2) == 0 and Osi.IsInCombat(E.MadHand2) == 0 then
         Ext.Timer.WaitFor(1600, function()
             local MadHand2Roller = Ext.Math.Random(1, 9)
@@ -521,6 +536,9 @@ local function MadHand2Running()
     end
 end
 local function MadHand3Running()
+    if not OnLevel() then
+        return
+    end
     if Osi.IsDead(E.MadHand3) == 0 and Osi.IsInCombat(E.MadHand3) == 0 then
         Ext.Timer.WaitFor(2100, function()
             local MadHand3Roller = Ext.Math.Random(1, 9)
@@ -556,6 +574,9 @@ local function MadHand3Running()
     end
 end
 local function MadHand4Running()
+    if not OnLevel() then
+        return
+    end
     if Osi.IsDead(E.MadHand4) == 0 and Osi.IsInCombat(E.MadHand4) == 0 then
         Ext.Timer.WaitFor(2400, function()
             local MadHand4Roller = Ext.Math.Random(1, 9)
@@ -591,6 +612,9 @@ local function MadHand4Running()
     end
 end
 local function MadHand5Running()
+    if not OnLevel() then
+        return
+    end
     if Osi.IsDead(E.MadHand5) == 0 and Osi.IsInCombat(E.MadHand5) == 0 then
         Ext.Timer.WaitFor(2700, function()
             local MadHand5Roller = Ext.Math.Random(1, 9)
@@ -945,6 +969,10 @@ end
 
 -- Judges you when you walk in, and calls on Lathander at half HP
 function CRE.DawnmasterTrigger()
+    if running.DawnmasterJudged then
+        return
+    end
+    running.DawnmasterJudged = true
     Log("Walked in on the Dawnmaster, judging")
     DawnmasterCheck()
     -- print("Entered dawnmaster checker")
