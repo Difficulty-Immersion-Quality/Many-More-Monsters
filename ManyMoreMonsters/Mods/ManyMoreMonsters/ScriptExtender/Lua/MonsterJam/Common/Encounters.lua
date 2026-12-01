@@ -752,6 +752,7 @@ Encounters.All = {
             SusRefugee2 = "MMM_SUSREFUGEE_a28a24bc-b7a3-46b2-b9f1-ab173ea37b1f",
             SusRefugee3 = "MMM_SUSREFUGEE_b878bbc0-e622-436e-a35d-e781ab79629d",
         },
+    },
     BGO_6 = {
         name = "6. BODE",
         entities = {
@@ -769,7 +770,6 @@ Encounters.All = {
             RivingtonPatrol4 = "MMM_RIVINGTONPATROL_d8a8f915-d71f-4207-8a89-8161ef87ebf8",
             RivingtonPatrol5 = "MMM_RIVINGTONPATROL_e8073df8-3ca3-4e5f-bab7-32d5ea09d2c0",
         },
-    },
     },
 
     -- Act 3b: Lower City
