@@ -76,6 +76,13 @@ function Helpers.DisplayName(object)
     end
 end
 
+-- Just print the UUID if there's no DisplayName
+function Helpers.Print(object)
+    local name = Helpers.DisplayName(object)
+    local uuid = Helpers.UUID(object)
+    return name and ('"' .. name .. '" (' .. uuid .. ")") or uuid
+end
+
 -- ==================================== Helpers - Logging
 -- local Log = Helpers.Logger("WLD"), then Log("Oof spawned on round %s", round). Goes to log.txt only
 
@@ -84,13 +91,20 @@ function Helpers.Logger(tag)
         if not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
             return
         end
-        local args = table.pack(...)
-        local i = 0
-        -- Fills each %s by hand, so a nil or a missing value prints as nil instead of erroring
-        local text = string.gsub(message, "%%s", function()
-            i = i + 1
-            return tostring(args[i])
-        end)
+        local text
+        if not string.find(message, "%n", 1, true) then
+            text = string.format(message, ...)
+        else
+            local args = table.pack(...)
+            local i = 0
+            text = string.gsub(message, "%%([sn])", function(placeholder)
+                i = i + 1
+                if placeholder == "n" then
+                    return Helpers.Print(args[i])
+                end
+                return tostring(args[i])
+            end)
+        end
         Logger:BasicDebug("%s", "[" .. tag .. "] " .. text)
     end
 end

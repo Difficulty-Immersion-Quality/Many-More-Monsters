@@ -5,11 +5,10 @@
 -- The point they're heading to gets saved and they'll continue from where they left off. 
 -- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load.
 
-local Helpers     = Ext.Require("MonsterJam/Common/Helpers.lua")
-local Data        = Ext.Require("MonsterJam/Common/Data.lua")
-local UUID        = Helpers.UUID
-local DisplayName = Helpers.DisplayName
-local Log         = Helpers.Logger("Patrols")
+local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Data    = Ext.Require("MonsterJam/Common/Data.lua")
+local UUID    = Helpers.UUID
+local Log     = Helpers.Logger("Patrols")
 
 local WLD = Data.WLD_Main_A
 local BGO = Data.BGO_Main_A
@@ -251,7 +250,7 @@ local function PatrolDeezNuts(patrol, index, token)
         -- Arrived, or stuck
         if arrived or stalled >= patrolStallTimeout then
             if not arrived then
-                Log("Patrol \"%s\" (%s) stuck, skipping point %s", DisplayName(patrol.members[1]), UUID(patrol.members[1]), index)
+                Log("Patrol %n stuck, skipping point %s", patrol.members[1], index)
             end
             Ext.Timer.WaitFor(point.pause or patrol.pause, function()
                 PatrolDeezNuts(patrol, index % #patrol.points + 1, token)
@@ -268,7 +267,7 @@ end
 -- Yeet previous and start fresh
 local function StartPatrol(patrol)
     patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
-    Log("Patrol starting: \"%s\" (%s), heading for point %s", DisplayName(patrol.members[1]), UUID(patrol.members[1]), StoredPatrolDestination(patrol))
+    Log("Patrol starting: %n, heading for point %s", patrol.members[1], StoredPatrolDestination(patrol))
     PatrolDeezNuts(patrol, StoredPatrolDestination(patrol), patrolTokens[patrol])
 end
 
@@ -283,18 +282,15 @@ end
 
 -- ==================================== Runner - Cancel Movement
 -- TODO: Investigate this PurgeOsirisQueue shit further.
--- TODO: MCM debug toggles.
-
-local debugPurge = false
 
 -- Drops the queued movement to prevent the start of combat from teleporting the character to its destination
 local function CancelScriptedMove(character)
-    if debugPurge then
-        local entity = Ext.Entity.Get(character)
+    if Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
+        local entity = Ext.Entity.Get(UUID(character))
         local tasks = entity and entity.ServerCharacter and entity.ServerCharacter.OsirisController.Tasks
         if tasks and #tasks > 0 then
-            _P("Purging " .. #tasks .. " task(s) from " .. character)
-            _D(tasks)
+            -- Log("Purging %s task(s) from %n: %s", #tasks, character, Ext.Json.Stringify(tasks, { IterateUserdata = true, AvoidRecursion = true }))
+            Log("Purging %s task(s) from %n", #tasks, character)
         end
     end
     Osi.PurgeOsirisQueue(character, 1)
@@ -336,7 +332,7 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, comba
     local id = UUID(object)
     local patrol = activePatrols[id]
     if patrol then
-        Log("Patrol \"%s\" (%s) in combat, stopping", DisplayName(object), UUID(object))
+        Log("Patrol %n in combat, stopping", object)
         patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
     end
     if patrol or activeCancels[id] then
@@ -353,6 +349,7 @@ Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object, combatGui
         Ext.Timer.WaitFor(3000, function()
             restartPending[patrol] = nil
             if activePatrols[UUID(object)] == patrol then
+                Log("Patrol %n left combat, heading for point %s", object)
                 StartPatrol(patrol)
             end
         end)

@@ -1,13 +1,11 @@
 -- ==================================== Listeners ====================================
 -- Every Osiris event the mod cares about, registered once for the whole mod.
 
-local Mimics      = Ext.Require("MonsterJam/Common/Mimics.lua")
-local Helpers     = Ext.Require("MonsterJam/Common/Helpers.lua")
-local Encounters  = Ext.Require("MonsterJam/Common/Encounters.lua")
-local UUID        = Helpers.UUID
-local DisplayName = Helpers.DisplayName
-local Log         = Helpers.Logger("Listeners")
-local LogEntity   = Helpers.Logger("Entities")
+local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local Log        = Helpers.Logger("Listeners")
+local LogEntity  = Helpers.Logger("Entities")
 
 local LEVEL_MODULES = {
     WLD_Main_A = Ext.Require("MonsterJam/Levels/Wildlands.lua"),      -- Act 1: Wilderness, Underdark, Grymforge
@@ -36,7 +34,7 @@ local function LogEntityEvent(what, object)
     end
     local label, name = Encounters.Find(object)
     if label then
-        LogEntity("%s: [%s] %s \"%s\" (%s)", what, label, name, DisplayName(object), UUID(object))
+        LogEntity("%s: [%s] %s %n", what, label, name, object)
     end
 end
 
