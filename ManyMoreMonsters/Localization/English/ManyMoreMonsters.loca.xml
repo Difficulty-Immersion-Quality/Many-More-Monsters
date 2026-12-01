@@ -361,24 +361,40 @@
 	<!-- "TeamTrajectile" --> <content contentuid="hf1b1e9a8g174bg4480gbb65gf69329af56e5" version="1">Team Trajectile</content>
 	<!-- "TeamTrajectile" --> <content contentuid="hbaa5fee5g27bdg41c6g9aeag3a9e3ea752f9" version="1">Toggle off to disable all six Team Trajectile events, across every act.</content>
 
-	<!-- "Encounter toggles" --> <content contentuid="h77e96929gf7b8g4736g8254g6c202ff28e00" version="1">Toggle off to disable encounter.</content>
-
 	<!-- "Tab WLD" --> <content contentuid="hd7b8167ag0ed8g4005g938cg81be35eefb93" version="1">Act 1</content>
-	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Changes apply next time you load into the level.</content>
+	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
 	<!-- "WLD_1" --> <content contentuid="hb498605cg17dcg4177gbfe7g082cb08da26b" version="1">1. Lost Intellect Devourer</content>
+	<!-- "WLD_2" --> <content contentuid="ha3b1eee2g351bg4651g9866g598f87b1c9d7" version="1">2. Kuo-toa on the docks</content>
+	<!-- "WLD_4" --> <content contentuid="h89a734ebg5f72g4c9agbcabg3d6e5241acf9" version="1">4. Wolves eating a dead mind flayer</content>
 	<!-- "WLD_5" --> <content contentuid="h492a9258gfaa5g4565g9935gc1c2c0707e72" version="1">5. Mind flayer ambush</content>
 	<!-- "WLD_6" --> <content contentuid="hc05b53adgc880g4a66gaedegc090d8b46260" version="1">6. Goblin scout ambush</content>
+	<!-- "WLD_7" --> <content contentuid="hb89af609g9598g4c6eg9736g4bab71aa50ff" version="1">7. Crypt spiders</content>
+	<!-- "WLD_8" --> <content contentuid="h04e07175ga5b4g4545g9b92gc0716e104764" version="1">8. Kobold looters</content>
 	<!-- "WLD_9" --> <content contentuid="hda6bdf10gf2b9g4a5dgb563g02b6152c045b" version="1">9. Oof the clumsy ogre</content>
+	<!-- "WLD_10" --> <content contentuid="hc0b7fb14g1a6eg4ff5g9cd2gd6c12aff2e0d" version="1">10. Thieves hiding treasure</content>
+	<!-- "WLD_11" --> <content contentuid="haeb90520g3331g405aga4degf8b5fb52d651" version="1">11. Kuo-toa on the cove beach</content>
+	<!-- "WLD_12" --> <content contentuid="h5ca4c1e1g99b7g4bfag8333g6f8a7250e8af" version="1">12. Harpy Matriarch</content>
+	<!-- "WLD_13" --> <content contentuid="had33651dg8db4g4fa6gafa2g51eb0d52ffdb" version="1">13. Eagle on the cliff</content>
+	<!-- "WLD_15" --> <content contentuid="h8a4b18c7g9c2dg46a5g9b13g77d92f00e007" version="1">15. Goblins at the Harper lookout</content>
+	<!-- "WLD_16" --> <content contentuid="h34815deeg2df0g43d6g942cga078bd2d4720" version="1">16. Harper lookout commander</content>
 	<!-- "WLD_17" --> <content contentuid="h4f1e111dg7bdfg4ff6g81a7gaf4988102ab0" version="1">17. Troll under the bridge</content>
 	<!-- "WLD_18" --> <content contentuid="he08dd118g83a4g4b00g82eagb609e8a2f859" version="1">18. Bugbear champion</content>
+	<!-- "WLD_19" --> <content contentuid="heb3ce1acgb68dg4544gb824gb7300b60a064" version="1">19. Ancient Owlbear</content>
+	<!-- "WLD_20" --> <content contentuid="hf801b163g7b7dg42f7g88c6g86c489afa6cc" version="1">20. Fishing bear</content>
 	<!-- "WLD_21" --> <content contentuid="h04969edcg0da4g460agaea5g49049959a3e4" version="1">21. It's Complicated</content>
+	<!-- "WLD_22" --> <content contentuid="h626e3e7bge7deg4094gb285ge53697ac0ae7" version="1">22. Murderous bugbear</content>
 	<!-- "WLD_24" --> <content contentuid="h1d797f93gb728g43c7g93cdg745dde41d24e" version="1">24. Mama bear and baby bear</content>
+	<!-- "WLD_25" --> <content contentuid="h535b3bf2g6ec2g47a9gb104g4db6a8c9cf75" version="1">25. Will-o'-wisps</content>
+	<!-- "WLD_26" --> <content contentuid="he4f35b01g3c66g4d08gbf77g07c3c6051d89" version="1">26. Will-o'-wisp over the child</content>
+	<!-- "WLD_27" --> <content contentuid="h5859e2b8ga321g4008gbbbdge2be4ebe4761" version="1">27. Kuo-toa behind the hag's house</content>
 	<!-- "WLD_28" --> <content contentuid="h61afb30fg94d0g4966g895ag3da52e0537ff" version="1">28. Chicken run</content>
+	<!-- "WLD_29" --> <content contentuid="h47a00d57g13adg47a5gbd4bg845d62f23c3f" version="1">29. Bathing goblins</content>
 	<!-- "WLD_30" --> <content contentuid="hcccb3149g8f30g491fg9e12g6de0fe57de97" version="1">30. Defiled temple spiders</content>
 	<!-- "WLD_31" --> <content contentuid="hb171dc7dg1d00g4169g8e32gaa444d86d67a" version="1">31. Gnoll backdoor</content>
 	<!-- "WLD_32" --> <content contentuid="h101cc030g7a50g41a0g8c57g9deccaf9fd48" version="1">32. Drow assassins</content>
 	<!-- "WLD_33" --> <content contentuid="h1df75ae0g14acg4292g9346g38267aec3dd7" version="1">33. Juvenile red dragon</content>
 	<!-- "WLD_34" --> <content contentuid="h1d7f4fc9g4b30g4234gbc09g80c1c940399a" version="1">34. Alpha Minotaur</content>
+	<!-- "WLD_35" --> <content contentuid="h640eef39g9bf2g4d06gb1f8g81b0eb2520f9" version="1">35. Zhentarim storage</content>
 	<!-- "WLD_36" --> <content contentuid="h97cf351cgb337g4aa3g8518g5b02c7706f72" version="1">36. Duergar patrol</content>
 	<!-- "WLD_37" --> <content contentuid="hc5da81a0g7786g4a3cgb852g53059799e565" version="1">37. Cave-in</content>
 	<!-- "WLD_38" --> <content contentuid="hb0f4c0eeg39feg4c07gb440gec28f0a4ba1c" version="1">38. Duergar on the other dock</content>
@@ -390,7 +406,7 @@
 	<!-- "WLD_Boss2" --> <content contentuid="hf40dbea2gbe95g436dgbd1dg5e71269a3ddb" version="1">Boss #2. Servants of Lolth</content>
 
 	<!-- "Tab CRE" --> <content contentuid="h04ba3737g6899g4b41gab23g4c92ff3e2386" version="1">Act 1b</content>
-	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Changes apply next time you load into the level.</content>
+	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
 	<!-- "CRE_1" --> <content contentuid="h9ffa7e67g9875g4ff9gba06g9b5106c6e130" version="1">1. Mountain goblins</content>
 	<!-- "CRE_2" --> <content contentuid="h19e99db7gf631g45cfg987eg271a7d8ec4c1" version="1">2. Three-way battlefield</content>
 	<!-- "CRE_3" --> <content contentuid="hf43eca3agdb83g47ecg9a09gd14bda60b3d6" version="1">3. The darkness encroaches</content>
@@ -404,7 +420,7 @@
 	<!-- "CRE_12" --> <content contentuid="ha7258e93g6631g4dcdgbc27g9c5171907048" version="1">12. Dawnmaster Vaseid</content>
 
 	<!-- "Tab SCL" --> <content contentuid="hec128fe2g051eg41b4gb5a9gceb3e5d94928" version="1">Act 2</content>
-	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Changes apply next time you load into the level.</content>
+	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
 	<!-- "SCL_1" --> <content contentuid="haf7dc645ga877g4e19gbc76g2b8aefa8ab5c" version="1">1. Shadowcursed Githyanki</content>
 	<!-- "SCL_2" --> <content contentuid="h2390359cg3f05g4e59g9aefg1788ea82620f" version="1">2. Shadow-cursed on the toilet</content>
 	<!-- "SCL_3" --> <content contentuid="h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3" version="1">3. Shadowcursed family</content>
@@ -420,7 +436,7 @@
 	<!-- "SCL_13" --> <content contentuid="h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8" version="1">13. Balthazar event #2</content>
 
 	<!-- "Tab BGO" --> <content contentuid="h47135a8egc729g4085ga80cg87fbdaa54048" version="1">Act 3</content>
-	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Changes apply next time you load into the level.</content>
+	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
 	<!-- "BGO_2" --> <content contentuid="h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7" version="1">2. Hill giant and the chicken</content>
 	<!-- "BGO_3" --> <content contentuid="h8a6e9cf8gd295g4448g8480gc5bc00389064" version="1">3. Sea creatures on the beach</content>
 	<!-- "BGO_4" --> <content contentuid="hd79a9abdg69d1g42d2g89d8g0a8377694856" version="1">4. Sea creatures at the wreck</content>

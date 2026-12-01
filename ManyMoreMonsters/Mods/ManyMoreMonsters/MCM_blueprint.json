@@ -36,7 +36,7 @@
         {
             "TabId": "WLD",
             "TabName": "Act 1",
-            "TabDescription": "Wilderness, Underdark and Grymforge. Changes apply next time you load into the level.",
+            "TabDescription": "Wilderness, Underdark and Grymforge. Untick an encounter to turn it off. Changes apply next time you load into the level.",
             "Handles": {
                 "NameHandle": "hd7b8167ag0ed8g4005g938cg81be35eefb93",
                 "DescriptionHandle": "h6c80edfbg0c7ag420fga5fag1ccdbd7cb189"
@@ -47,10 +47,26 @@
                     "Name": "1. Lost Intellect Devourer",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hb498605cg17dcg4177gbfe7g082cb08da26b",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hb498605cg17dcg4177gbfe7g082cb08da26b"
+                    }
+                },
+                {
+                    "Id": "WLD_2",
+                    "Name": "2. Kuo-toa on the docks",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "ha3b1eee2g351bg4651g9866g598f87b1c9d7"
+                    }
+                },
+                {
+                    "Id": "WLD_4",
+                    "Name": "4. Wolves eating a dead mind flayer",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h89a734ebg5f72g4c9agbcabg3d6e5241acf9"
                     }
                 },
                 {
@@ -58,10 +74,8 @@
                     "Name": "5. Mind flayer ambush",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h492a9258gfaa5g4565g9935gc1c2c0707e72",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h492a9258gfaa5g4565g9935gc1c2c0707e72"
                     }
                 },
                 {
@@ -69,10 +83,26 @@
                     "Name": "6. Goblin scout ambush",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hc05b53adgc880g4a66gaedegc090d8b46260",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hc05b53adgc880g4a66gaedegc090d8b46260"
+                    }
+                },
+                {
+                    "Id": "WLD_7",
+                    "Name": "7. Crypt spiders",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "hb89af609g9598g4c6eg9736g4bab71aa50ff"
+                    }
+                },
+                {
+                    "Id": "WLD_8",
+                    "Name": "8. Kobold looters",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h04e07175ga5b4g4545g9b92gc0716e104764"
                     }
                 },
                 {
@@ -80,10 +110,62 @@
                     "Name": "9. Oof the clumsy ogre",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hda6bdf10gf2b9g4a5dgb563g02b6152c045b",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hda6bdf10gf2b9g4a5dgb563g02b6152c045b"
+                    }
+                },
+                {
+                    "Id": "WLD_10",
+                    "Name": "10. Thieves hiding treasure",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "hc0b7fb14g1a6eg4ff5g9cd2gd6c12aff2e0d"
+                    }
+                },
+                {
+                    "Id": "WLD_11",
+                    "Name": "11. Kuo-toa on the cove beach",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "haeb90520g3331g405aga4degf8b5fb52d651"
+                    }
+                },
+                {
+                    "Id": "WLD_12",
+                    "Name": "12. Harpy Matriarch",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h5ca4c1e1g99b7g4bfag8333g6f8a7250e8af"
+                    }
+                },
+                {
+                    "Id": "WLD_13",
+                    "Name": "13. Eagle on the cliff",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "had33651dg8db4g4fa6gafa2g51eb0d52ffdb"
+                    }
+                },
+                {
+                    "Id": "WLD_15",
+                    "Name": "15. Goblins at the Harper lookout",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h8a4b18c7g9c2dg46a5g9b13g77d92f00e007"
+                    }
+                },
+                {
+                    "Id": "WLD_16",
+                    "Name": "16. Harper lookout commander",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h34815deeg2df0g43d6g942cga078bd2d4720"
                     }
                 },
                 {
@@ -91,10 +173,8 @@
                     "Name": "17. Troll under the bridge",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h4f1e111dg7bdfg4ff6g81a7gaf4988102ab0",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h4f1e111dg7bdfg4ff6g81a7gaf4988102ab0"
                     }
                 },
                 {
@@ -102,10 +182,26 @@
                     "Name": "18. Bugbear champion",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "he08dd118g83a4g4b00g82eagb609e8a2f859",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "he08dd118g83a4g4b00g82eagb609e8a2f859"
+                    }
+                },
+                {
+                    "Id": "WLD_19",
+                    "Name": "19. Ancient Owlbear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "heb3ce1acgb68dg4544gb824gb7300b60a064"
+                    }
+                },
+                {
+                    "Id": "WLD_20",
+                    "Name": "20. Fishing bear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "hf801b163g7b7dg42f7g88c6g86c489afa6cc"
                     }
                 },
                 {
@@ -113,10 +209,17 @@
                     "Name": "21. It's Complicated",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h04969edcg0da4g460agaea5g49049959a3e4",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h04969edcg0da4g460agaea5g49049959a3e4"
+                    }
+                },
+                {
+                    "Id": "WLD_22",
+                    "Name": "22. Murderous bugbear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h626e3e7bge7deg4094gb285ge53697ac0ae7"
                     }
                 },
                 {
@@ -124,10 +227,35 @@
                     "Name": "24. Mama bear and baby bear",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h1d797f93gb728g43c7g93cdg745dde41d24e",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h1d797f93gb728g43c7g93cdg745dde41d24e"
+                    }
+                },
+                {
+                    "Id": "WLD_25",
+                    "Name": "25. Will-o'-wisps",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h535b3bf2g6ec2g47a9gb104g4db6a8c9cf75"
+                    }
+                },
+                {
+                    "Id": "WLD_26",
+                    "Name": "26. Will-o'-wisp over the child",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "he4f35b01g3c66g4d08gbf77g07c3c6051d89"
+                    }
+                },
+                {
+                    "Id": "WLD_27",
+                    "Name": "27. Kuo-toa behind the hag's house",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h5859e2b8ga321g4008gbbbdge2be4ebe4761"
                     }
                 },
                 {
@@ -135,10 +263,17 @@
                     "Name": "28. Chicken run",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h61afb30fg94d0g4966g895ag3da52e0537ff",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h61afb30fg94d0g4966g895ag3da52e0537ff"
+                    }
+                },
+                {
+                    "Id": "WLD_29",
+                    "Name": "29. Bathing goblins",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h47a00d57g13adg47a5gbd4bg845d62f23c3f"
                     }
                 },
                 {
@@ -146,10 +281,8 @@
                     "Name": "30. Defiled temple spiders",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hcccb3149g8f30g491fg9e12g6de0fe57de97",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hcccb3149g8f30g491fg9e12g6de0fe57de97"
                     }
                 },
                 {
@@ -157,10 +290,8 @@
                     "Name": "31. Gnoll backdoor",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hb171dc7dg1d00g4169g8e32gaa444d86d67a",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hb171dc7dg1d00g4169g8e32gaa444d86d67a"
                     }
                 },
                 {
@@ -168,10 +299,8 @@
                     "Name": "32. Drow assassins",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h101cc030g7a50g41a0g8c57g9deccaf9fd48",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h101cc030g7a50g41a0g8c57g9deccaf9fd48"
                     }
                 },
                 {
@@ -179,10 +308,8 @@
                     "Name": "33. Juvenile red dragon",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h1df75ae0g14acg4292g9346g38267aec3dd7",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h1df75ae0g14acg4292g9346g38267aec3dd7"
                     }
                 },
                 {
@@ -190,10 +317,17 @@
                     "Name": "34. Alpha Minotaur",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h1d7f4fc9g4b30g4234gbc09g80c1c940399a",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h1d7f4fc9g4b30g4234gbc09g80c1c940399a"
+                    }
+                },
+                {
+                    "Id": "WLD_35",
+                    "Name": "35. Zhentarim storage",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h640eef39g9bf2g4d06gb1f8g81b0eb2520f9"
                     }
                 },
                 {
@@ -201,10 +335,8 @@
                     "Name": "36. Duergar patrol",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h97cf351cgb337g4aa3g8518g5b02c7706f72",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h97cf351cgb337g4aa3g8518g5b02c7706f72"
                     }
                 },
                 {
@@ -212,10 +344,8 @@
                     "Name": "37. Cave-in",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hc5da81a0g7786g4a3cgb852g53059799e565",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hc5da81a0g7786g4a3cgb852g53059799e565"
                     }
                 },
                 {
@@ -223,10 +353,8 @@
                     "Name": "38. Duergar on the other dock",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hb0f4c0eeg39feg4c07gb440gec28f0a4ba1c",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hb0f4c0eeg39feg4c07gb440gec28f0a4ba1c"
                     }
                 },
                 {
@@ -234,10 +362,8 @@
                     "Name": "39. Bulette nest",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hec39349dgfe6fg455cg9a59g2213d3141618",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hec39349dgfe6fg455cg9a59g2213d3141618"
                     }
                 },
                 {
@@ -245,10 +371,8 @@
                     "Name": "40. Mega Mimic",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hfb205295g4a33g4ddega092g38bd0a8a0f43",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hfb205295g4a33g4ddega092g38bd0a8a0f43"
                     }
                 },
                 {
@@ -256,10 +380,8 @@
                     "Name": "41. Lava elemental",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h9cc59a4dg457bg475ega44egec9b80dbbb5d",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h9cc59a4dg457bg475ega44egec9b80dbbb5d"
                     }
                 },
                 {
@@ -267,10 +389,8 @@
                     "Name": "43. Grym upgrade",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h5177e495gc184g475cgb978g87245415d01c",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h5177e495gc184g475cgb978g87245415d01c"
                     }
                 },
                 {
@@ -278,10 +398,8 @@
                     "Name": "Boss #1. Ol' Gregg",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "heaf29fe9g52cag4561g91edg7eac2f7dbdd9",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "heaf29fe9g52cag4561g91edg7eac2f7dbdd9"
                     }
                 },
                 {
@@ -289,10 +407,8 @@
                     "Name": "Boss #2. Servants of Lolth",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hf40dbea2gbe95g436dgbd1dg5e71269a3ddb",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hf40dbea2gbe95g436dgbd1dg5e71269a3ddb"
                     }
                 }
             ]
@@ -300,7 +416,7 @@
         {
             "TabId": "CRE",
             "TabName": "Act 1b",
-            "TabDescription": "Mountain pass and the Creche. Changes apply next time you load into the level.",
+            "TabDescription": "Mountain pass and the Creche. Untick an encounter to turn it off. Changes apply next time you load into the level.",
             "Handles": {
                 "NameHandle": "h04ba3737g6899g4b41gab23g4c92ff3e2386",
                 "DescriptionHandle": "h9def75f3gf443g4448g9d60g845dddd4ebcc"
@@ -311,10 +427,8 @@
                     "Name": "1. Mountain goblins",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h9ffa7e67g9875g4ff9gba06g9b5106c6e130",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h9ffa7e67g9875g4ff9gba06g9b5106c6e130"
                     }
                 },
                 {
@@ -322,10 +436,8 @@
                     "Name": "2. Three-way battlefield",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h19e99db7gf631g45cfg987eg271a7d8ec4c1",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h19e99db7gf631g45cfg987eg271a7d8ec4c1"
                     }
                 },
                 {
@@ -333,10 +445,8 @@
                     "Name": "3. The darkness encroaches",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hf43eca3agdb83g47ecg9a09gd14bda60b3d6",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hf43eca3agdb83g47ecg9a09gd14bda60b3d6"
                     }
                 },
                 {
@@ -344,10 +454,8 @@
                     "Name": "4. Gondola gith",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h795c5da4gbb48g44c0ga735ga4c5eba7de8d",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h795c5da4gbb48g44c0ga735ga4c5eba7de8d"
                     }
                 },
                 {
@@ -355,10 +463,8 @@
                     "Name": "6. Harpies",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h762af556g65a0g4986ga989g8851536d4f6b",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h762af556g65a0g4986ga989g8851536d4f6b"
                     }
                 },
                 {
@@ -366,10 +472,8 @@
                     "Name": "7. Kobold picnic",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h8dead620gc502g4d9dg8827gc5e40f35f3f6",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h8dead620gc502g4d9dg8827gc5e40f35f3f6"
                     }
                 },
                 {
@@ -377,10 +481,8 @@
                     "Name": "8. Gish'ra in the Creche",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "ha91765b9gaaa3g43d4gaee5gd613b560049e",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "ha91765b9gaaa3g43d4gaee5gd613b560049e"
                     }
                 },
                 {
@@ -388,10 +490,8 @@
                     "Name": "9. Spiritual weapons",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h2d656836g08f9g481bgb84ag1c9bee33a234",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h2d656836g08f9g481bgb84ag1c9bee33a234"
                     }
                 },
                 {
@@ -399,10 +499,8 @@
                     "Name": "10. Gith prisoners",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "he8220d38gec73g4ed1gbac5g841cfbc114bd",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "he8220d38gec73g4ed1gbac5g841cfbc114bd"
                     }
                 },
                 {
@@ -410,10 +508,8 @@
                     "Name": "11. Mad Hand sorcerer",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "haaf8a085g5a55g4546g85a0g66c244fce417",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "haaf8a085g5a55g4546g85a0g66c244fce417"
                     }
                 },
                 {
@@ -421,10 +517,8 @@
                     "Name": "12. Dawnmaster Vaseid",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "ha7258e93g6631g4dcdgbc27g9c5171907048",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "ha7258e93g6631g4dcdgbc27g9c5171907048"
                     }
                 }
             ]
@@ -432,7 +526,7 @@
         {
             "TabId": "SCL",
             "TabName": "Act 2",
-            "TabDescription": "Shadow-Cursed Lands. Changes apply next time you load into the level.",
+            "TabDescription": "Shadow-Cursed Lands. Untick an encounter to turn it off. Changes apply next time you load into the level.",
             "Handles": {
                 "NameHandle": "hec128fe2g051eg41b4gb5a9gceb3e5d94928",
                 "DescriptionHandle": "h8e0600c8g0e4dg454bga829ga56ed43aba49"
@@ -443,10 +537,8 @@
                     "Name": "1. Shadowcursed Githyanki",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "haf7dc645ga877g4e19gbc76g2b8aefa8ab5c",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "haf7dc645ga877g4e19gbc76g2b8aefa8ab5c"
                     }
                 },
                 {
@@ -454,10 +546,8 @@
                     "Name": "2. Shadow-cursed on the toilet",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h2390359cg3f05g4e59g9aefg1788ea82620f",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h2390359cg3f05g4e59g9aefg1788ea82620f"
                     }
                 },
                 {
@@ -465,10 +555,8 @@
                     "Name": "3. Shadowcursed family",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3"
                     }
                 },
                 {
@@ -476,10 +564,8 @@
                     "Name": "4. Restless druids and Harpers",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h9a79ff8bg9917g4b02g9d34gf3ea1adc2a63",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h9a79ff8bg9917g4b02g9d34gf3ea1adc2a63"
                     }
                 },
                 {
@@ -487,10 +573,8 @@
                     "Name": "5. Shadowcursed druids and Harpers",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h9a60e23agbe0eg4580g9348gb461dc5885ff",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h9a60e23agbe0eg4580g9348gb461dc5885ff"
                     }
                 },
                 {
@@ -498,10 +582,8 @@
                     "Name": "6. Meazel ambush",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h80282472gac31g49e4g961dgcadf8cfd588b",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h80282472gac31g49e4g961dgcadf8cfd588b"
                     }
                 },
                 {
@@ -509,10 +591,8 @@
                     "Name": "7. A lost child",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hb7492450g89d6g48d9g874bg1321c638021b",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hb7492450g89d6g48d9g874bg1321c638021b"
                     }
                 },
                 {
@@ -520,10 +600,8 @@
                     "Name": "8. Crazed squirrel chest",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h1ce03dd2g0798g4c9cg8766g79edf66a55f4",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h1ce03dd2g0798g4c9cg8766g79edf66a55f4"
                     }
                 },
                 {
@@ -531,10 +609,8 @@
                     "Name": "9. Shadar-kai",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h0a564956g35aag4f5fga957g9a9f6b887baf",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h0a564956g35aag4f5fga957g9a9f6b887baf"
                     }
                 },
                 {
@@ -542,10 +618,8 @@
                     "Name": "10. Ellie May's ring",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h595a70f6gbe63g4b4fgaa87g614407d097f8",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h595a70f6gbe63g4b4fgaa87g614407d097f8"
                     }
                 },
                 {
@@ -553,10 +627,8 @@
                     "Name": "11. Balthazar event #1",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hfe5cd5b5g422cg4279g8669g67edbf8c20ca",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hfe5cd5b5g422cg4279g8669g67edbf8c20ca"
                     }
                 },
                 {
@@ -564,10 +636,8 @@
                     "Name": "12. Spider King",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "he15b8bd3gba71g4a89ga4c6ge61d4ec2e799",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "he15b8bd3gba71g4a89ga4c6ge61d4ec2e799"
                     }
                 },
                 {
@@ -575,10 +645,8 @@
                     "Name": "13. Balthazar event #2",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8"
                     }
                 }
             ]
@@ -586,7 +654,7 @@
         {
             "TabId": "BGO",
             "TabName": "Act 3",
-            "TabDescription": "Rivington. Changes apply next time you load into the level.",
+            "TabDescription": "Rivington. Untick an encounter to turn it off. Changes apply next time you load into the level.",
             "Handles": {
                 "NameHandle": "h47135a8egc729g4085ga80cg87fbdaa54048",
                 "DescriptionHandle": "he4d139dag093ag4571gb9c7ga6f92a2c9d38"
@@ -597,10 +665,8 @@
                     "Name": "2. Hill giant and the chicken",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7"
                     }
                 },
                 {
@@ -608,10 +674,8 @@
                     "Name": "3. Sea creatures on the beach",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h8a6e9cf8gd295g4448g8480gc5bc00389064",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h8a6e9cf8gd295g4448g8480gc5bc00389064"
                     }
                 },
                 {
@@ -619,10 +683,8 @@
                     "Name": "4. Sea creatures at the wreck",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "hd79a9abdg69d1g42d2g89d8g0a8377694856",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "hd79a9abdg69d1g42d2g89d8g0a8377694856"
                     }
                 },
                 {
@@ -630,10 +692,8 @@
                     "Name": "6. BODE",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1"
                     }
                 },
                 {
@@ -641,10 +701,8 @@
                     "Name": "7. Githyanki patrol",
                     "Type": "checkbox",
                     "Default": true,
-                    "Description": "Toggle off to disable encounter.",
                     "Handles": {
-                        "NameHandle": "h2fd999c3g7d94g4966gac99gb822a1f1e5af",
-                        "DescriptionHandle": "h77e96929gf7b8g4736g8254g6c202ff28e00"
+                        "NameHandle": "h2fd999c3g7d94g4966gac99gb822a1f1e5af"
                     }
                 }
             ]
