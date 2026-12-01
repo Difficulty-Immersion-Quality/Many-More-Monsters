@@ -397,10 +397,9 @@ end
 
 --Za'krug call reinforcements, once, while he's alive and fighting
 local function ZakrugReinforcements()
-    if running.Zakrug or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
+    if Osi.GetFlag(Flags.Oof, Null) == 1 or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
         return
     end
-    running.Zakrug = true
     Log("Za'krug calls reinforcements")
     Osi.SetFlag(Flags.Oof, Null, 0, 1)
     Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
