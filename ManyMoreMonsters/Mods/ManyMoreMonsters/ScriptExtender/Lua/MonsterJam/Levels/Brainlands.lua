@@ -1,10 +1,6 @@
 -- ==================================== Helpers ====================================
 
 local Null = "NULL_00000000-0000-0000-0000-000000000000"
-local Adam3c = "MMM_THIEFTRIO3C_87dcbb53-0485-4790-855f-5a769f96e747"
-local Liam3c = "MMM_THIEFTRIO3C_68f5754e-5b91-4e46-882b-fad46244a787"
-local Mike3c = "MMM_THIEFTRIO3C_fdbdbf7b-1d48-4174-a6c0-3fc2101744f8"
-local TrioDemonKill = "S_END_PatrolGhoul_1f29a90a-af31-47c8-8216-e45d401a6628"
 
 --Factions
 local FAbsoluteUndead = "60749034-59cb-4551-b5ea-07d1edd617a9"
@@ -17,6 +13,8 @@ local FEvil = "Evil_NPC_64321d50-d516-b1b2-cfac-2eb773de1ff6"
 local Act3TrajectileJail = "MMM_Act3_TrajectileJail_75220041-b369-468a-a488-7fc3919dd231"
 
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local E = Encounters.Level("END")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
@@ -50,20 +48,20 @@ end
 local function InitiateMonstersBrainlands()
     if Osi.GetFlag(Act3TrajectileJail, Null) == 1 then
         Log("Team Trajectile were freed, putting them out")
-        Osi.SetOnStage(Adam3c, 1)
-        Osi.SetOnStage(Mike3c, 1)
-        Osi.SetOnStage(Liam3c, 1)
-        Osi.Die(TrioDemonKill, 0, Liam3c, 0, 1, 500)
+        Osi.SetOnStage(E.Adam3c, 1)
+        Osi.SetOnStage(E.Mike3c, 1)
+        Osi.SetOnStage(E.Liam3c, 1)
+        Osi.Die(E.TrioDemonKill, 0, E.Liam3c, 0, 1, 500)
         -- Only the ones who haven't joined yet get dialog.
-        for _, trio in ipairs({ Adam3c, Liam3c, Mike3c }) do
+        for _, trio in ipairs({ E.Adam3c, E.Liam3c, E.Mike3c }) do
             if not HasJoined(trio) then
                 Osi.SetHasDialog(trio, 1)
             end
         end
     else
-        Osi.SetOnStage(Adam3c, 0)
-        Osi.SetOnStage(Mike3c, 0)
-        Osi.SetOnStage(Liam3c, 0)
+        Osi.SetOnStage(E.Adam3c, 0)
+        Osi.SetOnStage(E.Mike3c, 0)
+        Osi.SetOnStage(E.Liam3c, 0)
     end
 end
 
@@ -72,12 +70,12 @@ end
 
 function END.TrioArrives(object)
     Log("Team Trajectile turn up to help")
-    Osi.RemoveStatus(Liam3c, "MMM_DETECTION_THIEFTRIOEND_AURA")
+    Osi.RemoveStatus(E.Liam3c, "MMM_DETECTION_THIEFTRIOEND_AURA")
     Osi.OpenMessageBox(object, Osi.ResolveTranslatedString("hdeb59186gf202g4468gac92gf1542bae1d28"))
 end
 
 function END.TrioJoins(target, player)
-    for _, trio in ipairs({ Adam3c, Liam3c, Mike3c }) do
+    for _, trio in ipairs({ E.Adam3c, E.Liam3c, E.Mike3c }) do
         if UUID(target) == UUID(trio) and not HasJoined(trio) then
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
@@ -110,7 +108,6 @@ end
 
 -- ==================================== Load ====================================
 
--- Everything to run when the level loads
 function END.Load()
     InitiateMonstersBrainlands()
 end

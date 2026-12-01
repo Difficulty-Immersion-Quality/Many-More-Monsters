@@ -1,114 +1,7 @@
 -- ==================================== Helpers ====================================
 
---Why did I make so many things oh god
 local Null = "NULL_00000000-0000-0000-0000-000000000000"
 local Wyll = "S_Player_Wyll_c774d764-4a17-48dc-b470-32ace9ce447d"
-local Zevlor = "S_DEN_TieflingLeader_475200ee-cc3c-4dbe-84b1-1820c02ea26a"
-local LostID = "MMM_LOSTINTELLECT_c518330d-cc41-46f5-a9c7-bddc8738f993"
-local Adam1 = "MMM_THIEFTRIO_ab8be8db-2ad3-4a8f-819f-e58a3d1eacc5"
-local Mike1 = "MMM_THIEFTRIO_ccdeaaba-50e9-4e61-8f3c-912839e0a930"
-local Liam1 = "MMM_THIEFTRIO_b07175bc-6ba7-4043-a9fb-9c36b9ab3af2"
-local AmbushID1 = "998da1c1-b588-4d92-b673-7bad5c71095e"
-local AmbushID2 = "75db3611-eca6-41b6-ac65-23a0efe7129c"
-local AmbushMF = "b45c012b-05f9-4252-9960-fade2c05ee34"
-local AmbushGob1 = "MMM_GOBCRASHAMBUSH_73519ba4-833f-4f9d-9eac-ab5a5b3983f8"
-local AmbushGob2 = "MMM_GOBCRASHAMBUSH_0fc76ab7-46d9-4aaa-8019-0b1478e90cc4"
-local AmbushGob3 = "MMM_GOBCRASHAMBUSH_d32a13dc-771a-4a96-94c6-ec728aa23613"
-local Zakrug = "22d80f21-7f31-4240-b981-9137d53ad77d"
-local Oof = "MMM_OOF_1119bea0-a63f-4617-99ab-7f0af17bfdf4"
-local BridgeTroll = "MMM_BRIDGETROLL_711e0cb6-6d7d-4233-9157-2a218f5f348d"
-local BugbearChallenger = "46545754-5089-4e85-b34d-81395e5ebb44"
-local Buthir = "S_FOR_OgreMate_489c7f56-b461-41a6-b519-7ef5f1a1bbdc"
-local Grukkoh = "S_FOR_BugBearMate_b6c6764f-ba9d-4109-8b4e-c0d1da72be7d"
-local Bogsnap = "MMM_ITSCOMPLICATED_fee2b522-e440-4fae-9b9a-a597cf03c434"
-local Slegbezzle = "MMM_ITSCOMPLICATED_4295596a-1cae-45ff-a481-e29ca6d616ec"
-local Chickenrunner = "MMM_CHICKENRUN_e3be0621-86c4-4da5-882d-288098db0274"
-local Chickenguard = "MMM_CHICKENRUN_5915b958-417f-459f-8b33-157b1b8d7c3a"
-local Chicken1 = "MMM_CHICKENRUN_1bdc583b-760b-40ea-9ec7-5337ba025ab2"
-local Chicken2 = "MMM_CHICKENRUN_c1d24765-6202-4899-a016-e99826708647"
-local Chicken3 = "MMM_CHICKENRUN_fbd9eefa-0fe2-4f9c-833e-0ed18f717c04"
-local Chicken4 = "MMM_CHICKENRUN_399df9f7-510d-451e-a95d-39c94e01067a"
-local Chicken5 = "MMM_CHICKENRUN_b62f031c-0fe7-4e12-9b0e-71867f2ce2c3"
-local GoblinPee = "8ab4d871-bc1c-4045-93d2-91234ff163d8"
-local MamaBear = "MMM_LOGBEAR_5daaafd1-d23c-41bf-b915-ae129e6c4cf9"
-local BabyBear = "MMM_LOGBEAR_48277221-bd08-42f4-a3af-09415731ee58"
-local BackdoorGnoll1 = "d743f4f3-2dae-47cb-bfb2-ec4332881937"
-local BackdoorGnoll2 = "bd069598-65c0-47ab-819c-8a8bbef5fc27"
-local BackdoorGnoll3 = "31da9358-a6a4-4a98-a199-85e09dea5b0e"
-local Flind = "S_PLA_ConflictedFlind_Gnoll_Ranger_01_8c73365b-a23e-4aba-b556-fa7dedc8d33b"
-local DrowAssassin1 = "MMM_DROWASSASSIN_fc6882a1-2ed2-4d0d-8a59-86e8b5467d7f"
-local DrowAssassin2 = "MMM_DROWASSASSIN_e2dec5a0-45c6-4352-9f23-c78707ad0b17"
-local DrowAssassin3 = "MMM_DROWASSASSIN_4de60d52-2fcd-4221-b92f-83d5341e36ea"
-local JuvDragon = "c0ce95ee-8112-4977-a2bf-97f53d051cf7"
-local OlGregg = "14541d9b-7fcc-4cd4-adde-2a36ea204163"
-local DSpider0 = "MMM_TINYDEFILEDSPIDY_bd90907e-e315-4432-b54d-1e87e232042d"
-local DSpider11 = "MMM_TINYDEFILEDSPIDY_9a9d6d3f-75a8-41ce-a548-2f467626b729"
-local DSpider12 = "MMM_TINYDEFILEDSPIDY_e1002219-2a46-42e9-9b09-93ef6c63fcc4"
-local DSpider13 = "MMM_TINYDEFILEDSPIDY_a1bd6f70-60f3-426f-bf72-04d2273148ab"
-local DSpider14 = "MMM_TINYDEFILEDSPIDY_16863871-249e-4f7b-ae5d-986df3494fa2"
-local DSpider15 = "MMM_TINYDEFILEDSPIDY_384fc0e4-5a0f-4e7d-a62f-2143a79a9a30"
-local DSpider16 = "MMM_TINYDEFILEDSPIDY_ed9dffff-49f2-4a9e-b605-08d3c81e143b"
-local DSpider17 = "MMM_TINYDEFILEDSPIDY_b75c83fb-e8fb-4cbc-9a68-de871ee6e5ca"
-local DSpider18 = "MMM_TINYDEFILEDSPIDY_7e158ab9-755a-4bad-90c5-1056531ccb3e"
-local DSpider19 = "MMM_TINYDEFILEDSPIDY_bddc48f4-e940-43db-957f-97fab968be99"
-local DSpider110 = "MMM_TINYDEFILEDSPIDY_4f909f4e-5c5b-4719-9d0a-53965a24d3de"
-local DSpider111 = "MMM_TINYDEFILEDSPIDY_26237c20-2a8e-49a8-9951-b387e50e0301"
-local DSpider112 = "MMM_TINYDEFILEDSPIDY_1cd36f3e-51ca-42d2-aac9-6a0fe9c311c8"
-local DSpider21 = "MMM_TINYDEFILEDSPIDY_3d73e245-a580-476a-b42b-4fd2e1a1aace"
-local DSpider22 = "MMM_TINYDEFILEDSPIDY_fcb0a5d1-9062-42ff-ac2a-5fe5499e319d"
-local DSpider23 = "MMM_TINYDEFILEDSPIDY_5d752712-121f-4132-9a5d-8ba2cc495cdb"
-local DSpider24 = "MMM_TINYDEFILEDSPIDY_1b5144e6-ec2f-43a9-9763-816976ac5227"
-local DSpider25 = "MMM_TINYDEFILEDSPIDY_6985939e-e70e-4e21-a0f2-f6a15f5b952a"
-local DSpider26 = "MMM_TINYDEFILEDSPIDY_78a60a46-7aca-4d26-a457-04c71d05617a"
-local DSpider27 = "MMM_TINYDEFILEDSPIDY_5cfaad47-8498-4488-839b-1528581c313b"
-local DSpider28 = "MMM_TINYDEFILEDSPIDY_6eb8deb4-89de-4c08-a40a-c901281f1a48"
-local DSpider29 = "MMM_TINYDEFILEDSPIDY_f64a2651-4da6-43f0-8f83-40145ff18b78"
-local DSpider210 = "MMM_TINYDEFILEDSPIDY_dcfc07e3-04f9-43c7-8e47-6b08cae3dc37"
-local DSpider211 = "MMM_TINYDEFILEDSPIDY_2a49bd3d-30f0-4120-8c58-29f549cb96ab"
-local DSpider212 = "MMM_TINYDEFILEDSPIDY_b437de35-9d28-4ba9-8dbb-923a138cd94f"
-local ZhentDog = "71cc2238-b47d-410b-93a3-6c7655c6169b"
-local DuergarTrigger1 = "MMM_TRIGGERPOINT_DUERGAR_c10f43ec-a507-4ce2-ad95-ce4f053447bc"
-local DuergarTrigger2 = "MMM_TRIGGERPOINT_DUERGAR_fce833ba-a2af-451f-94fe-0459db3afa38"
-local DArmyRanger = "f1a2a17b-01bf-4db0-a243-96a8fd51143f"
-local DArmyCleric1 = "5cb04855-2d47-4c17-96d5-eb6f9d5a3195"
-local DArmyNecro = "ab119210-5a8a-4121-afc5-6ba1d2f41d7c"
-local DArmyFighter = "d3806ca4-a30b-4a57-886e-367c72a4283b"
-local DArmyCleric2 = "92751f24-cd64-4627-9cbd-6ff0660b8acd"
-local DockDuergar = "5b7acfc9-269d-49ba-a2de-727cde8f7f3c"
-local AlphaM = "MMM_AMINOTAUR_3cefad8c-5cad-4821-a7c7-77ec2201db48"
-local WeakBeholder = "558beb96-818b-4377-997e-2958aaad0645"
-local LolthTrigger = "MMM_TRIGGERPOINT_LOLTH_d07a376c-68c1-4201-946c-bbf4eeca1339"
-local LolthRanger = "8ac2a3ed-6c1f-4bc6-b438-f394e0301567"
-local LolthCleric = "c7cdd75a-5a88-4ace-a723-0ef34acd0c25"
-local LolthDrider = "02c83cab-7c83-4a66-a26d-a2d7b0c6930f"
-local MamaBulette = "S_UND_Bulette_307934b5-6fb5-4fdc-a7ff-433a7ba175b3"
-local BuletteTrigger = "6d1577e4-9c79-46f6-8b9a-d61539710b22"
-local Bulette1 = "MMM_BULETTEBABY_03ee80fc-bba1-4bf6-b665-11d61f3d03b6"
-local Bulette2 = "MMM_BULETTEBABY_b668a3d5-821b-497f-9f0f-2e8c4407060d"
-local Bulette3 = "MMM_BULETTEBABY_a714b6b4-ad5c-4b2c-bd23-c71ca8db6441"
-local Bulette4 = "MMM_BULETTEBABY_4d99d3ff-f468-47e2-9c59-1c2b22b11f47"
-local Bulette5 = "MMM_BULETTEBABY_099e4ee1-4d67-4adb-926c-8fd4ab4e3114"
-local Bulette6 = "MMM_BULETTEBABY_741543fc-bbb1-412d-b503-89508b2f7d37"
-local Bulette7 = "MMM_BULETTEBABY_1644c2be-d7c5-413b-9b5e-65a5e6090111"
-local Bulette8 = "MMM_BULETTEBABY_81aeeb8c-59d9-4d4d-adaf-b0b7d431f3f9"
-local Bulette9 = "MMM_BULETTEBABY_b63e752d-e682-4e1a-8583-da24eed44ba2"
-local HarperMimic1 = "S_UND_HarperSpy_RealMimic_000_6cb8e7a4-5247-4f93-9781-1fa9712355e5"
-local HarperMimic2 = "S_UND_HarperSpy_RealMimic_001_23158926-5f3e-4997-a04e-bbebdd914e13"
-local HarperMimic3 = "S_UND_HarperSpy_RealMimic_002_f0e2d852-b374-4e51-ac9d-d429ffdaac33"
-local MegaMimic = "MMM_MIMICBOSS_533cfc38-9097-4b0d-b457-e78719463757"
-local LavaElemental = "MMM_LAVAELEMENTAL_bc37c6a1-ed92-4f31-92a4-7ce718ffc5b6"
-local Grym = "2a5997fc-5f2a-4a13-b309-bed16da3b255"
-local Grym2 = "MMM_GRYM2_a251f7c6-5a4e-49d9-984b-501c8a3aba65"
-local ForgeGhost1 = "MMM_FORGEGHOST_a075abe3-fc24-4887-a3ab-afbbc651f1ee"
-local ForgeGhost2 = "MMM_FORGEGHOST_0eaeb8bc-fd5a-46bf-9c20-51d302c89f88"
-local ForgeMephit1 = "S_UND_AdamantinteGolem_Mephit_001_c33491f2-17f1-48bd-ad4c-7df70049025e"
-local ForgeMephit2 = "S_UND_AdamantinteGolem_Mephit_002_e96e33ae-870c-4cc2-9742-201e61dbe162"
-local ForgeMephit3 = "S_UND_AdamantinteGolem_Mephit_003_2c07b751-f1d1-41f9-a3a6-1f9597171b32"
-local ForgeMephit4 = "S_UND_AdamantinteGolem_Mephit_004_8df15cf3-5880-4618-8c5d-b1522dff1bac"
-
---Boss Markers
-local GrymBossMarker = "MMM_BOSSMARKER_02c3342c-d419-4ccc-824d-7ed706d20dee"
-local RedDragonBossMarker = "MMM_BOSSMARKER_60a347be-473c-4b4f-b7a1-7622961e8659"
 
 --Factions
 local FGoblinRaiders = "ACT1_DEN_GoblinRaiders_6f5d49b5-1dc8-6226-e625-f0267cdbbbff"
@@ -139,6 +32,8 @@ local DrowAmbush2Tag = "MMM_Act1_DrowAmbush2_8b9725a4-4845-471b-bad2-6ae657b4ac5
 local DrowAmbush3Tag = "MMM_Act1_DrowAmbush3_fcfcbe25-ff6b-4848-abec-2050bc896262"
 
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local E = Encounters.Level("WLD")
 local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
 local UUID = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
@@ -160,6 +55,7 @@ local function GetEventState(key)
     return saved and saved[key]
 end
 
+-- We get a copy of the saved table, so edit it and put the whole thing back or it won't save
 local function SetEventState(key, value)
     local vars = Ext.Vars.GetModVariables(ModuleUUID)
     local saved = vars.WildlandsEvents or {}
@@ -171,82 +67,82 @@ end
 
 --Everything to run on first load
 local function InitiateMonsters()
-    Osi.SetOnStage(Oof, 0)
-    Osi.SetOnStage(Bogsnap, 0)
-    Osi.SetOnStage(Slegbezzle, 0)
-    Osi.SetOnStage(Chickenrunner, 0)
-    Osi.SetOnStage(Chicken1, 0)
-    Osi.SetOnStage(Chicken2, 0)
-    Osi.SetOnStage(Chicken3, 0)
-    Osi.SetOnStage(Chicken4, 0)
-    Osi.SetOnStage(Chicken5, 0)
-    Osi.SetOnStage(OlGregg, 0)
-    Osi.SetOnStage(DSpider11, 0)
-    Osi.SetOnStage(DSpider12, 0)
-    Osi.SetOnStage(DSpider13, 0)
-    Osi.SetOnStage(DSpider14, 0)
-    Osi.SetOnStage(DSpider15, 0)
-    Osi.SetOnStage(DSpider16, 0)
-    Osi.SetOnStage(DSpider17, 0)
-    Osi.SetOnStage(DSpider18, 0)
-    Osi.SetOnStage(DSpider19, 0)
-    Osi.SetOnStage(DSpider110, 0)
-    Osi.SetOnStage(DSpider111, 0)
-    Osi.SetOnStage(DSpider112, 0)
-    Osi.SetOnStage(DSpider21, 0)
-    Osi.SetOnStage(DSpider22, 0)
-    Osi.SetOnStage(DSpider23, 0)
-    Osi.SetOnStage(DSpider24, 0)
-    Osi.SetOnStage(DSpider25, 0)
-    Osi.SetOnStage(DSpider26, 0)
-    Osi.SetOnStage(DSpider27, 0)
-    Osi.SetOnStage(DSpider28, 0)
-    Osi.SetOnStage(DSpider29, 0)
-    Osi.SetOnStage(DSpider210, 0)
-    Osi.SetOnStage(DSpider211, 0)
-    Osi.SetOnStage(DSpider212, 0)
-    Osi.SetOnStage(WeakBeholder, 0)
-    Osi.SetOnStage(LolthRanger, 0)
-    Osi.SetOnStage(LolthCleric, 0)
-    Osi.SetOnStage(LolthDrider, 0)
-    Osi.SetOnStage(Bulette1, 0)
-    Osi.SetOnStage(Bulette2, 0)
-    Osi.SetOnStage(Bulette3, 0)
-    Osi.SetOnStage(Bulette4, 0)
-    Osi.SetOnStage(Bulette5, 0)
-    Osi.SetOnStage(Bulette6, 0)
-    Osi.SetOnStage(Bulette7, 0)
-    Osi.SetOnStage(Bulette8, 0)
-    Osi.SetOnStage(Bulette9, 0)
-    Osi.SetOnStage(MegaMimic, 0)
-    Osi.SetOnStage(LavaElemental, 0)
-    Osi.SetOnStage(Grym2, 0)
-    Osi.SetOnStage(ForgeGhost1, 0)
-    Osi.SetOnStage(ForgeGhost2, 0)
-    Osi.SetOnStage(JuvDragon, 0)
+    Osi.SetOnStage(E.Oof, 0)
+    Osi.SetOnStage(E.Bogsnap, 0)
+    Osi.SetOnStage(E.Slegbezzle, 0)
+    Osi.SetOnStage(E.Chickenrunner, 0)
+    Osi.SetOnStage(E.Chicken1, 0)
+    Osi.SetOnStage(E.Chicken2, 0)
+    Osi.SetOnStage(E.Chicken3, 0)
+    Osi.SetOnStage(E.Chicken4, 0)
+    Osi.SetOnStage(E.Chicken5, 0)
+    Osi.SetOnStage(E.OlGregg, 0)
+    Osi.SetOnStage(E.DSpider11, 0)
+    Osi.SetOnStage(E.DSpider12, 0)
+    Osi.SetOnStage(E.DSpider13, 0)
+    Osi.SetOnStage(E.DSpider14, 0)
+    Osi.SetOnStage(E.DSpider15, 0)
+    Osi.SetOnStage(E.DSpider16, 0)
+    Osi.SetOnStage(E.DSpider17, 0)
+    Osi.SetOnStage(E.DSpider18, 0)
+    Osi.SetOnStage(E.DSpider19, 0)
+    Osi.SetOnStage(E.DSpider110, 0)
+    Osi.SetOnStage(E.DSpider111, 0)
+    Osi.SetOnStage(E.DSpider112, 0)
+    Osi.SetOnStage(E.DSpider21, 0)
+    Osi.SetOnStage(E.DSpider22, 0)
+    Osi.SetOnStage(E.DSpider23, 0)
+    Osi.SetOnStage(E.DSpider24, 0)
+    Osi.SetOnStage(E.DSpider25, 0)
+    Osi.SetOnStage(E.DSpider26, 0)
+    Osi.SetOnStage(E.DSpider27, 0)
+    Osi.SetOnStage(E.DSpider28, 0)
+    Osi.SetOnStage(E.DSpider29, 0)
+    Osi.SetOnStage(E.DSpider210, 0)
+    Osi.SetOnStage(E.DSpider211, 0)
+    Osi.SetOnStage(E.DSpider212, 0)
+    Osi.SetOnStage(E.WeakBeholder, 0)
+    Osi.SetOnStage(E.LolthRanger, 0)
+    Osi.SetOnStage(E.LolthCleric, 0)
+    Osi.SetOnStage(E.LolthDrider, 0)
+    Osi.SetOnStage(E.Bulette1, 0)
+    Osi.SetOnStage(E.Bulette2, 0)
+    Osi.SetOnStage(E.Bulette3, 0)
+    Osi.SetOnStage(E.Bulette4, 0)
+    Osi.SetOnStage(E.Bulette5, 0)
+    Osi.SetOnStage(E.Bulette6, 0)
+    Osi.SetOnStage(E.Bulette7, 0)
+    Osi.SetOnStage(E.Bulette8, 0)
+    Osi.SetOnStage(E.Bulette9, 0)
+    Osi.SetOnStage(E.MegaMimic, 0)
+    Osi.SetOnStage(E.LavaElemental, 0)
+    Osi.SetOnStage(E.Grym2, 0)
+    Osi.SetOnStage(E.ForgeGhost1, 0)
+    Osi.SetOnStage(E.ForgeGhost2, 0)
+    Osi.SetOnStage(E.JuvDragon, 0)
 end
 
 --Things to run each time the map loads
 local function ModifyMonsters()
-    Osi.PROC_SelfHealing_Disable(LostID)
-    Osi.PROC_SelfHealing_Disable(AmbushMF)
-    Osi.PROC_SelfHealing_Disable(AmbushID1)
-    Osi.PROC_SelfHealing_Disable(AmbushID2)
-    Osi.PROC_SelfHealing_Disable(BackdoorGnoll1)
-    Osi.PROC_SelfHealing_Disable(BackdoorGnoll2)
-    Osi.PROC_SelfHealing_Disable(BackdoorGnoll3)
+    Osi.PROC_SelfHealing_Disable(E.LostID)
+    Osi.PROC_SelfHealing_Disable(E.AmbushMF)
+    Osi.PROC_SelfHealing_Disable(E.AmbushID1)
+    Osi.PROC_SelfHealing_Disable(E.AmbushID2)
+    Osi.PROC_SelfHealing_Disable(E.BackdoorGnoll1)
+    Osi.PROC_SelfHealing_Disable(E.BackdoorGnoll2)
+    Osi.PROC_SelfHealing_Disable(E.BackdoorGnoll3)
     Ext.Timer.WaitFor(100, function()
         -- Osi.SetHitpointsPercentage(LostID, 60.0)
-        Osi.SetHitpointsPercentage(LostID, 45.0)
+        Osi.SetHitpointsPercentage(E.LostID, 45.0)
         -- Osi.SetHitpointsPercentage(AmbushMF, 50.0)
-        Osi.SetHitpointsPercentage(AmbushMF, 35.0)
+        Osi.SetHitpointsPercentage(E.AmbushMF, 35.0)
         -- Osi.SetHitpointsPercentage(AmbushID1, 60.0)
-        Osi.SetHitpointsPercentage(AmbushID1, 45.0)
+        Osi.SetHitpointsPercentage(E.AmbushID1, 45.0)
         -- Osi.SetHitpointsPercentage(AmbushID2, 60.0)
-        Osi.SetHitpointsPercentage(AmbushID2, 45.0)
+        Osi.SetHitpointsPercentage(E.AmbushID2, 45.0)
     end)
-    Osi.AddBoosts(AmbushID1, "StatusImmunity(BURNING)", "", AmbushID1) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
-    Osi.AddBoosts(AmbushID2, "StatusImmunity(BURNING)", "", AmbushID2) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
+    Osi.AddBoosts(E.AmbushID1, "StatusImmunity(BURNING)", "", E.AmbushID1) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
+    Osi.AddBoosts(E.AmbushID2, "StatusImmunity(BURNING)", "", E.AmbushID2) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
 end
 
 --if anything needs to be removed
@@ -259,8 +155,8 @@ end
 
 --set urinating goblin animation
 local function UrinatingGoblin()
-    if (Osi.IsDead(GoblinPee) == 0) then
-        Osi.PlayLoopingAnimation(GoblinPee, "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b",
+    if (Osi.IsDead(E.GoblinPee) == 0) then
+        Osi.PlayLoopingAnimation(E.GoblinPee, "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b",
             "CUST_Urinating_01_d7b689ac-2183-4c62-a481-eb5db76ac243",
             "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b", "", "", "", "")
     end
@@ -299,64 +195,64 @@ end
 
 -- They get knocked down, get back up and run for it
 function WLD.TrajectileDied(character)
-    if UUID(character) == UUID(Adam1) then
+    if UUID(character) == UUID(E.Adam1) then
         Osi.SetFlag(Act1AdamFlag, Null, 0, 1)
         Log("Team Trajectile: Adam goes down and runs for it")
-        Osi.SetCanFight(Adam1, 0)
-        Osi.Resurrect(Adam1, "", 0)
-        Osi.AddBoosts(Adam1, "Invulnerable", "", Adam1)
+        Osi.SetCanFight(E.Adam1, 0)
+        Osi.Resurrect(E.Adam1, "", 0)
+        Osi.AddBoosts(E.Adam1, "Invulnerable", "", E.Adam1)
         Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(Adam1, "MMM_ADAMRUNAWAY1")
-            Osi.ApplyStatus(Adam1, "MMM_IGNOREAOO", 60, 1, "")
+            Osi.CharacterMoveToPosition(E.Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
+            ApplyStatus_SpeakOverhead(E.Adam1, "MMM_ADAMRUNAWAY1")
+            Osi.ApplyStatus(E.Adam1, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
+                Osi.CharacterMoveToPosition(E.Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
                 Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(Adam1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
+                    Osi.PlayEffect(E.Adam1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
                     Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(Adam1, 0)
+                        Osi.SetOnStage(E.Adam1, 0)
                     end)
                 end)
             end)
         end)
     end
-    if UUID(character) == UUID(Liam1) then
+    if UUID(character) == UUID(E.Liam1) then
         Osi.SetFlag(Act1LiamFlag, Null, 0, 1)
         Log("Team Trajectile: Liam goes down and runs for it")
-        Osi.SetCanFight(Liam1, 0)
-        Osi.Resurrect(Liam1, "", 0)
-        Osi.AddBoosts(Liam1, "Invulnerable", "", Liam1)
+        Osi.SetCanFight(E.Liam1, 0)
+        Osi.Resurrect(E.Liam1, "", 0)
+        Osi.AddBoosts(E.Liam1, "Invulnerable", "", E.Liam1)
         Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(Liam1, "MMM_LIAMRUNAWAY1")
-            Osi.ApplyStatus(Liam1, "MMM_IGNOREAOO", 60, 1, "")
+            Osi.CharacterMoveToPosition(E.Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
+            ApplyStatus_SpeakOverhead(E.Liam1, "MMM_LIAMRUNAWAY1")
+            Osi.ApplyStatus(E.Liam1, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
+                Osi.CharacterMoveToPosition(E.Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
                 Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(Liam1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
+                    Osi.PlayEffect(E.Liam1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
                     Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(Liam1, 0)
+                        Osi.SetOnStage(E.Liam1, 0)
                     end)
                 end)
             end)
         end)
     end
-    if UUID(character) == UUID(Mike1) then
+    if UUID(character) == UUID(E.Mike1) then
         Osi.SetFlag(Act1MikeFlag, Null, 0, 1)
         Log("Team Trajectile: Mike goes down and runs for it")
-        Osi.SetCanFight(Mike1, 0)
-        Osi.Resurrect(Mike1, "", 0)
-        Osi.AddBoosts(Mike1, "Invulnerable", "", Mike1)
+        Osi.SetCanFight(E.Mike1, 0)
+        Osi.Resurrect(E.Mike1, "", 0)
+        Osi.AddBoosts(E.Mike1, "Invulnerable", "", E.Mike1)
         Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(Mike1, "MMM_MIKERUNAWAY1")
-            Osi.ApplyStatus(Mike1, "MMM_IGNOREAOO", 60, 1, "")
+            Osi.CharacterMoveToPosition(E.Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
+            ApplyStatus_SpeakOverhead(E.Mike1, "MMM_MIKERUNAWAY1")
+            Osi.ApplyStatus(E.Mike1, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
+                Osi.CharacterMoveToPosition(E.Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
                 Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(Mike1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
+                    Osi.PlayEffect(E.Mike1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
                     Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(Mike1, 0)
+                        Osi.SetOnStage(E.Mike1, 0)
                     end)
                 end)
             end)
@@ -368,20 +264,20 @@ end
 
 --Intellect devourer 1 moving randomly
 local function ID1WalkAround()
-    if ((Osi.IsDead(AmbushID1) == 0) and Osi.IsInCombat(AmbushID1) == 0) then
+    if ((Osi.IsDead(E.AmbushID1) == 0) and Osi.IsInCombat(E.AmbushID1) == 0) then
         local ID1RandomNumber = Ext.Math.Random(1, 6)
         if ID1RandomNumber == 1 then
-            Osi.CharacterMoveToPosition(AmbushID1, 175.19821166992, 11.845703125, 321.48937988281, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID1, 175.19821166992, 11.845703125, 321.48937988281, "Walk", "", 0)
         elseif ID1RandomNumber == 2 then
-            Osi.CharacterMoveToPosition(AmbushID1, 178.29122924805, 11.8056640625, 326.66683959961, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID1, 178.29122924805, 11.8056640625, 326.66683959961, "Walk", "", 0)
         elseif ID1RandomNumber == 3 then
-            Osi.CharacterMoveToPosition(AmbushID1, 183.79467773438, 12.64453125, 324.28033447266, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID1, 183.79467773438, 12.64453125, 324.28033447266, "Walk", "", 0)
         elseif ID1RandomNumber == 4 then
-            Osi.CharacterMoveToPosition(AmbushID1, 171.04406738281, 12.0458984375, 324.17138671875, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID1, 171.04406738281, 12.0458984375, 324.17138671875, "Walk", "", 0)
         elseif ID1RandomNumber == 5 then
-            Osi.CharacterMoveToPosition(AmbushID1, 173.46469116211, 12.380859375, 332.41180419922, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID1, 173.46469116211, 12.380859375, 332.41180419922, "Walk", "", 0)
         elseif ID1RandomNumber == 6 then
-            Osi.CharacterMoveToPosition(AmbushID1, 179.89080810547, 11.873046875, 320.41668701172, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID1, 179.89080810547, 11.873046875, 320.41668701172, "Walk", "", 0)
         end
         local ID1WaitTImer = Ext.Math.Random(1, 6)
         if ID1WaitTImer == 1 then
@@ -414,20 +310,20 @@ end
 
 --Intellect devourer 2 moving randomly
 local function ID2WalkAround()
-    if ((Osi.IsDead(AmbushID2) == 0) and Osi.IsInCombat(AmbushID2) == 0) then
+    if ((Osi.IsDead(E.AmbushID2) == 0) and Osi.IsInCombat(E.AmbushID2) == 0) then
         local ID1RandomNumber = Ext.Math.Random(1, 6)
         if ID1RandomNumber == 1 then
-            Osi.CharacterMoveToPosition(AmbushID2, 175.19821166992, 11.845703125, 321.48937988281, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID2, 175.19821166992, 11.845703125, 321.48937988281, "Walk", "", 0)
         elseif ID1RandomNumber == 2 then
-            Osi.CharacterMoveToPosition(AmbushID2, 178.29122924805, 11.8056640625, 326.66683959961, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID2, 178.29122924805, 11.8056640625, 326.66683959961, "Walk", "", 0)
         elseif ID1RandomNumber == 3 then
-            Osi.CharacterMoveToPosition(AmbushID2, 183.79467773438, 12.64453125, 324.28033447266, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID2, 183.79467773438, 12.64453125, 324.28033447266, "Walk", "", 0)
         elseif ID1RandomNumber == 4 then
-            Osi.CharacterMoveToPosition(AmbushID2, 171.04406738281, 12.0458984375, 324.17138671875, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID2, 171.04406738281, 12.0458984375, 324.17138671875, "Walk", "", 0)
         elseif ID1RandomNumber == 5 then
-            Osi.CharacterMoveToPosition(AmbushID2, 173.46469116211, 12.380859375, 332.41180419922, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID2, 173.46469116211, 12.380859375, 332.41180419922, "Walk", "", 0)
         elseif ID1RandomNumber == 6 then
-            Osi.CharacterMoveToPosition(AmbushID2, 179.89080810547, 11.873046875, 320.41668701172, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.AmbushID2, 179.89080810547, 11.873046875, 320.41668701172, "Walk", "", 0)
         end
         local ID1WaitTImer = Ext.Math.Random(1, 6)
         if ID1WaitTImer == 1 then
@@ -461,11 +357,11 @@ end
 -- The patrolling Intellect Devourers lose their fire immunity once the fight starts
 function WLD.FlayerAmbushFight(object)
     if UUID(object) == UUID("MMM_FLAYERAMBUSH_998da1c1-b588-4d92-b673-7bad5c71095e") then
-        Osi.RemoveBoosts(AmbushID1, "StatusImmunity(BURNING)", 0, "", AmbushID1)
+        Osi.RemoveBoosts(E.AmbushID1, "StatusImmunity(BURNING)", 0, "", E.AmbushID1)
         Log("Mind flayer ambush: Intellect Devourer 1 loses fire immunity")
     end
     if UUID(object) == UUID("MMM_FLAYERAMBUSH_75db3611-eca6-41b6-ac65-23a0efe7129c") then
-        Osi.RemoveBoosts(AmbushID2, "StatusImmunity(BURNING)", 0, "", AmbushID2)
+        Osi.RemoveBoosts(E.AmbushID2, "StatusImmunity(BURNING)", 0, "", E.AmbushID2)
         Log("Mind flayer ambush: Intellect Devourer 2 loses fire immunity")
     end
 end
@@ -473,7 +369,7 @@ end
 -- ==================================== 6. Goblin scout ambush ====================================
 
 function WLD.GoblinAmbushFight(object)
-    if UUID(object) == UUID(AmbushGob1) then
+    if UUID(object) == UUID(E.AmbushGob1) then
         Log("Goblin ambush: fight started, no more rolls")
         Osi.SetFlag(GoblinCrashFlag, Null, 0, 1)
     end
@@ -487,26 +383,26 @@ end
 function WLD.GoblinAmbushRollResult(resultType)
     Log("Goblin ambush roll: %s", resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        Osi.RemoveStatus(AmbushGob1, "INVISIBLE", "")
-        Osi.RemoveStatus(AmbushGob2, "INVISIBLE", "")
-        Osi.RemoveStatus(AmbushGob3, "INVISIBLE", "")
-        Osi.RemoveStatus(AmbushGob3, "MMM_DETECTION_CRASH_AURA", "")
+        Osi.RemoveStatus(E.AmbushGob1, "INVISIBLE", "")
+        Osi.RemoveStatus(E.AmbushGob2, "INVISIBLE", "")
+        Osi.RemoveStatus(E.AmbushGob3, "INVISIBLE", "")
+        Osi.RemoveStatus(E.AmbushGob3, "MMM_DETECTION_CRASH_AURA", "")
         Osi.SetFlag(GoblinCrashFlag, Null, 0, 1)
     end
 end
 
 -- Not spotted, so whoever sees a player first jumps them
 function WLD.GoblinAmbushSpring(character, targetcharacter)
-    if ((UUID(character) == UUID(AmbushGob1)) or
-            (UUID(character) == UUID(AmbushGob2)) or
-            (UUID(character) == UUID(AmbushGob3))) then
+    if ((UUID(character) == UUID(E.AmbushGob1)) or
+            (UUID(character) == UUID(E.AmbushGob2)) or
+            (UUID(character) == UUID(E.AmbushGob3))) then
         if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
             Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
             Log("Goblin ambush sprung on %s", targetcharacter)
             Osi.ApplyStatus(targetcharacter, "SURPRISED", 6, 0, character)
-            Osi.RemoveStatus(AmbushGob1, "INVISIBLE", "")
-            Osi.RemoveStatus(AmbushGob2, "INVISIBLE", "")
-            Osi.RemoveStatus(AmbushGob3, "INVISIBLE", "")
+            Osi.RemoveStatus(E.AmbushGob1, "INVISIBLE", "")
+            Osi.RemoveStatus(E.AmbushGob2, "INVISIBLE", "")
+            Osi.RemoveStatus(E.AmbushGob3, "INVISIBLE", "")
         end
     end
 end
@@ -515,14 +411,14 @@ end
 
 --Za'krug call reinforcements, once, while he's alive and fighting
 local function ZakrugReinforcements()
-    if running.Zakrug or Osi.IsDead(Zakrug) == 1 or Osi.IsInCombat(Zakrug) == 0 then
+    if running.Zakrug or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
         return
     end
     running.Zakrug = true
     Log("Za'krug calls reinforcements")
     Osi.SetFlag(OofFlag, Null, 0, 1)
-    Osi.PlaySound(Zakrug, "II_Quest_DEN_BattleHorn")
-    Osi.PlayEffect(Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
+    Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
+    Osi.PlayEffect(E.Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
     -- TODO: Localise?
     Osi.ShowNotification(Osi.GetHostCharacter(), "Za'krug is calling reinforcements!")
 end
@@ -533,38 +429,38 @@ local function SpawnOof()
     if running.Oof or Osi.GetFlag(OofFlag, Null) == 0 then
         return
     end
-    if (Osi.IsDead(Oof) == 0) and (Osi.IsInCombat(Zevlor) == 1) then
+    if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
         running.Oof = true
         Log("Oof joins the fight")
-        Osi.SetOnStage(Oof, 1)
+        Osi.SetOnStage(E.Oof, 1)
         -- Osi.AppearOutOfSightTo(Oof, Wyll, BridgeTroll, 0, "", "OOFAPPEARED", 0)
         -- Osi.TeleportToPosition(Oof, 173.67250061035, 21.856609344482, 414.58654785156, OofTeleport, 0, 0, 0, 1, 1)
-        Osi.SetFaction(Oof, FGoblinRaiders)
+        Osi.SetFaction(E.Oof, FGoblinRaiders)
         Ext.Timer.WaitFor(100, function()
-            Osi.CharacterMoveToPosition(Oof, 200.31283569336, 24.947265625, 421.1086730957, "Run", "", 0)
-            Osi.SetHostileAndEnterCombat(FGoblinRaiders, FZevlor, Oof, Zevlor)
+            Osi.CharacterMoveToPosition(E.Oof, 200.31283569336, 24.947265625, 421.1086730957, "Run", "", 0)
+            Osi.SetHostileAndEnterCombat(FGoblinRaiders, FZevlor, E.Oof, E.Zevlor)
         end)
     end
 end
 
 --Oof clumsy roller
-local function ClumsyOof(Oof)
+local function ClumsyOof(character)
     local OofClumsySelector = Ext.Math.Random(1, 6)
     Log("Oof clumsy roll: %s", OofClumsySelector)
 
     if OofClumsySelector == 1 then
-        Osi.ApplyStatus(Oof, "MMM_OOFDISARMED", 6, 1, Oof)
+        Osi.ApplyStatus(character, "MMM_OOFDISARMED", 6, 1, character)
     elseif OofClumsySelector == 2 then
-        Osi.ApplyStatus(Oof, "MMM_OOFSPLINTER", 6, 1, Oof)
+        Osi.ApplyStatus(character, "MMM_OOFSPLINTER", 6, 1, character)
     elseif OofClumsySelector == 3 then
-        Osi.ApplyStatus(Oof, "MMM_OOFDRUNK", 6, 1, Oof)
+        Osi.ApplyStatus(character, "MMM_OOFDRUNK", 6, 1, character)
     elseif OofClumsySelector == 4 then
-        Osi.ApplyStatus(Oof, "MMM_OOFBUMBLE", 6, 1, Oof)
-        Osi.UseSpell(Oof, "MMM_Projectile_AlchemistFire_Ogre", Oof)
+        Osi.ApplyStatus(character, "MMM_OOFBUMBLE", 6, 1, character)
+        Osi.UseSpell(character, "MMM_Projectile_AlchemistFire_Ogre", character)
     elseif OofClumsySelector == 5 then
-        Osi.ApplyStatus(Oof, "MMM_OOFHAMSTRING", 6, 1, Oof)
+        Osi.ApplyStatus(character, "MMM_OOFHAMSTRING", 6, 1, character)
     elseif OofClumsySelector == 6 then
-        Osi.ApplyStatus(Oof, "MMM_OOFSLIPPED", 6, 1, Oof)
+        Osi.ApplyStatus(character, "MMM_OOFSLIPPED", 6, 1, character)
     end
 end
 
@@ -598,8 +494,8 @@ WLD.SpawnOof = SpawnOof
 
 function WLD.OofTurn(object)
     Ext.Timer.WaitFor(100, function()
-        if UUID(object) == UUID(Oof) then
-            ClumsyOof(Oof)
+        if UUID(object) == UUID(E.Oof) then
+            ClumsyOof(E.Oof)
         end
 
         -- if object == Grym2
@@ -624,8 +520,8 @@ function WLD.BugbearChampionFight(object, combat)
         running.BugbearCombat = combat
         Log("Bugbear champion fight, %s players involved", Osi.CombatGetInvolvedPlayersCount(combat))
         if Osi.CombatGetInvolvedPlayersCount(combat) == 0 then
-            Osi.AddBoosts(BugbearChallenger, "Invulnerable", "", BugbearChallenger)                  --Bugbear
-            Osi.AddBoosts(BugbearChallenger, "ActionResourceBlock(Movement)", "", BugbearChallenger) --Bugbear movement so he doesn't chase Remira
+            Osi.AddBoosts(E.BugbearChallenger, "Invulnerable", "", E.BugbearChallenger)                  --Bugbear
+            Osi.AddBoosts(E.BugbearChallenger, "ActionResourceBlock(Movement)", "", E.BugbearChallenger) --Bugbear movement so he doesn't chase Remira
             Osi.AddBoosts("4faf77a0-b883-4f7b-acbf-4500973f446d", "Invulnerable", "",
                 "4faf77a0-b883-4f7b-acbf-4500973f446d")                                              --Remira
             Osi.AddBoosts("534bceaf-678c-40a0-8ca9-e1134f95ba0d", "Invulnerable", "",
@@ -637,8 +533,8 @@ function WLD.BugbearChampionFight(object, combat)
     --Remove bugbear immunities when player arrives
     if ((Osi.IsPlayer(object) == 1) and (combat == running.BugbearCombat)) then
         Log("%s joined the bugbear fight, invulnerability off", object)
-        Osi.RemoveBoosts(BugbearChallenger, "Invulnerable", 0, "", BugbearChallenger)                  --Bugbear
-        Osi.RemoveBoosts(BugbearChallenger, "ActionResourceBlock(Movement)", 0, "", BugbearChallenger) --Bugbear movement so he doesn't chase Remira
+        Osi.RemoveBoosts(E.BugbearChallenger, "Invulnerable", 0, "", E.BugbearChallenger)                  --Bugbear
+        Osi.RemoveBoosts(E.BugbearChallenger, "ActionResourceBlock(Movement)", 0, "", E.BugbearChallenger) --Bugbear movement so he doesn't chase Remira
         Osi.RemoveBoosts("4faf77a0-b883-4f7b-acbf-4500973f446d", "Invulnerable", 0, "",
             "4faf77a0-b883-4f7b-acbf-4500973f446d")                                                    --Remira
         Osi.RemoveBoosts("534bceaf-678c-40a0-8ca9-e1134f95ba0d", "Invulnerable", 0, "",
@@ -653,13 +549,13 @@ end
 -- TODO: Funny dialogue for ex boyfriend and maybe the vanilla characters too?
 --Ex walks over to fight, ex and bf hate each other
 local function ItsComplicated()
-    if ((Osi.IsDead(Buthir) == 0) and (Osi.IsInCombat(Buthir) == 1) and (Osi.IsOnStage(Bogsnap) == 0)) then
-        Osi.SetOnStage(Bogsnap, 1)
+    if ((Osi.IsDead(E.Buthir) == 0) and (Osi.IsInCombat(E.Buthir) == 1) and (Osi.IsOnStage(E.Bogsnap) == 0)) then
+        Osi.SetOnStage(E.Bogsnap, 1)
         Log("It's Complicated: Bogsnap turns up")
-        Osi.AppearOutOfSightToPosition(Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "West", 0, "", "", 0)
+        Osi.AppearOutOfSightToPosition(E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "West", 0, "", "", 0)
         Ext.Timer.WaitFor(1000, function()
-            Osi.CharacterMoveToPosition(Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "Run", "", 0)
-            Osi.SetHostileAndEnterCombat(FEvil, FSexCouple, Bogsnap, Grukkoh)
+            Osi.CharacterMoveToPosition(E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "Run", "", 0)
+            Osi.SetHostileAndEnterCombat(FEvil, FSexCouple, E.Bogsnap, E.Grukkoh)
         end)
     end
 end
@@ -679,10 +575,10 @@ function WLD.VoyeurBarrelBroken(item)
     --Put voyeur on stage
     if (UUID(item) == UUID("MMM_QUESTIONABLEBARREL_2dff1009-962a-4f24-a94d-76253102237a")) then
         local x, y, z = Osi.GetPosition("2dff1009-962a-4f24-a94d-76253102237a")
-        Osi.AppearAtPosition(Slegbezzle, x, y, z, 1, "", "", 0)
-        Osi.SetOnStage(Slegbezzle, 1)
+        Osi.AppearAtPosition(E.Slegbezzle, x, y, z, 1, "", "", 0)
+        Osi.SetOnStage(E.Slegbezzle, 1)
         Log("Voyeur barrel broken, Slegbezzle's out")
-        Osi.SetHostileAndEnterCombat(FSexCouple, FEvil, Grukkoh, Slegbezzle)
+        Osi.SetHostileAndEnterCombat(FSexCouple, FEvil, E.Grukkoh, E.Slegbezzle)
     end
 end
 
@@ -691,41 +587,41 @@ end
 --Run chicken event
 local function ChickenEvent()
     -- Already running, or already over (they all get killed off at the end)
-    if running.Chicken or Osi.IsDead(Chickenrunner) == 1 then
+    if running.Chicken or Osi.IsDead(E.Chickenrunner) == 1 then
         return
     end
     running.Chicken = true
     Log("Chicken run started")
-    Osi.SetOnStage(Chickenrunner, 1)
-    Osi.SetOnStage(Chicken1, 1)
-    Osi.SetOnStage(Chicken2, 1)
-    Osi.SetOnStage(Chicken3, 1)
-    Osi.SetOnStage(Chicken4, 1)
-    Osi.SetOnStage(Chicken5, 1)
+    Osi.SetOnStage(E.Chickenrunner, 1)
+    Osi.SetOnStage(E.Chicken1, 1)
+    Osi.SetOnStage(E.Chicken2, 1)
+    Osi.SetOnStage(E.Chicken3, 1)
+    Osi.SetOnStage(E.Chicken4, 1)
+    Osi.SetOnStage(E.Chicken5, 1)
     Ext.Timer.WaitFor(1000, function()
-        Osi.CharacterMoveToPosition(Chickenrunner, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
-        Osi.CharacterMoveToPosition(Chicken1, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
-        Osi.CharacterMoveToPosition(Chicken2, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
-        Osi.CharacterMoveToPosition(Chicken3, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
-        Osi.CharacterMoveToPosition(Chicken4, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
-        Osi.CharacterMoveToPosition(Chicken5, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Chickenrunner, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Chicken1, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Chicken2, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Chicken3, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Chicken4, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Chicken5, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
         Ext.Timer.WaitFor(6000, function()
-            Osi.CharacterMoveToPosition(Chickenguard, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
+            Osi.CharacterMoveToPosition(E.Chickenguard, -159.52056884766, 24.0712890625, 331.99102783203, "Sprint", "", 0)
             Ext.Timer.WaitFor(20000, function()
-                Osi.SetOnStage(Chickenrunner, 0)
-                Osi.SetOnStage(Chicken1, 0)
-                Osi.SetOnStage(Chicken2, 0)
-                Osi.SetOnStage(Chicken3, 0)
-                Osi.SetOnStage(Chicken4, 0)
-                Osi.SetOnStage(Chicken5, 0)
-                Osi.SetOnStage(Chickenguard, 0)
-                Osi.ApplyDamage(Chickenrunner, 200, "Piercing", "")
-                Osi.ApplyDamage(Chicken1, 200, "Piercing", "")
-                Osi.ApplyDamage(Chicken2, 200, "Piercing", "")
-                Osi.ApplyDamage(Chicken3, 200, "Piercing", "")
-                Osi.ApplyDamage(Chicken4, 200, "Piercing", "")
-                Osi.ApplyDamage(Chicken5, 200, "Piercing", "")
-                Osi.ApplyDamage(Chickenguard, 200, "Piercing", "")
+                Osi.SetOnStage(E.Chickenrunner, 0)
+                Osi.SetOnStage(E.Chicken1, 0)
+                Osi.SetOnStage(E.Chicken2, 0)
+                Osi.SetOnStage(E.Chicken3, 0)
+                Osi.SetOnStage(E.Chicken4, 0)
+                Osi.SetOnStage(E.Chicken5, 0)
+                Osi.SetOnStage(E.Chickenguard, 0)
+                Osi.ApplyDamage(E.Chickenrunner, 200, "Piercing", "")
+                Osi.ApplyDamage(E.Chicken1, 200, "Piercing", "")
+                Osi.ApplyDamage(E.Chicken2, 200, "Piercing", "")
+                Osi.ApplyDamage(E.Chicken3, 200, "Piercing", "")
+                Osi.ApplyDamage(E.Chicken4, 200, "Piercing", "")
+                Osi.ApplyDamage(E.Chicken5, 200, "Piercing", "")
+                Osi.ApplyDamage(E.Chickenguard, 200, "Piercing", "")
             end)
         end)
     end)
@@ -733,14 +629,14 @@ end
 
 --Kill chicken event
 local function ChickenKiller()
-    Osi.SetOnStage(Chickenguard, 0)
-    Osi.ApplyDamage(Chickenrunner, 200, "Piercing", "")
-    Osi.ApplyDamage(Chicken1, 200, "Piercing", "")
-    Osi.ApplyDamage(Chicken2, 200, "Piercing", "")
-    Osi.ApplyDamage(Chicken3, 200, "Piercing", "")
-    Osi.ApplyDamage(Chicken4, 200, "Piercing", "")
-    Osi.ApplyDamage(Chicken5, 200, "Piercing", "")
-    Osi.ApplyDamage(Chickenguard, 200, "Piercing", "")
+    Osi.SetOnStage(E.Chickenguard, 0)
+    Osi.ApplyDamage(E.Chickenrunner, 200, "Piercing", "")
+    Osi.ApplyDamage(E.Chicken1, 200, "Piercing", "")
+    Osi.ApplyDamage(E.Chicken2, 200, "Piercing", "")
+    Osi.ApplyDamage(E.Chicken3, 200, "Piercing", "")
+    Osi.ApplyDamage(E.Chicken4, 200, "Piercing", "")
+    Osi.ApplyDamage(E.Chicken5, 200, "Piercing", "")
+    Osi.ApplyDamage(E.Chickenguard, 200, "Piercing", "")
 end
 
 -- Starts when you see the guard, cleared up if you get to the trader first
@@ -749,7 +645,7 @@ function WLD.ChickenRunSpotted(character, targetcharacter)
         return
     end
     --Set off chicken run event when seeing guard
-    if UUID(targetcharacter) == UUID(Chickenguard) then
+    if UUID(targetcharacter) == UUID(E.Chickenguard) then
         ChickenEvent()
     end
     --Remove chicken run event if gone past it
@@ -762,22 +658,22 @@ end
 
 --Defiled Spider moving randomly
 local function SpiderWalkAround()
-    if ((Osi.IsDead(DSpider0) == 0) and Osi.IsInCombat(DSpider0) == 0) then
+    if ((Osi.IsDead(E.DSpider0) == 0) and Osi.IsInCombat(E.DSpider0) == 0) then
         local SpiderRandomNumber = Ext.Math.Random(1, 7)
         if SpiderRandomNumber == 1 then
-            Osi.CharacterMoveToPosition(DSpider0, 438.22686767578, 25.8388671875, 57.966297149658, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 438.22686767578, 25.8388671875, 57.966297149658, "Walk", "", 0)
         elseif SpiderRandomNumber == 2 then
-            Osi.CharacterMoveToPosition(DSpider0, 442.64138793945, 26.888671875, 56.68480682373, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 442.64138793945, 26.888671875, 56.68480682373, "Walk", "", 0)
         elseif SpiderRandomNumber == 3 then
-            Osi.CharacterMoveToPosition(DSpider0, 444.71240234375, 26.8505859375, 51.396965026855, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 444.71240234375, 26.8505859375, 51.396965026855, "Walk", "", 0)
         elseif SpiderRandomNumber == 4 then
-            Osi.CharacterMoveToPosition(DSpider0, 436.45941162109, 26.681640625, 48.620922088623, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 436.45941162109, 26.681640625, 48.620922088623, "Walk", "", 0)
         elseif SpiderRandomNumber == 5 then
-            Osi.CharacterMoveToPosition(DSpider0, 433.31500244141, 25.83984375, 51.7145652771, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 433.31500244141, 25.83984375, 51.7145652771, "Walk", "", 0)
         elseif SpiderRandomNumber == 6 then
-            Osi.CharacterMoveToPosition(DSpider0, 428.85806274414, 27.0302734375, 52.572315216064, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 428.85806274414, 27.0302734375, 52.572315216064, "Walk", "", 0)
         elseif SpiderRandomNumber == 7 then
-            Osi.CharacterMoveToPosition(DSpider0, 430.55804443359, 26.470703125, 57.241092681885, "Walk", "", 0)
+            Osi.CharacterMoveToPosition(E.DSpider0, 430.55804443359, 26.470703125, 57.241092681885, "Walk", "", 0)
         end
         local SpiderWaitTImer = Ext.Math.Random(1, 6)
         if SpiderWaitTImer == 1 then
@@ -811,164 +707,164 @@ end
 --Summon the spider horde wave 1
 local function SpiderHorde()
     Log("Defiled spiders: wave 1")
-    if (Osi.IsDead(DSpider11) == 0) then
-        Osi.AppearAtPosition(DSpider11, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider11) == 0) then
+        Osi.AppearAtPosition(E.DSpider11, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider11, 1)
-        Osi.CharacterMoveToPosition(DSpider11, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider11, 1)
+        Osi.CharacterMoveToPosition(E.DSpider11, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider12) == 0) then
-        Osi.AppearAtPosition(DSpider12, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider12) == 0) then
+        Osi.AppearAtPosition(E.DSpider12, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider12, 1)
-        Osi.CharacterMoveToPosition(DSpider12, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider12, 1)
+        Osi.CharacterMoveToPosition(E.DSpider12, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider13) == 0) then
-        Osi.AppearAtPosition(DSpider13, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider13) == 0) then
+        Osi.AppearAtPosition(E.DSpider13, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider13, 1)
-        Osi.CharacterMoveToPosition(DSpider13, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider13, 1)
+        Osi.CharacterMoveToPosition(E.DSpider13, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider14) == 0) then
-        Osi.AppearAtPosition(DSpider14, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider14) == 0) then
+        Osi.AppearAtPosition(E.DSpider14, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider14, 1)
-        Osi.CharacterMoveToPosition(DSpider14, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider14, 1)
+        Osi.CharacterMoveToPosition(E.DSpider14, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider15) == 0) then
-        Osi.AppearAtPosition(DSpider15, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider15) == 0) then
+        Osi.AppearAtPosition(E.DSpider15, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider15, 1)
-        Osi.CharacterMoveToPosition(DSpider15, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider15, 1)
+        Osi.CharacterMoveToPosition(E.DSpider15, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider16) == 0) then
-        Osi.AppearAtPosition(DSpider16, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider16) == 0) then
+        Osi.AppearAtPosition(E.DSpider16, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider16, 1)
-        Osi.CharacterMoveToPosition(DSpider16, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider16, 1)
+        Osi.CharacterMoveToPosition(E.DSpider16, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider17) == 0) then
-        Osi.AppearAtPosition(DSpider17, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider17) == 0) then
+        Osi.AppearAtPosition(E.DSpider17, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider17, 1)
-        Osi.CharacterMoveToPosition(DSpider17, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider17, 1)
+        Osi.CharacterMoveToPosition(E.DSpider17, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider18) == 0) then
-        Osi.AppearAtPosition(DSpider18, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider18) == 0) then
+        Osi.AppearAtPosition(E.DSpider18, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider18, 1)
-        Osi.CharacterMoveToPosition(DSpider18, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider18, 1)
+        Osi.CharacterMoveToPosition(E.DSpider18, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider19) == 0) then
-        Osi.AppearAtPosition(DSpider19, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider19) == 0) then
+        Osi.AppearAtPosition(E.DSpider19, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider19, 1)
-        Osi.CharacterMoveToPosition(DSpider19, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider19, 1)
+        Osi.CharacterMoveToPosition(E.DSpider19, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider110) == 0) then
-        Osi.AppearAtPosition(DSpider110, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider110) == 0) then
+        Osi.AppearAtPosition(E.DSpider110, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider110, 1)
-        Osi.CharacterMoveToPosition(DSpider110, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider110, 1)
+        Osi.CharacterMoveToPosition(E.DSpider110, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider111) == 0) then
-        Osi.AppearAtPosition(DSpider111, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider111) == 0) then
+        Osi.AppearAtPosition(E.DSpider111, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider111, 1)
-        Osi.CharacterMoveToPosition(DSpider111, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider111, 1)
+        Osi.CharacterMoveToPosition(E.DSpider111, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider112) == 0) then
-        Osi.AppearAtPosition(DSpider112, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider112) == 0) then
+        Osi.AppearAtPosition(E.DSpider112, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider112, 1)
-        Osi.CharacterMoveToPosition(DSpider112, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider112, 1)
+        Osi.CharacterMoveToPosition(E.DSpider112, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
 end
 
 --Spider horde wave 2
 local function SpiderHorde2()
     Log("Defiled spiders: wave 2")
-    if (Osi.IsDead(DSpider21) == 0) then
-        Osi.AppearAtPosition(DSpider21, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider21) == 0) then
+        Osi.AppearAtPosition(E.DSpider21, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider21, 1)
-        Osi.CharacterMoveToPosition(DSpider21, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider21, 1)
+        Osi.CharacterMoveToPosition(E.DSpider21, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider22) == 0) then
-        Osi.AppearAtPosition(DSpider22, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider22) == 0) then
+        Osi.AppearAtPosition(E.DSpider22, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider22, 1)
-        Osi.CharacterMoveToPosition(DSpider22, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider22, 1)
+        Osi.CharacterMoveToPosition(E.DSpider22, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider23) == 0) then
-        Osi.AppearAtPosition(DSpider23, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider23) == 0) then
+        Osi.AppearAtPosition(E.DSpider23, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider23, 1)
-        Osi.CharacterMoveToPosition(DSpider23, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider23, 1)
+        Osi.CharacterMoveToPosition(E.DSpider23, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider24) == 0) then
-        Osi.AppearAtPosition(DSpider24, 436.22869873047, 26.849609375, 45.836368560791, 1,
+    if (Osi.IsDead(E.DSpider24) == 0) then
+        Osi.AppearAtPosition(E.DSpider24, 436.22869873047, 26.849609375, 45.836368560791, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider24, 1)
-        Osi.CharacterMoveToPosition(DSpider24, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider24, 1)
+        Osi.CharacterMoveToPosition(E.DSpider24, 436.36901855469, 25.83984375, 51.633331298828, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider25) == 0) then
-        Osi.AppearAtPosition(DSpider25, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider25) == 0) then
+        Osi.AppearAtPosition(E.DSpider25, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider25, 1)
-        Osi.CharacterMoveToPosition(DSpider25, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider25, 1)
+        Osi.CharacterMoveToPosition(E.DSpider25, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider26) == 0) then
-        Osi.AppearAtPosition(DSpider26, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider26) == 0) then
+        Osi.AppearAtPosition(E.DSpider26, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider26, 1)
-        Osi.CharacterMoveToPosition(DSpider26, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider26, 1)
+        Osi.CharacterMoveToPosition(E.DSpider26, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider27) == 0) then
-        Osi.AppearAtPosition(DSpider27, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider27) == 0) then
+        Osi.AppearAtPosition(E.DSpider27, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider27, 1)
-        Osi.CharacterMoveToPosition(DSpider27, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider27, 1)
+        Osi.CharacterMoveToPosition(E.DSpider27, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider28) == 0) then
-        Osi.AppearAtPosition(DSpider28, 425.29034423828, 26.849609375, 54.974563598633, 1,
+    if (Osi.IsDead(E.DSpider28) == 0) then
+        Osi.AppearAtPosition(E.DSpider28, 425.29034423828, 26.849609375, 54.974563598633, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider28, 1)
-        Osi.CharacterMoveToPosition(DSpider28, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider28, 1)
+        Osi.CharacterMoveToPosition(E.DSpider28, 430.04388427734, 26.875, 54.684524536133, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider29) == 0) then
-        Osi.AppearAtPosition(DSpider29, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider29) == 0) then
+        Osi.AppearAtPosition(E.DSpider29, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider29, 1)
-        Osi.CharacterMoveToPosition(DSpider29, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider29, 1)
+        Osi.CharacterMoveToPosition(E.DSpider29, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider210) == 0) then
-        Osi.AppearAtPosition(DSpider210, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider210) == 0) then
+        Osi.AppearAtPosition(E.DSpider210, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider210, 1)
-        Osi.CharacterMoveToPosition(DSpider210, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider210, 1)
+        Osi.CharacterMoveToPosition(E.DSpider210, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider211) == 0) then
-        Osi.AppearAtPosition(DSpider211, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider211) == 0) then
+        Osi.AppearAtPosition(E.DSpider211, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider211, 1)
-        Osi.CharacterMoveToPosition(DSpider211, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider211, 1)
+        Osi.CharacterMoveToPosition(E.DSpider211, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
-    if (Osi.IsDead(DSpider212) == 0) then
-        Osi.AppearAtPosition(DSpider212, 446.75, 26.849609375, 55.75, 1,
+    if (Osi.IsDead(E.DSpider212) == 0) then
+        Osi.AppearAtPosition(E.DSpider212, 446.75, 26.849609375, 55.75, 1,
             "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c", "", 0)
-        Osi.SetOnStage(DSpider212, 1)
-        Osi.CharacterMoveToPosition(DSpider212, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
+        Osi.SetOnStage(E.DSpider212, 1)
+        Osi.CharacterMoveToPosition(E.DSpider212, 442.81484985352, 26.888671875, 55.478549957275, "Run", "", 0)
     end
 end
 
 -- Spider horde: second wave comes once 7 of the first wave are dead
-local SpiderWave1 = { DSpider11, DSpider12, DSpider13, DSpider14, DSpider15, DSpider16, DSpider17, DSpider18, DSpider19,
-    DSpider110, DSpider111, DSpider112 }
+local SpiderWave1 = { E.DSpider11, E.DSpider12, E.DSpider13, E.DSpider14, E.DSpider15, E.DSpider16, E.DSpider17, E.DSpider18, E.DSpider19,
+    E.DSpider110, E.DSpider111, E.DSpider112 }
 
 local function CheckSpiderWave2()
     -- Already went
-    if Osi.IsOnStage(DSpider21) == 1 or Osi.IsDead(DSpider21) == 1 then
+    if Osi.IsOnStage(E.DSpider21) == 1 or Osi.IsDead(E.DSpider21) == 1 then
         return
     end
     if CountDead(SpiderWave1) >= 7 then
@@ -978,7 +874,7 @@ end
 
 -- Kill the bait and the first wave comes, kill 7 of those and the second comes
 function WLD.SpiderHordeDied(character)
-    if (UUID(character) == UUID(DSpider0)) then
+    if (UUID(character) == UUID(E.DSpider0)) then
         SpiderHorde()
     end
     if InList(SpiderWave1, character) then
@@ -993,16 +889,16 @@ function WLD.GnollBackdoorSpotted(character, targetcharacter)
     if Osi.IsPlayer(character) == 1 and
         UUID(targetcharacter) == UUID("MMM_CAVEBACKDOOR_31da9358-a6a4-4a98-a199-85e09dea5b0e") and
         Osi.IsDestroyed("S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99") == 0 then
-        Osi.CharacterMoveToPosition(BackdoorGnoll3, 49.923347473145, 28.5263671875, 563.97900390625, "Walk", "", 0)
+        Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 49.923347473145, 28.5263671875, 563.97900390625, "Walk", "", 0)
         Log("Gnoll backdoor: they're breaking in")
         Ext.Timer.WaitFor(4000, function()
-            Osi.Attack(BackdoorGnoll3, "S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99", 1)
-            Osi.ApplyDamage("f82470f0-72b2-487e-9b0b-10a4a3388d99", 25, "Bludgeoning", BackdoorGnoll3)
+            Osi.Attack(E.BackdoorGnoll3, "S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99", 1)
+            Osi.ApplyDamage("f82470f0-72b2-487e-9b0b-10a4a3388d99", 25, "Bludgeoning", E.BackdoorGnoll3)
             Ext.Timer.WaitFor(2000, function()
-                Osi.CharacterMoveToPosition(BackdoorGnoll1, 50.958168029785, 30.1865234375, 591.98620605469, "Walk", "",
+                Osi.CharacterMoveToPosition(E.BackdoorGnoll1, 50.958168029785, 30.1865234375, 591.98620605469, "Walk", "",
                     0)
-                Osi.CharacterMoveToPosition(BackdoorGnoll2, 49.56689453125, 29.6904296875, 588.1772460937, "Walk", "", 0)
-                Osi.CharacterMoveToPosition(BackdoorGnoll3, 52.401023864746, 29.3310546875, 587.01403808594, "Walk", "",
+                Osi.CharacterMoveToPosition(E.BackdoorGnoll2, 49.56689453125, 29.6904296875, 588.1772460937, "Walk", "", 0)
+                Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 52.401023864746, 29.3310546875, 587.01403808594, "Walk", "",
                     0)
             end)
         end)
@@ -1011,11 +907,11 @@ end
 
 --If using front of cave turn off backdoor
 function WLD.GnollBackdoorCancel(object)
-    if UUID(object) == UUID(Flind) then
+    if UUID(object) == UUID(E.Flind) then
         Log("Gnoll backdoor: front door fight started, backdoor gnolls removed")
-        Osi.SetOnStage(BackdoorGnoll1, 0)
-        Osi.SetOnStage(BackdoorGnoll2, 0)
-        Osi.SetOnStage(BackdoorGnoll3, 0)
+        Osi.SetOnStage(E.BackdoorGnoll1, 0)
+        Osi.SetOnStage(E.BackdoorGnoll2, 0)
+        Osi.SetOnStage(E.BackdoorGnoll3, 0)
     end
 end
 
@@ -1023,9 +919,9 @@ end
 
 -- Each one has its own aura, roll and flag
 local DrowAssassins = {
-    { assassin = DrowAssassin1, flag = DrowAmbush1Flag, tag = DrowAmbush1Tag, aura = "MMM_DETECTION_DROW1_AURA", roll = "DROWROLL1" },
-    { assassin = DrowAssassin2, flag = DrowAmbush2Flag, tag = DrowAmbush2Tag, aura = "MMM_DETECTION_DROW2_AURA", roll = "DROWROLL2" },
-    { assassin = DrowAssassin3, flag = DrowAmbush3Flag, tag = DrowAmbush3Tag, aura = "MMM_DETECTION_DROW3_AURA", roll = "DROWROLL3" },
+    { assassin = E.DrowAssassin1, flag = DrowAmbush1Flag, tag = DrowAmbush1Tag, aura = "MMM_DETECTION_DROW1_AURA", roll = "DROWROLL1" },
+    { assassin = E.DrowAssassin2, flag = DrowAmbush2Flag, tag = DrowAmbush2Tag, aura = "MMM_DETECTION_DROW2_AURA", roll = "DROWROLL2" },
+    { assassin = E.DrowAssassin3, flag = DrowAmbush3Flag, tag = DrowAmbush3Tag, aura = "MMM_DETECTION_DROW3_AURA", roll = "DROWROLL3" },
 }
 
 function WLD.DrowAmbushRoll(which, object, cause)
@@ -1072,9 +968,9 @@ end
 -- Break the tombstone to let him out, he sides with the gith
 function WLD.DragonJoinsFight(object)
     if (UUID(object) == UUID("S_GLO_GithCaptain_27fa0802-fa38-4eea-9c03-496f2e022259")) then
-        Osi.SetFaction(JuvDragon, FHGith)
+        Osi.SetFaction(E.JuvDragon, FHGith)
         Log("Red dragon sides with the gith")
-        Osi.SetHostileAndEnterCombat(FHGith, FPlayer, JuvDragon, Osi.GetHostCharacter())
+        Osi.SetHostileAndEnterCombat(FHGith, FPlayer, E.JuvDragon, Osi.GetHostCharacter())
     end
 end
 
@@ -1082,24 +978,24 @@ end
 
 --DUERGAR Army 1
 local function DUERGARARMYMARCH1()
-    Osi.CharacterMoveToPosition(DArmyRanger, 110.90492248535, 35.689453125, -139.38722229004, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyCleric1, 112.53665924072, 35.4873046875, -142.98348999023, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyNecro, 114.25225067139, 35.4716796875, -146.46734619141, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyFighter, 115.45721435547, 35.5302734375, -142.65972900391, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyCleric2, 110.30414581299, 35.236328125, -143.58641052246, "Walk", "", 0)
-    Osi.SetOnStage(DuergarTrigger1, 0)
-    Osi.SetOnStage(DuergarTrigger2, 0)
+    Osi.CharacterMoveToPosition(E.DArmyRanger, 110.90492248535, 35.689453125, -139.38722229004, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyCleric1, 112.53665924072, 35.4873046875, -142.98348999023, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyNecro, 114.25225067139, 35.4716796875, -146.46734619141, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyFighter, 115.45721435547, 35.5302734375, -142.65972900391, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyCleric2, 110.30414581299, 35.236328125, -143.58641052246, "Walk", "", 0)
+    Osi.SetOnStage(E.DuergarTrigger1, 0)
+    Osi.SetOnStage(E.DuergarTrigger2, 0)
 end
 
 --DUERGAR Army 2
 local function DUERGARARMYMARCH2()
-    Osi.CharacterMoveToPosition(DArmyRanger, 34.75, 23.7255859375, -159.75, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyCleric1, 31.695579528809, 23.3232421875, -160.90824890137, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyNecro, 28.343914031982, 22.9306640625, -162.59091186523, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyFighter, 31.629081726074, 24.56640625, -156.77754211426, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(DArmyCleric2, 29.215038299561, 24.3291015625, -157.20526123047, "Walk", "", 0)
-    Osi.SetOnStage(DuergarTrigger1, 0)
-    Osi.SetOnStage(DuergarTrigger2, 0)
+    Osi.CharacterMoveToPosition(E.DArmyRanger, 34.75, 23.7255859375, -159.75, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyCleric1, 31.695579528809, 23.3232421875, -160.90824890137, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyNecro, 28.343914031982, 22.9306640625, -162.59091186523, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyFighter, 31.629081726074, 24.56640625, -156.77754211426, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.DArmyCleric2, 29.215038299561, 24.3291015625, -157.20526123047, "Walk", "", 0)
+    Osi.SetOnStage(E.DuergarTrigger1, 0)
+    Osi.SetOnStage(E.DuergarTrigger2, 0)
 end
 
 -- Both duergar triggers lead here. Flag and march go first: GetDistanceTo gives nil for anyone off the level
@@ -1126,17 +1022,17 @@ end
 
 function WLD.DuergarMarch(which, cause)
     if which == 1 then
-        StartDuergarMarch(DUERGARARMYMARCH1, DuergarTrigger1, cause, "DUERGARROLL1")
+        StartDuergarMarch(DUERGARARMYMARCH1, E.DuergarTrigger1, cause, "DUERGARROLL1")
     else
-        StartDuergarMarch(DUERGARARMYMARCH2, DuergarTrigger2, cause, "DUERGARROLL2")
+        StartDuergarMarch(DUERGARARMYMARCH2, E.DuergarTrigger2, cause, "DUERGARROLL2")
     end
 end
 
 -- Either roll shuts off both auras. Spotting them from further along the route gives longer to prepare
 function WLD.DuergarRollResult(which, resultType)
     Log("Duergar roll %s: %s", which, resultType == 1 and "heard them" or "missed")
-    Osi.RemoveStatus(DuergarTrigger1, "MMM_DETECTION_DUERGAR1_AURA", "")
-    Osi.RemoveStatus(DuergarTrigger2, "MMM_DETECTION_DUERGAR2_AURA", "")
+    Osi.RemoveStatus(E.DuergarTrigger1, "MMM_DETECTION_DUERGAR1_AURA", "")
+    Osi.RemoveStatus(E.DuergarTrigger2, "MMM_DETECTION_DUERGAR2_AURA", "")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(Osi.GetHostCharacter(), "You hear heavy footsteps approaching.")
@@ -1149,7 +1045,7 @@ function WLD.DuergarRollResult(which, resultType)
 end
 
 function WLD.DuergarMarchFight(object)
-    if UUID(object) == UUID(DArmyNecro) then
+    if UUID(object) == UUID(E.DArmyNecro) then
         Osi.SetFlag(DuergarMarchFlag, Null, 0, 1)
     end
 end
@@ -1159,13 +1055,13 @@ end
 --Cave In Spawner
 local function CaveIn()
     -- Already dropped in
-    if not NeverAppeared(WeakBeholder) then
+    if not NeverAppeared(E.WeakBeholder) then
         return
     end
-    Osi.SetOnStage(WeakBeholder, 1)
+    Osi.SetOnStage(E.WeakBeholder, 1)
     Log("Beholder drops in")
-    BeholderHP = Osi.GetMaxHitpoints(WeakBeholder)
-    Osi.SetHitpoints(WeakBeholder, BeholderHP / 2)
+    BeholderHP = Osi.GetMaxHitpoints(E.WeakBeholder)
+    Osi.SetHitpoints(E.WeakBeholder, BeholderHP / 2)
 end
 
 -- Break the rock, roll to hear it coming, then the beholder drops in
@@ -1173,7 +1069,7 @@ function WLD.CaveInRockBroken(item, character)
     if UUID(item) == UUID("MMM_CAVEIN_c9e44fb1-98b5-4677-930f-dceee8a52200") then
         SetEventState("CaveInStarted", true)
         Log("Cave-in rock broken by %s", character)
-        Osi.RequestPassiveRoll(character, WeakBeholder, "", "Perception",
+        Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception",
             "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "CAVEINROLL")
     end
 end
@@ -1198,69 +1094,69 @@ end
 
 --Hatch all the baby bulettes that aren't out yet
 local function BULETTEHATCH()
-    Osi.SetOnStage(BuletteTrigger, 0)
+    Osi.SetOnStage(E.BuletteTrigger, 0)
     Log("Bulette nest hatching")
-    if NeverAppeared(Bulette1) then --Baby Bulette 1
+    if NeverAppeared(E.Bulette1) then --Baby Bulette 1
         Ext.Timer.WaitFor(1900, function()
-            Osi.SetOnStage(Bulette1, 1)
+            Osi.SetOnStage(E.Bulette1, 1)
             Osi.ApplyDamage("c1525d16-e04a-4020-aacf-1793ce7bad0a", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette1, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette1, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette2) then --Baby Bulette 2
+    if NeverAppeared(E.Bulette2) then --Baby Bulette 2
         Ext.Timer.WaitFor(1200, function()
-            Osi.SetOnStage(Bulette2, 1)
+            Osi.SetOnStage(E.Bulette2, 1)
             Osi.ApplyDamage("98ba567a-55a1-41b0-862f-91cba7ef5f12", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette2, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette2, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette3) then --Baby Bulette 3
+    if NeverAppeared(E.Bulette3) then --Baby Bulette 3
         Ext.Timer.WaitFor(2800, function()
-            Osi.SetOnStage(Bulette3, 1)
+            Osi.SetOnStage(E.Bulette3, 1)
             Osi.ApplyDamage("b9733724-bf9c-4a64-9df1-750fb0bde98e", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette3, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette3, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette4) then --Baby Bulette 4
+    if NeverAppeared(E.Bulette4) then --Baby Bulette 4
         Ext.Timer.WaitFor(1800, function()
-            Osi.SetOnStage(Bulette4, 1)
+            Osi.SetOnStage(E.Bulette4, 1)
             Osi.ApplyDamage("7e217bec-2586-4b75-85b9-aefc89cf92d1", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette4, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette4, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette5) then --Baby Bulette 5
+    if NeverAppeared(E.Bulette5) then --Baby Bulette 5
         Ext.Timer.WaitFor(1800, function()
-            Osi.SetOnStage(Bulette5, 1)
+            Osi.SetOnStage(E.Bulette5, 1)
             Osi.ApplyDamage("b772eeae-bb23-4566-8066-d7f5620b8939", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette5, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette5, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette6) then --Baby Bulette 6
+    if NeverAppeared(E.Bulette6) then --Baby Bulette 6
         Ext.Timer.WaitFor(1500, function()
-            Osi.SetOnStage(Bulette6, 1)
+            Osi.SetOnStage(E.Bulette6, 1)
             Osi.ApplyDamage("7fc7e579-c8df-450f-906b-5eaffb75219d", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette6, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette6, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette7) then --Baby Bulette 7
+    if NeverAppeared(E.Bulette7) then --Baby Bulette 7
         Ext.Timer.WaitFor(2400, function()
-            Osi.SetOnStage(Bulette7, 1)
+            Osi.SetOnStage(E.Bulette7, 1)
             Osi.ApplyDamage("7c7269ca-a9fd-4651-9881-4a521b864a2f", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette7, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette7, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette8) then --Baby Bulette 8
+    if NeverAppeared(E.Bulette8) then --Baby Bulette 8
         Ext.Timer.WaitFor(600, function()
-            Osi.SetOnStage(Bulette8, 1)
+            Osi.SetOnStage(E.Bulette8, 1)
             Osi.ApplyDamage("7e46dfca-3438-4394-9b28-bc0ca7c0d4af", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette8, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette8, E.MamaBulette)
         end)
     end
-    if NeverAppeared(Bulette9) then --Baby Bulette 9
+    if NeverAppeared(E.Bulette9) then --Baby Bulette 9
         Ext.Timer.WaitFor(2700, function()
-            Osi.SetOnStage(Bulette9, 1)
+            Osi.SetOnStage(E.Bulette9, 1)
             Osi.ApplyDamage("000afafe-7263-43c1-be0c-87e9648305fa", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, Bulette9, MamaBulette)
+            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette9, E.MamaBulette)
         end)
     end
 end
@@ -1284,23 +1180,23 @@ end
 local function MimicBossFight()
     Log("Harper mimics merging into the Mega Mimic")
     Ext.Timer.WaitFor(3000, function()
-        Osi.SetOnStage(HarperMimic1, 0)
-        Osi.SetOnStage(HarperMimic2, 0)
-        Osi.SetOnStage(HarperMimic3, 0)
+        Osi.SetOnStage(E.HarperMimic1, 0)
+        Osi.SetOnStage(E.HarperMimic2, 0)
+        Osi.SetOnStage(E.HarperMimic3, 0)
         Ext.Timer.WaitFor(100, function()
             Osi.PlayEffectAtPosition("350a65d5-3bc6-9656-87f9-cec27d891882", -687.18841552734, -6.3623046875,
                 376.60565185547, 7)
-            Osi.SetOnStage(MegaMimic, 1)
+            Osi.SetOnStage(E.MegaMimic, 1)
         end)
     end)
 end
 
 -- Mimic boss: once all three Harper mimics are dead they merge
-local HarperMimics = { HarperMimic1, HarperMimic2, HarperMimic3 }
+local HarperMimics = { E.HarperMimic1, E.HarperMimic2, E.HarperMimic3 }
 
 local function CheckMimicBoss()
     -- Already merged
-    if Osi.IsOnStage(MegaMimic) == 1 or Osi.IsDead(MegaMimic) == 1 then
+    if Osi.IsOnStage(E.MegaMimic) == 1 or Osi.IsDead(E.MegaMimic) == 1 then
         return
     end
     if CountDead(HarperMimics) == #HarperMimics then
@@ -1311,13 +1207,13 @@ end
 -- Each Harper mimic gets pulled to the middle when it dies, the effect grows with each one, then they merge
 local function HarperMimicDied(character)
     Log("Harper mimic died, %s of 3 down", CountDead(HarperMimics))
-    if Osi.IsDead(MegaMimic) == 0 then
-        if UUID(character) == UUID(HarperMimic1) then
-            Osi.TeleportToPosition(HarperMimic1, -685.5205078125, -6.07421875, 375.92196655273, "MIMIC1DIE", 0, 0, 0, 1, 1)
-        elseif UUID(character) == UUID(HarperMimic2) then
-            Osi.TeleportToPosition(HarperMimic2, -688.21392822266, -6.6494140625, 376.70120239258, "MIMIC2DIE", 0, 0, 0, 1, 1)
-        elseif UUID(character) == UUID(HarperMimic3) then
-            Osi.TeleportToPosition(HarperMimic3, -687.03607177734, -6.9794921875, 372.26666259766, "MIMIC3DIE", 0, 0, 0, 1, 1)
+    if Osi.IsDead(E.MegaMimic) == 0 then
+        if UUID(character) == UUID(E.HarperMimic1) then
+            Osi.TeleportToPosition(E.HarperMimic1, -685.5205078125, -6.07421875, 375.92196655273, "MIMIC1DIE", 0, 0, 0, 1, 1)
+        elseif UUID(character) == UUID(E.HarperMimic2) then
+            Osi.TeleportToPosition(E.HarperMimic2, -688.21392822266, -6.6494140625, 376.70120239258, "MIMIC2DIE", 0, 0, 0, 1, 1)
+        elseif UUID(character) == UUID(E.HarperMimic3) then
+            Osi.TeleportToPosition(E.HarperMimic3, -687.03607177734, -6.9794921875, 372.26666259766, "MIMIC3DIE", 0, 0, 0, 1, 1)
         end
         Osi.PlayEffectAtPosition("3e398ec8-03ca-ba6d-ceaa-c1cf2cac7c3e", -687.05163574219, -6.490234375, 374.89181518555,
             CountDead(HarperMimics))
@@ -1330,13 +1226,13 @@ function WLD.MimicBossDied(character)
     if InList(HarperMimics, character) then
         HarperMimicDied(character)
     end
-    if (UUID(character) == UUID(MegaMimic)) then
+    if (UUID(character) == UUID(E.MegaMimic)) then
         Log("Mega Mimic died, splitting back up")
         Ext.Timer.WaitFor(1000, function()
-            Osi.SetOnStage(HarperMimic1, 1)
-            Osi.SetOnStage(HarperMimic2, 1)
-            Osi.SetOnStage(HarperMimic3, 1)
-            Osi.SetOnStage(MegaMimic, 0)
+            Osi.SetOnStage(E.HarperMimic1, 1)
+            Osi.SetOnStage(E.HarperMimic2, 1)
+            Osi.SetOnStage(E.HarperMimic3, 1)
+            Osi.SetOnStage(E.MegaMimic, 0)
         end)
     end
 end
@@ -1346,9 +1242,9 @@ end
 -- Comes out of the mithral vein when you break it
 function WLD.MithralVeinBroken(item)
     if (UUID(item) == UUID("S_UND_MithralVein_df5366a7-aa59-4104-9a1f-f744e8883f06")) then
-        Osi.SetOnStage(LavaElemental, 1)
+        Osi.SetOnStage(E.LavaElemental, 1)
         Log("Mithral vein broken, lava elemental out")
-        Osi.CharacterMoveToPosition(LavaElemental, -633.51263427734, 10.690246582031, 258.11077880859, "Run", "", 0)
+        Osi.CharacterMoveToPosition(E.LavaElemental, -633.51263427734, 10.690246582031, 258.11077880859, "Run", "", 0)
     end
 end
 
@@ -1356,30 +1252,30 @@ end
 
 --Grym Failsafe
 local function GrymFailsafe()
-    if Osi.IsDead(Grym2) == 1 then
-        Osi.SetOnStage(ForgeGhost1, 0)
-        Osi.SetOnStage(ForgeGhost2, 0)
-        Osi.Die(ForgeGhost1, 0, Osi.GetHostCharacter(), 0, 1, 500)
-        Osi.Die(ForgeGhost2, 0, Osi.GetHostCharacter(), 0, 1, 500)
+    if Osi.IsDead(E.Grym2) == 1 then
+        Osi.SetOnStage(E.ForgeGhost1, 0)
+        Osi.SetOnStage(E.ForgeGhost2, 0)
+        Osi.Die(E.ForgeGhost1, 0, Osi.GetHostCharacter(), 0, 1, 500)
+        Osi.Die(E.ForgeGhost2, 0, Osi.GetHostCharacter(), 0, 1, 500)
     end
 end
 
 -- 33 and 43. The boss marker tombstones: reading one explains it, breaking it lets the boss out
 function WLD.BossMarkerUsed(character, item)
-    if UUID(item) == UUID(GrymBossMarker) then
+    if UUID(item) == UUID(E.GrymBossMarker) then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_GRYM")
     end
-    if UUID(item) == UUID(RedDragonBossMarker) then
+    if UUID(item) == UUID(E.RedDragonBossMarker) then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_JUVENILERED")
     end
 end
 
 function WLD.BossMarkerBroken(item)
-    if UUID(item) == UUID(RedDragonBossMarker) then
-        Osi.SetOnStage(JuvDragon, 1)
+    if UUID(item) == UUID(E.RedDragonBossMarker) then
+        Osi.SetOnStage(E.JuvDragon, 1)
         Log("Dragon tombstone broken, dragon released")
     end
-    if UUID(item) == UUID(GrymBossMarker) then
+    if UUID(item) == UUID(E.GrymBossMarker) then
         Osi.SetFlag(GrymFlag, Null, 0, 1)
         Log("Grym tombstone broken")
     end
@@ -1387,31 +1283,31 @@ end
 
 -- With the tombstone broken, the forge spirits come out instead of regular Grym
 function WLD.GrymOnStage(object)
-    if UUID(object) == UUID(Grym) then
-        if Osi.IsDestroyed(GrymBossMarker) == 0 then
+    if UUID(object) == UUID(E.Grym) then
+        if Osi.IsDestroyed(E.GrymBossMarker) == 0 then
             return
-        elseif Osi.IsDestroyed(GrymBossMarker) == 1 then
+        elseif Osi.IsDestroyed(E.GrymBossMarker) == 1 then
             Osi.SetFlag(GrymFlag, Null, 0, 1)
-            Osi.SetOnStage(Grym, 0)
+            Osi.SetOnStage(E.Grym, 0)
             Log("Grym upgraded, forge spirits out")
             -- Osi.SetOnStage(Grym2, 1)
-            Osi.SetOnStage(ForgeGhost1, 1)
-            Osi.SetOnStage(ForgeGhost2, 1)
+            Osi.SetOnStage(E.ForgeGhost1, 1)
+            Osi.SetOnStage(E.ForgeGhost2, 1)
         end
     end
 end
 
 function WLD.GrymDied(character)
-    if UUID(character) == UUID(Grym2) then
+    if UUID(character) == UUID(E.Grym2) then
         Log("Upgraded Grym died")
         Ext.Timer.WaitFor(100, function()
             -- Osi.LeaveCombat(ForgeGhost1)
             -- Osi.LeaveCombat(ForgeGhost2)
             -- Osi.SetOnStage(ForgeGhost1, 0)
             -- Osi.SetOnStage(ForgeGhost2, 0)
-            Osi.Die(ForgeGhost1, 0, Osi.GetHostCharacter(), 0, 1, 500)
-            Osi.Die(ForgeGhost2, 0, Osi.GetHostCharacter(), 0, 1, 500)
-            Osi.Die(Grym, 0, "", 0, 1, 500)
+            Osi.Die(E.ForgeGhost1, 0, Osi.GetHostCharacter(), 0, 1, 500)
+            Osi.Die(E.ForgeGhost2, 0, Osi.GetHostCharacter(), 0, 1, 500)
+            Osi.Die(E.Grym, 0, "", 0, 1, 500)
             -- Osi.SetFlag("UND_AdamantineForge_State_GolemPermaDefeated_6e173bc8-a5ba-4052-a480-5222438a35d1", Null, 0, 1)
             -- Osi.ClearFlag("GLO_Lever_State_Blocked_473cad6c-a161-43ca-b1ed-8f9d4cb5ea57",
             --     "S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297", 0, 0)
@@ -1458,9 +1354,9 @@ local function OlGreggAppears()
     end
     -- TODO: Localise?
     Osi.ShowNotification(Osi.GetHostCharacter(), "I'm Ol' Gregg!")
-    Osi.PlayEffectAtPosition(OlGregg, -443.29486083984, 27.8359375, -523.27209472656, 2)
-    Osi.PlaySound(OlGregg, "Spell_Impact_Utility_Jump_L1to3")
-    Osi.SetOnStage(OlGregg, 1)
+    Osi.PlayEffectAtPosition(E.OlGregg, -443.29486083984, 27.8359375, -523.27209472656, 2)
+    Osi.PlaySound(E.OlGregg, "Spell_Impact_Utility_Jump_L1to3")
+    Osi.SetOnStage(E.OlGregg, 1)
     Log("Ol' Gregg appears")
 end
 
@@ -1469,7 +1365,7 @@ local function StartGreggEvent()
         return
     end
     -- Already showed up
-    if Osi.IsOnStage(OlGregg) == 1 or Osi.IsDead(OlGregg) == 1 then
+    if Osi.IsOnStage(E.OlGregg) == 1 or Osi.IsDead(E.OlGregg) == 1 then
         return
     end
     if CountDead(BoatDuergar) < #BoatDuergar then
@@ -1515,32 +1411,32 @@ end
 -- Drow turn up. Separate so a load can skip straight to it if the fireball already went off
 local function LolthArrives()
     Log("Servants of Lolth arrive")
-    Osi.SetOnStage(LolthRanger, 1)
-    Osi.SetOnStage(LolthCleric, 1)
-    Osi.SetOnStage(LolthDrider, 1)
-    Osi.CharacterMoveToPosition(LolthRanger, -12.285536766052, 24.599872589111, -61.853672027588, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(LolthCleric, -25.776893615723, 24.399875640869, -63.783191680908, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(LolthDrider, -20.135322570801, 24.219875335693, -61.406074523926, "Walk", "", 0)
+    Osi.SetOnStage(E.LolthRanger, 1)
+    Osi.SetOnStage(E.LolthCleric, 1)
+    Osi.SetOnStage(E.LolthDrider, 1)
+    Osi.CharacterMoveToPosition(E.LolthRanger, -12.285536766052, 24.599872589111, -61.853672027588, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.LolthCleric, -25.776893615723, 24.399875640869, -63.783191680908, "Walk", "", 0)
+    Osi.CharacterMoveToPosition(E.LolthDrider, -20.135322570801, 24.219875335693, -61.406074523926, "Walk", "", 0)
 end
 
 local function LolthEvent()
     -- Already on the way, or the drow are already out
-    if running.Lolth or not NeverAppeared(LolthDrider) then
+    if running.Lolth or not NeverAppeared(E.LolthDrider) then
         return
     end
     running.Lolth = true
     SetEventState("LolthCalled", true)
     Log("Servants of Lolth: candle lit")
     -- Fireball went off before a save, skip to the drow
-    if Osi.IsOnStage(LolthTrigger) == 0 then
+    if Osi.IsOnStage(E.LolthTrigger) == 0 then
         Ext.Timer.WaitFor(15000, LolthArrives)
         return
     end
     -- TODO: Localise?
     Osi.ShowNotification(Osi.GetHostCharacter(), "You dare to call upon Lolth?")
     Ext.Timer.WaitFor(3000, function()
-        Osi.UseSpellAtPosition(LolthTrigger, "Projectile_Fireball", -16.75, 25.0751953125, -69.25)
-        Osi.SetOnStage(LolthTrigger, 0)
+        Osi.UseSpellAtPosition(E.LolthTrigger, "Projectile_Fireball", -16.75, 25.0751953125, -69.25)
+        Osi.SetOnStage(E.LolthTrigger, 0)
         Ext.Timer.WaitFor(15000, LolthArrives)
     end)
 end
@@ -1565,7 +1461,7 @@ local function ResumeInterruptedEvents()
         LolthEvent()
     end
     -- Bulettes: the trigger goes off stage the moment they hatch
-    if Osi.IsOnStage(BuletteTrigger) == 0 then
+    if Osi.IsOnStage(E.BuletteTrigger) == 0 then
         BULETTEHATCH()
     end
     -- Cave-in: rock got broken, skip the roll
@@ -1573,13 +1469,12 @@ local function ResumeInterruptedEvents()
         Ext.Timer.WaitFor(1000, CaveIn)
     end
     -- Chicken run: they're only on stage while it's running
-    if Osi.IsOnStage(Chickenrunner) == 1 then
+    if Osi.IsOnStage(E.Chickenrunner) == 1 then
         ChickenEvent()
     end
 end
 
 -- ==================================== Listeners ====================================
--- Listeners.lua passes events here while you're on this level
 
 function WLD.OnEnteredCombat(object, combat)
     WLD.FlayerAmbushFight(object)            -- 5
@@ -1691,7 +1586,6 @@ end
 
 -- ==================================== Load ====================================
 
--- Everything to run when the level loads
 function WLD.Load()
     if Osi.GetFlag(InitiateAct1, Null) == 0 then
         Osi.SetFlag(InitiateAct1, Null, 0, 1)
