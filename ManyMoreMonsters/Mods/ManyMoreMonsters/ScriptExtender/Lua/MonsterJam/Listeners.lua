@@ -3,7 +3,7 @@
 
 local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
-local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua") or {}
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local UUID       = Helpers.UUID
 local Log        = Helpers.Logger("Listeners")
 local LogEntity  = Helpers.Logger("Entities")
@@ -28,13 +28,11 @@ local function Dispatch(handler, ...)
     end
 end
 
--- TODO: Scrap the regex after putting all the dudes into SE.
+-- Logs anything that's in Encounters.lua
 local function LogEntityEvent(what, object)
-    local entry = Encounters[UUID(object)]
-    if entry then
-        LogEntity("%s: [%s] %s (%s)", what, entry.encounter, entry.name, object)
-    elseif string.find(object, "^MMM_") then
-        LogEntity("%s: %s", what, object)
+    local label, name = Encounters.Find(object)
+    if label then
+        LogEntity("%s: [%s] %s (%s)", what, label, name, object)
     end
 end
 
