@@ -1415,7 +1415,7 @@ local function LolthEvent()
     -- TODO: Localise?
     Osi.ShowNotification(Osi.GetHostCharacter(), "You dare to call upon Lolth?")
     Ext.Timer.WaitFor(3000, function()
-        Osi.UseSpellAtPosition(E.LolthTrigger, "Projectile_Fireball", -16.75, 25.0751953125, -69.25)
+        Osi.UseSpellAtPosition(E.LolthTrigger, "Projectile_Fireball", -16.75, 25.0751953125, -69.25, 1)
         Osi.SetOnStage(E.LolthTrigger, 0)
         Ext.Timer.WaitFor(15000, LolthArrives)
     end)
