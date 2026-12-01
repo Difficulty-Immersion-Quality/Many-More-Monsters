@@ -911,10 +911,10 @@ end
 -- Spotted, so they lose the jump
 function WLD.DrowAmbushRollResult(which, resultType)
     Log("Drow %s roll: %s", which, resultType == 1 and "spotted" or "missed")
-    local drow = DrowAssassins[which]
-    Osi.RemoveStatus(drow.assassin, drow.aura, "")
     if resultType == 1 then
+    local drow = DrowAssassins[which]
         Osi.RemoveStatus(drow.assassin, "INVISIBLE", "")
+        Osi.RemoveStatus(drow.assassin, drow.aura, "")
         Osi.SetFlag(drow.flag, Null, 0, 1)
     end
 end
