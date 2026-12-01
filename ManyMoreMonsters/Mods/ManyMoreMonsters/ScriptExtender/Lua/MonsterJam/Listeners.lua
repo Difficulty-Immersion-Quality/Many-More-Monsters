@@ -30,6 +30,9 @@ end
 
 -- Logs anything that's in Encounters.lua
 local function LogEntityEvent(what, object)
+    if not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
+        return
+    end
     local label, name = Encounters.Find(object)
     if label then
         LogEntity("%s: [%s] %s (%s)", what, label, name, object)

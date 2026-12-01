@@ -67,6 +67,9 @@ end
 
 function Helpers.Logger(tag)
     return function(message, ...)
+        if not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
+            return
+        end
         local args = table.pack(...)
         local i = 0
         -- Fills each %s by hand, so a nil or a missing value prints as nil instead of erroring
