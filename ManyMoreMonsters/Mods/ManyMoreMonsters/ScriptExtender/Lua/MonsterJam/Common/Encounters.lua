@@ -807,6 +807,7 @@ Encounters.All = {
 local levels = {}
 
 -- Everything on a level by name, e.g. local E = Encounters.Level("WLD") then E.Oof
+-- Log warnings for doing table lookup of something that doesn't exist
 function Encounters.Level(code)
     if not levels[code] then
         local names = {}
@@ -822,7 +823,7 @@ function Encounters.Level(code)
         end
         levels[code] = setmetatable(names, {
             __index = function(_, name)
-                error("Nothing called " .. tostring(name) .. " in the " .. code .. " encounters", 2)
+                Logger:BasicWarning("Nothing called %s in the %s encounters", tostring(name), code)
             end,
         })
     end

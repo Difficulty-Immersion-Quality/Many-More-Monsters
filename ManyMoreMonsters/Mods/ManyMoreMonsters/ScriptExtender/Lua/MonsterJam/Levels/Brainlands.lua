@@ -1,30 +1,28 @@
 -- ==================================== Helpers ====================================
 
-local Null = "NULL_00000000-0000-0000-0000-000000000000"
-
---Factions
-local FAbsoluteUndead = "60749034-59cb-4551-b5ea-07d1edd617a9"
-local FOrpheusGish = "ACT2B_INT_Orpheus_ad62a159-c6fb-43ae-a682-63c139905874"
-local FNeutral = "cfb709b3-220f-9682-bcfb-6f0d8837462e"
-local FPlayer = "Hero_Player1_6545a015-1b3d-66a4-6a0e-6ec62065cdb7"
-local FEvil = "Evil_NPC_64321d50-d516-b1b2-cfac-2eb773de1ff6"
-
---Flags
-local Act3TrajectileJail = "MMM_Act3_TrajectileJail_75220041-b369-468a-a488-7fc3919dd231"
-
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
-local E = Encounters.Level("END")
-local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
-local UUID = Helpers.UUID
+local Data       = Ext.Require("MonsterJam/Common/Data.lua")
+
+local E        = Encounters.Level("END")
+local Null     = Data.Null
+local Factions = Data.Factions
+local Flags    = Data.Flags
+local Tags     = Data.Tags
+
+local SpeakOverhead = Helpers.SpeakOverhead
+local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead = Helpers.CountDead
-local AllDead = Helpers.AllDead
-local InList = Helpers.InList
-local Log = Helpers.Logger("END")
+local CountDead     = Helpers.CountDead
+local AllDead       = Helpers.AllDead
+local InList        = Helpers.InList
+local DisplayName   = Helpers.DisplayName
+local Print         = Helpers.Print
+local Log           = Helpers.Logger("END")
 
 local END = {}
+local running = {}
 
 -- ==================================== Event state ====================================
 
@@ -46,7 +44,7 @@ end
 
 --On Load
 local function InitiateMonstersBrainlands()
-    if Osi.GetFlag(Act3TrajectileJail, Null) == 1 then
+    if Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
         Log("Team Trajectile were freed, putting them out")
         Osi.SetOnStage(E.Adam3c, 1)
         Osi.SetOnStage(E.Mike3c, 1)

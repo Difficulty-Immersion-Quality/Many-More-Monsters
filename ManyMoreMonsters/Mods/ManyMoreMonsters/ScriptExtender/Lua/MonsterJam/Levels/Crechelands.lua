@@ -1,37 +1,25 @@
 -- ==================================== Helpers ====================================
 
-local Null = "NULL_00000000-0000-0000-0000-000000000000"
-
---Factions
-local FNeutralGith = "a51f68a3-e53a-4784-ba02-8d465b781646"
-local FHostileGith = "ae4c996b-5040-4c68-b682-0314e0334d35"
-local FAbsoluteUndead = "60749034-59cb-4551-b5ea-07d1edd617a9"
-local FOrpheusGish = "ACT2B_INT_Orpheus_ad62a159-c6fb-43ae-a682-63c139905874"
-local FCrecheCP = "Act1B_CRE_Gith_MainCheckpoint_a51f68a3-e53a-4784-ba02-8d465b781646"
-local FNeutral = "cfb709b3-220f-9682-bcfb-6f0d8837462e"
-
---Flags
-local InitiateAct1b = "MMM_Act1b_Initiate_5594262e-ed7c-4a3d-b3aa-a6705c1f73e5"
-local GithGondolaFlag = "MMM_Act1B_Gondola_40af7e2b-7d22-41bd-b1f9-2747e1be37fb"
-local GishraFlag = "MMM_Act1B_Gishra_73aa2d9f-1be8-43b9-ae8b-3df2437cba4b"
-local Act1AdamFlag = "MMM_Act1_Adam_f050757b-cfae-4301-a745-dcb73d4b6de7"
-local Act1LiamFlag = "MMM_Act1_Liam_88ad30aa-c051-403b-914b-47b3ddd5da53"
-local Act1MikeFlag = "MMM_Act1_Mike_ab0233fc-f112-4778-8dd7-da9cad510a63"
-local Act1bAdamFlag = "MMM_Act1b_Adam_f5986888-456d-4b43-acdd-5a964397d1b5"
-local Act1bLiamFlag = "MMM_Act1b_Liam_2a947065-d6c4-4497-906b-eefd01403341"
-local Act1bMikeFlag = "MMM_Act1b_Mike_e0c88f29-8176-4b2c-ab41-412607a99ed0"
-
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
-local E = Encounters.Level("CRE")
-local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
-local UUID = Helpers.UUID
+local Data       = Ext.Require("MonsterJam/Common/Data.lua")
+
+local E        = Encounters.Level("CRE")
+local Null     = Data.Null
+local Factions = Data.Factions
+local Flags    = Data.Flags
+local Tags     = Data.Tags
+
+local SpeakOverhead = Helpers.SpeakOverhead
+local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead = Helpers.CountDead
-local AllDead = Helpers.AllDead
-local InList = Helpers.InList
-local Log = Helpers.Logger("CRE")
+local CountDead     = Helpers.CountDead
+local AllDead       = Helpers.AllDead
+local InList        = Helpers.InList
+local DisplayName   = Helpers.DisplayName
+local Print         = Helpers.Print
+local Log           = Helpers.Logger("CRE")
 
 local CRE = {}
 local running = {}
@@ -50,12 +38,12 @@ local function InitiateMonstersCreche()
 end
 
 local function ModifyMonstersCreche()
-    if Osi.GetFlag(Act1AdamFlag, Null) == 1 and
-        Osi.GetFlag(Act1MikeFlag, Null) == 1 and
-        Osi.GetFlag(Act1LiamFlag, Null) == 1 and
-        Osi.GetFlag(Act1bAdamFlag, Null) == 0 and
-        Osi.GetFlag(Act1bLiamFlag, Null) == 0 and
-        Osi.GetFlag(Act1bMikeFlag, Null) == 0 then
+    if Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
+        Osi.GetFlag(Flags.Act1Mike, Null) == 1 and
+        Osi.GetFlag(Flags.Act1Liam, Null) == 1 and
+        Osi.GetFlag(Flags.Act1bAdam, Null) == 0 and
+        Osi.GetFlag(Flags.Act1bLiam, Null) == 0 and
+        Osi.GetFlag(Flags.Act1bMike, Null) == 0 then
         Osi.SetOnStage(E.Adam1b, 1)
         Osi.SetOnStage(E.Mike1b, 1)
         Osi.SetOnStage(E.Liam1b, 1)
@@ -80,21 +68,21 @@ end
 local function HostileGith()
     if (Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
         Log("Gith are hostile, switching factions")
-        Osi.SetFaction(E.GithTroop1, FHostileGith)
-        Osi.SetFaction(E.GithTroop2, FHostileGith)
-        Osi.SetFaction(E.GithTroop3, FHostileGith)
-        Osi.SetFaction(E.GithTroop4, FHostileGith)
-        Osi.SetFaction(E.GithTroop5, FHostileGith)
-        Osi.SetFaction(E.GithGondola1, FHostileGith)
-        Osi.SetFaction(E.GithGondola2, FHostileGith)
-        Osi.SetFaction(E.GithGondola3, FHostileGith)
-        Osi.SetFaction(E.GithGondola4, FHostileGith)
-        Osi.SetFaction(E.GithGondola5, FHostileGith)
-        Osi.SetFaction(E.GithCathGuard1, FHostileGith)
-        Osi.SetFaction(E.GithCathGuard2, FHostileGith)
-        Osi.SetFaction(E.GithCathGuard3, FHostileGith)
-        Osi.SetFaction(E.GithCathGuard4, FHostileGith)
-        Osi.SetFaction(E.GithCathGuard5, FHostileGith)
+        Osi.SetFaction(E.GithTroop1, Factions.HostileGith)
+        Osi.SetFaction(E.GithTroop2, Factions.HostileGith)
+        Osi.SetFaction(E.GithTroop3, Factions.HostileGith)
+        Osi.SetFaction(E.GithTroop4, Factions.HostileGith)
+        Osi.SetFaction(E.GithTroop5, Factions.HostileGith)
+        Osi.SetFaction(E.GithGondola1, Factions.HostileGith)
+        Osi.SetFaction(E.GithGondola2, Factions.HostileGith)
+        Osi.SetFaction(E.GithGondola3, Factions.HostileGith)
+        Osi.SetFaction(E.GithGondola4, Factions.HostileGith)
+        Osi.SetFaction(E.GithGondola5, Factions.HostileGith)
+        Osi.SetFaction(E.GithCathGuard1, Factions.HostileGith)
+        Osi.SetFaction(E.GithCathGuard2, Factions.HostileGith)
+        Osi.SetFaction(E.GithCathGuard3, Factions.HostileGith)
+        Osi.SetFaction(E.GithCathGuard4, Factions.HostileGith)
+        Osi.SetFaction(E.GithCathGuard5, Factions.HostileGith)
     end
 end
 
@@ -188,8 +176,8 @@ local function MountainArmyMarch()
     Osi.CharacterMoveToPosition(E.GithTroop4, -73.935775756836, 60.646484375, -111.71125030518, "Sprint", "", 0)
     Osi.CharacterMoveToPosition(E.GithTroop5, -72.959915161133, 60.1796875, -116.07563781738, "Sprint", "", 0)
     Ext.Timer.WaitFor(2000, function()
-        Osi.SetHostileAndEnterCombat(FNeutralGith, FAbsoluteUndead, E.GithTroop1, E.DeathShephard)
-        Osi.SetHostileAndEnterCombat(FHostileGith, FAbsoluteUndead, E.GithTroop1, E.DeathShephard)
+        Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
+        Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
     end)
 end
 
@@ -204,8 +192,8 @@ local function AbsoluteMarch()
     Osi.CharacterMoveToPosition(E.AbsoluteTroop2, -90.889595031738, 65.4453125, -114.77012634277, "Run", "", 0)
     Osi.CharacterMoveToPosition(E.AbsoluteTroop3, -89.532600402832, 65.25390625, -116.68051147461, "Run", "", 0)
     Ext.Timer.WaitFor(3000, function()
-        Osi.SetHostileAndEnterCombat(FNeutralGith, FAbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
-        Osi.SetHostileAndEnterCombat(FHostileGith, FAbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
+        Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
+        Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
     end)
 end
 
@@ -239,15 +227,12 @@ local function GondolaDisembark()
     end)
 end
 
--- The vanilla flag for the gondola going up
-local FerryActiveFlag = "CRE_Exterior_State_FerryActive_6d076322-51c2-461f-bf29-8b44e4dca804"
-
 -- Gondola gith get off once the ferry first goes up, and the host gets a roll to spot them
 local function GondolaArrives()
-    if Osi.GetFlag(GithGondolaFlag, Null) == 1 then
+    if Osi.GetFlag(Flags.GithGondola, Null) == 1 then
         return
     end
-    Osi.SetFlag(GithGondolaFlag, Null, 0, 1)
+    Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
     GondolaDisembark()
     Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
@@ -257,7 +242,7 @@ local function GondolaArrives()
 end
 
 function CRE.FerryFlagSet(flag)
-    if UUID(flag) == UUID(FerryActiveFlag) then
+    if UUID(flag) == UUID(Flags.FerryActive) then
         GondolaArrives()
     end
 end
@@ -266,7 +251,7 @@ end
 function CRE.GondolaFight(object)
     if UUID(object) == UUID(E.GithGondola1) then
         Log("Gondola gith in combat")
-        Osi.SetFlag(GithGondolaFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
     end
 end
 
@@ -284,14 +269,14 @@ end
 -- They get knocked down, get back up and run for it
 function CRE.TrajectileDied(character)
     if UUID(character) == UUID(E.Adam1b) then
-        Osi.SetFlag(Act1bAdamFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act1bAdam, Null, 0, 1)
         Log("Team Trajectile: Adam goes down and runs for it")
         Osi.SetCanFight(E.Adam1b, 0)
         Osi.Resurrect(E.Adam1b, "", 0)
         Osi.AddBoosts(E.Adam1b, "Invulnerable", "", E.Adam1b)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Adam1b, 92.672912597656, -7.9482421875, -12.47047328949, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Adam1b, "MMM_ADAMRUNAWAY1")
+            SpeakOverhead(E.Adam1b, "MMM_ADAMRUNAWAY1")
             Osi.ApplyStatus(E.Adam1b, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Adam1b, 92.672912597656, -7.9482421875, -12.47047328949, "Sprint", "", 0)
@@ -305,14 +290,14 @@ function CRE.TrajectileDied(character)
         end)
     end
     if UUID(character) == UUID(E.Liam1b) then
-        Osi.SetFlag(Act1bLiamFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act1bLiam, Null, 0, 1)
         Log("Team Trajectile: Liam goes down and runs for it")
         Osi.SetCanFight(E.Liam1b, 0)
         Osi.Resurrect(E.Liam1b, "", 0)
         Osi.AddBoosts(E.Liam1b, "Invulnerable", "", E.Liam1b)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Liam1b, 92.672912597656, -7.9482421875, -12.47047328949, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Liam1b, "MMM_LIAMRUNAWAY1")
+            SpeakOverhead(E.Liam1b, "MMM_LIAMRUNAWAY1")
             Osi.ApplyStatus(E.Liam1b, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Liam1b, 92.672912597656, -7.9482421875, -12.47047328949, "Sprint", "", 0)
@@ -326,14 +311,14 @@ function CRE.TrajectileDied(character)
         end)
     end
     if UUID(character) == UUID(E.Mike1b) then
-        Osi.SetFlag(Act1bMikeFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act1bMike, Null, 0, 1)
         Log("Team Trajectile: Mike goes down and runs for it")
         Osi.SetCanFight(E.Mike1b, 0)
         Osi.Resurrect(E.Mike1b, "", 0)
         Osi.AddBoosts(E.Mike1b, "Invulnerable", "", E.Mike1b)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Mike1b, 92.672912597656, -7.9482421875, -12.47047328949, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Mike1b, "MMM_MIKERUNAWAY1")
+            SpeakOverhead(E.Mike1b, "MMM_MIKERUNAWAY1")
             Osi.ApplyStatus(E.Mike1b, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Mike1b, 92.672912597656, -7.9482421875, -12.47047328949, "Sprint", "", 0)
@@ -357,12 +342,12 @@ end
 -- TODO: Maybe a GishraFight on EnteredCombat to stop the rolls, and a Saw ambush like the goblins if nobody spots her
 
 local function GishraAmbush()
-    if Osi.GetFlag(GishraFlag, Null) == 1 then
+    if Osi.GetFlag(Flags.Gishra, Null) == 1 then
         return
     end
     -- Turn it off first so it can't go again even if something below breaks
     Osi.SetOnStage(E.GishCrechTrigger, 0)
-    Osi.SetFlag(GishraFlag, Null, 0, 1)
+    Osi.SetFlag(Flags.Gishra, Null, 0, 1)
     Log("Gish'ra ambush triggered")
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
         local GishraTag = entity.Uuid.EntityUuid
@@ -447,13 +432,13 @@ end
 function CRE.PrisonBreakFight(object)
     if UUID(object) == UUID(E.CrecheCheckpoint) then
         Log("Checkpoint fight, gith prisoners break out")
-        Osi.SetFaction(E.Prisoner1, FAbsoluteUndead)
-        Osi.SetFaction(E.Prisoner2, FAbsoluteUndead)
-        Osi.SetFaction(E.Prisoner3, FAbsoluteUndead)
-        Osi.SetHostileAndEnterCombat(FAbsoluteUndead, FCrecheCP, E.Prisoner1, E.CrecheCheckpoint)
-        Osi.SetHostileAndEnterCombat(FAbsoluteUndead, FCrecheCP, E.Prisoner2, E.CrecheCheckpoint)
-        Osi.SetHostileAndEnterCombat(FAbsoluteUndead, FCrecheCP, E.Prisoner3, E.CrecheCheckpoint)
-        ApplyStatus_SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
+        Osi.SetFaction(E.Prisoner1, Factions.AbsoluteUndead)
+        Osi.SetFaction(E.Prisoner2, Factions.AbsoluteUndead)
+        Osi.SetFaction(E.Prisoner3, Factions.AbsoluteUndead)
+        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, E.Prisoner1, E.CrecheCheckpoint)
+        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, E.Prisoner2, E.CrecheCheckpoint)
+        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, E.Prisoner3, E.CrecheCheckpoint)
+        SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
     end
 end
 
@@ -680,12 +665,12 @@ function CRE.MadHandTurn(object)
     if UUID(object) == UUID(E.MadHandSorc) then
         Log("Mad Hand's turn, puns queued: %s %s %s %s %s %s %s", MadHandPun1, MadHandPun2, MadHandPun3, MadHandPun4, MadHandPun5, MadHandPun6, MadHandPun7)
         if MadHandPun1 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN5")
+            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN5")
             Ext.Timer.WaitFor(3000, function()
                 MadHandPun1 = 0
             end)
         elseif MadHandPun2 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_20MOREHANDS")
+            SpeakOverhead(E.MadHandSorc, "MMM_20MOREHANDS")
             Ext.Timer.WaitFor(3000, function()
                 Osi.SetOnStage(E.MadHand6, 1)
                 Osi.SetOnStage(E.MadHand7, 1)
@@ -693,27 +678,27 @@ function CRE.MadHandTurn(object)
                 MadHandPun2 = 0
             end)
         elseif MadHandPun3 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN1")
+            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN1")
             Ext.Timer.WaitFor(3000, function()
                 MadHandPun3 = 0
             end)
         elseif MadHandPun4 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN2")
+            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN2")
             Ext.Timer.WaitFor(3000, function()
                 MadHandPun4 = 0
             end)
         elseif MadHandPun5 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN3")
+            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN3")
             Ext.Timer.WaitFor(3000, function()
                 MadHandPun5 = 0
             end)
         elseif MadHandPun6 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN4")
+            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN4")
             Ext.Timer.WaitFor(3000, function()
                 MadHandPun6 = 0
             end)
         elseif MadHandPun7 == 1 then
-            ApplyStatus_SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN6")
+            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN6")
             Ext.Timer.WaitFor(3000, function()
                 MadHandPun7 = 0
             end)
@@ -1033,7 +1018,7 @@ local function ResumeInterruptedEvents()
         MountainArmyMarch()
     end
     -- Gondola gith: ferry went up but the save happened before they walked off
-    if Osi.GetFlag(FerryActiveFlag, Null) == 1 and Osi.IsDead(E.GithGondola1) == 0 then
+    if Osi.GetFlag(Flags.FerryActive, Null) == 1 and Osi.IsDead(E.GithGondola1) == 0 then
         GondolaDisembark()
     end
 end
@@ -1121,8 +1106,8 @@ end
 -- ==================================== Load ====================================
 
 function CRE.Load()
-    if Osi.GetFlag(InitiateAct1b, Null) == 0 then
-        Osi.SetFlag(InitiateAct1b, Null, 0, 1)
+    if Osi.GetFlag(Flags.InitiateAct1b, Null) == 0 then
+        Osi.SetFlag(Flags.InitiateAct1b, Null, 0, 1)
         Log("First visit, setting up")
         InitiateMonstersCreche()
         RemoveItemsCreche()

@@ -1,40 +1,25 @@
 -- ==================================== Helpers ====================================
 
-local Null = "NULL_00000000-0000-0000-0000-000000000000"
-
---Factions
-local FAbsoluteUndead = "60749034-59cb-4551-b5ea-07d1edd617a9"
-local FOrpheusGish = "ACT2B_INT_Orpheus_ad62a159-c6fb-43ae-a682-63c139905874"
-local FNeutral = "cfb709b3-220f-9682-bcfb-6f0d8837462e"
-local FPlayer = "Hero_Player1_6545a015-1b3d-66a4-6a0e-6ec62065cdb7"
-local FEvil = "Evil_NPC_64321d50-d516-b1b2-cfac-2eb773de1ff6"
-local FShadowCreature = "ACT2_HAV_ShadowCreatures_b0b8d20c-89f8-4433-bd62-5cbcbae2e9bc"
-local FSpiderKing = ""
-
---Flags
-local InitiateAct2 = "MMM_Act2_Initiate_1c54ccd3-c291-4303-a8f8-c8a16be80de2"
-local Act2SpiderKingFlag = "MMM_Act2_SpiderKing_1513a2ba-e842-470c-9313-bc8b9c803585"
-local Act2SpiderKingWave1Flag = "MMM_Act2_SpiderKing_0cdd3ca4-e974-4c1e-a195-a0ad555112cb"
-local Act2SpiderKingWave2Flag = "MMM_Act2_SpiderKing_3be9f0cc-2a4d-4566-adf3-492f264d65aa"
-local Act2ChildWraithFlag = "MMM_Act2_Child_b58184c2-5ac4-457a-ab5b-dd415fdea886"
-local Act1bAdamFlag = "MMM_Act1b_Adam_f5986888-456d-4b43-acdd-5a964397d1b5"
-local Act1bLiamFlag = "MMM_Act1b_Liam_2a947065-d6c4-4497-906b-eefd01403341"
-local Act1bMikeFlag = "MMM_Act1b_Mike_e0c88f29-8176-4b2c-ab41-412607a99ed0"
-local Act2AdamFlag = "MMM_Act2_Adam_f054a046-1bec-45b2-967c-a30cda09db62"
-local Act2LiamFlag = "MMM_Act2_Liam_e8712d83-3a05-4948-9934-f2842e5cf360"
-local Act2MikeFlag = "MMM_Act2_Mike_67d7b164-a43d-4c44-b64e-a5d449c02e8a"
-
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
-local E = Encounters.Level("SCL")
-local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
-local UUID = Helpers.UUID
+local Data       = Ext.Require("MonsterJam/Common/Data.lua")
+
+local E        = Encounters.Level("SCL")
+local Null     = Data.Null
+local Factions = Data.Factions
+local Flags    = Data.Flags
+local Tags     = Data.Tags
+
+local SpeakOverhead = Helpers.SpeakOverhead
+local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead = Helpers.CountDead
-local AllDead = Helpers.AllDead
-local InList = Helpers.InList
-local Log = Helpers.Logger("SCL")
+local CountDead     = Helpers.CountDead
+local AllDead       = Helpers.AllDead
+local InList        = Helpers.InList
+local DisplayName   = Helpers.DisplayName
+local Print         = Helpers.Print
+local Log           = Helpers.Logger("SCL")
 
 local SCL = {}
 local running = {}
@@ -82,12 +67,12 @@ local function InitiateMonstersShadowlands()
 end
 
 local function ModifyMonstersShadowlands()
-    if Osi.GetFlag(Act1bAdamFlag, Null) == 1 and
-        Osi.GetFlag(Act1bMikeFlag, Null) == 1 and
-        Osi.GetFlag(Act1bLiamFlag, Null) == 1 and
-        Osi.GetFlag(Act2AdamFlag, Null) == 0 and
-        Osi.GetFlag(Act2MikeFlag, Null) == 0 and
-        Osi.GetFlag(Act2LiamFlag, Null) == 0 then
+    if Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
+        Osi.GetFlag(Flags.Act1bMike, Null) == 1 and
+        Osi.GetFlag(Flags.Act1bLiam, Null) == 1 and
+        Osi.GetFlag(Flags.Act2Adam, Null) == 0 and
+        Osi.GetFlag(Flags.Act2Mike, Null) == 0 and
+        Osi.GetFlag(Flags.Act2Liam, Null) == 0 then
         Osi.SetOnStage(E.Adam2, 1)
         Osi.SetOnStage(E.Mike2, 1)
         Osi.SetOnStage(E.Liam2, 1)
@@ -118,7 +103,7 @@ function SCL.ToiletDoorUsed(character, item)
     if UUID(item) == UUID(E.ShadowToiletDoor) then
         Log("Toilet door opened, he's not happy")
         Ext.Timer.WaitFor(2000, function()
-            Osi.SetHostileAndEnterCombat(FShadowCreature, FPlayer, E.ShadowToiletGuy, character)
+            Osi.SetHostileAndEnterCombat(Factions.ShadowCreature, Factions.Player, E.ShadowToiletGuy, character)
         end)
     end
 end
@@ -138,17 +123,17 @@ local function RaiseDruids()
         Osi.SetOnStage(E.HarperDruid1, 1)
         Osi.PlayEffect(E.HarperDruid1, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
         Osi.SetOnStage(E.HarperDruidSkeleton1, 0)
-        ApplyStatus_SpeakOverhead(E.HarperDruid1, "MMM_SHADOWDRUIDSPEAK1")
+        SpeakOverhead(E.HarperDruid1, "MMM_SHADOWDRUIDSPEAK1")
         Ext.Timer.WaitFor(2000, function()
             Osi.SetOnStage(E.HarperDruid6, 1)
             Osi.PlayEffect(E.HarperDruid6, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
             Osi.SetOnStage(E.HarperDruidSkeleton6, 0)
-            ApplyStatus_SpeakOverhead(E.HarperDruid6, "MMM_SHADOWDRUIDSPEAK2")
+            SpeakOverhead(E.HarperDruid6, "MMM_SHADOWDRUIDSPEAK2")
             Ext.Timer.WaitFor(1000, function()
                 Osi.SetOnStage(E.HarperDruid4, 1)
                 Osi.PlayEffect(E.HarperDruid4, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
                 Osi.SetOnStage(E.HarperDruidSkeleton4, 0)
-                ApplyStatus_SpeakOverhead(E.HarperDruid4, "MMM_SHADOWDRUIDSPEAK3")
+                SpeakOverhead(E.HarperDruid4, "MMM_SHADOWDRUIDSPEAK3")
                 Ext.Timer.WaitFor(4000, function()
                     Osi.SetOnStage(E.HarperDruid3, 1)
                     Osi.PlayEffect(E.HarperDruid3, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
@@ -216,7 +201,7 @@ local function ChildWraithEvent()
     running.ChildWraith = true
     Log("Child wraith turning")
     Ext.Timer.WaitFor(1500, function()
-        ApplyStatus_SpeakOverhead(E.ChildWraithKid, "MMM_CHILDWRAITHSPEAK1")
+        SpeakOverhead(E.ChildWraithKid, "MMM_CHILDWRAITHSPEAK1")
         Ext.Timer.WaitFor(2500, function()
             Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", 140.89486694336, 55.865234375,
                 65.303916931152, 1)
@@ -231,10 +216,10 @@ end
 
 -- The kid turns once a party member's spotted, and anyone close gets an Arcana roll to see it coming
 local function ChildWraithSpotted()
-    if Osi.GetFlag(Act2ChildWraithFlag, Null) == 1 then
+    if Osi.GetFlag(Flags.Act2ChildWraith, Null) == 1 then
         return
     end
-    Osi.SetFlag(Act2ChildWraithFlag, Null, 0, 1)
+    Osi.SetFlag(Flags.Act2ChildWraith, Null, 0, 1)
     ChildWraithEvent()
     local CWEntity = Ext.Entity.Get(E.ChildWraithKid)
     local CWpos = CWEntity.Transform.Transform.Translate
@@ -325,7 +310,7 @@ local function ReturnRingEvent()
     Osi.PlayLoopEffect(E.EllieMay, "ada1f190-ea49-4d38-a89a-3d86ccbafae9", "", 1)
     Osi.SetOnStage(E.EllieMay, 1)
     Ext.Timer.WaitFor(2000, function()
-        ApplyStatus_SpeakOverhead(E.EllieMay, "MMM_ELLIEMAYSPEAK1")
+        SpeakOverhead(E.EllieMay, "MMM_ELLIEMAYSPEAK1")
         Ext.Timer.WaitFor(3000, function()
             Osi.SetHasDialog(E.EllieMay, 1)
             for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
@@ -373,7 +358,7 @@ local function BalthazarEventTown()
         Osi.SetOnStage(E.BalthazarEvent1, 1)
         Osi.PlayEffect(E.BalthazarEvent1, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 4)
         Ext.Timer.WaitFor(3000, function()
-            ApplyStatus_SpeakOverhead(E.BalthazarEvent1, "MMM_BALTHAZARSPEAK1")
+            SpeakOverhead(E.BalthazarEvent1, "MMM_BALTHAZARSPEAK1")
             Ext.Timer.WaitFor(4000, function()
                 Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", -19.632179260254, 27.7001953125,
                     217.4959564209, 1)
@@ -419,13 +404,13 @@ local function ZombieSpeakSelector1()
             if ZombieSpeakRoll1 == 1 then
                 ZombieSpeakSelector1()
             elseif ZombieSpeakRoll1 == 2 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT1")
+                SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT1")
                 ZombieSpeakSelector1()
             elseif ZombieSpeakRoll1 == 3 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT2")
+                SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT2")
                 ZombieSpeakSelector1()
             elseif ZombieSpeakRoll1 == 4 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT3")
+                SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT3")
                 ZombieSpeakSelector1()
             elseif ZombieSpeakRoll1 == 5 then
                 ZombieSpeakSelector1()
@@ -451,13 +436,13 @@ local function ZombieSpeakSelector2()
             if ZombieSpeakRoll2 == 1 then
                 ZombieSpeakSelector2()
             elseif ZombieSpeakRoll2 == 2 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT1")
+                SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT1")
                 ZombieSpeakSelector2()
             elseif ZombieSpeakRoll2 == 3 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT2")
+                SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT2")
                 ZombieSpeakSelector2()
             elseif ZombieSpeakRoll2 == 4 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT3")
+                SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT3")
                 ZombieSpeakSelector2()
             elseif ZombieSpeakRoll2 == 5 then
                 ZombieSpeakSelector2()
@@ -483,13 +468,13 @@ local function ZombieSpeakSelector3()
             if ZombieSpeakRoll3 == 1 then
                 ZombieSpeakSelector3()
             elseif ZombieSpeakRoll3 == 2 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT1")
+                SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT1")
                 ZombieSpeakSelector3()
             elseif ZombieSpeakRoll3 == 3 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT2")
+                SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT2")
                 ZombieSpeakSelector3()
             elseif ZombieSpeakRoll3 == 4 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT3")
+                SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT3")
                 ZombieSpeakSelector3()
             elseif ZombieSpeakRoll3 == 5 then
                 ZombieSpeakSelector3()
@@ -515,13 +500,13 @@ local function ZombieSpeakSelector4()
             if ZombieSpeakRoll4 == 1 then
                 ZombieSpeakSelector4()
             elseif ZombieSpeakRoll4 == 2 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT1")
+                SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT1")
                 ZombieSpeakSelector4()
             elseif ZombieSpeakRoll4 == 3 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT2")
+                SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT2")
                 ZombieSpeakSelector4()
             elseif ZombieSpeakRoll4 == 4 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT3")
+                SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT3")
                 ZombieSpeakSelector4()
             elseif ZombieSpeakRoll4 == 5 then
                 ZombieSpeakSelector4()
@@ -547,13 +532,13 @@ local function ZombieSpeakSelector5()
             if ZombieSpeakRoll5 == 1 then
                 ZombieSpeakSelector5()
             elseif ZombieSpeakRoll5 == 2 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT1")
+                SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT1")
                 ZombieSpeakSelector5()
             elseif ZombieSpeakRoll5 == 3 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT2")
+                SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT2")
                 ZombieSpeakSelector5()
             elseif ZombieSpeakRoll5 == 4 then
-                ApplyStatus_SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT3")
+                SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT3")
                 ZombieSpeakSelector5()
             elseif ZombieSpeakRoll5 == 5 then
                 ZombieSpeakSelector5()
@@ -627,10 +612,10 @@ end
 
 --Spider King Chestburster
 local function SpiderKingTransform()
-    if Osi.GetFlag(Act2SpiderKingFlag, Null) == 1 then
+    if Osi.GetFlag(Flags.Act2SpiderKing, Null) == 1 then
         return
     end
-    Osi.SetFlag(Act2SpiderKingFlag, Null, 0, 1)
+    Osi.SetFlag(Flags.Act2SpiderKing, Null, 0, 1)
     Log("Spider King turns into the chestburster")
     local x, y, z = Osi.GetPosition(E.SpiderKing)
     if Osi.IsDead(E.SpiderKing) == 0 then
@@ -661,15 +646,15 @@ local function SpiderKingTurn()
         return
     end
     if Osi.IsInCombat(E.SpiderKing) == 1 then
-        if Osi.GetFlag(Act2SpiderKingWave1Flag, Null) == 0 then
-            Osi.SetFlag(Act2SpiderKingWave1Flag, Null, 0, 1)
+        if Osi.GetFlag(Flags.Act2SpiderKingWave1, Null) == 0 then
+            Osi.SetFlag(Flags.Act2SpiderKingWave1, Null, 0, 1)
             Log("Spider King: more spiders")
-            ApplyStatus_SpeakOverhead(E.SpiderKing, "MMM_MORESPIDERS")
+            SpeakOverhead(E.SpiderKing, "MMM_MORESPIDERS")
             SummonTinySpiders(4)
-        elseif Osi.GetFlag(Act2SpiderKingWave2Flag, Null) == 0 then
-            Osi.SetFlag(Act2SpiderKingWave2Flag, Null, 0, 1)
+        elseif Osi.GetFlag(Flags.Act2SpiderKingWave2, Null) == 0 then
+            Osi.SetFlag(Flags.Act2SpiderKingWave2, Null, 0, 1)
             Log("Spider King: even more spiders")
-            ApplyStatus_SpeakOverhead(E.SpiderKing, "MMM_EVENMORESPIDERS")
+            SpeakOverhead(E.SpiderKing, "MMM_EVENMORESPIDERS")
             SummonTinySpiders(4)
         else
             Log("Spider King: two more")
@@ -712,7 +697,7 @@ local function BalthazarEventMausoleum()
         local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324,
             31.7490234375, 70.596000671387, 1)
         Ext.Timer.WaitFor(3000, function()
-            ApplyStatus_SpeakOverhead(E.BalthazarEvent2, "MMM_BALTHAZARSPEAK2")
+            SpeakOverhead(E.BalthazarEvent2, "MMM_BALTHAZARSPEAK2")
             Ext.Timer.WaitFor(4000, function()
                 Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", -155.74822998047, 31.6103515625,
                     64.118644714355, 1)
@@ -747,7 +732,7 @@ end
 --Pixie Talking
 -- local function PixieTalking()
 --     if Osi.IsOnStage(ThiefPixie) == 1 then
---         ApplyStatus_SpeakOverhead(ThiefPixie, "MMM_THIEFPIXIESPEAK")
+--         SpeakOverhead(ThiefPixie, "MMM_THIEFPIXIESPEAK")
 --         Ext.Timer.WaitFor(10000, function()
 --             PixieTalking()
 --         end)
@@ -763,7 +748,7 @@ local function ThiefPixieLeaves()
     end
     running.Pixie = true
     Log("Pixie says her bit and poofs")
-    ApplyStatus_SpeakOverhead(E.ThiefPixie, "MMM_THIEFPIXIESPEAK2")
+    SpeakOverhead(E.ThiefPixie, "MMM_THIEFPIXIESPEAK2")
     Ext.Timer.WaitFor(3000, function()
         Osi.PlayEffect(E.ThiefPixie, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
         Ext.Timer.WaitFor(500, function()
@@ -777,14 +762,14 @@ SCL.ThiefPixieLeaves = ThiefPixieLeaves
 -- They get knocked down, get back up and run for it
 function SCL.TrajectileDied(character)
     if UUID(character) == UUID(E.Adam2) then
-        Osi.SetFlag(Act2AdamFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act2Adam, Null, 0, 1)
         Log("Team Trajectile: Adam goes down and runs for it")
         Osi.SetCanFight(E.Adam2, 0)
         Osi.Resurrect(E.Adam2, "", 0)
         Osi.AddBoosts(E.Adam2, "Invulnerable", "", E.Adam2)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Adam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Adam2, "MMM_ADAMRUNAWAY1")
+            SpeakOverhead(E.Adam2, "MMM_ADAMRUNAWAY1")
             Osi.ApplyStatus(E.Adam2, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Adam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
@@ -798,14 +783,14 @@ function SCL.TrajectileDied(character)
         end)
     end
     if UUID(character) == UUID(E.Liam2) then
-        Osi.SetFlag(Act2LiamFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act2Liam, Null, 0, 1)
         Log("Team Trajectile: Liam goes down and runs for it")
         Osi.SetCanFight(E.Liam2, 0)
         Osi.Resurrect(E.Liam2, "", 0)
         Osi.AddBoosts(E.Liam2, "Invulnerable", "", E.Liam2)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Liam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Liam2, "MMM_LIAMRUNAWAY1")
+            SpeakOverhead(E.Liam2, "MMM_LIAMRUNAWAY1")
             Osi.ApplyStatus(E.Liam2, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Liam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
@@ -819,14 +804,14 @@ function SCL.TrajectileDied(character)
         end)
     end
     if UUID(character) == UUID(E.Mike2) then
-        Osi.SetFlag(Act2MikeFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act2Mike, Null, 0, 1)
         Log("Team Trajectile: Mike goes down and runs for it")
         Osi.SetCanFight(E.Mike2, 0)
         Osi.Resurrect(E.Mike2, "", 0)
         Osi.AddBoosts(E.Mike2, "Invulnerable", "", E.Mike2)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Mike2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Mike2, "MMM_MIKERUNAWAY1")
+            SpeakOverhead(E.Mike2, "MMM_MIKERUNAWAY1")
             Osi.ApplyStatus(E.Mike2, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Mike2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
@@ -866,7 +851,7 @@ local function ResumeInterruptedEvents()
         CrazedSquirrelEvent()
     end
     -- Child wraith: flag's set when the kid spots you
-    if Osi.GetFlag(Act2ChildWraithFlag, Null) == 1 then
+    if Osi.GetFlag(Flags.Act2ChildWraith, Null) == 1 then
         ChildWraithEvent()
     end
     -- Ellie May only gets her dialog 5s after appearing, so if she's out make sure she can be talked to
@@ -952,8 +937,8 @@ end
 -- ==================================== Load ====================================
 
 function SCL.Load()
-    if Osi.GetFlag(InitiateAct2, Null) == 0 then
-        Osi.SetFlag(InitiateAct2, Null, 0, 1)
+    if Osi.GetFlag(Flags.InitiateAct2, Null) == 0 then
+        Osi.SetFlag(Flags.InitiateAct2, Null, 0, 1)
         Log("First visit, setting up")
         InitiateMonstersShadowlands()
     end

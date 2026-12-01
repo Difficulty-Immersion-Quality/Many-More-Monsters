@@ -1,47 +1,25 @@
 -- ==================================== Helpers ====================================
 
-local Null = "NULL_00000000-0000-0000-0000-000000000000"
-local Wyll = "S_Player_Wyll_c774d764-4a17-48dc-b470-32ace9ce447d"
-
---Factions
-local FGoblinRaiders = "ACT1_DEN_GoblinRaiders_6f5d49b5-1dc8-6226-e625-f0267cdbbbff"
-local FZevlor = "ACT1_DEN_TieflingLeader_a3297c6f-87d1-37c4-a81d-d769d52c88a9"
-local FPlayer = "Hero_Player1_6545a015-1b3d-66a4-6a0e-6ec62065cdb7"
-local FEvil = "Evil_NPC_64321d50-d516-b1b2-cfac-2eb773de1ff6"
-local FBulette = "ACT1_UND_Bulette_66e48914-933e-4960-85a3-a6c3e171da9d"
-local FSexCouple = "ACT1_FOR_BugBearCouple_9604d2bf-346f-4573-80a7-e02f3aaf9a10"
-local FHGith = "ACT1_PLA_GithChokepointHostile_ae4c996b-5040-4c68-b682-0314e0334d35"
-
---Flags
-local InitiateAct1 = "MMM_Act1_Initiate_d5eb10ac-e464-4a4a-86b2-92f682775da5"
-local GoblinCrashFlag = "MMM_Act1_GoblinAmbush_28c414d1-9ad8-4ca4-b978-cf0253c1e92e"
-local DrowAmbush1Flag = "MMM_Act1_DrowAmbush1_b496db28-d908-467b-b15f-ec22ac843685"
-local DrowAmbush2Flag = "MMM_Act1_DrowAmbush2_a11b76aa-3fe6-45c3-9881-41e8a2017f38"
-local DrowAmbush3Flag = "MMM_Act1_DrowAmbush3_ecdd54ff-3966-44d0-b5e2-64f532c5b3bb"
-local DuergarMarchFlag = "MMM_Act1_DuergarArmy_785915dc-33ab-4991-9a9d-7e1c85b948f0"
-local Act1AdamFlag = "MMM_Act1_Adam_f050757b-cfae-4301-a745-dcb73d4b6de7"
-local Act1LiamFlag = "MMM_Act1_Liam_88ad30aa-c051-403b-914b-47b3ddd5da53"
-local Act1MikeFlag = "MMM_Act1_Mike_ab0233fc-f112-4778-8dd7-da9cad510a63"
-local OofFlag = "MMM_Act1_Oof_70df2597-5bd3-409a-ba68-b1206849e010"
-local GrymFlag = "MMM_Act1_Grym_b9e53cf7-82ad-4717-8584-dcf83c8deec2"
-
---Tags
-local GoblinCrashTag = "MMM_Act1_GoblinCrash_8869085a-bea0-42b6-972d-0701c0365bd0"
-local DrowAmbush1Tag = "MMM_Act1_DrowAmbush1_98ec443f-1c41-42b9-851d-4437e955f74f"
-local DrowAmbush2Tag = "MMM_Act1_DrowAmbush2_8b9725a4-4845-471b-bad2-6ae657b4ac5e"
-local DrowAmbush3Tag = "MMM_Act1_DrowAmbush3_fcfcbe25-ff6b-4848-abec-2050bc896262"
-
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
-local E = Encounters.Level("WLD")
-local ApplyStatus_SpeakOverhead = Helpers.SpeakOverhead
-local UUID = Helpers.UUID
+local Data       = Ext.Require("MonsterJam/Common/Data.lua")
+
+local E        = Encounters.Level("WLD")
+local Null     = Data.Null
+local Factions = Data.Factions
+local Flags    = Data.Flags
+local Tags     = Data.Tags
+
+local SpeakOverhead = Helpers.SpeakOverhead
+local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead = Helpers.CountDead
-local AllDead = Helpers.AllDead
-local InList = Helpers.InList
-local Log = Helpers.Logger("WLD")
+local CountDead     = Helpers.CountDead
+local AllDead       = Helpers.AllDead
+local InList        = Helpers.InList
+local DisplayName   = Helpers.DisplayName
+local Print         = Helpers.Print
+local Log           = Helpers.Logger("WLD")
 
 local WLD = {}
 local running = {}
@@ -183,7 +161,7 @@ end
 --     end
 
 --     if Osi.IsInCombat(Mike1) == 0 then
---         ApplyStatus_SpeakOverhead(Mike1, "MMM_MIKECOMBAT")
+--         SpeakOverhead(Mike1, "MMM_MIKECOMBAT")
 --         Ext.Timer.WaitFor(10000, function()
 --             -- Only repeat if still valid and not in combat
 --             if Osi.IsInCombat(Mike1) == 0 then
@@ -196,14 +174,14 @@ end
 -- They get knocked down, get back up and run for it
 function WLD.TrajectileDied(character)
     if UUID(character) == UUID(E.Adam1) then
-        Osi.SetFlag(Act1AdamFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act1Adam, Null, 0, 1)
         Log("Team Trajectile: Adam goes down and runs for it")
         Osi.SetCanFight(E.Adam1, 0)
         Osi.Resurrect(E.Adam1, "", 0)
         Osi.AddBoosts(E.Adam1, "Invulnerable", "", E.Adam1)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Adam1, "MMM_ADAMRUNAWAY1")
+            SpeakOverhead(E.Adam1, "MMM_ADAMRUNAWAY1")
             Osi.ApplyStatus(E.Adam1, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
@@ -217,14 +195,14 @@ function WLD.TrajectileDied(character)
         end)
     end
     if UUID(character) == UUID(E.Liam1) then
-        Osi.SetFlag(Act1LiamFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act1Liam, Null, 0, 1)
         Log("Team Trajectile: Liam goes down and runs for it")
         Osi.SetCanFight(E.Liam1, 0)
         Osi.Resurrect(E.Liam1, "", 0)
         Osi.AddBoosts(E.Liam1, "Invulnerable", "", E.Liam1)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Liam1, "MMM_LIAMRUNAWAY1")
+            SpeakOverhead(E.Liam1, "MMM_LIAMRUNAWAY1")
             Osi.ApplyStatus(E.Liam1, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
@@ -238,14 +216,14 @@ function WLD.TrajectileDied(character)
         end)
     end
     if UUID(character) == UUID(E.Mike1) then
-        Osi.SetFlag(Act1MikeFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Act1Mike, Null, 0, 1)
         Log("Team Trajectile: Mike goes down and runs for it")
         Osi.SetCanFight(E.Mike1, 0)
         Osi.Resurrect(E.Mike1, "", 0)
         Osi.AddBoosts(E.Mike1, "Invulnerable", "", E.Mike1)
         Ext.Timer.WaitFor(2000, function()
             Osi.CharacterMoveToPosition(E.Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            ApplyStatus_SpeakOverhead(E.Mike1, "MMM_MIKERUNAWAY1")
+            SpeakOverhead(E.Mike1, "MMM_MIKERUNAWAY1")
             Osi.ApplyStatus(E.Mike1, "MMM_IGNOREAOO", 60, 1, "")
             Ext.Timer.WaitFor(2500, function()
                 Osi.CharacterMoveToPosition(E.Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
@@ -371,12 +349,12 @@ end
 function WLD.GoblinAmbushFight(object)
     if UUID(object) == UUID(E.AmbushGob1) then
         Log("Goblin ambush: fight started, no more rolls")
-        Osi.SetFlag(GoblinCrashFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.GoblinCrash, Null, 0, 1)
     end
 end
 
 function WLD.GoblinAmbushRoll(object, cause)
-    AmbushRoll(object, cause, GoblinCrashFlag, GoblinCrashTag, "Act1_Hard_831e1fbe-428d-4f4d-bd17-4206d6efea35", "AMBUSHROLL")
+    AmbushRoll(object, cause, Flags.GoblinCrash, Tags.GoblinCrash, "Act1_Hard_831e1fbe-428d-4f4d-bd17-4206d6efea35", "AMBUSHROLL")
 end
 
 -- Spotted them, so they lose the jump
@@ -387,7 +365,7 @@ function WLD.GoblinAmbushRollResult(resultType)
         Osi.RemoveStatus(E.AmbushGob2, "INVISIBLE", "")
         Osi.RemoveStatus(E.AmbushGob3, "INVISIBLE", "")
         Osi.RemoveStatus(E.AmbushGob3, "MMM_DETECTION_CRASH_AURA", "")
-        Osi.SetFlag(GoblinCrashFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.GoblinCrash, Null, 0, 1)
     end
 end
 
@@ -416,7 +394,7 @@ local function ZakrugReinforcements()
     end
     running.Zakrug = true
     Log("Za'krug calls reinforcements")
-    Osi.SetFlag(OofFlag, Null, 0, 1)
+    Osi.SetFlag(Flags.Oof, Null, 0, 1)
     Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
     Osi.PlayEffect(E.Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
     -- TODO: Localise?
@@ -426,7 +404,7 @@ end
 -- TODO: Oof will walk a good bit of the way but then teleport for the last little bit. Clean this up some, might just need to give him more movement speed resource or something.
 --Spawn Oof, once, only after Za'krug's horn
 local function SpawnOof()
-    if running.Oof or Osi.GetFlag(OofFlag, Null) == 0 then
+    if running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 then
         return
     end
     if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
@@ -435,10 +413,10 @@ local function SpawnOof()
         Osi.SetOnStage(E.Oof, 1)
         -- Osi.AppearOutOfSightTo(Oof, Wyll, BridgeTroll, 0, "", "OOFAPPEARED", 0)
         -- Osi.TeleportToPosition(Oof, 173.67250061035, 21.856609344482, 414.58654785156, OofTeleport, 0, 0, 0, 1, 1)
-        Osi.SetFaction(E.Oof, FGoblinRaiders)
+        Osi.SetFaction(E.Oof, Factions.GoblinRaiders)
         Ext.Timer.WaitFor(100, function()
             Osi.CharacterMoveToPosition(E.Oof, 200.31283569336, 24.947265625, 421.1086730957, "Run", "", 0)
-            Osi.SetHostileAndEnterCombat(FGoblinRaiders, FZevlor, E.Oof, E.Zevlor)
+            Osi.SetHostileAndEnterCombat(Factions.GoblinRaiders, Factions.Zevlor, E.Oof, E.Zevlor)
         end)
     end
 end
@@ -555,7 +533,7 @@ local function ItsComplicated()
         Osi.AppearOutOfSightToPosition(E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "West", 0, "", "", 0)
         Ext.Timer.WaitFor(1000, function()
             Osi.CharacterMoveToPosition(E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "Run", "", 0)
-            Osi.SetHostileAndEnterCombat(FEvil, FSexCouple, E.Bogsnap, E.Grukkoh)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.SexCouple, E.Bogsnap, E.Grukkoh)
         end)
     end
 end
@@ -578,7 +556,7 @@ function WLD.VoyeurBarrelBroken(item)
         Osi.AppearAtPosition(E.Slegbezzle, x, y, z, 1, "", "", 0)
         Osi.SetOnStage(E.Slegbezzle, 1)
         Log("Voyeur barrel broken, Slegbezzle's out")
-        Osi.SetHostileAndEnterCombat(FSexCouple, FEvil, E.Grukkoh, E.Slegbezzle)
+        Osi.SetHostileAndEnterCombat(Factions.SexCouple, Factions.Evil, E.Grukkoh, E.Slegbezzle)
     end
 end
 
@@ -919,9 +897,9 @@ end
 
 -- Each one has its own aura, roll and flag
 local DrowAssassins = {
-    { assassin = E.DrowAssassin1, flag = DrowAmbush1Flag, tag = DrowAmbush1Tag, aura = "MMM_DETECTION_DROW1_AURA", roll = "DROWROLL1" },
-    { assassin = E.DrowAssassin2, flag = DrowAmbush2Flag, tag = DrowAmbush2Tag, aura = "MMM_DETECTION_DROW2_AURA", roll = "DROWROLL2" },
-    { assassin = E.DrowAssassin3, flag = DrowAmbush3Flag, tag = DrowAmbush3Tag, aura = "MMM_DETECTION_DROW3_AURA", roll = "DROWROLL3" },
+    { assassin = E.DrowAssassin1, flag = Flags.DrowAmbush1, tag = Tags.DrowAmbush1, aura = "MMM_DETECTION_DROW1_AURA", roll = "DROWROLL1" },
+    { assassin = E.DrowAssassin2, flag = Flags.DrowAmbush2, tag = Tags.DrowAmbush2, aura = "MMM_DETECTION_DROW2_AURA", roll = "DROWROLL2" },
+    { assassin = E.DrowAssassin3, flag = Flags.DrowAmbush3, tag = Tags.DrowAmbush3, aura = "MMM_DETECTION_DROW3_AURA", roll = "DROWROLL3" },
 }
 
 function WLD.DrowAmbushRoll(which, object, cause)
@@ -968,9 +946,9 @@ end
 -- Break the tombstone to let him out, he sides with the gith
 function WLD.DragonJoinsFight(object)
     if (UUID(object) == UUID("S_GLO_GithCaptain_27fa0802-fa38-4eea-9c03-496f2e022259")) then
-        Osi.SetFaction(E.JuvDragon, FHGith)
+        Osi.SetFaction(E.JuvDragon, Factions.HostileGith)
         Log("Red dragon sides with the gith")
-        Osi.SetHostileAndEnterCombat(FHGith, FPlayer, E.JuvDragon, Osi.GetHostCharacter())
+        Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.Player, E.JuvDragon, Osi.GetHostCharacter())
     end
 end
 
@@ -1001,10 +979,10 @@ end
 -- Both duergar triggers lead here. Flag and march go first: GetDistanceTo gives nil for anyone off the level
 -- (party in camp etc), and when that errored first the march never went and it kept re-firing
 local function StartDuergarMarch(march, trigger, cause, rollName)
-    if Osi.GetFlag(DuergarMarchFlag, Null) == 1 then
+    if Osi.GetFlag(Flags.DuergarMarch, Null) == 1 then
         return
     end
-    Osi.SetFlag(DuergarMarchFlag, Null, 0, 1)
+    Osi.SetFlag(Flags.DuergarMarch, Null, 0, 1)
     march()
     Log("Duergar march started")
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
@@ -1046,7 +1024,7 @@ end
 
 function WLD.DuergarMarchFight(object)
     if UUID(object) == UUID(E.DArmyNecro) then
-        Osi.SetFlag(DuergarMarchFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.DuergarMarch, Null, 0, 1)
     end
 end
 
@@ -1100,63 +1078,63 @@ local function BULETTEHATCH()
         Ext.Timer.WaitFor(1900, function()
             Osi.SetOnStage(E.Bulette1, 1)
             Osi.ApplyDamage("c1525d16-e04a-4020-aacf-1793ce7bad0a", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette1, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette1, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette2) then --Baby Bulette 2
         Ext.Timer.WaitFor(1200, function()
             Osi.SetOnStage(E.Bulette2, 1)
             Osi.ApplyDamage("98ba567a-55a1-41b0-862f-91cba7ef5f12", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette2, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette2, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette3) then --Baby Bulette 3
         Ext.Timer.WaitFor(2800, function()
             Osi.SetOnStage(E.Bulette3, 1)
             Osi.ApplyDamage("b9733724-bf9c-4a64-9df1-750fb0bde98e", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette3, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette3, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette4) then --Baby Bulette 4
         Ext.Timer.WaitFor(1800, function()
             Osi.SetOnStage(E.Bulette4, 1)
             Osi.ApplyDamage("7e217bec-2586-4b75-85b9-aefc89cf92d1", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette4, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette4, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette5) then --Baby Bulette 5
         Ext.Timer.WaitFor(1800, function()
             Osi.SetOnStage(E.Bulette5, 1)
             Osi.ApplyDamage("b772eeae-bb23-4566-8066-d7f5620b8939", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette5, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette5, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette6) then --Baby Bulette 6
         Ext.Timer.WaitFor(1500, function()
             Osi.SetOnStage(E.Bulette6, 1)
             Osi.ApplyDamage("7fc7e579-c8df-450f-906b-5eaffb75219d", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette6, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette6, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette7) then --Baby Bulette 7
         Ext.Timer.WaitFor(2400, function()
             Osi.SetOnStage(E.Bulette7, 1)
             Osi.ApplyDamage("7c7269ca-a9fd-4651-9881-4a521b864a2f", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette7, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette7, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette8) then --Baby Bulette 8
         Ext.Timer.WaitFor(600, function()
             Osi.SetOnStage(E.Bulette8, 1)
             Osi.ApplyDamage("7e46dfca-3438-4394-9b28-bc0ca7c0d4af", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette8, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette8, E.MamaBulette)
         end)
     end
     if NeverAppeared(E.Bulette9) then --Baby Bulette 9
         Ext.Timer.WaitFor(2700, function()
             Osi.SetOnStage(E.Bulette9, 1)
             Osi.ApplyDamage("000afafe-7263-43c1-be0c-87e9648305fa", 30, "Bludgeoning", "")
-            Osi.SetHostileAndEnterCombat(FEvil, FBulette, E.Bulette9, E.MamaBulette)
+            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Bulette, E.Bulette9, E.MamaBulette)
         end)
     end
 end
@@ -1276,7 +1254,7 @@ function WLD.BossMarkerBroken(item)
         Log("Dragon tombstone broken, dragon released")
     end
     if UUID(item) == UUID(E.GrymBossMarker) then
-        Osi.SetFlag(GrymFlag, Null, 0, 1)
+        Osi.SetFlag(Flags.Grym, Null, 0, 1)
         Log("Grym tombstone broken")
     end
 end
@@ -1287,7 +1265,7 @@ function WLD.GrymOnStage(object)
         if Osi.IsDestroyed(E.GrymBossMarker) == 0 then
             return
         elseif Osi.IsDestroyed(E.GrymBossMarker) == 1 then
-            Osi.SetFlag(GrymFlag, Null, 0, 1)
+            Osi.SetFlag(Flags.Grym, Null, 0, 1)
             Osi.SetOnStage(E.Grym, 0)
             Log("Grym upgraded, forge spirits out")
             -- Osi.SetOnStage(Grym2, 1)
@@ -1587,8 +1565,8 @@ end
 -- ==================================== Load ====================================
 
 function WLD.Load()
-    if Osi.GetFlag(InitiateAct1, Null) == 0 then
-        Osi.SetFlag(InitiateAct1, Null, 0, 1)
+    if Osi.GetFlag(Flags.InitiateAct1, Null) == 0 then
+        Osi.SetFlag(Flags.InitiateAct1, Null, 0, 1)
         Log("First visit, setting up")
         InitiateMonsters()
         RemoveItems()

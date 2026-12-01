@@ -5,13 +5,13 @@
 -- The point they're heading to gets saved and they'll continue from where they left off. 
 -- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load.
 
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
-local Data    = Ext.Require("MonsterJam/Common/Data.lua")
-local UUID    = Helpers.UUID
-local Log     = Helpers.Logger("Patrols")
+local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local UUID       = Helpers.UUID
+local Log        = Helpers.Logger("Patrols")
 
-local WLD = Data.WLD_Main_A
-local BGO = Data.BGO_Main_A
+local WLD = Encounters.Level("WLD")
+local BGO = Encounters.Level("BGO")
 
 -- ==================================== Routes ====================================
 -- Each point has one { x, y, z } per member, in the same order as members. They don't continue the patrol until everyone gets to their spot.
