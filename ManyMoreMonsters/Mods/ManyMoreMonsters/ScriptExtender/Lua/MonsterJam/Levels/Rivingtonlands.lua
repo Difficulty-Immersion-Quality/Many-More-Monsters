@@ -188,7 +188,7 @@ local function SeaCreatureAmbush1()
                 if distance <= 30 then
                     Log("%n rolls Perception for the beach sea creatures", Playeruuid)
                     Osi.RequestPassiveRoll(Playeruuid, E.SeaCreature101, "", "Perception",
-                        DCs.Challenging, 0, "SeaCreature1Roll")
+                        DCs.Act3Challenging, 0, "SeaCreature1Roll")
                 end
             end
         end
@@ -235,7 +235,7 @@ local function SeaCreatureAmbush2()
                 if distance <= 30 then
                     Log("%n rolls Perception for the wreck sea creatures", Playeruuid)
                     Osi.RequestPassiveRoll(Playeruuid, E.SeaCreature201, "", "Perception",
-                        DCs.Challenging, 0, "SeaCreature2Roll")
+                        DCs.Act3Challenging, 0, "SeaCreature2Roll")
                 end
             end
         end
@@ -289,7 +289,7 @@ function BGO.BodeClosed(item, character)
                     (CWpos[3] - CWtarget[3]) ^ 2)
                 if distance <= 10 then
                     Osi.RequestPassiveRoll(Playeruuid, Null, "", "Arcana",
-                        DCs.Challenging, 0, "BODERoll")
+                        DCs.Act3Challenging, 0, "BODERoll")
                 end
             end
         end

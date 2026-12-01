@@ -101,7 +101,6 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "before", function(object, statu
     Dispatch("OnStatusApplied", object, status, cause)
 end)
 
--- TODO: Shouldn't they just be hidden instead of Invisible? (This is based on vanilla stuff and Invisible is used there... but is that good enough?)
 Ext.Osiris.RegisterListener("RollResult", 6, "after",
     function(eventName, roller, rollsubject, resultType, isActiveRoll, criticality)
         Dispatch("OnRollResult", eventName, roller, rollsubject, resultType, isActiveRoll)

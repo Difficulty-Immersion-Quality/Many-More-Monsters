@@ -144,6 +144,7 @@ end
 
 -- Each party member rolls once as they walk into an ambush aura, until someone spots it or it springs
 -- TODO: Move to Helpers.lua so Crechelands can use it for Gish'ra
+-- TODO: Shouldn't they just be hidden instead of Invisible? (This is based on vanilla stuff and Invisible is used there... but is that good enough?)
 local function AmbushRoll(character, ambusher, flag, tag, difficulty, rollName)
     if Osi.GetFlag(flag, Null) == 1 or Osi.IsTagged(character, tag) == 1 then
         return
@@ -362,7 +363,7 @@ function WLD.GoblinAmbushFight(object)
 end
 
 function WLD.GoblinAmbushRoll(object, cause)
-    AmbushRoll(object, cause, Flags.GoblinCrash, Tags.GoblinCrash, DCs.Hard, "AMBUSHROLL")
+    AmbushRoll(object, cause, Flags.GoblinCrash, Tags.GoblinCrash, DCs.Act1Hard, "AMBUSHROLL")
 end
 
 -- Spotted them, so they lose the jump
@@ -920,14 +921,14 @@ local DrowAssassins = {
 
 function WLD.DrowAmbushRoll(which, object, cause)
     local drow = DrowAssassins[which]
-    AmbushRoll(object, cause, drow.flag, drow.tag, DCs.VeryHard, drow.roll)
+    AmbushRoll(object, cause, drow.flag, drow.tag, DCs.Act1VeryHard, drow.roll)
 end
 
 -- Spotted, so they lose the jump
 function WLD.DrowAmbushRollResult(which, resultType)
     Log("Drow %s roll: %s", which, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-    local drow = DrowAssassins[which]
+        local drow = DrowAssassins[which]
         Osi.RemoveStatus(drow.assassin, "INVISIBLE", "")
         Osi.RemoveStatus(drow.assassin, drow.aura, "")
         Osi.SetFlag(drow.flag, Null, 0, 1)
@@ -1008,7 +1009,7 @@ local function StartDuergarMarch(march, trigger, cause, rollName)
             if distance and distance <= 20 then
                 Log("%n rolls Perception for the duergar", DuergarTag)
                 Osi.RequestPassiveRoll(DuergarTag, cause, "", "Perception",
-                    DCs.VeryHard, 0, rollName)
+                    DCs.Act1VeryHard, 0, rollName)
             end
         end
     end
@@ -1064,7 +1065,7 @@ function WLD.CaveInRockBroken(item, character)
         SetEventState("CaveInStarted", true)
         Log("Cave-in rock broken by %n", character)
         Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception",
-            DCs.Challenging, 0, "CAVEINROLL")
+            DCs.Act1Challenging, 0, "CAVEINROLL")
     end
 end
 

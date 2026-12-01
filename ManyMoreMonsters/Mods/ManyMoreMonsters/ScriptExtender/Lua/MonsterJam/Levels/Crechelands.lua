@@ -265,7 +265,7 @@ local function GondolaArrives()
     Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
         Osi.RequestPassiveRoll(Osi.GetHostCharacter(), E.GithGondola1, "SkillCheckRoll", "Perception",
-            DCs.VeryHard, 0, "GondolaRoll")
+            DCs.Act1VeryHard, 0, "GondolaRoll")
     end)
 end
 
@@ -384,7 +384,7 @@ local function GishraAmbush()
             if distance and distance <= 20 then
                 Log("%n rolls Perception for Gish'ra", GishraTag)
                 Osi.RequestPassiveRoll(GishraTag, E.CrecheGishra1, "", "Perception",
-                    DCs.VeryHard, 0, "GishraDetectRoll")
+                    DCs.Act1VeryHard, 0, "GishraDetectRoll")
             end
         end
     end
@@ -992,7 +992,7 @@ function CRE.DawnmasterTurn(object)
                     (DMpos[3] - DMtarget[3]) ^ 2)
                 if distance <= 30 then
                     Osi.RequestPassiveRoll(Playeruuid, E.Dawnmaster, "", "Arcana",
-                        DCs.Challenging, 0, "DawnmasterRoll")
+                        DCs.Act1Challenging, 0, "DawnmasterRoll")
                 end
             end
         end

@@ -234,7 +234,7 @@ local function ChildWraithSpotted()
             if distance <= 30 then
                 Log("%n rolls Arcana for the child wraith", Playeruuid)
                 Osi.RequestPassiveRoll(Playeruuid, E.ChildWraithKid, "", "Arcana",
-                    DCs.Challenging, 0, "ChildWrathRoll")
+                    DCs.Act2Challenging, 0, "ChildWrathRoll")
             end
         end
     end

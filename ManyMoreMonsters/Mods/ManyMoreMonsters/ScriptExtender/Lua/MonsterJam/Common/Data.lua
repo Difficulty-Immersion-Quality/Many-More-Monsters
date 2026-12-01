@@ -97,9 +97,17 @@ Data.Tags = {
 
 -- Roll difficulties
 Data.DCs = {
-    Challenging = "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a",
-    Hard        = "Act1_Hard_831e1fbe-428d-4f4d-bd17-4206d6efea35",
-    VeryHard    = "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e",
+    Act1Challenging = "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a",
+    Act1Hard        = "Act1_Hard_831e1fbe-428d-4f4d-bd17-4206d6efea35",
+    Act1VeryHard    = "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e",
+
+    Act2Challenging = "Act2_Challenging_c44bfd7d-84de-4568-9c57-a059b8df5435",
+    Act2Hard        = "Act2_Hard_91fb3598-dd68-4fa8-a306-2c7284709b08",
+    Act2VeryHard    = "Act2_VeryHard_f3aa825b-785e-4f4a-90af-565c7e943609",
+
+    Act3Challenging = "Act3_Challenging_96bc76f2-0b2e-4a79-854f-e4971a772c36",
+    Act3Hard        = "Act3_Hard_6298329e-255c-4826-9209-e911873b64e7",
+    Act3VeryHard    = "Act3_VeryHard_60916b01-ba4c-418e-9f30-19a669704b4d",
 }
 
 -- ==================================== Lookups ====================================
