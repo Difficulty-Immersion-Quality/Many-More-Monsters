@@ -9,6 +9,7 @@ local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
+local DCs      = Data.DCs
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -78,7 +79,7 @@ function END.TrioJoins(target, player)
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
             SetJoined(trio)
-            Log("%s joined the party", trio)
+            Log("%n joined the party", trio)
         end
     end
 end
@@ -87,7 +88,7 @@ end
 
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOEND = function(object) -- 2
-        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(object, Tags.Player) == 1 then
             END.TrioArrives(object)
         end
     end,

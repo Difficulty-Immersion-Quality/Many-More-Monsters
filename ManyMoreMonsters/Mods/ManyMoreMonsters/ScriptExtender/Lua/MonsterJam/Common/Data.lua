@@ -1,5 +1,5 @@
 -- ==================================== Data ====================================
--- Flags, factions and tags. Characters and items are in Encounters.lua
+-- Flags, factions, tags and roll difficulties. Characters and items are in Encounters.lua
 
 local Data = {}
 
@@ -40,14 +40,16 @@ Data.Flags = {
     Act3TrajectileJail = "MMM_Act3_TrajectileJail_75220041-b369-468a-a488-7fc3919dd231",
 
     -- Act 1
-    InitiateAct1 = "MMM_Act1_Initiate_d5eb10ac-e464-4a4a-86b2-92f682775da5",
-    GoblinCrash  = "MMM_Act1_GoblinAmbush_28c414d1-9ad8-4ca4-b978-cf0253c1e92e",
-    DrowAmbush1  = "MMM_Act1_DrowAmbush1_b496db28-d908-467b-b15f-ec22ac843685",
-    DrowAmbush2  = "MMM_Act1_DrowAmbush2_a11b76aa-3fe6-45c3-9881-41e8a2017f38",
-    DrowAmbush3  = "MMM_Act1_DrowAmbush3_ecdd54ff-3966-44d0-b5e2-64f532c5b3bb",
-    DuergarMarch = "MMM_Act1_DuergarArmy_785915dc-33ab-4991-9a9d-7e1c85b948f0",
-    Oof          = "MMM_Act1_Oof_70df2597-5bd3-409a-ba68-b1206849e010",
-    Grym         = "MMM_Act1_Grym_b9e53cf7-82ad-4717-8584-dcf83c8deec2",
+    InitiateAct1    = "MMM_Act1_Initiate_d5eb10ac-e464-4a4a-86b2-92f682775da5",
+    GoblinCrash     = "MMM_Act1_GoblinAmbush_28c414d1-9ad8-4ca4-b978-cf0253c1e92e",
+    DrowAmbush1     = "MMM_Act1_DrowAmbush1_b496db28-d908-467b-b15f-ec22ac843685",
+    DrowAmbush2     = "MMM_Act1_DrowAmbush2_a11b76aa-3fe6-45c3-9881-41e8a2017f38",
+    DrowAmbush3     = "MMM_Act1_DrowAmbush3_ecdd54ff-3966-44d0-b5e2-64f532c5b3bb",
+    DuergarMarch    = "MMM_Act1_DuergarArmy_785915dc-33ab-4991-9a9d-7e1c85b948f0",
+    Oof             = "MMM_Act1_Oof_70df2597-5bd3-409a-ba68-b1206849e010",
+    Grym            = "MMM_Act1_Grym_b9e53cf7-82ad-4717-8584-dcf83c8deec2",
+    -- Vanilla, Gregg heads to camp
+    GreggMoveToCamp = "UND_EbonLake_Event_MoveToCamp_0da8fee9-b7cb-4551-9baa-ec930c118716",
 
     -- Act 1b
     InitiateAct1b = "MMM_Act1b_Initiate_5594262e-ed7c-4a3d-b3aa-a6705c1f73e5",
@@ -55,6 +57,16 @@ Data.Flags = {
     Gishra        = "MMM_Act1B_Gishra_73aa2d9f-1be8-43b9-ae8b-3df2437cba4b",
     -- The vanilla flag for the gondola going up
     FerryActive   = "CRE_Exterior_State_FerryActive_6d076322-51c2-461f-bf29-8b44e4dca804",
+
+    -- Vanilla, Dawnmaster's tally
+    HackedGale     = "ORI_DarkUrge_State_HackedGale_a18d0203-6c1e-b758-242a-c01c60b243a6",
+    TieflingHealed = "DEN_General_State_PotionTieflingHealed_0dece41d-7a76-193e-1a6b-1efc7e4497ab",
+    AlfiraDefeated = "LOW_Elfsong_State_AlfiraPermaDefeated",
+    MayrinaDied    = "LOW_HagSurvivors_Debug_MayrinaDiedInActI_331b726e-28cc-447f-8bec-6f3d9c8fc796",
+    HagTookMother  = "HAG_Hag_State_HagTookMother_38dc6752-5ab3-e108-64ed-fe63971d69fd",
+    AteMushroom    = "UND_MushroomHunter_Event_AteMushroom_617a7a68-9ce9-26e8-883d-7cb98665540c",
+    SidedDrow      = "UND_DuergarCamp_State_SidedDrow_9c15716b-2e73-3bde-7e1c-8580aa4b1850",
+    GaveGithEgg    = "CRE_Expeditioner_Event_GiveGithEggTo_c7666c11-1970-430a-b04f-847870341af6",
 
     -- Act 2
     InitiateAct2        = "MMM_Act2_Initiate_1c54ccd3-c291-4303-a8f8-c8a16be80de2",
@@ -74,16 +86,26 @@ Data.Flags = {
 }
 
 Data.Tags = {
+    Player      = "9f55390e-06b7-4f43-9b20-c96b7ee8462e",
+    NoPatrol    = "e45d5440-4a29-42e1-845d-890ae8e82a63",
+
     GoblinCrash = "MMM_Act1_GoblinCrash_8869085a-bea0-42b6-972d-0701c0365bd0",
     DrowAmbush1 = "MMM_Act1_DrowAmbush1_98ec443f-1c41-42b9-851d-4437e955f74f",
     DrowAmbush2 = "MMM_Act1_DrowAmbush2_8b9725a4-4845-471b-bad2-6ae657b4ac5e",
     DrowAmbush3 = "MMM_Act1_DrowAmbush3_fcfcbe25-ff6b-4848-abec-2050bc896262",
 }
 
+-- Roll difficulties
+Data.DCs = {
+    Challenging = "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a",
+    Hard        = "Act1_Hard_831e1fbe-428d-4f4d-bd17-4206d6efea35",
+    VeryHard    = "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e",
+}
+
 -- ==================================== Lookups ====================================
 
 -- Log warnings for doing table lookup of something that doesn't exist
-for name, list in pairs({ Factions = Data.Factions, Flags = Data.Flags, Tags = Data.Tags }) do
+for name, list in pairs({ Factions = Data.Factions, Flags = Data.Flags, Tags = Data.Tags, DCs = Data.DCs }) do
     setmetatable(list, {
         __index = function(_, key)
             Logger:BasicWarning("Nothing called %s in Data.%s", tostring(key), name)

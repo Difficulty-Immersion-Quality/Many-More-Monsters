@@ -7,6 +7,7 @@
 
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 local UUID       = Helpers.UUID
 local Log        = Helpers.Logger("Patrols")
 
@@ -169,7 +170,7 @@ local function CanPatrol(patrol)
     for _, character in ipairs(patrol.members) do
         if Osi.IsDead(character) ~= 0 or
             Osi.IsInCombat(character) ~= 0 or
-            Osi.IsTagged(character, "e45d5440-4a29-42e1-845d-890ae8e82a63") ~= 0 then
+            Osi.IsTagged(character, Data.Tags.NoPatrol) ~= 0 then
             return false
         end
     end

@@ -9,6 +9,7 @@ local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
+local DCs      = Data.DCs
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -147,7 +148,7 @@ local function AmbushRoll(character, ambusher, flag, tag, difficulty, rollName)
         return
     end
     Osi.SetTag(character, tag)
-    Log("%s rolls Perception for %s", character, rollName)
+    Log("%n rolls Perception for %s", character, rollName)
     Osi.RequestPassiveRoll(character, ambusher, "", "Perception", difficulty, 0, rollName)
 end
 
@@ -354,7 +355,7 @@ function WLD.GoblinAmbushFight(object)
 end
 
 function WLD.GoblinAmbushRoll(object, cause)
-    AmbushRoll(object, cause, Flags.GoblinCrash, Tags.GoblinCrash, "Act1_Hard_831e1fbe-428d-4f4d-bd17-4206d6efea35", "AMBUSHROLL")
+    AmbushRoll(object, cause, Flags.GoblinCrash, Tags.GoblinCrash, DCs.Hard, "AMBUSHROLL")
 end
 
 -- Spotted them, so they lose the jump
@@ -376,7 +377,7 @@ function WLD.GoblinAmbushSpring(character, targetcharacter)
             (UUID(character) == UUID(E.AmbushGob3))) then
         if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
             Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
-            Log("Goblin ambush sprung on %s", targetcharacter)
+            Log("Goblin ambush sprung on %n", targetcharacter)
             Osi.ApplyStatus(targetcharacter, "SURPRISED", 6, 0, character)
             Osi.RemoveStatus(E.AmbushGob1, "INVISIBLE", "")
             Osi.RemoveStatus(E.AmbushGob2, "INVISIBLE", "")
@@ -510,7 +511,7 @@ function WLD.BugbearChampionFight(object, combat)
     end
     --Remove bugbear immunities when player arrives
     if ((Osi.IsPlayer(object) == 1) and (combat == running.BugbearCombat)) then
-        Log("%s joined the bugbear fight, invulnerability off", object)
+        Log("%n joined the bugbear fight, invulnerability off", object)
         Osi.RemoveBoosts(E.BugbearChallenger, "Invulnerable", 0, "", E.BugbearChallenger)                  --Bugbear
         Osi.RemoveBoosts(E.BugbearChallenger, "ActionResourceBlock(Movement)", 0, "", E.BugbearChallenger) --Bugbear movement so he doesn't chase Remira
         Osi.RemoveBoosts("4faf77a0-b883-4f7b-acbf-4500973f446d", "Invulnerable", 0, "",
@@ -904,7 +905,7 @@ local DrowAssassins = {
 
 function WLD.DrowAmbushRoll(which, object, cause)
     local drow = DrowAssassins[which]
-    AmbushRoll(object, cause, drow.flag, drow.tag, "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", drow.roll)
+    AmbushRoll(object, cause, drow.flag, drow.tag, DCs.VeryHard, drow.roll)
 end
 
 -- Spotted, so they lose the jump
@@ -924,7 +925,7 @@ function WLD.DrowAmbushSpring(character, targetcharacter)
         if UUID(character) == UUID(drow.assassin) then
             if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
                 Osi.UseSpell(character, "Projectile_SneakAttack", targetcharacter)
-                Log("Drow assassin ambush sprung on %s", targetcharacter)
+                Log("Drow assassin ambush sprung on %n", targetcharacter)
                 Osi.ApplyStatus(targetcharacter, "SURPRISED", 6, 0, character)
                 Osi.RemoveStatus(drow.assassin, "INVISIBLE", "")
             end
@@ -936,7 +937,7 @@ function WLD.DrowAmbushFight(object)
     for _, drow in ipairs(DrowAssassins) do
         if UUID(object) == UUID(drow.assassin) then
             Osi.SetFlag(drow.flag, Null, 0, 1)
-            Log("Drow assassin %s in combat, no more rolls", drow.assassin)
+            Log("Drow assassin %n in combat, no more rolls", drow.assassin)
         end
     end
 end
@@ -987,12 +988,12 @@ local function StartDuergarMarch(march, trigger, cause, rollName)
     Log("Duergar march started")
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
         local DuergarTag = entity.Uuid.EntityUuid
-        if Osi.IsTagged(DuergarTag, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(DuergarTag, Tags.Player) == 1 then
             local distance = Osi.GetDistanceTo(trigger, DuergarTag)
             if distance and distance <= 20 then
-                Log("%s rolls Perception for the duergar", DuergarTag)
+                Log("%n rolls Perception for the duergar", DuergarTag)
                 Osi.RequestPassiveRoll(DuergarTag, cause, "", "Perception",
-                    "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", 0, rollName)
+                    DCs.VeryHard, 0, rollName)
             end
         end
     end
@@ -1038,7 +1039,7 @@ local function CaveIn()
     end
     Osi.SetOnStage(E.WeakBeholder, 1)
     Log("Beholder drops in")
-    BeholderHP = Osi.GetMaxHitpoints(E.WeakBeholder)
+    local BeholderHP = Osi.GetMaxHitpoints(E.WeakBeholder)
     Osi.SetHitpoints(E.WeakBeholder, BeholderHP / 2)
 end
 
@@ -1046,9 +1047,9 @@ end
 function WLD.CaveInRockBroken(item, character)
     if UUID(item) == UUID("MMM_CAVEIN_c9e44fb1-98b5-4677-930f-dceee8a52200") then
         SetEventState("CaveInStarted", true)
-        Log("Cave-in rock broken by %s", character)
+        Log("Cave-in rock broken by %n", character)
         Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception",
-            "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "CAVEINROLL")
+            DCs.Challenging, 0, "CAVEINROLL")
     end
 end
 
@@ -1143,7 +1144,7 @@ WLD.BuletteHatch = BULETTEHATCH
 
 -- Mama bulette spits out what she ate
 function WLD.ConsumeBulette(target)
-    Log("Mama bulette spits out %s's stuff", target)
+    Log("Mama bulette spits out %n's stuff", target)
     Ext.Timer.WaitFor(1500, function()
         local entity = Ext.Entity.Get(target)
         for _, p in pairs(entity.InventoryOwner.PrimaryInventory.InventoryContainer.Items) do
@@ -1298,9 +1299,9 @@ end
 --Throw shoe full of Bailey's to bait player
 local function ThrowShoe()
     Log("Ol' Gregg: shoe thrown")
-    BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "")
+    local BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "")
     Ext.Timer.WaitFor(100, function()
-        Log("Shoe spawned: %s", BaileyShoe)
+        Log("Shoe spawned: %n", BaileyShoe)
         Osi.ItemDragToPosition(BaileyShoe, -443.29486083984, 27.8359375, -523.27209472656)
         Osi.PlayEffectAtPosition("5fb9e2fa-2b54-26ac-8d10-d9dfa9ef9da0", -443.29486083984, 27.8359375, -523.27209472656,
             2)
@@ -1323,7 +1324,7 @@ local function WentPastGregg()
         return true
     end
     -- Saves from before this was tracked, check the vanilla flag itself
-    return Osi.GetFlag("UND_EbonLake_Event_MoveToCamp_0da8fee9-b7cb-4551-9baa-ec930c118716", Null) == 1
+    return Osi.GetFlag(Flags.GreggMoveToCamp, Null) == 1
 end
 
 local function OlGreggAppears()
@@ -1377,7 +1378,7 @@ end
 
 -- Walking on to camp means you've missed him
 function WLD.GreggFlagSet(flag)
-    if UUID(flag) == UUID("UND_EbonLake_Event_MoveToCamp_0da8fee9-b7cb-4551-9baa-ec930c118716") then
+    if UUID(flag) == UUID(Flags.GreggMoveToCamp) then
         SetEventState("WentPastGregg", true)
         Log("Went past Ol' Gregg, event skipped")
     end

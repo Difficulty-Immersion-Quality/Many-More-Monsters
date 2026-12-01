@@ -9,6 +9,7 @@ local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
+local DCs      = Data.DCs
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -87,6 +88,8 @@ local function HostileGith()
 end
 
 -- ==================================== 1. Mountain goblins ====================================
+
+local MountainChickenTracker = 0
 
 --Chicken Event 2
 local function MountainChickenSoccer()
@@ -237,7 +240,7 @@ local function GondolaArrives()
     Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
         Osi.RequestPassiveRoll(Osi.GetHostCharacter(), E.GithGondola1, "SkillCheckRoll", "Perception",
-            "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", 0, "GondolaRoll")
+            DCs.VeryHard, 0, "GondolaRoll")
     end)
 end
 
@@ -351,12 +354,12 @@ local function GishraAmbush()
     Log("Gish'ra ambush triggered")
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
         local GishraTag = entity.Uuid.EntityUuid
-        if Osi.IsTagged(GishraTag, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(GishraTag, Tags.Player) == 1 then
             local distance = Osi.GetDistanceTo(E.GishCrechTrigger, GishraTag)
             if distance and distance <= 20 then
-                Log("%s rolls Perception for Gish'ra", GishraTag)
+                Log("%n rolls Perception for Gish'ra", GishraTag)
                 Osi.RequestPassiveRoll(GishraTag, E.CrecheGishra1, "", "Perception",
-                    "Act1_VeryHard_8986db4d-09af-46ee-9781-ac88ec10fa0e", 0, "GishraDetectRoll")
+                    DCs.VeryHard, 0, "GishraDetectRoll")
             end
         end
     end
@@ -365,7 +368,7 @@ end
 CRE.GishraAmbush = GishraAmbush
 
 function CRE.GishraRollResult(roller, resultType)
-    Log("Gish'ra roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
+    Log("Gish'ra roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- "I feel eyes staring at me..."
         Channels.LogToPlayerOverhead:SendToClient(Osi.ResolveTranslatedString("ha66b6be6g4799g4e71g97fag8eb6156541e6"), Osi.GetReservedUserID(roller))
@@ -443,6 +446,8 @@ function CRE.PrisonBreakFight(object)
 end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
+
+local MadHandPun1, MadHandPun2, MadHandPun3, MadHandPun4, MadHandPun5, MadHandPun6, MadHandPun7 = 0, 0, 0, 0, 0, 0, 0
 
 --Mad Hands Running Around
 local function MadHand1Running()
@@ -708,6 +713,10 @@ end
 
 -- ==================================== 12. Dawnmaster Vaseid ====================================
 
+local DawnmasterTally      = 0
+local DawnmasterOff        = 0
+local DawnmasterRollResult = 0
+
 --Dawnmaster Check
 local function DawnmasterCheck()
     -- print("Checker Turned On")
@@ -722,12 +731,12 @@ local function DawnmasterCheck()
         -- print("Kagha " .. DawnmasterTally)
     end
     --Gale Hand
-    if Osi.GetFlag("ORI_DarkUrge_State_HackedGale_a18d0203-6c1e-b758-242a-c01c60b243a6", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.HackedGale, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("Gale " .. DawnmasterTally)
     end
     --Paralyzed Girl
-    if Osi.GetFlag("DEN_General_State_PotionTieflingHealed_0dece41d-7a76-193e-1a6b-1efc7e4497ab", "S_DEN_Tiefling_005_e5319db6-ea86-43cc-9fd0-5ec1e0eab492") == 1 then
+    if Osi.GetFlag(Flags.TieflingHealed, "S_DEN_Tiefling_005_e5319db6-ea86-43cc-9fd0-5ec1e0eab492") == 1 then
         DawnmasterTally = DawnmasterTally - 1;
         -- print("Paralyzed Girl " .. DawnmasterTally)
     end
@@ -742,7 +751,7 @@ local function DawnmasterCheck()
         -- print("Arabella " .. DawnmasterTally)
     end
     --Alfira
-    if Osi.GetFlag("LOW_Elfsong_State_AlfiraPermaDefeated", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.AlfiraDefeated, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("Alfira " .. DawnmasterTally)
     end
@@ -757,11 +766,11 @@ local function DawnmasterCheck()
         -- print("Dror " .. DawnmasterTally)
     end
     --Hag Outcome
-    if Osi.GetFlag("LOW_HagSurvivors_Debug_MayrinaDiedInActI_331b726e-28cc-447f-8bec-6f3d9c8fc796", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.MayrinaDied, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("HagMayrinaDead " .. DawnmasterTally)
     end
-    if Osi.GetFlag("HAG_Hag_State_HagTookMother_38dc6752-5ab3-e108-64ed-fe63971d69fd", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.HagTookMother, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("HagMayrinaTaken " .. DawnmasterTally)
     end
@@ -776,17 +785,17 @@ local function DawnmasterCheck()
         -- print("Myconids " .. DawnmasterTally)
     end
     --Noblestalk
-    if Osi.GetFlag("UND_MushroomHunter_Event_AteMushroom_617a7a68-9ce9-26e8-883d-7cb98665540c", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.AteMushroom, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("Noblestalk " .. DawnmasterTally)
     end
     --Nere
-    if Osi.GetFlag("UND_DuergarCamp_State_SidedDrow_9c15716b-2e73-3bde-7e1c-8580aa4b1850", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.SidedDrow, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("Nere " .. DawnmasterTally)
     end
     --Gith egg
-    if Osi.GetFlag("CRE_Expeditioner_Event_GiveGithEggTo_c7666c11-1970-430a-b04f-847870341af6", Osi.GetHostCharacter()) == 1 then
+    if Osi.GetFlag(Flags.GaveGithEgg, Osi.GetHostCharacter()) == 1 then
         DawnmasterTally = DawnmasterTally + 1;
         -- print("Gith Egg " .. DawnmasterTally)
     end
@@ -807,9 +816,9 @@ local function DawnmasterCheck()
                         -- TODO: Localise?
                         Osi.ShowNotification(DawnmasterBad, "You are not worthy to gaze upon the Blood of Lathander")
                         Ext.Timer.WaitFor(2000, function()
-                            Osi.SetFaction(E.Dawnmaster, "Evil_NPC_64321d50-d516-b1b2-cfac-2eb773de1ff6")
-                            Osi.SetHostileAndEnterCombat("Evil_NPC_64321d50-d516-b1b2-cfac-2eb773de1ff6",
-                                "Hero_Player1_6545a015-1b3d-66a4-6a0e-6ec62065cdb7", E.Dawnmaster, Osi.GetHostCharacter())
+                            Osi.SetFaction(E.Dawnmaster, Factions.Evil)
+                            Osi.SetHostileAndEnterCombat(Factions.Evil,
+                                Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
                         end)
                     end
                 end)
@@ -838,13 +847,13 @@ end
 local function DawnmasterExecution()
     Log("Dawnmaster strikes, %s Arcana passes", DawnmasterRollResult)
     if DawnmasterRollResult >= 1 then
-        DawnmasterSelector = Ext.Math.Random(1, 2)
+        local DawnmasterSelector = Ext.Math.Random(1, 2)
         if DawnmasterSelector == 1 then
             Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERFLAMESTRIKE", 6, 1, E.Dawnmaster)
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                Playeruuid = entity.Uuid.EntityUuid
+                local Playeruuid = entity.Uuid.EntityUuid
                 if Osi.IsPlayer(Playeruuid) == 1 then
                     Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0,
                         "MMM_DAWNMASTER_TARGETINGF", 1)
@@ -868,7 +877,7 @@ local function DawnmasterExecution()
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                Playeruuid = entity.Uuid.EntityUuid
+                local Playeruuid = entity.Uuid.EntityUuid
                 if Osi.IsPlayer(Playeruuid) == 1 then
                     Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0,
                         "MMM_DAWNMASTER_TARGETINGS", 1)
@@ -889,12 +898,12 @@ local function DawnmasterExecution()
         end
     elseif DawnmasterRollResult <= 0 then
         Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERGENERIC", 6, 1, E.Dawnmaster)
-        DawnmasterSelector = Ext.Math.Random(1, 2)
+        local DawnmasterSelector = Ext.Math.Random(1, 2)
         if DawnmasterSelector == 1 then
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                Playeruuid = entity.Uuid.EntityUuid
+                local Playeruuid = entity.Uuid.EntityUuid
                 if Osi.IsPlayer(Playeruuid) == 1 then
                     local DMtarget = entity.Transform.Transform.Translate
                     local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
@@ -914,7 +923,7 @@ local function DawnmasterExecution()
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                Playeruuid = entity.Uuid.EntityUuid
+                local Playeruuid = entity.Uuid.EntityUuid
                 if Osi.IsPlayer(Playeruuid) == 1 then
                     local DMtarget = entity.Transform.Transform.Translate
                     local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
@@ -950,14 +959,14 @@ function CRE.DawnmasterTurn(object)
         local DMEntity = Ext.Entity.Get(E.Dawnmaster)
         local DMpos = DMEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            Playeruuid = entity.Uuid.EntityUuid
+            local Playeruuid = entity.Uuid.EntityUuid
             if Osi.IsPlayer(Playeruuid) == 1 then
                 local DMtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
                     (DMpos[3] - DMtarget[3]) ^ 2)
                 if distance <= 30 then
                     Osi.RequestPassiveRoll(Playeruuid, E.Dawnmaster, "", "Arcana",
-                        "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "DawnmasterRoll")
+                        DCs.Challenging, 0, "DawnmasterRoll")
                 end
             end
         end
@@ -980,7 +989,7 @@ end
 
 function CRE.DawnmasterTargeting(object, event)
     if event == "MMM_DAWNMASTER_TARGETINGF" then
-        Osi.ApplyStatus(object, "MMM_AVOIDFLAMESTRIKE", -1, 1, "NULL_00000000-0000-0000-0000-000000000000")
+        Osi.ApplyStatus(object, "MMM_AVOIDFLAMESTRIKE", -1, 1, Null)
         Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object2)
             if UUID(object2) == UUID(E.Dawnmaster) then
                 Osi.RequestDelete(object)
@@ -988,7 +997,7 @@ function CRE.DawnmasterTargeting(object, event)
         end)
     end
     if event == "MMM_DAWNMASTER_TARGETINGS" then
-        Osi.ApplyStatus(object, "MMM_AVOIDSUNBEAM", -1, 1, "NULL_00000000-0000-0000-0000-000000000000")
+        Osi.ApplyStatus(object, "MMM_AVOIDSUNBEAM", -1, 1, Null)
         Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object2)
             if UUID(object2) == UUID(E.Dawnmaster) then
                 Osi.RequestDelete(object)

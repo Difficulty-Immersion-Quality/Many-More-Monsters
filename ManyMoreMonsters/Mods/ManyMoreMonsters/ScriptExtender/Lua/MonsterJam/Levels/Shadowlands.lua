@@ -9,6 +9,7 @@ local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
+local DCs      = Data.DCs
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -224,15 +225,15 @@ local function ChildWraithSpotted()
     local CWEntity = Ext.Entity.Get(E.ChildWraithKid)
     local CWpos = CWEntity.Transform.Transform.Translate
     for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-        Playeruuid = entity.Uuid.EntityUuid
+        local Playeruuid = entity.Uuid.EntityUuid
         if Osi.IsPlayer(Playeruuid) == 1 then
             local CWtarget = entity.Transform.Transform.Translate
             local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                 (CWpos[3] - CWtarget[3]) ^ 2)
             if distance <= 30 then
-                Log("%s rolls Arcana for the child wraith", Playeruuid)
+                Log("%n rolls Arcana for the child wraith", Playeruuid)
                 Osi.RequestPassiveRoll(Playeruuid, E.ChildWraithKid, "", "Arcana",
-                    "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "ChildWrathRoll")
+                    DCs.Challenging, 0, "ChildWrathRoll")
             end
         end
     end
@@ -240,13 +241,13 @@ end
 
 function SCL.ChildWraithSeen(character, targetcharacter)
     if UUID(character) == UUID(E.ChildWraithKid) and
-        Osi.IsTagged(targetcharacter, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
         ChildWraithSpotted()
     end
 end
 
 function SCL.ChildWraithRollResult(roller, resultType)
-    Log("Child wraith roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
+    Log("Child wraith roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(roller, "You sense evil magic at work in the child.")
@@ -400,7 +401,7 @@ end
 local function ZombieSpeakSelector1()
     Ext.Timer.WaitFor(15000, function()
         if Osi.IsDead(E.BalthazarZombie1) == 0 then
-            ZombieSpeakRoll1 = Ext.Math.Random(1, 10)
+            local ZombieSpeakRoll1 = Ext.Math.Random(1, 10)
             if ZombieSpeakRoll1 == 1 then
                 ZombieSpeakSelector1()
             elseif ZombieSpeakRoll1 == 2 then
@@ -432,7 +433,7 @@ end
 local function ZombieSpeakSelector2()
     Ext.Timer.WaitFor(14500, function()
         if Osi.IsDead(E.BalthazarZombie2) == 0 then
-            ZombieSpeakRoll2 = Ext.Math.Random(1, 10)
+            local ZombieSpeakRoll2 = Ext.Math.Random(1, 10)
             if ZombieSpeakRoll2 == 1 then
                 ZombieSpeakSelector2()
             elseif ZombieSpeakRoll2 == 2 then
@@ -464,7 +465,7 @@ end
 local function ZombieSpeakSelector3()
     Ext.Timer.WaitFor(12200, function()
         if Osi.IsDead(E.BalthazarZombie3) == 0 then
-            ZombieSpeakRoll3 = Ext.Math.Random(1, 10)
+            local ZombieSpeakRoll3 = Ext.Math.Random(1, 10)
             if ZombieSpeakRoll3 == 1 then
                 ZombieSpeakSelector3()
             elseif ZombieSpeakRoll3 == 2 then
@@ -496,7 +497,7 @@ end
 local function ZombieSpeakSelector4()
     Ext.Timer.WaitFor(10300, function()
         if Osi.IsDead(E.BalthazarZombie4) == 0 then
-            ZombieSpeakRoll4 = Ext.Math.Random(1, 10)
+            local ZombieSpeakRoll4 = Ext.Math.Random(1, 10)
             if ZombieSpeakRoll4 == 1 then
                 ZombieSpeakSelector4()
             elseif ZombieSpeakRoll4 == 2 then
@@ -528,7 +529,7 @@ end
 local function ZombieSpeakSelector5()
     Ext.Timer.WaitFor(8800, function()
         if Osi.IsDead(E.BalthazarZombie5) == 0 then
-            ZombieSpeakRoll5 = Ext.Math.Random(1, 10)
+            local ZombieSpeakRoll5 = Ext.Math.Random(1, 10)
             if ZombieSpeakRoll5 == 1 then
                 ZombieSpeakSelector5()
             elseif ZombieSpeakRoll5 == 2 then
@@ -597,7 +598,7 @@ SCL.RelightGraveyardTorches = RelightGraveyardTorches
 -- He's not there to fight, hitting him just loses you your turn
 function SCL.BalthazarAttacked(defender, attackerOwner)
     if UUID(defender) == UUID(E.BalthazarEvent1) then
-        Log("%s attacked Balthazar and loses their turn", attackerOwner)
+        Log("%n attacked Balthazar and loses their turn", attackerOwner)
         Osi.UseSpell(E.BalthazarEvent1, "CURSE_SKIP_TURN", attackerOwner)
     end
 end
@@ -622,7 +623,7 @@ local function SpiderKingTransform()
         Osi.Die(E.SpiderKing, 5, Null, 0, 1, 500)
     end
     local burster = Osi.CreateAt(E.SpiderKingChestburster, x, y, z, 0, 1, "")
-    Log("Chestburster spawned: %s", burster)
+    Log("Chestburster spawned: %n", burster)
 end
 
 -- Plouf calls in more spiders every turn, and turns into the chestburster under 100 HP
@@ -637,7 +638,7 @@ local function SummonTinySpiders(count)
     for i = 1, count do
         local point = SpiderKingSpawnPoints[i]
         local spider = Osi.CreateAt(E.SpiderKingSummon, point[1], point[2], point[3], 0, 1, "")
-        Log("Tiny spider spawned: %s", spider)
+        Log("Tiny spider spawned: %n", spider)
     end
 end
 
@@ -722,7 +723,7 @@ end
 -- When the trigger spots a party member
 function SCL.MausoleumSeen(character, targetcharacter)
     if UUID(character) == UUID(E.BalthazerTrigger2) and
-        Osi.IsTagged(targetcharacter, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
         BalthazarEventMausoleum()
     end
 end
@@ -893,7 +894,7 @@ local StatusHandlers = {
     MMM_DETECTION_MEAZELS        = function() SCL.MeazelsAmbush() end,      -- 6
     MMM_DETECTION_BALTHAZAR      = function() SCL.BalthazarEventTown() end, -- 11
     MMM_DETECTION_THIEFTRIOPIXIE = function(object)                         -- 14
-        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(object, Tags.Player) == 1 then
             SCL.ThiefPixieLeaves()
         end
     end,

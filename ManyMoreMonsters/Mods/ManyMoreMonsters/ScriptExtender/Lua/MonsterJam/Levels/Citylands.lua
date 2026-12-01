@@ -9,6 +9,7 @@ local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
+local DCs      = Data.DCs
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -87,7 +88,7 @@ local function TeamTrajectileLoss(character)
         return
     end
     running.Leaving = true
-    Log("%s under 50 HP, Team Trajectile bail", character)
+    Log("%n under 50 HP, Team Trajectile bail", character)
     SpeakOverhead(E.Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
     Ext.Timer.WaitFor(3200, function()
         Osi.UseSpellAtPosition(E.Adam3b, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
@@ -158,12 +159,12 @@ end
 
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOBOSS = function(object) -- 1
-        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(object, Tags.Player) == 1 then
             CTY.TeamTrajectileBoss()
         end
     end,
     MMM_DETECTION_THIEFTRIOJAIL = function(object) -- 1
-        if Osi.IsTagged(object, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(object, Tags.Player) == 1 then
             CTY.TrajectileJailTaunt()
         end
     end,

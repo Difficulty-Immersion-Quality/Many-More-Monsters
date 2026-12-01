@@ -1,6 +1,8 @@
 -- ==================================== Helpers ====================================
 -- Load with: local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 
+local Data = Ext.Require("MonsterJam/Common/Data.lua")
+
 local Helpers = {}
 
 -- ==================================== Helpers - Overhead dialogue
@@ -27,7 +29,7 @@ end
 function Helpers.PreparedBoost(duration)
     for _, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
         local character = v.Uuid.EntityUuid
-        if Osi.IsTagged(character, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+        if Osi.IsTagged(character, Data.Tags.Player) == 1 then
             Osi.ApplyStatus(character, "MMM_PREPARED", duration, 1, character)
         end
     end

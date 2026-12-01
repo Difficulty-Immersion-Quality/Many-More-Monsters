@@ -3,7 +3,7 @@
 -- 1 in 5 becomes a mimic, 2 in 5 get hidden, the rest stay as normal chests.
 -- Load with: local Mimics = Ext.Require("MonsterJam/Common/Mimics.lua")
 
-local Null = "NULL_00000000-0000-0000-0000-000000000000"
+local Null = Ext.Require("MonsterJam/Common/Data.lua").Null
 
 local Log = Ext.Require("MonsterJam/Common/Helpers.lua").Logger("Mimics")
 local Mimics = {}

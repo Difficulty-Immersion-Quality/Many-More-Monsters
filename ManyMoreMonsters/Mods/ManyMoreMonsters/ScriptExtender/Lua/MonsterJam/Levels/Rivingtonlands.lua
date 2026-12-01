@@ -9,6 +9,7 @@ local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
+local DCs      = Data.DCs
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -178,15 +179,15 @@ local function SeaCreatureAmbush1()
         local CWEntity = Ext.Entity.Get(E.SeaCreature101)
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsTagged(Playeruuid, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+            local Playeruuid = entity.Uuid.EntityUuid
+            if Osi.IsTagged(Playeruuid, Tags.Player) == 1 then
                 local CWtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
                 if distance <= 30 then
-                    Log("%s rolls Perception for the beach sea creatures", Playeruuid)
+                    Log("%n rolls Perception for the beach sea creatures", Playeruuid)
                     Osi.RequestPassiveRoll(Playeruuid, E.SeaCreature101, "", "Perception",
-                        "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "SeaCreature1Roll")
+                        DCs.Challenging, 0, "SeaCreature1Roll")
                 end
             end
         end
@@ -225,15 +226,15 @@ local function SeaCreatureAmbush2()
         local CWEntity = Ext.Entity.Get(E.SeaCreature201)
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsTagged(Playeruuid, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
+            local Playeruuid = entity.Uuid.EntityUuid
+            if Osi.IsTagged(Playeruuid, Tags.Player) == 1 then
                 local CWtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
                 if distance <= 30 then
-                    Log("%s rolls Perception for the wreck sea creatures", Playeruuid)
+                    Log("%n rolls Perception for the wreck sea creatures", Playeruuid)
                     Osi.RequestPassiveRoll(Playeruuid, E.SeaCreature201, "", "Perception",
-                        "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "SeaCreature2Roll")
+                        DCs.Challenging, 0, "SeaCreature2Roll")
                 end
             end
         end
@@ -263,7 +264,7 @@ BGO.SeaCreatureAmbush1 = SeaCreatureAmbush1
 BGO.SeaCreatureAmbush2 = SeaCreatureAmbush2
 
 function BGO.SeaCreatureRollResult(roller, resultType)
-    Log("Sea creature roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
+    Log("Sea creature roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(roller, "You notice something moving in the water.")
@@ -276,34 +277,34 @@ end
 -- Read the book and something comes out of it
 function BGO.BodeClosed(item, character)
     if UUID(item) == UUID(E.BODE) then
-        Log("BODE read by %s", character)
+        Log("BODE read by %n", character)
         local CWEntity = Ext.Entity.Get(character)
         local CWpos = CWEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            Playeruuid = entity.Uuid.EntityUuid
+            local Playeruuid = entity.Uuid.EntityUuid
             if Osi.IsPlayer(Playeruuid) == 1 then
                 local CWtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
                     (CWpos[3] - CWtarget[3]) ^ 2)
                 if distance <= 10 then
                     Osi.RequestPassiveRoll(Playeruuid, Null, "", "Arcana",
-                        "Act1_Challenging_5e7ff0e9-6c80-459c-a636-3a3e8417a61a", 0, "BODERoll")
+                        DCs.Challenging, 0, "BODERoll")
                 end
             end
         end
         Osi.Die(E.BODE, 0, E.BODE, 0, 1, 500)
         Ext.Timer.WaitFor(3000, function()
-            RaunchySuc = Osi.CreateAtObject(E.SuccubusRoot, character, 0, 1, "", 0)
+            local RaunchySuc = Osi.CreateAtObject(E.SuccubusRoot, character, 0, 1, "", 0)
             Osi.SetCombatGroupID(RaunchySuc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
-            RandyInc = Osi.CreateAtObject(E.IncubusRoot, character, 0, 1, "", 0)
+            local RandyInc = Osi.CreateAtObject(E.IncubusRoot, character, 0, 1, "", 0)
             Osi.SetCombatGroupID(RandyInc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
-            Log("BODE demons are out: %s, %s", RaunchySuc, RandyInc)
+            Log("BODE demons are out: %n, %n", RaunchySuc, RandyInc)
         end)
     end
 end
 
 function BGO.BodeRollResult(roller, resultType)
-    Log("BODE roll by %s: %s", roller, resultType == 1 and "spotted" or "missed")
+    Log("BODE roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- TODO: Localise?
         Osi.ShowNotification(roller, "You see the book emitting magic.")
@@ -314,8 +315,8 @@ end
 -- ==================================== 7. Githyanki patrol ====================================
 
 function BGO.PatrolSeen(character, targetcharacter)
-    if UUID(character) == UUID(E.RivingtonPatrol1) and Osi.IsTagged(targetcharacter, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
-        Log("Githyanki patrol spotted %s", targetcharacter)
+    if UUID(character) == UUID(E.RivingtonPatrol1) and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+        Log("Githyanki patrol spotted %n", targetcharacter)
         SpeakOverhead(E.RivingtonPatrol1, "MMM_RIVINGTONPATROLSPEAK")
     end
 end
