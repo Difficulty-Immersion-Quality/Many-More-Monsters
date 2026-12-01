@@ -9,7 +9,11 @@ function Config.Get(id, fallback)
     if MCM == nil then
         return fallback
     end
-    return MCM.Get(id)
+    local value = MCM.Get(id)
+    if value == nil then
+        Logger:BasicWarning("Nothing called %s in MCM_blueprint.json", id)
+    end
+    return value
 end
 
 -- Encounter toggles are named after the level and the encounter header, e.g. Config.EncounterOn("WLD", 9) or Config.EncounterOn("WLD", "Boss1")
