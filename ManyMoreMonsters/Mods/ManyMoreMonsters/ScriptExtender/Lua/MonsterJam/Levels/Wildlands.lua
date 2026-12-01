@@ -23,25 +23,10 @@ local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local Log           = Helpers.Logger("WLD")
 
+local GetEventState, SetEventState = Helpers.EventState("WildlandsEvents", Log)
+
 local WLD = {}
 local running = {}
-
--- ==================================== Event state ====================================
-
-Ext.Vars.RegisterModVariable(ModuleUUID, "WildlandsEvents", { Server = true, Client = false, SyncToClient = false, Persistent = true })
-
-local function GetEventState(key)
-    local saved = Ext.Vars.GetModVariables(ModuleUUID).WildlandsEvents
-    return saved and saved[key]
-end
-
--- We get a copy of the saved table, so edit it and put the whole thing back or it won't save
-local function SetEventState(key, value)
-    local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    local saved = vars.WildlandsEvents or {}
-    saved[key] = value
-    vars.WildlandsEvents = saved
-end
 
 -- ==================================== Stuff ====================================
 

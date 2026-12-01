@@ -23,24 +23,10 @@ local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("END_Main")
 local Log           = Helpers.Logger("END")
 
+local GetEventState, SetEventState = Helpers.EventState("BrainlandsEvents", Log)
+
 local END = {}
 local running = {}
-
--- ==================================== Event state ====================================
-
-Ext.Vars.RegisterModVariable(ModuleUUID, "BrainlandsEvents", { Server = true, Client = false, SyncToClient = false, Persistent = true })
-
-local function HasJoined(character)
-    local saved = Ext.Vars.GetModVariables(ModuleUUID).BrainlandsEvents
-    return saved and saved[UUID(character)]
-end
-
-local function SetJoined(character)
-    local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    local saved = vars.BrainlandsEvents or {}
-    saved[UUID(character)] = true
-    vars.BrainlandsEvents = saved
-end
 
 -- ==================================== Stuff ====================================
 
@@ -54,7 +40,7 @@ local function InitiateMonstersBrainlands()
         Osi.Die(E.TrioDemonKill, 0, E.Liam3c, 0, 1, 500)
         -- Only the ones who haven't joined yet get dialog.
         for _, trio in ipairs({ E.Adam3c, E.Liam3c, E.Mike3c }) do
-            if not HasJoined(trio) then
+            if not GetEventState(UUID(trio)) then
                 Osi.SetHasDialog(trio, 1)
             end
         end
@@ -80,10 +66,10 @@ end
 
 function END.TrioJoins(target, player)
     for _, trio in ipairs({ E.Adam3c, E.Liam3c, E.Mike3c }) do
-        if UUID(target) == UUID(trio) and not HasJoined(trio) then
+        if UUID(target) == UUID(trio) and not GetEventState(UUID(trio)) then
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
-            SetJoined(trio)
+            SetEventState(UUID(trio), true)
             Log("%n joined the party", trio)
         end
     end

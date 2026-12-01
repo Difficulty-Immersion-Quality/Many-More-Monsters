@@ -72,6 +72,28 @@ function Helpers.OnLevel(level)
     end
 end
 
+-- ==================================== Helpers - Event state
+-- local GetEventState, SetEventState = Helpers.EventState("WildlandsEvents", Log), saves with the game
+
+function Helpers.EventState(name, log)
+    Ext.Vars.RegisterModVariable(ModuleUUID, name, { Server = true, Client = false, SyncToClient = false, Persistent = true })
+
+    local function Get(key)
+        local saved = Ext.Vars.GetModVariables(ModuleUUID)[name]
+        return saved and saved[key]
+    end
+
+    local function Set(key, value)
+        local vars  = Ext.Vars.GetModVariables(ModuleUUID)
+        local saved = vars[name] or {}
+        saved[key]  = value
+        vars[name]  = saved
+        log("Saved %s.%s: %s", name, key, type(value) == "table" and Ext.Json.Stringify(value) or tostring(value))
+    end
+
+    return Get, Set
+end
+
 -- ==================================== Helpers - Display name
 -- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
 

@@ -23,6 +23,8 @@ local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local Log           = Helpers.Logger("SCL")
 
+local GetEventState, SetEventState = Helpers.EventState("ShadowlandsEvents", Log)
+
 local SCL = {}
 local running = {}
 
@@ -573,16 +575,12 @@ local function StartZombieChatter()
     ZombieSpeakSelector5()
 end
 
--- Saved so the torches only get relit the once, even across loads
-Ext.Vars.RegisterModVariable(ModuleUUID, "GraveyardTorchesRelit", { Server = true, Client = false, SyncToClient = false, Persistent = true })
-
 -- Balthazar puts the graveyard torches out, they come back once all his zombies are dead
 local function RelightGraveyardTorches()
-    local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    if vars.GraveyardTorchesRelit or not AllDead(BalthyZombies) then
+    if GetEventState("TorchesRelit") or not AllDead(BalthyZombies) then
         return
     end
-    vars.GraveyardTorchesRelit = true
+    SetEventState("TorchesRelit", true)
     Log("All Balthazar's zombies dead, torches relit")
     Osi.ApplyStatus(E.GraveyardTorch1, "BURNING", -1, 1)
     Osi.ApplyStatus(E.GraveyardTorch2, "BURNING", -1, 1)

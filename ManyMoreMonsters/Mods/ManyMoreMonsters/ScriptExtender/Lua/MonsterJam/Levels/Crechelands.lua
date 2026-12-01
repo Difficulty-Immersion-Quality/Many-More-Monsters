@@ -23,24 +23,10 @@ local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
 local Log           = Helpers.Logger("CRE")
 
+local GetEventState, SetEventState = Helpers.EventState("CrechelandsEvents", Log)
+
 local CRE = {}
 local running = {}
-
--- ==================================== Event state ====================================
-
-Ext.Vars.RegisterModVariable(ModuleUUID, "CrechelandsEvents", { Server = true, Client = false, SyncToClient = false, Persistent = true })
-
-local function GetEventState(key)
-    local saved = Ext.Vars.GetModVariables(ModuleUUID).CrechelandsEvents
-    return saved and saved[key]
-end
-
-local function SetEventState(key, value)
-    local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    local saved = vars.CrechelandsEvents or {}
-    saved[key] = value
-    vars.CrechelandsEvents = saved
-end
 
 -- ==================================== Stuff ====================================
 
@@ -154,8 +140,6 @@ local function MountainChickenSoccer()
                 MountainChickenSoccer()
             end
         end)
-    elseif MountainChickenTracker == 1 then
-        return
     end
 end
 
@@ -1037,20 +1021,22 @@ function CRE.DawnmasterStrike(object)
     DeleteDawnmasterHelpers()
 end
 
+local function AddDawnmasterHelper(object)
+    local helpers = GetEventState("DawnmasterHelpers") or {}
+    table.insert(helpers, object)
+    SetEventState("DawnmasterHelpers", helpers)
+end
+
 function CRE.DawnmasterTargeting(object, event)
     if event == "MMM_DAWNMASTER_TARGETINGF" then
         Log("Flame Strike targeting helper placed: %n", object)
         Osi.ApplyStatus(object, "MMM_AVOIDFLAMESTRIKE", -1, 1, Null)
-        local helpers = GetEventState("DawnmasterHelpers") or {}
-        table.insert(helpers, object)
-        SetEventState("DawnmasterHelpers", helpers)
+        AddDawnmasterHelper(object)
     end
     if event == "MMM_DAWNMASTER_TARGETINGS" then
         Log("Sunbeam targeting helper placed: %n", object)
         Osi.ApplyStatus(object, "MMM_AVOIDSUNBEAM", -1, 1, Null)
-        local helpers = GetEventState("DawnmasterHelpers") or {}
-        table.insert(helpers, object)
-        SetEventState("DawnmasterHelpers", helpers)
+        AddDawnmasterHelper(object)
     end
 end
 
