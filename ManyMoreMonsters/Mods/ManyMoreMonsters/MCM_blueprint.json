@@ -688,6 +688,15 @@
                     }
                 },
                 {
+                    "Id": "BGO_5",
+                    "Name": "5. Murdered refugees",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Handles": {
+                        "NameHandle": "h8c6e3bd3g7363g4353gb2bfg59685734f1a9"
+                    }
+                },
+                {
                     "Id": "BGO_6",
                     "Name": "6. BODE",
                     "Type": "checkbox",

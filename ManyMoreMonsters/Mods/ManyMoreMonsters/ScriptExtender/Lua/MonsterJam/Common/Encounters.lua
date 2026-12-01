@@ -745,6 +745,13 @@ Encounters.All = {
             SeaCreatureChest = "CONT_GEN_Crate_Wood_B_108_c46e610a-bfb8-4995-b915-cae888084c9d",
         },
     },
+    BGO_5 = {
+        name = "5. Murdered refugees",
+        entities = {
+            SusRefugee1 = "MMM_SUSREFUGEE_80d10f30-08a1-443f-b45d-4e5e55f473a9",
+            SusRefugee2 = "MMM_SUSREFUGEE_a28a24bc-b7a3-46b2-b9f1-ab173ea37b1f",
+            SusRefugee3 = "MMM_SUSREFUGEE_b878bbc0-e622-436e-a35d-e781ab79629d",
+        },
     BGO_6 = {
         name = "6. BODE",
         entities = {
@@ -763,13 +770,6 @@ Encounters.All = {
             RivingtonPatrol5 = "MMM_RIVINGTONPATROL_e8073df8-3ca3-4e5f-bab7-32d5ea09d2c0",
         },
     },
-    BGO_Other = {
-        name = "Other",
-        entities = {
-            SusRefugee1 = "MMM_SUSREFUGEE_80d10f30-08a1-443f-b45d-4e5e55f473a9",
-            SusRefugee2 = "MMM_SUSREFUGEE_a28a24bc-b7a3-46b2-b9f1-ab173ea37b1f",
-            SusRefugee3 = "MMM_SUSREFUGEE_b878bbc0-e622-436e-a35d-e781ab79629d",
-        },
     },
 
     -- Act 3b: Lower City
