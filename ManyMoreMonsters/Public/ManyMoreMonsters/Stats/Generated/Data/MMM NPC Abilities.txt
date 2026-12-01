@@ -285,7 +285,7 @@ using "DISARM"
 data "DisplayName" "hf6062eeegce12g4f15gaff8g698a47f35a2f;1"
 // An enemy has made you drop your weapon to the ground.
 // data "Description" "ha50fbaf7g046bg4255g8adegeb7ea837cc46;2"
-// Oof dropped his weapon mid-battle, how embarassing.
+// Oof dropped his weapon mid-battle, how embarrassing.
 data "Description" "hd1b30279gb513g4bbaga881g5725bfd1efe1;1"
 // data "Icon" "Action_DisarmingAttack_Melee"
 data "Icon" "statIcons_Disarmed"
@@ -1103,7 +1103,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 // Lathander is empowering Dawnmaster Vaseid!
 data "DisplayName" "hbf7bbc37gde41g46a1gb53bg8ff3aed90b60;1"
-// Unfortunately you don't recognize it.
+// Unfortunately you don't recognise it.
 data "Description" "h0428c939g637eg4066ga658g6ae9c2ae103d;1"
 data "Icon" "Action_Cleric_RadianceOfTheDawn"
 data "FormatColor" "Yellow"

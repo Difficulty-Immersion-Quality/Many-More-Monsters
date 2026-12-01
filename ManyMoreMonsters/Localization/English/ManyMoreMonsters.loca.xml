@@ -171,7 +171,7 @@
 	<!-- "MMM_OOFSPLINTER" --> 	<content contentuid="hc812dd94g799bg4234gbc06g7a32e176f90f" version="1">Oof got a splinter!</content>
 	<!-- "MMM_OOFSPLINTER" --> 	<content contentuid="h9de451d8g0962g40b0g83fcg8e64ccd07345" version="1">Oof got a splinter, inflicting &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; for 2 turns.</content>
 	<!-- "MMM_OOFDISARMED" --> 	<content contentuid="hf6062eeegce12g4f15gaff8g698a47f35a2f" version="1">Oof's weapon slipped out of his hands!</content>
-	<!-- "MMM_OOFDISARMED" --> 	<content contentuid="hd1b30279gb513g4bbaga881g5725bfd1efe1" version="1">Oof dropped his weapon mid-battle, how embarassing.</content>
+	<!-- "MMM_OOFDISARMED" --> 	<content contentuid="hd1b30279gb513g4bbaga881g5725bfd1efe1" version="1">Oof dropped his weapon mid-battle, how embarrassing.</content>
 	<!-- "MMM_OOFDRUNK" --> 	<content contentuid="h3aee92fcg4fd8g4062g8537gf4e0a778a315" version="1">Oof drank alcohol instead of a potion!</content>
 	<!-- "MMM_OOFDRUNK" --> 	<content contentuid="h9cc843b9g9959g4316ga007g6c655f48577e" version="1">Oof gave himself a buzz, inflicting &lt;LSTag Type="Status" Tooltip="CONFUSION"&gt;Confusing&lt;/LSTag&gt; for 1 turn.</content>
 	<!-- "MMM_OOFBUMBLE" --> 	<content contentuid="h5eacd23ag8d89g45dcg807egfab6a9dd5855" version="1">Oof bumbled the flask he was going to throw!</content>
@@ -190,7 +190,7 @@
 	<!-- "MMM_LATHANDERSBLESSING" --> <content contentuid="h7d02862fg1f4eg47e7g9f43g6e32bd632763" version="1">Lathander's Blessing</content>
 	<!-- "MMM_LATHANDERSBLESSING" --> <content contentuid="h88d02f89g21c2g4b8cgba4egedbfe8fea673" version="1">Lathander is empowering Dawnmaster Vaseid, making him invulnerable and granting him a powerful spell.</content>
 	<!-- "MMM_DAWNMASTERGENERIC" --> <content contentuid="hbf7bbc37gde41g46a1gb53bg8ff3aed90b60" version="1">Lathander is empowering Dawnmaster Vaseid!</content>
-	<!-- "MMM_DAWNMASTERGENERIC" --> <content contentuid="h0428c939g637eg4066ga658g6ae9c2ae103d" version="1">Unfortunately you don't recognize it.</content>
+	<!-- "MMM_DAWNMASTERGENERIC" --> <content contentuid="h0428c939g637eg4066ga658g6ae9c2ae103d" version="1">Unfortunately you don't recognise it.</content>
 	<!-- "MMM_DAWNMASTERFLAMESTRIKE" --> <content contentuid="h086b5a23gb552g449eg8b81g5c26ebd7ba46" version="1">Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Target_FlameStrike_Lathander"&gt;Flame Strikes&lt;/LSTag&gt;!</content>
 	<!-- "MMM_DAWNMASTERSUNBEAM" --> <content contentuid="hffd7ab2ag4c9fg41cfgad38g462fc47ae591" version="1">Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Zone_Sunbeam_Lathander"&gt;Sunbeams&lt;/LSTag&gt;!</content>
 
@@ -297,7 +297,7 @@
 	<!-- "MMM_HANDPUN2" --> 	<content contentuid="h17227372g24cbg43eegbad0gf18516910e3c" version="1">"I always do my shopping second hand!"</content>
 	<!-- "MMM_HANDPUN3" --> 	<content contentuid="hdf72cab3gb02ag4d55gabc1g1182aa8c6625" version="1">"My collection is out of hand!"</content>
 	<!-- "MMM_HANDPUN4" --> 	<content contentuid="h041c13efg23c5g4331g9c9cg6b49c1ece889" version="1">"You're handling this fight very well!"</content>
-	<!-- "MMM_HANDPUN5" --> 	<content contentuid="h7bdcddc9g79acg42c1gba6dg2f1c9d6f2090" version="1">"I'm just a begger looking for hand outs!"</content>
+	<!-- "MMM_HANDPUN5" --> 	<content contentuid="h7bdcddc9g79acg42c1gba6dg2f1c9d6f2090" version="1">"I'm just a beggar looking for hand outs!"</content>
 	<!-- "MMM_HANDPUN6" --> 	<content contentuid="h1df55517gf827g43a9gb23fg5da0a0ae7f53" version="1">"Don't worry about my pets, they're all right!"</content>
 
 	<!-- "CrechLands.lua: GondolaRoll" --> <content contentuid="hb8227ba6g2f82g424dga330gb3817681a77a" version="1">There are Gith on that Gondola! Prepare yourselves!</content>
@@ -306,7 +306,7 @@
 	<!-- "MMM_CRECHEPRISONBREAK" --> <content contentuid="hd687428agad54g4f8fg87c4g96be185517d2" version="1">"Now's our chance, let's break out of here!"</content>
 
 	<!-- "MMM_ELLIEMAYSPEAK1" --> 	<content contentuid="hcf6746ebgef55g4a1ag928egc72846acf335" version="1">"Thank you so much for returning my beloved ring."</content>
-	<!-- "ReturnRingEvent()" --> 	<content contentuid="ha6267b39ga602g434cg9db1g557da2a3e17b" version="1">"May he who is kind and wise approach me for a blessing"&lt;br&gt;&lt;br&gt;The next character to interact with Ellie May will recieve a permanent &lt;LSTag Tooltip="Wisdom"&gt;Wisdom&lt;/LSTag&gt; bonus.</content>
+	<!-- "ReturnRingEvent()" --> 	<content contentuid="ha6267b39ga602g434cg9db1g557da2a3e17b" version="1">"May he who is kind and wise approach me for a blessing"&lt;br&gt;&lt;br&gt;The next character to interact with Ellie May will receive a permanent &lt;LSTag Tooltip="Wisdom"&gt;Wisdom&lt;/LSTag&gt; bonus.</content>
 
 	<!-- "MMM_SHADOWDRUIDSPEAK1" --> <content contentuid="h6b4af7ffgd3b8g42ebga2cag870ebd08159e" version="1">"...We...will..."</content>
 	<!-- "MMM_SHADOWDRUIDSPEAK2" --> <content contentuid="h30513e41g4555g48f3g92bcg524e474b7b08" version="1">"...stop..."</content>

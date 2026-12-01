@@ -391,7 +391,7 @@ new entry "MMM_HANDPUN5"
 type "StatusData"
 data "StatusType" "BOOST" 
 using "MMM_SPEAKOVERHEAD_TEMPLATE"
-// "I'm just a begger looking for hand outs!"
+// "I'm just a beggar looking for hand outs!"
 data "DisplayName" "h7bdcddc9g79acg42c1gba6dg2f1c9d6f2090;1"
 
 new entry "MMM_HANDPUN6"
