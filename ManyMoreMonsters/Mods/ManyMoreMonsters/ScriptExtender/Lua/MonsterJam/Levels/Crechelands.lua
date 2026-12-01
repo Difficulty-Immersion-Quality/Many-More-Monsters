@@ -26,6 +26,22 @@ local Log           = Helpers.Logger("CRE")
 local CRE = {}
 local running = {}
 
+-- ==================================== Event state ====================================
+
+Ext.Vars.RegisterModVariable(ModuleUUID, "CrechelandsEvents", { Server = true, Client = false, SyncToClient = false, Persistent = true })
+
+local function GetEventState(key)
+    local saved = Ext.Vars.GetModVariables(ModuleUUID).CrechelandsEvents
+    return saved and saved[key]
+end
+
+local function SetEventState(key, value)
+    local vars = Ext.Vars.GetModVariables(ModuleUUID)
+    local saved = vars.CrechelandsEvents or {}
+    saved[key] = value
+    vars.CrechelandsEvents = saved
+end
+
 -- ==================================== Stuff ====================================
 
 --Everything to run on load
@@ -738,7 +754,6 @@ end
 -- ==================================== 12. Dawnmaster Vaseid ====================================
 
 local DawnmasterTally      = 0
-local DawnmasterOff        = 0
 local DawnmasterRollResult = 0
 
 --Dawnmaster Check
@@ -869,6 +884,7 @@ end
 
 --Dawnmaster Execution
 local function DawnmasterExecution()
+    local strike
     Log("Dawnmaster strikes, %s Arcana passes", DawnmasterRollResult)
     if DawnmasterRollResult >= 1 then
         local DawnmasterSelector = Ext.Math.Random(1, 2)
@@ -878,21 +894,15 @@ local function DawnmasterExecution()
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
                 local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 then
-                    Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0,
-                        "MMM_DAWNMASTER_TARGETINGF", 1)
+                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
+                    Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0, "MMM_DAWNMASTER_TARGETINGF", 1)
                     local DMtarget = entity.Transform.Transform.Translate
                     local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
                         (DMpos[3] - DMtarget[3]) ^ 2)
 
-                    if distance <= 50 then
+                    if distance <= 50 and not strike then
                         local x, y, z = Osi.GetPosition(Playeruuid)
-                        Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object)
-                            if UUID(object) == UUID(E.Dawnmaster) and DawnmasterOff <= 1 then
-                                Osi.UseSpellAtPosition(E.Dawnmaster, "MMM_Target_FlameStrike_Lathander", x, y, z, 1)
-                                DawnmasterOff = DawnmasterOff + 1;
-                            end
-                        end)
+                        strike = { spell = "MMM_Target_FlameStrike_Lathander", x = x, y = y, z = z }
                     end
                 end
             end
@@ -902,20 +912,14 @@ local function DawnmasterExecution()
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
                 local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 then
-                    Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0,
-                        "MMM_DAWNMASTER_TARGETINGS", 1)
+                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
+                    Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0, "MMM_DAWNMASTER_TARGETINGS", 1)
                     local DMtarget = entity.Transform.Transform.Translate
                     local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
                         (DMpos[3] - DMtarget[3]) ^ 2)
-                    if distance <= 50 then
+                    if distance <= 50 and not strike then
                         local x, y, z = Osi.GetPosition(Playeruuid)
-                        Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object)
-                            if UUID(object) == UUID(E.Dawnmaster) and DawnmasterOff <= 1 then
-                                Osi.UseSpellAtPosition(E.Dawnmaster, "MMM_Zone_Sunbeam_Lathander", x, y, z, 1)
-                                DawnmasterOff = DawnmasterOff + 1;
-                            end
-                        end)
+                        strike = { spell = "MMM_Zone_Sunbeam_Lathander", x = x, y = y, z = z }
                     end
                 end
             end
@@ -928,18 +932,13 @@ local function DawnmasterExecution()
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
                 local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 then
+                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
                     local DMtarget = entity.Transform.Transform.Translate
                     local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
                         (DMpos[3] - DMtarget[3]) ^ 2)
-                    if distance <= 50 then
+                    if distance <= 50 and not strike then
                         local x, y, z = Osi.GetPosition(Playeruuid)
-                        Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object)
-                            if UUID(object) == UUID(E.Dawnmaster) and DawnmasterOff <= 1 then
-                                Osi.UseSpellAtPosition(E.Dawnmaster, "MMM_Target_FlameStrike_Lathander", x, y, z, 1)
-                                DawnmasterOff = DawnmasterOff + 1;
-                            end
-                        end)
+                        strike = { spell = "MMM_Target_FlameStrike_Lathander", x = x, y = y, z = z }
                     end
                 end
             end
@@ -948,23 +947,19 @@ local function DawnmasterExecution()
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
                 local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 then
+                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
                     local DMtarget = entity.Transform.Transform.Translate
                     local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
                         (DMpos[3] - DMtarget[3]) ^ 2)
-                    if distance <= 50 then
+                    if distance <= 50 and not strike then
                         local x, y, z = Osi.GetPosition(Playeruuid)
-                        Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object)
-                            if UUID(object) == UUID(E.Dawnmaster) and DawnmasterOff <= 1 then
-                                Osi.UseSpellAtPosition(E.Dawnmaster, "MMM_Zone_Sunbeam_Lathander", x, y, z, 1)
-                                DawnmasterOff = DawnmasterOff + 1;
-                            end
-                        end)
+                        strike = { spell = "MMM_Zone_Sunbeam_Lathander", x = x, y = y, z = z }
                     end
                 end
             end
         end
     end
+    SetEventState("DawnmasterStrike", strike)
 end
 
 -- Judges you when you walk in, and calls on Lathander at half HP
@@ -980,15 +975,18 @@ function CRE.DawnmasterTrigger()
 end
 
 function CRE.DawnmasterTurn(object)
-    if UUID(object) == UUID(E.Dawnmaster) and Osi.GetHitpoints(E.Dawnmaster) <= 200 and DawnmasterOff == 0 then
-        DawnmasterOff = DawnmasterOff + 1;
+    if UUID(object) == UUID(E.Dawnmaster) then
+        Log("Dawnmaster's turn: %s HP, called on Lathander: %s", Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled") or false)
+    end
+    if UUID(object) == UUID(E.Dawnmaster) and Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
+        SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
         local DMEntity = Ext.Entity.Get(E.Dawnmaster)
         local DMpos = DMEntity.Transform.Transform.Translate
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
             local Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsPlayer(Playeruuid) == 1 then
+            if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
                 local DMtarget = entity.Transform.Transform.Translate
                 local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
                     (DMpos[3] - DMtarget[3]) ^ 2)
@@ -1005,32 +1003,54 @@ function CRE.DawnmasterRollResult(resultType)
     Log("Dawnmaster roll: %s", resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         DawnmasterRollResult = DawnmasterRollResult + 1;
-        Ext.Timer.WaitFor(100, function()
-            DawnmasterExecution()
-        end)
-    elseif resultType == 0 then
-        Ext.Timer.WaitFor(100, function()
-            DawnmasterExecution()
-        end)
     end
+    -- Everyone in range rolls, but he only strikes once
+    if running.DawnmasterStrike then
+        return
+    end
+    running.DawnmasterStrike = true
+    Ext.Timer.WaitFor(100, DawnmasterExecution)
+end
+
+local function DeleteDawnmasterHelpers()
+    local helpers = GetEventState("DawnmasterHelpers")
+    if not helpers then
+        return
+    end
+    Log("Dawnmaster: deleting %s targeting helper(s)", #helpers)
+    for _, helper in ipairs(helpers) do
+        Osi.RequestDelete(helper)
+    end
+    SetEventState("DawnmasterHelpers", nil)
+end
+
+function CRE.DawnmasterStrike(object)
+    if UUID(object) ~= UUID(E.Dawnmaster) then
+        return
+    end
+    local strike = GetEventState("DawnmasterStrike")
+    if strike then
+        Log("Dawnmaster casts %s", strike.spell)
+        Osi.UseSpellAtPosition(E.Dawnmaster, strike.spell, strike.x, strike.y, strike.z, 1)
+        SetEventState("DawnmasterStrike", nil)
+    end
+    DeleteDawnmasterHelpers()
 end
 
 function CRE.DawnmasterTargeting(object, event)
     if event == "MMM_DAWNMASTER_TARGETINGF" then
+        Log("Flame Strike targeting helper placed: %n", object)
         Osi.ApplyStatus(object, "MMM_AVOIDFLAMESTRIKE", -1, 1, Null)
-        Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object2)
-            if UUID(object2) == UUID(E.Dawnmaster) then
-                Osi.RequestDelete(object)
-            end
-        end)
+        local helpers = GetEventState("DawnmasterHelpers") or {}
+        table.insert(helpers, object)
+        SetEventState("DawnmasterHelpers", helpers)
     end
     if event == "MMM_DAWNMASTER_TARGETINGS" then
+        Log("Sunbeam targeting helper placed: %n", object)
         Osi.ApplyStatus(object, "MMM_AVOIDSUNBEAM", -1, 1, Null)
-        Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object2)
-            if UUID(object2) == UUID(E.Dawnmaster) then
-                Osi.RequestDelete(object)
-            end
-        end)
+        local helpers = GetEventState("DawnmasterHelpers") or {}
+        table.insert(helpers, object)
+        SetEventState("DawnmasterHelpers", helpers)
     end
 end
 
@@ -1039,6 +1059,8 @@ function CRE.DawnmasterDied(character)
         Log("Dawnmaster died")
         Osi.PlayEffect(E.Dawnmaster, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
         Osi.SetOnStage(E.Dawnmaster, 0)
+        SetEventState("DawnmasterStrike", nil)
+        DeleteDawnmasterHelpers()
     end
 end
 
@@ -1064,7 +1086,6 @@ end
 -- Counters, reset every time a save loads
 function CRE.ResetCounters()
     DawnmasterTally = 0
-    DawnmasterOff = 0
     MountainChickenTracker = 0
     MadHandPun1 = 0
     MadHandPun2 = 0
@@ -1094,6 +1115,10 @@ end
 function CRE.OnTurnStarted(object)
     CRE.MadHandTurn(object)    -- 11
     CRE.DawnmasterTurn(object) -- 12
+end
+
+function CRE.OnTurnStartedAfter(object)
+    CRE.DawnmasterStrike(object) -- 12
 end
 
 function CRE.OnDied(character)
