@@ -42,9 +42,9 @@ Encounters.All = {
     WLD_5 = {
         name = "5. Mind flayer ambush",
         entities = {
-            AmbushID1 = "998da1c1-b588-4d92-b673-7bad5c71095e",
-            AmbushID2 = "75db3611-eca6-41b6-ac65-23a0efe7129c",
-            AmbushMF  = "b45c012b-05f9-4252-9960-fade2c05ee34",
+            AmbushID1 = "MMM_FLAYERAMBUSH_998da1c1-b588-4d92-b673-7bad5c71095e",
+            AmbushID2 = "MMM_FLAYERAMBUSH_75db3611-eca6-41b6-ac65-23a0efe7129c",
+            AmbushMF  = "MMM_FLAYERAMBUSH_b45c012b-05f9-4252-9960-fade2c05ee34",
         },
     },
     WLD_6 = {
@@ -85,7 +85,7 @@ Encounters.All = {
         },
         vanilla = {
             Zevlor = "S_DEN_TieflingLeader_475200ee-cc3c-4dbe-84b1-1820c02ea26a",
-            Zakrug = "22d80f21-7f31-4240-b981-9137d53ad77d",
+            Zakrug = "S_DEN_GoblinRaider_Captain_22d80f21-7f31-4240-b981-9137d53ad77d",
         },
     },
     WLD_10 = {
@@ -140,7 +140,7 @@ Encounters.All = {
     WLD_18 = {
         name = "18. Bugbear champion",
         entities = {
-            BugbearChallenger = "46545754-5089-4e85-b34d-81395e5ebb44",
+            BugbearChallenger = "MMM_BUGBEARCHALLENGER_46545754-5089-4e85-b34d-81395e5ebb44",
         },
     },
     WLD_19 = {
@@ -255,9 +255,9 @@ Encounters.All = {
     WLD_31 = {
         name = "31. Gnoll backdoor",
         entities = {
-            BackdoorGnoll1 = "d743f4f3-2dae-47cb-bfb2-ec4332881937",
-            BackdoorGnoll2 = "bd069598-65c0-47ab-819c-8a8bbef5fc27",
-            BackdoorGnoll3 = "31da9358-a6a4-4a98-a199-85e09dea5b0e",
+            BackdoorGnoll1 = "MMM_CAVEBACKDOOR_d743f4f3-2dae-47cb-bfb2-ec4332881937",
+            BackdoorGnoll2 = "MMM_CAVEBACKDOOR_bd069598-65c0-47ab-819c-8a8bbef5fc27",
+            BackdoorGnoll3 = "MMM_CAVEBACKDOOR_31da9358-a6a4-4a98-a199-85e09dea5b0e",
         },
         vanilla = {
             Flind = "S_PLA_ConflictedFlind_Gnoll_Ranger_01_8c73365b-a23e-4aba-b556-fa7dedc8d33b",
@@ -274,7 +274,7 @@ Encounters.All = {
     WLD_33 = {
         name = "33. Juvenile red dragon",
         entities = {
-            JuvDragon           = "c0ce95ee-8112-4977-a2bf-97f53d051cf7",
+            JuvDragon           = "MMM_JUVENILERED_c0ce95ee-8112-4977-a2bf-97f53d051cf7",
             RedDragonBossMarker = "MMM_BOSSMARKER_60a347be-473c-4b4f-b7a1-7622961e8659",
         },
     },
@@ -287,7 +287,7 @@ Encounters.All = {
     WLD_35 = {
         name = "35. Zhentarim storage",
         entities = {
-            ZhentDog = "71cc2238-b47d-410b-93a3-6c7655c6169b",
+            ZhentDog = "MMM_ZHENTSTORAGE_71cc2238-b47d-410b-93a3-6c7655c6169b",
             Alister  = "MMM_ZHENTSTORAGE_548da10f-f67b-4cbd-9421-bffb2c8c6faa",
             Mustaf   = "MMM_ZHENTSTORAGE_4d0458ed-cb3b-4e7e-81e8-3ccb976b825f",
             Bobb     = "MMM_ZHENTSTORAGE_0460434f-f391-4488-8322-92681e50c50c",
@@ -299,23 +299,23 @@ Encounters.All = {
         entities = {
             DuergarTrigger1 = "MMM_TRIGGERPOINT_DUERGAR_c10f43ec-a507-4ce2-ad95-ce4f053447bc",
             DuergarTrigger2 = "MMM_TRIGGERPOINT_DUERGAR_fce833ba-a2af-451f-94fe-0459db3afa38",
-            DArmyRanger     = "f1a2a17b-01bf-4db0-a243-96a8fd51143f",
-            DArmyCleric1    = "5cb04855-2d47-4c17-96d5-eb6f9d5a3195",
-            DArmyNecro      = "ab119210-5a8a-4121-afc5-6ba1d2f41d7c",
-            DArmyFighter    = "d3806ca4-a30b-4a57-886e-367c72a4283b",
-            DArmyCleric2    = "92751f24-cd64-4627-9cbd-6ff0660b8acd",
+            DArmyRanger     = "MMM_DUERGARARMY_f1a2a17b-01bf-4db0-a243-96a8fd51143f",
+            DArmyCleric1    = "MMM_DUERGARARMY_5cb04855-2d47-4c17-96d5-eb6f9d5a3195",
+            DArmyNecro      = "MMM_DUERGARARMY_ab119210-5a8a-4121-afc5-6ba1d2f41d7c",
+            DArmyFighter    = "MMM_DUERGARARMY_d3806ca4-a30b-4a57-886e-367c72a4283b",
+            DArmyCleric2    = "MMM_DUERGARARMY_92751f24-cd64-4627-9cbd-6ff0660b8acd",
         },
     },
     WLD_37 = {
         name = "37. Cave-in",
         entities = {
-            WeakBeholder = "558beb96-818b-4377-997e-2958aaad0645",
+            WeakBeholder = "MMM_CAVEIN_558beb96-818b-4377-997e-2958aaad0645",
         },
     },
     WLD_38 = {
         name = "38. Duergar on the other dock",
         entities = {
-            DockDuergar = "5b7acfc9-269d-49ba-a2de-727cde8f7f3c",
+            DockDuergar = "MMM_DUERGARDOCK_5b7acfc9-269d-49ba-a2de-727cde8f7f3c",
             Widdle      = "MMM_DUERGARDOCK_d1f3759e-a68d-46ca-8167-57547d915e9b",
             Imeh        = "MMM_DUERGARDOCK_3486bb49-300c-4539-afe1-dc359febb580",
         },
@@ -323,7 +323,7 @@ Encounters.All = {
     WLD_39 = {
         name = "39. Bulette nest",
         entities = {
-            BuletteTrigger = "6d1577e4-9c79-46f6-8b9a-d61539710b22",
+            BuletteTrigger = "MMM_TRIGGERPOINT_BULETTE_6d1577e4-9c79-46f6-8b9a-d61539710b22",
             Bulette1       = "MMM_BULETTEBABY_03ee80fc-bba1-4bf6-b665-11d61f3d03b6",
             Bulette2       = "MMM_BULETTEBABY_b668a3d5-821b-497f-9f0f-2e8c4407060d",
             Bulette3       = "MMM_BULETTEBABY_a714b6b4-ad5c-4b2c-bd23-c71ca8db6441",
@@ -364,7 +364,7 @@ Encounters.All = {
             GrymBossMarker = "MMM_BOSSMARKER_02c3342c-d419-4ccc-824d-7ed706d20dee",
         },
         vanilla = {
-            Grym         = "2a5997fc-5f2a-4a13-b309-bed16da3b255",
+            Grym         = "S_UND_KethericCity_AdamantineGolem_2a5997fc-5f2a-4a13-b309-bed16da3b255",
             ForgeMephit1 = "S_UND_AdamantinteGolem_Mephit_001_c33491f2-17f1-48bd-ad4c-7df70049025e",
             ForgeMephit2 = "S_UND_AdamantinteGolem_Mephit_002_e96e33ae-870c-4cc2-9742-201e61dbe162",
             ForgeMephit3 = "S_UND_AdamantinteGolem_Mephit_003_2c07b751-f1d1-41f9-a3a6-1f9597171b32",
@@ -374,22 +374,22 @@ Encounters.All = {
     WLD_Boss1 = {
         name = "Boss #1. Ol' Gregg",
         entities = {
-            OlGregg = "14541d9b-7fcc-4cd4-adde-2a36ea204163",
+            OlGregg = "MMM_OLGREGG_14541d9b-7fcc-4cd4-adde-2a36ea204163",
         },
     },
     WLD_Boss2 = {
         name = "Boss #2. Servants of Lolth",
         entities = {
             LolthTrigger = "MMM_TRIGGERPOINT_LOLTH_d07a376c-68c1-4201-946c-bbf4eeca1339",
-            LolthRanger  = "8ac2a3ed-6c1f-4bc6-b438-f394e0301567",
-            LolthCleric  = "c7cdd75a-5a88-4ace-a723-0ef34acd0c25",
-            LolthDrider  = "02c83cab-7c83-4a66-a26d-a2d7b0c6930f",
+            LolthRanger  = "MMM_LOLTHEVENT_8ac2a3ed-6c1f-4bc6-b438-f394e0301567",
+            LolthCleric  = "MMM_LOLTHEVENT_c7cdd75a-5a88-4ace-a723-0ef34acd0c25",
+            LolthDrider  = "MMM_LOLTHEVENT_02c83cab-7c83-4a66-a26d-a2d7b0c6930f",
         },
     },
     WLD_Other = {
         name = "Other",
         entities = {
-            GoblinPee = "8ab4d871-bc1c-4045-93d2-91234ff163d8",
+            GoblinPee = "MMM_OVERLOG_8ab4d871-bc1c-4045-93d2-91234ff163d8",
         },
     },
 
@@ -515,15 +515,15 @@ Encounters.All = {
     CRE_Other = {
         name = "Other",
         entities = {
-            EstherMerc1 = "MMM_ESTHERMERC_54ce2dee-7a19-4192-8687-b1d3a84b8c9e",
-            EstherMerc2 = "MMM_ESTHERMERC_b3d4d2e6-a6fe-4860-a951-3f893633f716",
-        },
-        vanilla = {
+            EstherMerc1    = "MMM_ESTHERMERC_54ce2dee-7a19-4192-8687-b1d3a84b8c9e",
+            EstherMerc2    = "MMM_ESTHERMERC_b3d4d2e6-a6fe-4860-a951-3f893633f716",
             GithCathGuard1 = "MMM_GITHCATHGUARD_144dd936-a4b9-4ce3-902c-585a840bef62",
             GithCathGuard2 = "MMM_GITHCATHGUARD_fd1482cb-11f7-436d-96c2-a902f29a16b6",
             GithCathGuard3 = "MMM_GITHCATHGUARD_52afecd6-334f-4614-8f41-506565755629",
             GithCathGuard4 = "MMM_GITHCATHGUARD_95577b02-a6d7-4002-af8d-480eb0630bac",
             GithCathGuard5 = "MMM_GITHCATHGUARD_28d28e15-7e69-4bd9-83fd-c191cd5f53b9",
+        },
+        vanilla = {
             GondolaLever   = "S_CRE_ElevatorUpLever_000_c4d746c1-22e4-4dfd-9be9-33e40428850a",
             MountainMine1  = "PUZ_CONST_GTY_Mine_A_000_7d81e391-6328-4d08-bad1-a5c233d4f8fa",
             MountainMine2  = "PUZ_CONST_GTY_Mine_A_001_59e7a534-fc60-4419-b9aa-edc2e5abc43a",
