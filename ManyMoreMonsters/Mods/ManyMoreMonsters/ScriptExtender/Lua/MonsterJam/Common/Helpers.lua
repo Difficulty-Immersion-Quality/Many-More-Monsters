@@ -67,7 +67,9 @@ end
 -- ==================================== Helpers - Level
 
 function Helpers.OnLevel(level)
-    return Osi.GetRegion(Osi.GetHostCharacter()) == level
+    return function()
+        return Osi.GetRegion(Osi.GetHostCharacter()) == level
+    end
 end
 
 -- ==================================== Helpers - Display name
