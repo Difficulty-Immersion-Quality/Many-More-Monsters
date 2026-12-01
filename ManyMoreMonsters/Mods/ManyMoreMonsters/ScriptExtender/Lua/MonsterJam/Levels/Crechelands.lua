@@ -1017,6 +1017,7 @@ end
 -- ==================================== Events ====================================
 
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished
+-- TODO: MCM hiding MountainTrigger1 will make this think the march started. Needs an EncounterOn check
 local function ResumeInterruptedEvents()
     -- Mountain gith: the triggers go off the moment they march but the fight only starts 2s later.
     -- Checked here rather than in MountainArmyMarch in case they count as enemies before the march

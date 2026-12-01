@@ -677,6 +677,7 @@ Encounters.All = {
         name = "12. Spider King",
         entities = {
             SpiderKing             = "MMM_SPIDERKING_0683b560-c29e-4a0b-b15f-f02703d3e219",
+            -- TODO: Chestburster and Summon are templates spawned with CreateAt, not placed in the level. Hiding the encounter won't stop them, the CreateAt calls need an EncounterOn check
             SpiderKingChestburster = "MMM_SPIDERKING_14abb173-f375-4dfd-96e2-afc6e7cba83f",
             SpiderKingSummon       = "MMM_TINYSPIDY_04c2d10f-b08e-4966-9a71-352629e4f16f",
             SpiderKingSpider1      = "MMM_TINYSPIDY_211dc42d-76c1-41f5-9658-26fea4592ca0",
@@ -756,6 +757,7 @@ Encounters.All = {
     BGO_6 = {
         name = "6. BODE",
         entities = {
+            -- TODO: Succubus and Incubus are templates spawned with CreateAtObject, not placed in the level. Hiding the encounter won't stop them, the CreateAtObject calls need an EncounterOn check
             SuccubusRoot = "MMM_SUCCUBUS_7ecffc82-c69e-46d4-95ab-fe1737334116",
             IncubusRoot  = "MMM_INCUBUS_caa4cb59-d5b0-4dfe-a5da-fba628830896",
             BODE         = "MMM_BODE_803e4140-5d5d-45d1-bc01-af309f8d94ee",

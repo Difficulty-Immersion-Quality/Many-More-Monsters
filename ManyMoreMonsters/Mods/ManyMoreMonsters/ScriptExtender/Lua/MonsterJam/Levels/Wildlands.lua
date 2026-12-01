@@ -1333,6 +1333,7 @@ local function OlGreggAppears()
     end
     -- TODO: Localise?
     Osi.ShowNotification(Osi.GetHostCharacter(), "I'm Ol' Gregg!")
+    -- TODO: First arg should be an effect, not Gregg, so nothing plays. The shoe's one (5fb9e2fa-...)?
     Osi.PlayEffectAtPosition(E.OlGregg, -443.29486083984, 27.8359375, -523.27209472656, 2)
     Osi.PlaySound(E.OlGregg, "Spell_Impact_Utility_Jump_L1to3")
     Osi.SetOnStage(E.OlGregg, 1)
@@ -1431,6 +1432,7 @@ end
 
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished.
 -- Every event function skips whatever's already done, so this just kicks off the ones that had started
+-- TODO: MCM hiding BuletteTrigger will make this think they hatched. Needs an EncounterOn check
 local function ResumeInterruptedEvents()
     CheckSpiderWave2()
     StartGreggEvent()

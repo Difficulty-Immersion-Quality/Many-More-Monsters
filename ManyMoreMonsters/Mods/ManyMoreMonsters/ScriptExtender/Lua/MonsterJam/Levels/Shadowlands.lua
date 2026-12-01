@@ -829,6 +829,7 @@ end
 
 -- ==================================== Events ====================================
 
+-- TODO: MCM hiding the triggers will make these think they've started. Needs EncounterOn checks
 local function ResumeInterruptedEvents()
     -- Each trigger goes off stage the moment its event starts
     if Osi.IsOnStage(E.HarperDruidTrigger1) == 0 then
