@@ -14,7 +14,7 @@ Data.Factions = {
     SexCouple      = "ACT1_FOR_BugBearCouple_9604d2bf-346f-4573-80a7-e02f3aaf9a10",
     HostileGith    = "ACT1_PLA_GithChokepointHostile_ae4c996b-5040-4c68-b682-0314e0334d35",
     NeutralGith    = "Act1B_CRE_Gith_MainCheckpoint_a51f68a3-e53a-4784-ba02-8d465b781646",
-    AbsoluteUndead = "60749034-59cb-4551-b5ea-07d1edd617a9",
+    AbsoluteUndead = "Act1B_CRE_CultistUndead_60749034-59cb-4551-b5ea-07d1edd617a9",
     ShadowCreature = "ACT2_HAV_ShadowCreatures_b0b8d20c-89f8-4433-bd62-5cbcbae2e9bc",
 
     -- MMM's own, from Factions.lsx
@@ -61,7 +61,7 @@ Data.Flags = {
     -- Vanilla, Dawnmaster's tally
     HackedGale     = "ORI_DarkUrge_State_HackedGale_a18d0203-6c1e-b758-242a-c01c60b243a6",
     TieflingHealed = "DEN_General_State_PotionTieflingHealed_0dece41d-7a76-193e-1a6b-1efc7e4497ab",
-    AlfiraDefeated = "LOW_Elfsong_State_AlfiraPermaDefeated",
+    AlfiraDefeated = "LOW_Elfsong_State_AlfiraPermaDefeated_40cc6764-685b-4abd-ac41-ce20055c8d91",
     MayrinaDied    = "LOW_HagSurvivors_Debug_MayrinaDiedInActI_331b726e-28cc-447f-8bec-6f3d9c8fc796",
     HagTookMother  = "HAG_Hag_State_HagTookMother_38dc6752-5ab3-e108-64ed-fe63971d69fd",
     AteMushroom    = "UND_MushroomHunter_Event_AteMushroom_617a7a68-9ce9-26e8-883d-7cb98665540c",
@@ -86,13 +86,13 @@ Data.Flags = {
 }
 
 Data.Tags = {
-    Player      = "9f55390e-06b7-4f43-9b20-c96b7ee8462e",
-    NoPatrol    = "e45d5440-4a29-42e1-845d-890ae8e82a63",
+    Player       = "PLAYER_9f55390e-06b7-4f43-9b20-c96b7ee8462e",
+    SporeServant = "CREATURE_SPORE_SERVANT_e45d5440-4a29-42e1-845d-890ae8e82a63",
 
-    GoblinCrash = "MMM_Act1_GoblinCrash_8869085a-bea0-42b6-972d-0701c0365bd0",
-    DrowAmbush1 = "MMM_Act1_DrowAmbush1_98ec443f-1c41-42b9-851d-4437e955f74f",
-    DrowAmbush2 = "MMM_Act1_DrowAmbush2_8b9725a4-4845-471b-bad2-6ae657b4ac5e",
-    DrowAmbush3 = "MMM_Act1_DrowAmbush3_fcfcbe25-ff6b-4848-abec-2050bc896262",
+    GoblinCrash  = "MMM_Act1_GoblinCrash_8869085a-bea0-42b6-972d-0701c0365bd0",
+    DrowAmbush1  = "MMM_Act1_DrowAmbush1_98ec443f-1c41-42b9-851d-4437e955f74f",
+    DrowAmbush2  = "MMM_Act1_DrowAmbush2_8b9725a4-4845-471b-bad2-6ae657b4ac5e",
+    DrowAmbush3  = "MMM_Act1_DrowAmbush3_fcfcbe25-ff6b-4848-abec-2050bc896262",
 }
 
 -- Roll difficulties
