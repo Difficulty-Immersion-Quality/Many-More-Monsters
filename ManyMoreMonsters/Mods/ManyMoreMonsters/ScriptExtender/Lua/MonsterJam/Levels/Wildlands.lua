@@ -335,11 +335,11 @@ end
 
 -- The patrolling Intellect Devourers lose their fire immunity once the fight starts
 function WLD.FlayerAmbushFight(object)
-    if UUID(object) == UUID("MMM_FLAYERAMBUSH_998da1c1-b588-4d92-b673-7bad5c71095e") then
+    if UUID(object) == UUID(E.AmbushID1) then
         Osi.RemoveBoosts(E.AmbushID1, "StatusImmunity(BURNING)", 0, "", E.AmbushID1)
         Log("Mind flayer ambush: Intellect Devourer 1 loses fire immunity")
     end
-    if UUID(object) == UUID("MMM_FLAYERAMBUSH_75db3611-eca6-41b6-ac65-23a0efe7129c") then
+    if UUID(object) == UUID(E.AmbushID2) then
         Osi.RemoveBoosts(E.AmbushID2, "StatusImmunity(BURNING)", 0, "", E.AmbushID2)
         Log("Mind flayer ambush: Intellect Devourer 2 loses fire immunity")
     end
@@ -495,7 +495,7 @@ WLD.GroveGuardians = GroveGuardians
 
 -- Invulnerable while it's just him and Aradin's lot, normal once a player joins
 function WLD.BugbearChampionFight(object, combat)
-    if UUID(object) == UUID("MMM_BUGBEARCHALLENGER_46545754-5089-4e85-b34d-81395e5ebb44") then
+    if UUID(object) == UUID(E.BugbearChallenger) then
         running.BugbearCombat = combat
         Log("Bugbear champion fight, %s players involved", Osi.CombatGetInvolvedPlayersCount(combat))
         if Osi.CombatGetInvolvedPlayersCount(combat) == 0 then

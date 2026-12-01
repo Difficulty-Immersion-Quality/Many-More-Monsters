@@ -833,7 +833,7 @@ local function DawnmasterCheck()
                         Ext.Timer.WaitFor(1000, function()
                             Osi.PlayEffect(E.Dawnmaster, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
                             Osi.SetOnStage(E.Dawnmaster, 0)
-                            Osi.ApplyStatus("MMM_DAWNMASTER_e4c919df-5e52-4a68-ab65-4d550debfcdb",
+                            Osi.ApplyStatus(E.Dawnmaster,
                                 "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
                         end)
                     end
