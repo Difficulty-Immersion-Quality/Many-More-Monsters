@@ -167,7 +167,7 @@ function Mimics.Create(levelName)
         local roll = Ext.Math.Random(1, 5)
         if roll == 1 then
             Osi.ApplyStatus(chest, level.status, -1, 1, chest)
-            Log("%s is a mimic", chest)
+            Log("%n is a mimic", chest)
         elseif roll == 4 or roll == 5 then
             Osi.SetOnStage(chest, 0)
         end
@@ -184,10 +184,10 @@ function Mimics.TurnIntoMimic(item, character)
             local x, y, z = Osi.GetPosition(item)
             local MimicSpawnID = Osi.CreateAt(level.mimic, x, y, z, 0, 1, '')
             if MimicSpawnID then
-                Log("%s woke up a mimic: %s, spawned %s", character, item, MimicSpawnID)
+                Log("%n woke up a mimic: %n, spawned %n", character, item, MimicSpawnID)
                 if Osi.IsPlayer(character) == 1 then
                     if Osi.IsImmuneToStatus(character, "SURPRISED", Null) == 1 then
-                        Log("%s can't be surprised", character)
+                        Log("%n can't be surprised", character)
                         Osi.QRY_StartDialog_Fixed("GLO_PAD_Mimic_Revealed_55471c86-3b69-ccae-d0e3-e8749cf41d9e", character)
                     else
                         Osi.QRY_StartDialog_Fixed("GLO_PAD_Mimic_Surprised_cb5f94c8-ee5b-c17a-959c-64bc6f88b417", character)
