@@ -1305,7 +1305,7 @@ local function ThrowShoe()
         Osi.ItemDragToPosition(BaileyShoe, -443.29486083984, 27.8359375, -523.27209472656)
         Osi.PlayEffectAtPosition("5fb9e2fa-2b54-26ac-8d10-d9dfa9ef9da0", -443.29486083984, 27.8359375, -523.27209472656,
             2)
-        Osi.PlaySound("5fb9e2fa-2b54-26ac-8d10-d9dfa9ef9da0", "Spell_Impact_Utility_Jump_L1to3")
+        Osi.PlaySound(BaileyShoe, "Spell_Impact_Utility_Jump_L1to3")
     end)
 end
 
