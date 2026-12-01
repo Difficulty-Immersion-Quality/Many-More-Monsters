@@ -161,9 +161,9 @@ local patrolTolerance = 2
 local patrolStallTimeout = 5000
 local patrolProgressMin = 0.5
 
-local patrolTokens = {} -- Can't stop a cheeky timer, so loops check their token and commit seppuku if it's changed
-local activePatrols = {}
-local activeCancels = {}
+local activePatrols      = {}
+local activeCancels      = {}
+local activeDestinations = {}
 
 -- TODO: This blacklisting needs to be much more robust. Just check for Player?
 local function CanPatrol(patrol)
@@ -175,6 +175,11 @@ local function CanPatrol(patrol)
         end
     end
     return true
+end
+
+-- Still on this level and nothing's stopping them
+local function KeepPatrolling(patrol)
+    return activePatrols[UUID(patrol.members[1])] == patrol and CanPatrol(patrol)
 end
 
 -- ==================================== Runner - Save Destinations
@@ -225,11 +230,12 @@ local function CheckPatrolProgress(patrol, point)
     return total, arrived
 end
 
-local function PatrolDeezNuts(patrol, index, token)
-    if patrolTokens[patrol] ~= token or not CanPatrol(patrol) then
+local function PatrolDeezNuts(patrol, index)
+    if not KeepPatrolling(patrol) then
         return
     end
     local point = patrol.points[index]
+    activeDestinations[patrol] = index
     StorePatrolDestination(patrol, index)
     for i, character in ipairs(patrol.members) do
         local pos = PatrolLocation(point, i)
@@ -238,7 +244,7 @@ local function PatrolDeezNuts(patrol, index, token)
     local stalled = 0
     local lastLeft = nil
     local function WaitForArrival()
-        if patrolTokens[patrol] ~= token or not CanPatrol(patrol) then
+        if activeDestinations[patrol] ~= index or not KeepPatrolling(patrol) then
             return
         end
         local left, arrived = CheckPatrolProgress(patrol, point)
@@ -254,7 +260,10 @@ local function PatrolDeezNuts(patrol, index, token)
                 Log("Patrol %n stuck, skipping point %s", patrol.members[1], index)
             end
             Ext.Timer.WaitFor(point.pause or patrol.pause, function()
-                PatrolDeezNuts(patrol, index % #patrol.points + 1, token)
+                if activeDestinations[patrol] ~= index then
+                    return
+                end
+                PatrolDeezNuts(patrol, index % #patrol.points + 1)
             end)
         else
             Ext.Timer.WaitFor(1000, WaitForArrival)
@@ -265,20 +274,16 @@ end
 
 -- ==================================== Runner - Start & Stop
 
--- Yeet previous and start fresh
 local function StartPatrol(patrol)
-    patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
     Log("Patrol starting: %n, heading for point %s", patrol.members[1], StoredPatrolDestination(patrol))
-    PatrolDeezNuts(patrol, StoredPatrolDestination(patrol), patrolTokens[patrol])
+    PatrolDeezNuts(patrol, StoredPatrolDestination(patrol))
 end
 
 -- Yeet all
 local function StopAllPatrols()
-    for _, patrol in pairs(activePatrols) do
-        patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
-    end
-    activePatrols = {}
-    activeCancels = {}
+    activePatrols      = {}
+    activeCancels      = {}
+    activeDestinations = {}
 end
 
 -- ==================================== Runner - Cancel Movement
@@ -334,7 +339,6 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, comba
     local patrol = activePatrols[id]
     if patrol then
         Log("Patrol %n in combat, stopping", object)
-        patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
     end
     if patrol or activeCancels[id] then
         CancelScriptedMove(object)
