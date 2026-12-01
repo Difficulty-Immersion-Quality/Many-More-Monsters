@@ -5,10 +5,11 @@
 -- The point they're heading to gets saved and they'll continue from where they left off. 
 -- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load.
 
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
-local Data = Ext.Require("MonsterJam/Common/Data.lua")
-local UUID = Helpers.UUID
-local Log = Helpers.Logger("Patrols")
+local Helpers     = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Data        = Ext.Require("MonsterJam/Common/Data.lua")
+local UUID        = Helpers.UUID
+local DisplayName = Helpers.DisplayName
+local Log         = Helpers.Logger("Patrols")
 
 local WLD = Data.WLD_Main_A
 local BGO = Data.BGO_Main_A
@@ -250,7 +251,7 @@ local function PatrolDeezNuts(patrol, index, token)
         -- Arrived, or stuck
         if arrived or stalled >= patrolStallTimeout then
             if not arrived then
-                Log("Patrol %s stuck, skipping point %s", patrol.members[1], index)
+                Log("Patrol \"%s\" (%s) stuck, skipping point %s", DisplayName(patrol.members[1]), UUID(patrol.members[1]), index)
             end
             Ext.Timer.WaitFor(point.pause or patrol.pause, function()
                 PatrolDeezNuts(patrol, index % #patrol.points + 1, token)
@@ -267,7 +268,7 @@ end
 -- Yeet previous and start fresh
 local function StartPatrol(patrol)
     patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
-    Log("Patrol starting: %s, heading for point %s", patrol.members[1], StoredPatrolDestination(patrol))
+    Log("Patrol starting: \"%s\" (%s), heading for point %s", DisplayName(patrol.members[1]), UUID(patrol.members[1]), StoredPatrolDestination(patrol))
     PatrolDeezNuts(patrol, StoredPatrolDestination(patrol), patrolTokens[patrol])
 end
 
@@ -335,7 +336,7 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, comba
     local id = UUID(object)
     local patrol = activePatrols[id]
     if patrol then
-        Log("Patrol %s in combat, stopping", object)
+        Log("Patrol \"%s\" (%s) in combat, stopping", DisplayName(object), UUID(object))
         patrolTokens[patrol] = (patrolTokens[patrol] or 0) + 1
     end
     if patrol or activeCancels[id] then

@@ -62,6 +62,20 @@ function Helpers.InList(list, character)
     return false
 end
 
+-- ==================================== Helpers - Display name
+-- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
+
+function Helpers.DisplayName(object)
+    local entity = Ext.Entity.Get(Helpers.UUID(object))
+    if not (entity and entity.DisplayName) then
+        return nil
+    end
+    local name = Ext.Loca.GetTranslatedString(entity.DisplayName.NameKey.Handle.Handle)
+    if name ~= "" then
+        return name
+    end
+end
+
 -- ==================================== Helpers - Logging
 -- local Log = Helpers.Logger("WLD"), then Log("Oof spawned on round %s", round). Goes to log.txt only
 
