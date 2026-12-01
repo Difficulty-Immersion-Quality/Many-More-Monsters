@@ -97,7 +97,7 @@ local function MountainChickenSoccer()
         Osi.IsDead(E.MountainGob1) == 0 and
         Osi.IsDead(E.MountainChicken) == 0 then
         Ext.Timer.WaitFor(1000, function()
-            local ChickenLottery = Ext.Utils.Random(1, 6)
+            local ChickenLottery = Ext.Math.Random(1, 6)
             if ChickenLottery == 1 then
                 Osi.CharacterMoveToPosition(E.MountainChicken, -89.75, 67.1611328125, -195.75, "Sprint", "", 0)
                 MountainChickenSoccer()
@@ -593,7 +593,7 @@ end
 local function MadHand5Running()
     if Osi.IsDead(E.MadHand5) == 0 and Osi.IsInCombat(E.MadHand5) == 0 then
         Ext.Timer.WaitFor(2700, function()
-            local MadHand5Roller = Ext.Utils.Random(1, 9)
+            local MadHand5Roller = Ext.Math.Random(1, 9)
             if MadHand5Roller == 1 then
                 Osi.CharacterMoveToPosition(E.MadHand5, -108.28685760498, 69.9150390625, -85.434692382812, "Sprint", "", 0)
                 MadHand5Running()
