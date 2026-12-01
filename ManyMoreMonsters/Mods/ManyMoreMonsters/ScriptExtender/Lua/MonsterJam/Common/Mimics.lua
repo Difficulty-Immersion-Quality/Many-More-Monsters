@@ -158,11 +158,12 @@ function Mimics.Create(levelName)
     if not level or Osi.GetFlag(level.flag, Null) == 1 then
         return
     end
-    Osi.SetFlag(level.flag, Null, 0, 1)
-    Log("Rolling %s chests on %s", #level.chests, levelName)
     if not Ext.Stats.Get(level.status) then
         Log("%s doesn't exist in the stats, no mimics on %s", level.status, levelName)
+        return
     end
+    Osi.SetFlag(level.flag, Null, 0, 1)
+    Log("Rolling %s chests on %s", #level.chests, levelName)
     for _, chest in ipairs(level.chests) do
         local roll = Ext.Math.Random(1, 5)
         if roll == 1 then
