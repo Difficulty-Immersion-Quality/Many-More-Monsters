@@ -387,10 +387,15 @@ Encounters.All = {
     WLD_Boss2 = {
         name = "Boss #2. Servants of Lolth",
         entities = {
-            LolthTrigger = "MMM_TRIGGERPOINT_LOLTH_d07a376c-68c1-4201-946c-bbf4eeca1339",
-            LolthRanger  = "MMM_LOLTHEVENT_8ac2a3ed-6c1f-4bc6-b438-f394e0301567",
-            LolthCleric  = "MMM_LOLTHEVENT_c7cdd75a-5a88-4ace-a723-0ef34acd0c25",
-            LolthDrider  = "MMM_LOLTHEVENT_02c83cab-7c83-4a66-a26d-a2d7b0c6930f",
+            LolthTrigger  = "MMM_TRIGGERPOINT_LOLTH_d07a376c-68c1-4201-946c-bbf4eeca1339",
+            LolthTrigger2 = "MMM_TRIGGERPOINT_LOLTH_48fdefde-3fd2-4ed4-a78b-00c9a79515f8",
+            LolthTrigger3 = "MMM_TRIGGERPOINT_LOLTH_d86c97df-329a-4565-9b89-9eac0d1aed96",
+            LolthRanger   = "MMM_LOLTHEVENT_8ac2a3ed-6c1f-4bc6-b438-f394e0301567",
+            LolthCleric   = "MMM_LOLTHEVENT_c7cdd75a-5a88-4ace-a723-0ef34acd0c25",
+            LolthDrider   = "MMM_LOLTHEVENT_02c83cab-7c83-4a66-a26d-a2d7b0c6930f",
+        },
+        vanilla = {
+            LolthCandle = "LTS_DUN_Candles_Cluster_B_Gold_000_82a59deb-c0f8-41bb-9158-57af3e7d808f",
         },
     },
     WLD_Other = {

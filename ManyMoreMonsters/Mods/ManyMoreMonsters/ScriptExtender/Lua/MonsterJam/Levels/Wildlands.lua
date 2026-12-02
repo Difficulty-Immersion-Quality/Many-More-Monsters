@@ -1396,16 +1396,46 @@ end
 
 -- ==================================== Boss #2. Servants of Lolth ====================================
 
---Lolth Event
--- Drow turn up. Separate so a load can skip straight to it if the fireball already went off
+-- A trigger point on each perch, the drow come out of the fireballs
+local LolthPerches = {
+    { trigger = E.LolthTrigger,  drow = E.LolthDrider },
+    { trigger = E.LolthTrigger2, drow = E.LolthCleric },
+    { trigger = E.LolthTrigger3, drow = E.LolthRanger },
+}
+
+local function ClosestPartyMember(object)
+    local target, closest
+    for _, row in pairs(Osi.DB_PartyMembers:Get(nil)) do
+        local distance = Osi.GetDistanceTo(object, row[1])
+        if distance and (not closest or distance < closest) then
+            target, closest = row[1], distance
+        end
+    end
+    return target, closest
+end
+
+-- Drow turn up and pick a fight. Separate so a load can skip straight to it if the fireballs already went off
 local function LolthArrives()
     Log("Servants of Lolth arrive")
-    Osi.SetOnStage(E.LolthRanger, 1)
-    Osi.SetOnStage(E.LolthCleric, 1)
-    Osi.SetOnStage(E.LolthDrider, 1)
-    Osi.CharacterMoveToPosition(E.LolthRanger, -12.285536766052, 24.599872589111, -61.853672027588, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.LolthCleric, -25.776893615723, 24.399875640869, -63.783191680908, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.LolthDrider, -20.135322570801, 24.219875335693, -61.406074523926, "Walk", "", 0)
+    for _, perch in ipairs(LolthPerches) do
+        Osi.SetOnStage(perch.trigger, 0)
+        Osi.SetOnStage(perch.drow, 1)
+    end
+    Osi.UseSpell(E.LolthCleric, "Shout_FeatherFall", E.LolthCleric)
+    Ext.Timer.WaitFor(1500, function()
+        -- The AI won't drop off the ledges if it'd take fall damage and they're too spread out for stock Featherfall AOE to reach
+        for _, perch in ipairs(LolthPerches) do
+            Osi.ApplyStatus(perch.drow, "FEATHER_FALL", 60, 1, E.LolthCleric)
+        end
+        local target, distance = ClosestPartyMember(E.LolthDrider)
+        if not target then
+            return
+        end
+        Log("Servants of Lolth go for %n, %sm away", target, string.format("%.1f", distance))
+        for _, perch in ipairs(LolthPerches) do
+            Osi.SetHostileAndEnterCombat(Osi.GetFaction(perch.drow), Osi.GetFaction(target), perch.drow, target)
+        end
+    end)
 end
 
 local function LolthEvent()
@@ -1415,22 +1445,26 @@ local function LolthEvent()
     running.Lolth = true
     SetEventState("LolthCalled", true)
     Log("Servants of Lolth: candle lit")
-    -- Fireball went off before a save, skip to the drow
+    -- Fireballs went off before a save, skip to the drow
     if Osi.IsOnStage(E.LolthTrigger) == 0 then
-        Ext.Timer.WaitFor(15000, LolthArrives)
+        LolthArrives()
         return
     end
     Notify(Osi.GetHostCharacter(), Text.Lolth)
     Ext.Timer.WaitFor(3000, function()
-        Osi.UseSpellAtPosition(E.LolthTrigger, "Projectile_Fireball", -16.75, 25.0751953125, -69.25, 1)
-        Osi.SetOnStage(E.LolthTrigger, 0)
-        Ext.Timer.WaitFor(15000, LolthArrives)
+        Log("Servants of Lolth: fireballs")
+        for _, perch in ipairs(LolthPerches) do
+            local x, y, z = Osi.GetPosition(perch.trigger)
+            Osi.UseSpellAtPosition(perch.trigger, "Projectile_Fireball", x, y, z, 1)
+        end
+        -- Pulling the triggers off stage straight away cancels the casts
+        Ext.Timer.WaitFor(3000, LolthArrives)
     end)
 end
 
 -- Light the candle in the shrine
 function WLD.CandleLit(object)
-    if UUID(object) == UUID("LTS_DUN_Candles_Cluster_B_Gold_000_82a59deb-c0f8-41bb-9158-57af3e7d808f") then
+    if UUID(object) == UUID(E.LolthCandle) then
         LolthEvent()
     end
 end
