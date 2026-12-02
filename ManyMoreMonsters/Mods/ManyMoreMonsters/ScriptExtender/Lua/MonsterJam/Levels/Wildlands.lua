@@ -382,20 +382,23 @@ end
 
 -- ==================================== 9. Oof the clumsy ogre ====================================
 
---Za'krug call reinforcements, once, while he's alive and fighting
-local function ZakrugReinforcements()
-    if not EncounterOn(9) or Osi.GetFlag(Flags.Oof, Null) == 1 or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
-        return
+local OofDestination = { 190.48854064941, 23.5986328125, 416.283203125 }
+
+-- Runs to the edge of the fight out of combat so he isn't teleported, then gets pulled in
+local function OofRunsIn()
+    Log("Oof running in")
+    Osi.CharacterMoveToPosition(E.Oof, OofDestination[1], OofDestination[2], OofDestination[3], "Run", "", 0)
+    local function WaitForOof()
+        if Osi.GetDistanceToPosition(E.Oof, OofDestination[1], OofDestination[2], OofDestination[3]) < 3 then
+            Log("Oof arrived, pulling him into combat")
+            Osi.SetHostileAndEnterCombat(Factions.GoblinRaiders, Factions.Zevlor, E.Oof, E.Zevlor)
+            return
+        end
+        Ext.Timer.WaitFor(1000, WaitForOof)
     end
-    Log("Za'krug calls reinforcements")
-    Osi.SetFlag(Flags.Oof, Null, 0, 1)
-    Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
-    Osi.PlayEffect(E.Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
-    -- TODO: Localise?
-    Osi.ShowNotification(Osi.GetHostCharacter(), "Za'krug is calling reinforcements!")
+    Ext.Timer.WaitFor(1000, WaitForOof)
 end
 
--- TODO: Oof will walk a good bit of the way but then teleport for the last little bit. Clean this up some, might just need to give him more movement speed resource or something.
 --Spawn Oof, once, only after Za'krug's horn
 local function SpawnOof()
     if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 then
@@ -408,11 +411,23 @@ local function SpawnOof()
         -- Osi.AppearOutOfSightTo(Oof, Wyll, BridgeTroll, 0, "", "OOFAPPEARED", 0)
         -- Osi.TeleportToPosition(Oof, 173.67250061035, 21.856609344482, 414.58654785156, OofTeleport, 0, 0, 0, 1, 1)
         Osi.SetFaction(E.Oof, Factions.GoblinRaiders)
-        Ext.Timer.WaitFor(100, function()
-            Osi.CharacterMoveToPosition(E.Oof, 200.31283569336, 24.947265625, 421.1086730957, "Run", "", 0)
-            Osi.SetHostileAndEnterCombat(Factions.GoblinRaiders, Factions.Zevlor, E.Oof, E.Zevlor)
-        end)
+        Ext.Timer.WaitFor(100, OofRunsIn)
     end
+end
+
+--Za'krug call reinforcements, once, while he's alive and fighting
+local function ZakrugReinforcements()
+    if not EncounterOn(9) or Osi.GetFlag(Flags.Oof, Null) == 1 or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
+        return
+    end
+    Log("Za'krug calls reinforcements")
+    Osi.SetFlag(Flags.Oof, Null, 0, 1)
+    Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
+    Osi.PlayEffect(E.Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
+    -- TODO: Localise?
+    Osi.ShowNotification(Osi.GetHostCharacter(), "Za'krug is calling reinforcements!")
+    -- Oof comes running once the horn's had a sec to play
+    Ext.Timer.WaitFor(2000, SpawnOof)
 end
 
 --Oof clumsy roller
@@ -462,7 +477,6 @@ end
 
 -- Za'krug's horn calls him in
 WLD.ZakrugReinforcements = ZakrugReinforcements
-WLD.SpawnOof = SpawnOof
 
 function WLD.OofTurn(object)
     if UUID(object) == UUID(E.Oof) then
@@ -1448,6 +1462,10 @@ local function ResumeInterruptedEvents()
     if Osi.IsOnStage(E.Chickenrunner) == 1 then
         ChickenEvent()
     end
+    -- Oof: saved while he was still running in
+    if Osi.IsOnStage(E.Oof) == 1 and Osi.IsDead(E.Oof) == 0 and Osi.IsInCombat(E.Oof) == 0 and Osi.IsInCombat(E.Zevlor) == 1 then
+        OofRunsIn()
+    end
 end
 
 -- ==================================== Listeners ====================================
@@ -1466,8 +1484,6 @@ function WLD.OnCombatRoundStarted(combatGuid, round)
     if round == 2 then
         WLD.ZakrugReinforcements() -- 9
         WLD.ItsComplicated()       -- 21
-    elseif round == 3 then
-        WLD.SpawnOof()             -- 9
     end
 end
 
