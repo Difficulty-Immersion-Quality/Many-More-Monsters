@@ -636,8 +636,10 @@
                     "Name": "12. Spider King",
                     "Type": "checkbox",
                     "Default": true,
+                    "Description": "Spiders and the chestburster already spawned in a fight won't be hidden by turning this off.",
                     "Handles": {
-                        "NameHandle": "he15b8bd3gba71g4a89ga4c6ge61d4ec2e799"
+                        "NameHandle": "he15b8bd3gba71g4a89ga4c6ge61d4ec2e799",
+                        "DescriptionHandle": "hb0d452c2g6f95g4c3agba18gdf3dc6ecc63a"
                     }
                 },
                 {
@@ -701,8 +703,10 @@
                     "Name": "6. BODE",
                     "Type": "checkbox",
                     "Default": true,
+                    "Description": "The succubus and incubus won't be hidden by turning this off if they've already been summoned.",
                     "Handles": {
-                        "NameHandle": "h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1"
+                        "NameHandle": "h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1",
+                        "DescriptionHandle": "hb4bc8dbdgf3d6g4f8eg92efg7ee98f15fe78"
                     }
                 },
                 {

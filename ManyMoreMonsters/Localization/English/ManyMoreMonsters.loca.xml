@@ -432,6 +432,7 @@
 	<!-- "SCL_10" --> <content contentuid="h595a70f6gbe63g4b4fgaa87g614407d097f8" version="1">10. Ellie May's ring</content>
 	<!-- "SCL_11" --> <content contentuid="hfe5cd5b5g422cg4279g8669g67edbf8c20ca" version="1">11. Balthazar event #1</content>
 	<!-- "SCL_12" --> <content contentuid="he15b8bd3gba71g4a89ga4c6ge61d4ec2e799" version="1">12. Spider King</content>
+	<!-- "SCL_12" --> <content contentuid="hb0d452c2g6f95g4c3agba18gdf3dc6ecc63a" version="1">Spiders and the chestburster already spawned in a fight won't be hidden by turning this off.</content>
 	<!-- "SCL_13" --> <content contentuid="h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8" version="1">13. Balthazar event #2</content>
 
 	<!-- "Tab BGO" --> <content contentuid="h47135a8egc729g4085ga80cg87fbdaa54048" version="1">Act 3</content>
@@ -441,6 +442,7 @@
 	<!-- "BGO_4" --> <content contentuid="hd79a9abdg69d1g42d2g89d8g0a8377694856" version="1">4. Sea creatures at the wreck</content>
 	<!-- "BGO_5" --> <content contentuid="h8c6e3bd3g7363g4353gb2bfg59685734f1a9" version="1">5. Murdered refugees</content>
 	<!-- "BGO_6" --> <content contentuid="h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1" version="1">6. BODE</content>
+	<!-- "BGO_6" --> <content contentuid="hb4bc8dbdgf3d6g4f8eg92efg7ee98f15fe78" version="1">The succubus and incubus won't be hidden by turning this off if they've already been summoned.</content>
 	<!-- "BGO_7" --> <content contentuid="h2fd999c3g7d94g4966gac99gb822a1f1e5af" version="1">7. Githyanki patrol</content>
 
 	<!-- ==================================== ... ==================================== -->
