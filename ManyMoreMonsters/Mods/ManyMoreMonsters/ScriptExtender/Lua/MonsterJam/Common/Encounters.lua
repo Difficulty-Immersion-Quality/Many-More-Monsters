@@ -906,7 +906,10 @@ function Encounters.Restore(code)
             if hidden and Encounters.On(id) then
                 Log("%s %s turned back on, bringing back %s", code, encounter.name, #hidden)
                 for _, entity in ipairs(hidden) do
-                    Osi.SetOnStage(entity, 1)
+                        -- Encounter scripts (chicken killer) can kill dudes while they're hidden, leave off stage corpses off stage
+                        if Osi.IsDead(entity) == 0 then
+                        Osi.SetOnStage(entity, 1)
+                    end
                 end
                 SetHidden(id, nil)
             end
