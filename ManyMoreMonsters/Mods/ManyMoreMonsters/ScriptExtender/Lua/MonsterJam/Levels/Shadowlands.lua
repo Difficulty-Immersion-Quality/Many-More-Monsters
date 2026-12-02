@@ -35,44 +35,23 @@ local running = {}
 
 -- ==================================== Stuff ====================================
 
+local HiddenAtStart = {
+    E.HarperDruid1, E.HarperDruid2, E.HarperDruid3, E.HarperDruid4, E.HarperDruid5, E.HarperDruid6, E.HarperDruid7,        -- 4. Restless druids and Harpers
+    E.MeazelAmbush1, E.MeazelAmbush2, E.MeazelAmbush3, E.MeazelAmbush4,                                                    -- 6. Meazel ambush
+    E.ChildWraithUndead,                                                                                                   -- 7. A lost child
+    E.CrazedSquirrel1, E.CrazedSquirrel2, E.CrazedSquirrel3, E.CrazedSquirrel4, E.CrazedSquirrel5,                         -- 8. Crazed squirrel chest
+    E.CrazedSquirrel6, E.CrazedSquirrel7, E.CrazedSquirrel8, E.CrazedSquirrel9, E.CrazedSquirrel10,
+    E.CrazedSquirrel11, E.CrazedSquirrel12, E.CrazedSquirrel13, E.CrazedSquirrel14, E.CrazedSquirrel15,
+    E.EllieMay,                                                                                                            -- 10. Ellie May's ring
+    E.BalthazarZombie1, E.BalthazarZombie2, E.BalthazarZombie3, E.BalthazarZombie4, E.BalthazarZombie5, E.BalthazarEvent1, -- 11. Balthazar event #1
+    E.BalthazarEvent2, E.BalthazarSkeletonBoss,                                                                            -- 13. Balthazar event #2
+}
+
 --On Load
 local function InitiateMonstersShadowlands()
-    Osi.SetOnStage(E.HarperDruid1, 0)
-    Osi.SetOnStage(E.HarperDruid2, 0)
-    Osi.SetOnStage(E.HarperDruid3, 0)
-    Osi.SetOnStage(E.HarperDruid4, 0)
-    Osi.SetOnStage(E.HarperDruid5, 0)
-    Osi.SetOnStage(E.HarperDruid6, 0)
-    Osi.SetOnStage(E.HarperDruid7, 0)
-    Osi.SetOnStage(E.MeazelAmbush1, 0)
-    Osi.SetOnStage(E.MeazelAmbush2, 0)
-    Osi.SetOnStage(E.MeazelAmbush3, 0)
-    Osi.SetOnStage(E.MeazelAmbush4, 0)
-    Osi.SetOnStage(E.BalthazarEvent1, 0)
-    Osi.SetOnStage(E.BalthazarZombie1, 0)
-    Osi.SetOnStage(E.BalthazarZombie2, 0)
-    Osi.SetOnStage(E.BalthazarZombie3, 0)
-    Osi.SetOnStage(E.BalthazarZombie4, 0)
-    Osi.SetOnStage(E.BalthazarZombie5, 0)
-    Osi.SetOnStage(E.CrazedSquirrel1, 0)
-    Osi.SetOnStage(E.CrazedSquirrel2, 0)
-    Osi.SetOnStage(E.CrazedSquirrel3, 0)
-    Osi.SetOnStage(E.CrazedSquirrel4, 0)
-    Osi.SetOnStage(E.CrazedSquirrel5, 0)
-    Osi.SetOnStage(E.CrazedSquirrel6, 0)
-    Osi.SetOnStage(E.CrazedSquirrel7, 0)
-    Osi.SetOnStage(E.CrazedSquirrel8, 0)
-    Osi.SetOnStage(E.CrazedSquirrel9, 0)
-    Osi.SetOnStage(E.CrazedSquirrel10, 0)
-    Osi.SetOnStage(E.CrazedSquirrel11, 0)
-    Osi.SetOnStage(E.CrazedSquirrel12, 0)
-    Osi.SetOnStage(E.CrazedSquirrel13, 0)
-    Osi.SetOnStage(E.CrazedSquirrel14, 0)
-    Osi.SetOnStage(E.CrazedSquirrel15, 0)
-    Osi.SetOnStage(E.ChildWraithUndead, 0)
-    Osi.SetOnStage(E.EllieMay, 0)
-    Osi.SetOnStage(E.BalthazarEvent2, 0)
-    Osi.SetOnStage(E.BalthazarSkeletonBoss, 0)
+    for _, character in ipairs(HiddenAtStart) do
+        Osi.SetOnStage(character, 0)
+    end
 end
 
 local function ModifyMonstersShadowlands()

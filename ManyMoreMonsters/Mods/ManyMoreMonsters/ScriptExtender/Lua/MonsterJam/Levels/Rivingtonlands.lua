@@ -33,6 +33,12 @@ local running = {}
 
 -- ==================================== Stuff ====================================
 
+local HiddenAtStart = {
+    E.HillGiant,                                                            -- 2. Hill giant and the chicken
+    E.SeaCreature101, E.SeaCreature102, E.SeaCreature103, E.SeaCreature104, -- 3. Sea creatures on the beach
+    E.SeaCreature201, E.SeaCreature202, E.SeaCreature203, E.SeaCreature204, -- 4. Sea creatures at the wreck
+}
+
 --On Load
 local function InitiateMonstersRivingtonlands()
     -- 3. Sea creatures on the beach
@@ -43,16 +49,9 @@ local function InitiateMonstersRivingtonlands()
     if Osi.GetFlag(Flags.Act3SeaCreatures2, Null) == 0 then
         Osi.ApplyStatus(E.SeaCreatureChest, "MMM_DETECTION_SAHUAGIN2_AURA", -1, 1, E.SeaCreatureChest)
     end
-    Osi.SetOnStage(E.SeaCreature101, 0)
-    Osi.SetOnStage(E.SeaCreature102, 0)
-    Osi.SetOnStage(E.SeaCreature103, 0)
-    Osi.SetOnStage(E.SeaCreature104, 0)
-    Osi.SetOnStage(E.SeaCreature201, 0)
-    Osi.SetOnStage(E.SeaCreature202, 0)
-    Osi.SetOnStage(E.SeaCreature203, 0)
-    Osi.SetOnStage(E.SeaCreature204, 0)
-    -- 2. Hill giant and the chicken
-    Osi.SetOnStage(E.HillGiant, 0)
+    for _, character in ipairs(HiddenAtStart) do
+        Osi.SetOnStage(character, 0)
+    end
 end
 
 local function ModifyMonstersRivington()

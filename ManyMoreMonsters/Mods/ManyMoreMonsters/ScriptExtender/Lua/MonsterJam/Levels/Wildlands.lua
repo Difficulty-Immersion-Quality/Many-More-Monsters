@@ -35,61 +35,30 @@ local running = {}
 
 -- ==================================== Stuff ====================================
 
+local HiddenAtStart = {
+    E.Oof,                                                                        -- 9. Oof the clumsy ogre
+    E.Bogsnap, E.Slegbezzle,                                                      -- 21. It's Complicated
+    E.Chickenrunner, E.Chicken1, E.Chicken2, E.Chicken3, E.Chicken4, E.Chicken5,  -- 28. Chicken run
+    E.DSpider11, E.DSpider12, E.DSpider13, E.DSpider14, E.DSpider15, E.DSpider16, -- 30. Defiled temple spiders
+    E.DSpider17, E.DSpider18, E.DSpider19, E.DSpider110, E.DSpider111, E.DSpider112,
+    E.DSpider21, E.DSpider22, E.DSpider23, E.DSpider24, E.DSpider25, E.DSpider26,
+    E.DSpider27, E.DSpider28, E.DSpider29, E.DSpider210, E.DSpider211, E.DSpider212,
+    E.JuvDragon,                                                                  -- 33. Juvenile red dragon
+    E.WeakBeholder,                                                               -- 37. Cave-in
+    E.Bulette1, E.Bulette2, E.Bulette3, E.Bulette4, E.Bulette5,                   -- 39. Bulette nest
+    E.Bulette6, E.Bulette7, E.Bulette8, E.Bulette9,
+    E.MegaMimic,                                                                  -- 40. Mega Mimic
+    E.LavaElemental,                                                              -- 41. Lava elemental
+    E.Grym2, E.ForgeGhost1, E.ForgeGhost2,                                        -- 43. Grym upgrade
+    E.OlGregg,                                                                    -- Boss #1. Ol' Gregg
+    E.LolthRanger, E.LolthCleric, E.LolthDrider,                                  -- Boss #2. Servants of Lolth
+}
+
 --Everything to run on first load
 local function InitiateMonsters()
-    Osi.SetOnStage(E.Oof, 0)
-    Osi.SetOnStage(E.Bogsnap, 0)
-    Osi.SetOnStage(E.Slegbezzle, 0)
-    Osi.SetOnStage(E.Chickenrunner, 0)
-    Osi.SetOnStage(E.Chicken1, 0)
-    Osi.SetOnStage(E.Chicken2, 0)
-    Osi.SetOnStage(E.Chicken3, 0)
-    Osi.SetOnStage(E.Chicken4, 0)
-    Osi.SetOnStage(E.Chicken5, 0)
-    Osi.SetOnStage(E.OlGregg, 0)
-    Osi.SetOnStage(E.DSpider11, 0)
-    Osi.SetOnStage(E.DSpider12, 0)
-    Osi.SetOnStage(E.DSpider13, 0)
-    Osi.SetOnStage(E.DSpider14, 0)
-    Osi.SetOnStage(E.DSpider15, 0)
-    Osi.SetOnStage(E.DSpider16, 0)
-    Osi.SetOnStage(E.DSpider17, 0)
-    Osi.SetOnStage(E.DSpider18, 0)
-    Osi.SetOnStage(E.DSpider19, 0)
-    Osi.SetOnStage(E.DSpider110, 0)
-    Osi.SetOnStage(E.DSpider111, 0)
-    Osi.SetOnStage(E.DSpider112, 0)
-    Osi.SetOnStage(E.DSpider21, 0)
-    Osi.SetOnStage(E.DSpider22, 0)
-    Osi.SetOnStage(E.DSpider23, 0)
-    Osi.SetOnStage(E.DSpider24, 0)
-    Osi.SetOnStage(E.DSpider25, 0)
-    Osi.SetOnStage(E.DSpider26, 0)
-    Osi.SetOnStage(E.DSpider27, 0)
-    Osi.SetOnStage(E.DSpider28, 0)
-    Osi.SetOnStage(E.DSpider29, 0)
-    Osi.SetOnStage(E.DSpider210, 0)
-    Osi.SetOnStage(E.DSpider211, 0)
-    Osi.SetOnStage(E.DSpider212, 0)
-    Osi.SetOnStage(E.WeakBeholder, 0)
-    Osi.SetOnStage(E.LolthRanger, 0)
-    Osi.SetOnStage(E.LolthCleric, 0)
-    Osi.SetOnStage(E.LolthDrider, 0)
-    Osi.SetOnStage(E.Bulette1, 0)
-    Osi.SetOnStage(E.Bulette2, 0)
-    Osi.SetOnStage(E.Bulette3, 0)
-    Osi.SetOnStage(E.Bulette4, 0)
-    Osi.SetOnStage(E.Bulette5, 0)
-    Osi.SetOnStage(E.Bulette6, 0)
-    Osi.SetOnStage(E.Bulette7, 0)
-    Osi.SetOnStage(E.Bulette8, 0)
-    Osi.SetOnStage(E.Bulette9, 0)
-    Osi.SetOnStage(E.MegaMimic, 0)
-    Osi.SetOnStage(E.LavaElemental, 0)
-    Osi.SetOnStage(E.Grym2, 0)
-    Osi.SetOnStage(E.ForgeGhost1, 0)
-    Osi.SetOnStage(E.ForgeGhost2, 0)
-    Osi.SetOnStage(E.JuvDragon, 0)
+    for _, character in ipairs(HiddenAtStart) do
+        Osi.SetOnStage(character, 0)
+    end
 end
 
 --Things to run each time the map loads

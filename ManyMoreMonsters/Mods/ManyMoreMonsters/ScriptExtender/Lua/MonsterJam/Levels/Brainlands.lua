@@ -35,24 +35,26 @@ local running = {}
 
 -- ==================================== Stuff ====================================
 
+local Trio = { E.Adam3c, E.Liam3c, E.Mike3c }
+
 --On Load
 local function InitiateMonstersBrainlands()
     if EncounterOn(2) and Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
         Log("Team Trajectile were freed, putting them out")
-        Osi.SetOnStage(E.Adam3c, 1)
-        Osi.SetOnStage(E.Mike3c, 1)
-        Osi.SetOnStage(E.Liam3c, 1)
+        for _, trio in ipairs(Trio) do
+            Osi.SetOnStage(trio, 1)
+        end
         Osi.Die(E.TrioDemonKill, 0, E.Liam3c, 0, 1, 500)
         -- Only the ones who haven't joined yet get dialog.
-        for _, trio in ipairs({ E.Adam3c, E.Liam3c, E.Mike3c }) do
+        for _, trio in ipairs(Trio) do
             if not GetEventState(UUID(trio)) then
                 Osi.SetHasDialog(trio, 1)
             end
         end
     else
-        Osi.SetOnStage(E.Adam3c, 0)
-        Osi.SetOnStage(E.Mike3c, 0)
-        Osi.SetOnStage(E.Liam3c, 0)
+        for _, trio in ipairs(Trio) do
+            Osi.SetOnStage(trio, 0)
+        end
     end
 end
 
@@ -70,7 +72,7 @@ function END.TrioArrives(object)
 end
 
 function END.TrioJoins(target, player)
-    for _, trio in ipairs({ E.Adam3c, E.Liam3c, E.Mike3c }) do
+    for _, trio in ipairs(Trio) do
         if UUID(target) == UUID(trio) and not GetEventState(UUID(trio)) then
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)

@@ -35,15 +35,16 @@ local running = {}
 
 -- ==================================== Stuff ====================================
 
+local HiddenAtStart = {
+    E.SpiritualMonestary1, E.SpiritualMonestary2, E.SpiritualMonestary3, E.SpiritualMonestary4, -- 9. Spiritual weapons
+    E.MadHand6, E.MadHand7, E.MadHand8,                                                         -- 11. Mad Hand sorcerer
+}
+
 --Everything to run on load
 local function InitiateMonstersCreche()
-    Osi.SetOnStage(E.SpiritualMonestary1, 0)
-    Osi.SetOnStage(E.SpiritualMonestary2, 0)
-    Osi.SetOnStage(E.SpiritualMonestary3, 0)
-    Osi.SetOnStage(E.SpiritualMonestary4, 0)
-    Osi.SetOnStage(E.MadHand6, 0)
-    Osi.SetOnStage(E.MadHand7, 0)
-    Osi.SetOnStage(E.MadHand8, 0)
+    for _, character in ipairs(HiddenAtStart) do
+        Osi.SetOnStage(character, 0)
+    end
 end
 
 local function ModifyMonstersCreche()

@@ -33,34 +33,30 @@ local running = {}
 
 -- ==================================== Stuff ====================================
 
+local BossTrio = { E.Adam3b, E.Liam3b, E.Mike3b }
+local JailTrio = { E.Adam3j, E.Liam3j, E.Mike3j }
+
 --On Load
-local function InitiateMonstersCitylands()
-end
+-- local function InitiateMonstersCitylands()
+    -- X
+-- end
 
 local function ModifyMonstersCity()
-    if EncounterOn(1) and
+    -- Boss trio are out once all three ran off in Rivington, until the boss fight's done
+    local bossOut = EncounterOn(1) and
         Osi.GetFlag(Flags.Act3Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act3Mike, Null) == 1 and
         Osi.GetFlag(Flags.Act3Liam, Null) == 1 and
-        Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 0 then
-        Osi.SetOnStage(E.Adam3b, 1)
-        Osi.SetOnStage(E.Mike3b, 1)
-        Osi.SetOnStage(E.Liam3b, 1)
-    else
-        Osi.SetOnStage(E.Adam3b, 0)
-        Osi.SetOnStage(E.Mike3b, 0)
-        Osi.SetOnStage(E.Liam3b, 0)
-    end
-    if EncounterOn(1) and
+        Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 0
+    -- Jail trio are in the cell after the boss fight, until you break them out
+    local jailOut = EncounterOn(1) and
         Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 and
-        Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 0 then
-        Osi.SetOnStage(E.Adam3j, 1)
-        Osi.SetOnStage(E.Mike3j, 1)
-        Osi.SetOnStage(E.Liam3j, 1)
-    else
-        Osi.SetOnStage(E.Adam3j, 0)
-        Osi.SetOnStage(E.Mike3j, 0)
-        Osi.SetOnStage(E.Liam3j, 0)
+        Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 0
+    for _, trio in ipairs(BossTrio) do
+        Osi.SetOnStage(trio, bossOut and 1 or 0)
+    end
+    for _, trio in ipairs(JailTrio) do
+        Osi.SetOnStage(trio, jailOut and 1 or 0)
     end
 end
 
@@ -77,9 +73,9 @@ local function TeamTrajectileBoss()
     Ext.Timer.WaitFor(1500, function()
         SpeakOverhead(E.Liam3b, "MMM_TRAJECTILEBOSSSPEAK2")
         Ext.Timer.WaitFor(1000, function()
-            Osi.ApplyStatus(E.Adam3b, "MMM_TEAMTRAJECTILEBLASTOFF", -1, 1, "")
-            Osi.ApplyStatus(E.Liam3b, "MMM_TEAMTRAJECTILEBLASTOFF", -1, 1, "")
-            Osi.ApplyStatus(E.Mike3b, "MMM_TEAMTRAJECTILEBLASTOFF", -1, 1, "")
+            for _, trio in ipairs(BossTrio) do
+                Osi.ApplyStatus(trio, "MMM_TEAMTRAJECTILEBLASTOFF", -1, 1, "")
+            end
         end)
     end)
 end
@@ -89,7 +85,7 @@ local function TeamTrajectileLoss(character)
     if running.Leaving or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 then
         return
     end
-    if UUID(character) ~= UUID(E.Adam3b) and UUID(character) ~= UUID(E.Liam3b) and UUID(character) ~= UUID(E.Mike3b) then
+    if not InList(BossTrio, character) then
         return
     end
     if Osi.GetHitpoints(character) > 50 then
@@ -99,18 +95,18 @@ local function TeamTrajectileLoss(character)
     Log("%n under 50 HP, Team Trajectile bail", character)
     SpeakOverhead(E.Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
     Ext.Timer.WaitFor(3200, function()
-        Osi.UseSpellAtPosition(E.Adam3b, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
-        Osi.UseSpellAtPosition(E.Liam3b, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
-        Osi.UseSpellAtPosition(E.Mike3b, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
+        for _, trio in ipairs(BossTrio) do
+            Osi.UseSpellAtPosition(trio, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
+        end
         Ext.Timer.WaitFor(1200, function()
-            Osi.SetOnStage(E.Adam3b, 0)
-            Osi.SetOnStage(E.Liam3b, 0)
-            Osi.SetOnStage(E.Mike3b, 0)
+            for _, trio in ipairs(BossTrio) do
+                Osi.SetOnStage(trio, 0)
+            end
             Osi.SetFlag(Flags.Act3TrajectileBoss, Null, 0, 1)
             Log("Team Trajectile thrown in the cell")
-            Osi.SetOnStage(E.Adam3j, 1)
-            Osi.SetOnStage(E.Liam3j, 1)
-            Osi.SetOnStage(E.Mike3j, 1)
+            for _, trio in ipairs(JailTrio) do
+                Osi.SetOnStage(trio, 1)
+            end
             Osi.Close(E.PrisonDoor)
             Osi.Lock(E.PrisonDoor, "")
         end)
@@ -132,9 +128,9 @@ local function PrisonBreak()
             SpeakOverhead(E.Mike3j, "MMM_TRAJECTILEJAILSPEAK3")
             Osi.CharacterMoveToPosition(E.Mike3j, -1256.0815429688, 5.4235373681877, 742.35620117188, "Sprint", "", 0)
             Ext.Timer.WaitFor(4000, function()
-                Osi.SetOnStage(E.Adam3j, 0)
-                Osi.SetOnStage(E.Liam3j, 0)
-                Osi.SetOnStage(E.Mike3j, 0)
+                for _, trio in ipairs(JailTrio) do
+                    Osi.SetOnStage(trio, 0)
+                end
             end)
         end)
     end)
@@ -195,7 +191,7 @@ function CTY.Load()
     if Osi.GetFlag(Flags.InitiateAct3B, Null) == 0 then
         Osi.SetFlag(Flags.InitiateAct3B, Null, 0, 1)
         Log("First visit, setting up")
-        InitiateMonstersCitylands()
+        -- InitiateMonstersCitylands()
     end
     ModifyMonstersCity()
 end
