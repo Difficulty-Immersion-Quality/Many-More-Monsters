@@ -472,11 +472,6 @@ end
 --     end
 -- end
 
---Zevlor summoning more units
-local function GroveGuardians()
-    return
-end
-
 -- Za'krug's horn calls him in
 WLD.ZakrugReinforcements = ZakrugReinforcements
 
@@ -488,8 +483,8 @@ function WLD.OofTurn(object)
     end
 end
 
--- Zevlor summoning more units
-WLD.GroveGuardians = GroveGuardians
+-- TODO: Zevlor summoning more units off his horn (DEN_RaidingParty_ZevlorUsedHorn entity event)
+-- It's an idea I guess. Could maybe make the Minthara invasion of the grove cooler? 
 
 -- ==================================== 18. Bugbear champion ====================================
 
@@ -1595,12 +1590,6 @@ end
 
 function WLD.OnFlagSet(flag)
     WLD.GreggFlagSet(flag) -- Boss 1
-end
-
-function WLD.OnEntityEvent(object, event)
-    if event == "DEN_RaidingParty_ZevlorUsedHorn" then
-        WLD.GroveGuardians() -- 9
-    end
 end
 
 function WLD.OnWentOnStage(object, isOnStageNow)
