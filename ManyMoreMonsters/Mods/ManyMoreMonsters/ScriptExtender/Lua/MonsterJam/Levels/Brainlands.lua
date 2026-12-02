@@ -23,6 +23,7 @@ local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
+local TrioRunsOff   = Helpers.TrioRunsOff
 local OnLevel       = Helpers.OnLevel("END_Main")
 local EncounterOn   = Encounters.EncounterOn("END")
 local Log           = Helpers.Logger("END")

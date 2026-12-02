@@ -23,6 +23,7 @@ local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
+local TrioRunsOff   = Helpers.TrioRunsOff
 local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local EncounterOn   = Encounters.EncounterOn("WLD")
 local Log           = Helpers.Logger("WLD")
@@ -164,70 +165,15 @@ end
 -- end
 
 -- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam1, flag = Flags.Act1Adam, name = "Adam" },
+    { thief = E.Liam1, flag = Flags.Act1Liam, name = "Liam" },
+    { thief = E.Mike1, flag = Flags.Act1Mike, name = "Mike" },
+}
+local TrioEscape = { 166.20626831055, 4.8772296905518, 265.26229858398 }
+
 function WLD.TrajectileDied(character)
-    if UUID(character) == UUID(E.Adam1) then
-        Osi.SetFlag(Flags.Act1Adam, Null, 0, 1)
-        Log("Team Trajectile: Adam goes down and runs for it")
-        Osi.SetCanFight(E.Adam1, 0)
-        Osi.Resurrect(E.Adam1, "", 0)
-        Osi.AddBoosts(E.Adam1, "Invulnerable", "", E.Adam1)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            SpeakOverhead(E.Adam1, "MMM_ADAMRUNAWAY1")
-            Osi.ApplyStatus(E.Adam1, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Adam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Adam1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Adam1, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
-    if UUID(character) == UUID(E.Liam1) then
-        Osi.SetFlag(Flags.Act1Liam, Null, 0, 1)
-        Log("Team Trajectile: Liam goes down and runs for it")
-        Osi.SetCanFight(E.Liam1, 0)
-        Osi.Resurrect(E.Liam1, "", 0)
-        Osi.AddBoosts(E.Liam1, "Invulnerable", "", E.Liam1)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            SpeakOverhead(E.Liam1, "MMM_LIAMRUNAWAY1")
-            Osi.ApplyStatus(E.Liam1, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Liam1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Liam1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Liam1, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
-    if UUID(character) == UUID(E.Mike1) then
-        Osi.SetFlag(Flags.Act1Mike, Null, 0, 1)
-        Log("Team Trajectile: Mike goes down and runs for it")
-        Osi.SetCanFight(E.Mike1, 0)
-        Osi.Resurrect(E.Mike1, "", 0)
-        Osi.AddBoosts(E.Mike1, "Invulnerable", "", E.Mike1)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-            SpeakOverhead(E.Mike1, "MMM_MIKERUNAWAY1")
-            Osi.ApplyStatus(E.Mike1, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Mike1, 166.20626831055, 4.8772296905518, 265.26229858398, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Mike1, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Mike1, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
+    TrioRunsOff(character, Trio, TrioEscape, Log)
 end
 
 -- ==================================== 5. Mind flayer ambush ====================================

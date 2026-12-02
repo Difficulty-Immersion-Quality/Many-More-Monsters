@@ -104,6 +104,40 @@ function Helpers.MessageBox(character, handle)
     Osi.OpenMessageBox(character, Ext.Loca.GetTranslatedString(handle))
 end
 
+-- ==================================== Helpers - Team Trajectile
+-- They get knocked down, get back up and run for it. Same in every act, only the escape spot changes
+
+local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
+
+function Helpers.TrioRunsOff(character, trio, escape, log)
+    for _, member in ipairs(trio) do
+        local thief = member.thief
+        if Helpers.UUID(character) == Helpers.UUID(thief) then
+            Osi.SetFlag(member.flag, Data.Null, 0, 1)
+            log("Team Trajectile: %s goes down and runs for it", member.name)
+            Osi.SetCanFight(thief, 0)
+            Osi.Resurrect(thief, "", 0)
+            Osi.AddBoosts(thief, "Invulnerable", "", thief)
+            Ext.Timer.WaitFor(2000, function()
+                Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
+                Helpers.SpeakOverhead(thief, "MMM_" .. string.upper(member.name) .. "RUNAWAY1")
+                Osi.ApplyStatus(thief, "MMM_IGNOREAOO", 60, 1, "")
+                Ext.Timer.WaitFor(2500, function()
+                    -- Second nudge in case the first move got interrupted
+                    Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
+                    Ext.Timer.WaitFor(4000, function()
+                        Osi.PlayEffect(thief, TrioPoof, "", 1)
+                        Ext.Timer.WaitFor(500, function()
+                            Osi.SetOnStage(thief, 0)
+                        end)
+                    end)
+                end)
+            end)
+            return
+        end
+    end
+end
+
 -- ==================================== Helpers - Display name
 -- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
 

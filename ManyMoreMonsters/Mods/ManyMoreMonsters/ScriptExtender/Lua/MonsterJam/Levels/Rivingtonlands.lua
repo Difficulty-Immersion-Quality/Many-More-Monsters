@@ -23,6 +23,7 @@ local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
+local TrioRunsOff   = Helpers.TrioRunsOff
 local OnLevel       = Helpers.OnLevel("BGO_Main_A")
 local EncounterOn   = Encounters.EncounterOn("BGO")
 local Log           = Helpers.Logger("BGO")
@@ -83,70 +84,15 @@ function BGO.TrajectileFight(object)
 end
 
 -- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam" },
+    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam" },
+    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike" },
+}
+local TrioEscape = { 66.855728149414, 54.294921875, -138.26065063477 }
+
 function BGO.TrajectileDied(character)
-    if UUID(character) == UUID(E.Adam3) then
-        Osi.SetFlag(Flags.Act3Adam, Null, 0, 1)
-        Log("Team Trajectile: Adam goes down and runs for it")
-        Osi.SetCanFight(E.Adam3, 0)
-        Osi.Resurrect(E.Adam3, "", 0)
-        Osi.AddBoosts(E.Adam3, "Invulnerable", "", E.Adam3)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Adam3, 66.855728149414, 54.294921875, -138.26065063477, "Sprint", "", 0)
-            SpeakOverhead(E.Adam3, "MMM_ADAMRUNAWAY1")
-            Osi.ApplyStatus(E.Adam3, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Adam3, 66.855728149414, 54.294921875, -138.26065063477, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Adam3, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Adam3, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
-    if UUID(character) == UUID(E.Liam3) then
-        Osi.SetFlag(Flags.Act3Liam, Null, 0, 1)
-        Log("Team Trajectile: Liam goes down and runs for it")
-        Osi.SetCanFight(E.Liam3, 0)
-        Osi.Resurrect(E.Liam3, "", 0)
-        Osi.AddBoosts(E.Liam3, "Invulnerable", "", E.Liam3)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Liam3, 66.855728149414, 54.294921875, -138.26065063477, "Sprint", "", 0)
-            SpeakOverhead(E.Liam3, "MMM_LIAMRUNAWAY1")
-            Osi.ApplyStatus(E.Liam3, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Liam3, 66.855728149414, 54.294921875, -138.26065063477, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Liam3, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Liam3, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
-    if UUID(character) == UUID(E.Mike3) then
-        Osi.SetFlag(Flags.Act3Mike, Null, 0, 1)
-        Log("Team Trajectile: Mike goes down and runs for it")
-        Osi.SetCanFight(E.Mike3, 0)
-        Osi.Resurrect(E.Mike3, "", 0)
-        Osi.AddBoosts(E.Mike3, "Invulnerable", "", E.Mike3)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Mike3, 66.855728149414, 54.294921875, -138.26065063477, "Sprint", "", 0)
-            SpeakOverhead(E.Mike3, "MMM_MIKERUNAWAY1")
-            Osi.ApplyStatus(E.Mike3, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Mike3, 66.855728149414, 54.294921875, -138.26065063477, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Mike3, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Mike3, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
+    TrioRunsOff(character, Trio, TrioEscape, Log)
 end
 
 -- ==================================== 2. Hill giant and the chicken ====================================

@@ -23,6 +23,7 @@ local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
+local TrioRunsOff   = Helpers.TrioRunsOff
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
@@ -757,70 +758,15 @@ end
 SCL.ThiefPixieLeaves = ThiefPixieLeaves
 
 -- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam" },
+    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam" },
+    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike" },
+}
+local TrioEscape = { -279.90866088867, -31.235313415527, -888.38409423828 }
+
 function SCL.TrajectileDied(character)
-    if UUID(character) == UUID(E.Adam2) then
-        Osi.SetFlag(Flags.Act2Adam, Null, 0, 1)
-        Log("Team Trajectile: Adam goes down and runs for it")
-        Osi.SetCanFight(E.Adam2, 0)
-        Osi.Resurrect(E.Adam2, "", 0)
-        Osi.AddBoosts(E.Adam2, "Invulnerable", "", E.Adam2)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Adam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-            SpeakOverhead(E.Adam2, "MMM_ADAMRUNAWAY1")
-            Osi.ApplyStatus(E.Adam2, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Adam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Adam2, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Adam2, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
-    if UUID(character) == UUID(E.Liam2) then
-        Osi.SetFlag(Flags.Act2Liam, Null, 0, 1)
-        Log("Team Trajectile: Liam goes down and runs for it")
-        Osi.SetCanFight(E.Liam2, 0)
-        Osi.Resurrect(E.Liam2, "", 0)
-        Osi.AddBoosts(E.Liam2, "Invulnerable", "", E.Liam2)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Liam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-            SpeakOverhead(E.Liam2, "MMM_LIAMRUNAWAY1")
-            Osi.ApplyStatus(E.Liam2, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Liam2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Liam2, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Liam2, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
-    if UUID(character) == UUID(E.Mike2) then
-        Osi.SetFlag(Flags.Act2Mike, Null, 0, 1)
-        Log("Team Trajectile: Mike goes down and runs for it")
-        Osi.SetCanFight(E.Mike2, 0)
-        Osi.Resurrect(E.Mike2, "", 0)
-        Osi.AddBoosts(E.Mike2, "Invulnerable", "", E.Mike2)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.CharacterMoveToPosition(E.Mike2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-            SpeakOverhead(E.Mike2, "MMM_MIKERUNAWAY1")
-            Osi.ApplyStatus(E.Mike2, "MMM_IGNOREAOO", 60, 1, "")
-            Ext.Timer.WaitFor(2500, function()
-                Osi.CharacterMoveToPosition(E.Mike2, -279.90866088867, -31.235313415527, -888.38409423828, "Sprint", "", 0)
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.PlayEffect(E.Mike2, "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2", "", 1)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.Mike2, 0)
-                    end)
-                end)
-            end)
-        end)
-    end
+    TrioRunsOff(character, Trio, TrioEscape, Log)
 end
 
 -- ==================================== Events ====================================
