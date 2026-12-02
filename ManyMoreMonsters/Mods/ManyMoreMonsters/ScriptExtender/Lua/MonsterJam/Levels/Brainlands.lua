@@ -55,7 +55,7 @@ local function InitiateMonstersBrainlands()
     end
 end
 
--- ==================================== 2. Team Trajectile event #6 ====================================
+-- ==================================== 2. Team Trajectile event #7 ====================================
 -- They turn up to help, talk to them and they join you.
 
 function END.TrioArrives(object)

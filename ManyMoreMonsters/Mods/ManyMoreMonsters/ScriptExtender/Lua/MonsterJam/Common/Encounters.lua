@@ -790,7 +790,7 @@ Encounters.All = {
 
     -- Act 3b: Lower City
     CTY_1 = {
-        name   = "1. Team Trajectile event #5",
+        name   = "1. Team Trajectile events #5 and #6",
         toggle = "TeamTrajectile",
         entities = {
             Adam3b = "MMM_THIEFTRIO3B_6d0c7554-12aa-4f16-bb96-78dff9ca6709",
@@ -807,7 +807,7 @@ Encounters.All = {
 
     -- Act 3c: Upper City
     END_2 = {
-        name   = "2. Team Trajectile event #6",
+        name   = "2. Team Trajectile event #7",
         toggle = "TeamTrajectile",
         entities = {
             Adam3c = "MMM_THIEFTRIO3C_87dcbb53-0485-4790-855f-5a769f96e747",

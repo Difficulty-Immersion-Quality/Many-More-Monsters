@@ -368,95 +368,168 @@
 	<!-- ==================================== MCM ==================================== -->
 
 	<!-- "Tab general" --> <content contentuid="h4905ddc7g4485g4fa0ga74eg9def61412d09" version="1">General</content>
+	<!-- "Tab general" --> <content contentuid="hdf926938g2db3g487fgbcfbgdc87eb7178b5" version="1">Encounter tab descriptions contain spoilers.</content>
 	<!-- "debug" --> <content contentuid="h6219276cg2747g49a1gb71cg8d17493e3aad" version="1">Debug logging</content>
 	<!-- "debug" --> <content contentuid="h97df2a25gc342g4741g842dg0bf8e1519769" version="1">Writes everything the mod's doing to log.txt in %localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\ManyMoreMonsters.</content>
+
+	<!-- "Tab global" --> <content contentuid="h2a5c7abagae42g45ffgb5dcgbbbe66411c8c" version="1">Global</content>
+	<!-- "Tab global" --> <content contentuid="h7d6bf5d5ga23cg4572gbc35gbda5618b3604" version="1">Encounters that span more than one act.</content>
 	<!-- "TeamTrajectile" --> <content contentuid="hf1b1e9a8g174bg4480gbb65gf69329af56e5" version="1">Team Trajectile</content>
-	<!-- "TeamTrajectile" --> <content contentuid="hbaa5fee5g27bdg41c6g9aeag3a9e3ea752f9" version="1">Toggle off to disable all six Team Trajectile events, across every act.</content>
+	<!-- "TeamTrajectile" --> <content contentuid="hbaa5fee5g27bdg41c6g9aeag3a9e3ea752f9" version="1">Adam "Buggy" Wright, Mikey "Wiggles" Pridgen and Lyin' Liam Layton, three hapless adventurers you keep running into, across seven events from Act 1 all the way to the High Hall. They get knocked down and run for it rather than dying, until the showdown in the city sewers lands them in Heapside Prison. Break them out and they'll turn up to help at the end. Turning this off hides all seven events.</content>
 
 	<!-- "Tab WLD" --> <content contentuid="hd7b8167ag0ed8g4005g938cg81be35eefb93" version="1">Act 1</content>
-	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Untick an encounter to turn it off.</content>
+	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Untick an encounter to turn it off. Descriptions contain spoilers.</content>
 	<!-- "WLD_1" --> <content contentuid="hb498605cg17dcg4177gbfe7g082cb08da26b" version="1">1. Lost Intellect Devourer</content>
+	<!-- "WLD_1" --> <content contentuid="h9d437427gb523g4064g8cdeg29f84cdb9255" version="1">A lone intellect devourer on the cliff, a breadcrumb for anyone who didn't realise the cliff was there. Joins the fight with the other intellect devourers.</content>
 	<!-- "WLD_2" --> <content contentuid="ha3b1eee2g351bg4651g9866g598f87b1c9d7" version="1">2. Kuo-toa on the docks</content>
+	<!-- "WLD_2" --> <content contentuid="hb5e5ac5fgf423g4569g9209g1a95167093d1" version="1">Two kuo-toa and a kuo-toa priest on the docks. Easy to walk past if you aren't ready to fight.</content>
 	<!-- "WLD_4" --> <content contentuid="h89a734ebg5f72g4c9agbcabg3d6e5241acf9" version="1">4. Wolves eating a dead mind flayer</content>
+	<!-- "WLD_4" --> <content contentuid="h572df6fbg7e2cg453cga13bg64370303b550" version="1">Two wolves eating a dead mind flayer. The body has decent starting potions and alchemy ingredients.</content>
 	<!-- "WLD_5" --> <content contentuid="h492a9258gfaa5g4565g9935gc1c2c0707e72" version="1">5. Mind flayer ambush</content>
+	<!-- "WLD_5" --> <content contentuid="hfbe7403cg9325g4a06g86e6ge0168987aa47" version="1">A weakened mind flayer and two intellect devourers, using another mind flayer as bait to ambush you. Its attacks are about a third as strong as a standard mind flayer's.</content>
 	<!-- "WLD_6" --> <content contentuid="hc05b53adgc880g4a66gaedegc090d8b46260" version="1">6. Goblin scout ambush</content>
+	<!-- "WLD_6" --> <content contentuid="h3e581e15g9a4ag4e0cg9bd5g1b8d98064107" version="1">Three goblins scouting the area. A Perception check lets you spot them, otherwise they ambush you when you get closer. Can be challenging if you approach from the bottom of the hill.</content>
 	<!-- "WLD_7" --> <content contentuid="hb89af609g9598g4c6eg9736g4bab71aa50ff" version="1">7. Crypt spiders</content>
+	<!-- "WLD_7" --> <content contentuid="hf7d7e9e2g960cg442cg91eage6aca16ded32" version="1">Ten tiny spiders. They have a very small aggro range, so if you don't step on them you can get through without a fight.</content>
 	<!-- "WLD_8" --> <content contentuid="h04e07175ga5b4g4545g9b92gc0716e104764" version="1">8. Kobold looters</content>
+	<!-- "WLD_8" --> <content contentuid="he903b2d8g16b5g4992gae99ga7fc5796f5c8" version="1">Three kobolds come in to loot the place. They may join the battle if you aggro the skeletons first while the door's open.</content>
 	<!-- "WLD_9" --> <content contentuid="hda6bdf10gf2b9g4a5dgb563g02b6152c045b" version="1">9. Oof the clumsy ogre</content>
+	<!-- "WLD_9" --> <content contentuid="h51f0a4a9g1ebdg46b5g835fgc0420959645d" version="1">Oof the ogre comes running in to help the goblin raiders as soon as Za'krug blows his horn. Yes, he's meant to randomly slip and fall over, he's clumsy.</content>
 	<!-- "WLD_10" --> <content contentuid="hc0b7fb14g1a6eg4ff5g9cd2gd6c12aff2e0d" version="1">10. Thieves hiding treasure</content>
+	<!-- "WLD_10" --> <content contentuid="h5c39c95dga3deg4ca2gbdbbgbc8c1f963606" version="1">Two grove bandits hiding their treasure.</content>
 	<!-- "WLD_11" --> <content contentuid="haeb90520g3331g405aga4degf8b5fb52d651" version="1">11. Kuo-toa on the cove beach</content>
+	<!-- "WLD_11" --> <content contentuid="h01b110aag08f8g4beag968dg42d84f54f616" version="1">Two kuo-toa and a kuo-toa priest on the beach past the harpies.</content>
 	<!-- "WLD_12" --> <content contentuid="h5ca4c1e1g99b7g4bfag8333g6f8a7250e8af" version="1">12. Harpy Matriarch</content>
+	<!-- "WLD_12" --> <content contentuid="hf8977de3g6cccg4e98g9b23g77dd77160e81" version="1">The Harpy Matriarch, stronger than the other harpies but not quite a boss.</content>
 	<!-- "WLD_13" --> <content contentuid="had33651dg8db4g4fa6gafa2g51eb0d52ffdb" version="1">13. Eagle on the cliff</content>
+	<!-- "WLD_13" --> <content contentuid="h39beb69egbce5g4f0cg8645gac1a6c994432" version="1">An eagle chilling on the cliff at the highest accessible area in the grove.</content>
 	<!-- "WLD_15" --> <content contentuid="h8a4b18c7g9c2dg46a5g9b13g77d92f00e007" version="1">15. Goblins at the Harper lookout</content>
+	<!-- "WLD_15" --> <content contentuid="h65f1021ega403g49dbg8bccg44cf8b58f09d" version="1">Five goblins taking over the Harper lookout. The archers may climb the ladder and aggro the group above if you aren't careful.</content>
 	<!-- "WLD_16" --> <content contentuid="h34815deeg2df0g43d6g942cga078bd2d4720" version="1">16. Harper lookout commander</content>
+	<!-- "WLD_16" --> <content contentuid="ha3f01e20gea78g44a8g9a76gcac3478414a4" version="1">The commander of the goblin group at the Harper lookout.</content>
 	<!-- "WLD_17" --> <content contentuid="h4f1e111dg7bdfg4ff6g81a7gaf4988102ab0" version="1">17. Troll under the bridge</content>
+	<!-- "WLD_17" --> <content contentuid="h0d96ba47gae4fg48ccg927egee6a7e4a72e1" version="1">A troll under the bridge, a miniboss. It shouldn't aggro if you just walk over the bridge.</content>
 	<!-- "WLD_18" --> <content contentuid="he08dd118g83a4g4b00g82eagb609e8a2f859" version="1">18. Bugbear champion</content>
+	<!-- "WLD_18" --> <content contentuid="h11038da5g41c0g4005g97cdgdd2bf229d3eb" version="1">Bonesnappah, the bugbear champion. If he's alive and Aradin left the grove, his group will be locked in combat with him.</content>
 	<!-- "WLD_19" --> <content contentuid="heb3ce1acgb68dg4544gb824gb7300b60a064" version="1">19. Ancient Owlbear</content>
+	<!-- "WLD_19" --> <content contentuid="hc2ec9bddgb7e4g4b61gb673g705798622369" version="1">An Ancient Owlbear chilling on a dock. Not hostile unless you kill the other owlbears.</content>
 	<!-- "WLD_20" --> <content contentuid="hf801b163g7b7dg42f7g88c6g86c489afa6cc" version="1">20. Fishing bear</content>
+	<!-- "WLD_20" --> <content contentuid="h0e452ce5ga3dfg44cfgabc6g179e64ffd8e2" version="1">A bear fishing in the stream.</content>
 	<!-- "WLD_21" --> <content contentuid="h04969edcg0da4g460agaea5g49049959a3e4" version="1">21. It's Complicated</content>
+	<!-- "WLD_21" --> <content contentuid="h5738846ag3e95g40d6ga06ag520017f8843d" version="1">Bogsnap, Buthir's jealous ex, is looking for her. And is there a suspicious sound coming from one of those barrels? Open it to find Slegbezzle.</content>
 	<!-- "WLD_22" --> <content contentuid="h626e3e7bge7deg4094gb285ge53697ac0ae7" version="1">22. Murderous bugbear</content>
+	<!-- "WLD_22" --> <content contentuid="h993a5784g6f4bg4790gad80g7660bb10f47b" version="1">A bugbear standing over Arka's corpse, if you let her murder the goblin.</content>
 	<!-- "WLD_24" --> <content contentuid="h1d797f93gb728g43c7g93cdg745dde41d24e" version="1">24. Mama bear and baby bear</content>
+	<!-- "WLD_24" --> <content contentuid="h89cacd53ge44bg4d6cgb9d2g5976078c8043" version="1">Mama Bear and Baby Bear at a log crossing, a breadcrumb for anyone who didn't realise there's a passage there.</content>
 	<!-- "WLD_25" --> <content contentuid="h535b3bf2g6ec2g47a9gb104g4db6a8c9cf75" version="1">25. Will-o'-wisps</content>
+	<!-- "WLD_25" --> <content contentuid="hde7077f5g31a7g4d7eg83edge0159a51730c" version="1">Five will-o'-wisps. Be careful, they do lightning damage and you're standing in a swamp.</content>
 	<!-- "WLD_26" --> <content contentuid="he4f35b01g3c66g4d08gbf77g07c3c6051d89" version="1">26. Will-o'-wisp over the child</content>
+	<!-- "WLD_26" --> <content contentuid="hb82b9acfg744fg4dc2g91fbg1f7f99bc8cc4" version="1">A will-o'-wisp over the presumed dead child.</content>
 	<!-- "WLD_27" --> <content contentuid="h5859e2b8ga321g4008gbbbdge2be4ebe4761" version="1">27. Kuo-toa behind the hag's house</content>
+	<!-- "WLD_27" --> <content contentuid="h731b7e16g8360g4e85g8d11g90b91d55dbe4" version="1">Three kuo-toa on the beach behind the hag's house.</content>
 	<!-- "WLD_28" --> <content contentuid="h61afb30fg94d0g4966g895ag3da52e0537ff" version="1">28. Chicken run</content>
+	<!-- "WLD_28" --> <content contentuid="hfc2b41cbgb037g49afg8fbbgf4b4da6e8ca6" version="1">Approach from the bridge and a goblin chicken wrangler and Ziznut chase down five loose chickens. No fight, just flavour.</content>
 	<!-- "WLD_29" --> <content contentuid="h47a00d57g13adg47a5gbd4bg845d62f23c3f" version="1">29. Bathing goblins</content>
+	<!-- "WLD_29" --> <content contentuid="hcc00f6e5g066eg4cbeg9ceag737cda807c7f" version="1">Two stanky goblins bathing in the goblin bath under the bridge.</content>
 	<!-- "WLD_30" --> <content contentuid="hcccb3149g8f30g491fg9e12g6de0fe57de97" version="1">30. Defiled temple spiders</content>
+	<!-- "WLD_30" --> <content contentuid="h1a7105dagdd3ag44cegb8aegd5bf6757a936" version="1">Even more spiders, 25 of them in two waves. Also avoidable if you don't step on them.</content>
 	<!-- "WLD_31" --> <content contentuid="hb171dc7dg1d00g4169g8e32gaa444d86d67a" version="1">31. Gnoll backdoor</content>
+	<!-- "WLD_31" --> <content contentuid="h93300489g75f8g4bc6ga81bgf1b8f90dbc44" version="1">Three gnolls trying to figure out the backdoor to ambush the group inside. They'll set off the trap if you let them, and leave if you kill the boss out front first.</content>
 	<!-- "WLD_32" --> <content contentuid="h101cc030g7a50g41a0g8c57g9deccaf9fd48" version="1">32. Drow assassins</content>
+	<!-- "WLD_32" --> <content contentuid="h0d2a1530gc49eg4f4ag943eg4789bc11873a" version="1">Three drow assassins hiding, because drow don't give up that easily. Each has its own Perception check to spot it before it attacks you.</content>
 	<!-- "WLD_33" --> <content contentuid="h1df75ae0g14acg4292g9346g38267aec3dd7" version="1">33. Juvenile red dragon</content>
+	<!-- "WLD_33" --> <content contentuid="hcfb16853gaf8eg460dga79fg7cb86fb59657" version="1">Optional. A juvenile red dragon, awww he's just a baby. Break the tombstone on the road leading to the bridge to let him out, and he'll join the gith patrol's fight.</content>
 	<!-- "WLD_34" --> <content contentuid="h1d7f4fc9g4b30g4234gbc09g80c1c940399a" version="1">34. Alpha Minotaur</content>
+	<!-- "WLD_34" --> <content contentuid="h86729bf8g8de9g47b8ga3ceg244184dd8e71" version="1">An Alpha Minotaur patrolling with the other minotaurs.</content>
 	<!-- "WLD_35" --> <content contentuid="h640eef39g9bf2g4d06gb1f8g81b0eb2520f9" version="1">35. Zhentarim storage</content>
+	<!-- "WLD_35" --> <content contentuid="h95fc1fd0g7a6dg4292gb509g459bfdc4aab9" version="1">Freyja, Alister, Mustaf, Bobb and Theo, Zhentarim in the storage area. Same faction as the Zhentarim in the hideout.</content>
 	<!-- "WLD_36" --> <content contentuid="h97cf351cgb337g4aa3g8518g5b02c7706f72" version="1">36. Duergar patrol</content>
+	<!-- "WLD_36" --> <content contentuid="h9ed439f9gb6c8g45fbgb6c8gd4b491fe9b7c" version="1">A duergar patrol of five: Slevnir, Irkse, Coekk, Ismi and Eislie. You might hear them coming.</content>
 	<!-- "WLD_37" --> <content contentuid="hc5da81a0g7786g4a3cgb852g53059799e565" version="1">37. Cave-in</content>
+	<!-- "WLD_37" --> <content contentuid="h5450966ag9d40g4246g9752gc827fb99396c" version="1">Break the boulder blocking the mineshaft to clear the cave-in and reveal a damaged beholder.</content>
 	<!-- "WLD_38" --> <content contentuid="hb0f4c0eeg39feg4c07gb440gec28f0a4ba1c" version="1">38. Duergar on the other dock</content>
+	<!-- "WLD_38" --> <content contentuid="h145f4275g02aeg4deeg84c0g8b8ac8a181db" version="1">Sie, Widdle and Imeh, duergar on the other dock.</content>
 	<!-- "WLD_39" --> <content contentuid="hec39349dgfe6fg455cg9a59g2213d3141618" version="1">39. Bulette nest</content>
+	<!-- "WLD_39" --> <content contentuid="h67df3780gbc83g462fg9b81gdcacbe68eec2" version="1">A bulette nest. Nine baby bulettes hatch when you get close. Fun fact, baby bulettes kill and eat their mother.</content>
 	<!-- "WLD_40" --> <content contentuid="hfb205295g4a33g4ddega092g38bd0a8a0f43" version="1">40. Mega Mimic</content>
+	<!-- "WLD_40" --> <content contentuid="hf49cd32eg3408g42efgaba8gb850b8114126" version="1">The three Harper mimics merge into a Mega Mimic, and split back up when it dies.</content>
 	<!-- "WLD_41" --> <content contentuid="h9cc59a4dg457bg475ega44egec9b80dbbb5d" version="1">41. Lava elemental</content>
+	<!-- "WLD_41" --> <content contentuid="h4f21f903g5cb5g43d7g8028g0ddbb3c26f3f" version="1">A lava elemental comes out of the mithral vein when you break it.</content>
 	<!-- "WLD_43" --> <content contentuid="h5177e495gc184g475cgb978g87245415d01c" version="1">43. Grym upgrade</content>
+	<!-- "WLD_43" --> <content contentuid="h06b9ed00g59b9g4568g95deg0234cd942bf1" version="1">Optional. Break the tombstone to unleash two Spirits of the Forge and upgrade Grym to Grym 2.0, making him harder to cheese.</content>
 	<!-- "WLD_Boss1" --> <content contentuid="heaf29fe9g52cag4561g91edg7eac2f7dbdd9" version="1">Boss #1. Ol' Gregg</content>
+	<!-- "WLD_Boss1" --> <content contentuid="h5221edb2gde46g469fgbbaegf8f06179e470" version="1">Hidden boss, missable. You should never go out on Black Lake when the moon be full. On the boat to Grymforge, kill all the duergar then wait 60 seconds. Ol' Gregg won't show if you've already gone past him.</content>
 	<!-- "WLD_Boss2" --> <content contentuid="hf40dbea2gbe95g436dgbd1dg5e71269a3ddb" version="1">Boss #2. Servants of Lolth</content>
+	<!-- "WLD_Boss2" --> <content contentuid="h07601b52gfdbag4aaeg90beg8ded00d22b19" version="1">Hidden boss. Light a candle to Lolth: light the candle in the shrine in the corner of the bibberbang field. Three Servants of Lolth answer the call.</content>
 
 	<!-- "Tab CRE" --> <content contentuid="h04ba3737g6899g4b41gab23g4c92ff3e2386" version="1">Act 1b</content>
-	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Untick an encounter to turn it off.</content>
+	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Untick an encounter to turn it off. Descriptions contain spoilers.</content>
 	<!-- "CRE_1" --> <content contentuid="h9ffa7e67g9875g4ff9gba06g9b5106c6e130" version="1">1. Mountain goblins</content>
+	<!-- "CRE_1" --> <content contentuid="he6c19cf8g5462g47cfg8b3ag026dbf3306db" version="1">Six goblins found their way up to the mountains, with Cuckles the chicken. Cuckles bolts once the fight starts.</content>
 	<!-- "CRE_2" --> <content contentuid="h19e99db7gf631g45cfg987eg271a7d8ec4c1" version="1">2. Three-way battlefield</content>
+	<!-- "CRE_2" --> <content contentuid="h8a2df9c9gf5fdg45ebg92d0g790de1fcda9d" version="1">This is now a battlefield. Five githyanki march on the Death Shepherd, and three Absolute troops join on round 3, so get ready for a three-way fight.</content>
 	<!-- "CRE_3" --> <content contentuid="hf43eca3agdb83g47ecg9a09gd14bda60b3d6" version="1">3. The darkness encroaches</content>
+	<!-- "CRE_3" --> <content contentuid="h0829a76cg46fcg4b61ga6fdg57e94f7a8a7c" version="1">The darkness encroaches. A shadow knight comes through the door.</content>
 	<!-- "CRE_4" --> <content contentuid="h795c5da4gbb48g44c0ga735ga4c5eba7de8d" version="1">4. Gondola gith</content>
+	<!-- "CRE_4" --> <content contentuid="hbfd2adccgcd50g4718gaa25g2777500bc815" version="1">Githyanki learnt how to operate a gondola, good job guys! Kara'i, Catfey, Zio, Iek'd and Ci'e'sm get off when the ferry goes up. A Perception check warns you first.</content>
 	<!-- "CRE_6" --> <content contentuid="h762af556g65a0g4986ga989g8851536d4f6b" version="1">6. Harpies</content>
+	<!-- "CRE_6" --> <content contentuid="h1882f4b7g7876g4084g9ed4g8b97f0020249" version="1">Three harpies have settled in.</content>
 	<!-- "CRE_7" --> <content contentuid="h8dead620gc502g4d9dg8827gc5e40f35f3f6" version="1">7. Kobold picnic</content>
+	<!-- "CRE_7" --> <content contentuid="hb21763ccg8ad7g42d2g8480g7f4b1954d74d" version="1">Aww, a cute picnic with Konran and Kemono.</content>
 	<!-- "CRE_8" --> <content contentuid="ha91765b9gaaa3g43d4gaee5gd613b560049e" version="1">8. Gish'ra in the Creche</content>
+	<!-- "CRE_8" --> <content contentuid="h8dd91318g8fb3g4664g93cfg315e0aafdc4f" version="1">Something is watching you... High Gish'ra F'a'de and Ember Gish'ra Hel'dom wait in the creche. A Perception check reveals them before they strike.</content>
 	<!-- "CRE_9" --> <content contentuid="h2d656836g08f9g481bgb84ag1c9bee33a234" version="1">9. Spiritual weapons</content>
+	<!-- "CRE_9" --> <content contentuid="hbada19bfge359g461fg9298g68b49d282270" version="1">Find out what happens when you try to steal from a god. Taking the Blood of Lathander summons four spiritual weapons.</content>
 	<!-- "CRE_10" --> <content contentuid="he8220d38gec73g4ed1gbac5g841cfbc114bd" version="1">10. Gith prisoners</content>
+	<!-- "CRE_10" --> <content contentuid="hf613fe7egf1ceg4b3fga9a1g8ca2ecd82dca" version="1">Yani and two other gith prisoners. They break out and join in when the checkpoint fight kicks off.</content>
 	<!-- "CRE_11" --> <content contentuid="haaf8a085g5a55g4546g85a0g66c244fce417" version="1">11. Mad Hand sorcerer</content>
+	<!-- "CRE_11" --> <content contentuid="hed6126b9gf4abg49d7g98c6g7b7479438350" version="1">Let's just say this fight is... hands on. Vinly Desh and her eight Mad Hands.</content>
 	<!-- "CRE_12" --> <content contentuid="ha7258e93g6631g4dcdgbc27g9c5171907048" version="1">12. Dawnmaster Vaseid</content>
+	<!-- "CRE_12" --> <content contentuid="h437afd3eg1684g434bg963ag475763287fbf" version="1">Boss. Dawnmaster Vaseid gave his life to protect the Blood of Lathander, and now he'll judge if you're worthy. Good enough and he lets you pass with full XP. Neutral or evil and he fights, and at half HP Lathander blesses him to cast one of two massive spells. A successful Arcana check shows you which spell and where it's aimed, otherwise better heal up!</content>
 
 	<!-- "Tab SCL" --> <content contentuid="hec128fe2g051eg41b4gb5a9gceb3e5d94928" version="1">Act 2</content>
-	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Untick an encounter to turn it off.</content>
+	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Untick an encounter to turn it off. Descriptions contain spoilers.</content>
 	<!-- "SCL_1" --> <content contentuid="haf7dc645ga877g4e19gbc76g2b8aefa8ab5c" version="1">1. Shadowcursed Githyanki</content>
+	<!-- "SCL_1" --> <content contentuid="h6107ba92gd710g4468gb118g3166e0d4c03d" version="1">Four shadow-cursed githyanki.</content>
 	<!-- "SCL_2" --> <content contentuid="h2390359cg3f05g4e59g9aefg1788ea82620f" version="1">2. Shadow-cursed on the toilet</content>
+	<!-- "SCL_2" --> <content contentuid="h521adb61g2801g4c2fgabc7g4a245eacbb56" version="1">A shadow-cursed guy on the toilet. Open the door on him and he's not happy about it.</content>
 	<!-- "SCL_3" --> <content contentuid="h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3" version="1">3. Shadowcursed family</content>
+	<!-- "SCL_3" --> <content contentuid="h845ec275g458fg4d88g9977ge7838dab9081" version="1">A shadow-cursed family of four.</content>
 	<!-- "SCL_4" --> <content contentuid="h9a79ff8bg9917g4b02g9d34gf3ea1adc2a63" version="1">4. Restless druids and Harpers</content>
+	<!-- "SCL_4" --> <content contentuid="hb73c1c94g8f92g4469g8ce1gc3eca5157456" version="1">Four Harpers and three druids rise from the dead as you pass.</content>
 	<!-- "SCL_5" --> <content contentuid="h9a60e23agbe0eg4580g9348gb461dc5885ff" version="1">5. Shadowcursed druids and Harpers</content>
+	<!-- "SCL_5" --> <content contentuid="hd27983afg476ag4dc5gab5agfe39149431c5" version="1">Two shadow-cursed druids and two shadow-cursed Harpers.</content>
 	<!-- "SCL_6" --> <content contentuid="h80282472gac31g49e4g961dgcadf8cfd588b" version="1">6. Meazel ambush</content>
+	<!-- "SCL_6" --> <content contentuid="h50579739g3e27g43b9gab09g5c67edda9e26" version="1">Four meazels ambush you.</content>
 	<!-- "SCL_7" --> <content contentuid="hb7492450g89d6g48d9g874bg1321c638021b" version="1">7. A lost child</content>
+	<!-- "SCL_7" --> <content contentuid="h6ba41f6fge125g497bgbc21g6c34d80e0742" version="1">Andi, a lost child. An Arcana check senses the evil magic at work in him before he turns.</content>
 	<!-- "SCL_8" --> <content contentuid="h1ce03dd2g0798g4c9cg8766g79edf66a55f4" version="1">8. Crazed squirrel chest</content>
+	<!-- "SCL_8" --> <content contentuid="h255f8cc9g4d34g47eeg9327g96540a17a53b" version="1">What could have done this to this chest... Open it and 15 crazed squirrels burst out.</content>
 	<!-- "SCL_9" --> <content contentuid="h0a564956g35aag4f5fga957g9a9f6b887baf" version="1">9. Shadar-kai</content>
+	<!-- "SCL_9" --> <content contentuid="hc15acf3fgabc6g4717g8e21g40a5c552338d" version="1">N'saneh Att'er, a Shadar-Kai Soul Monger, with a Shadow Dancer and a Gloom Weaver.</content>
 	<!-- "SCL_10" --> <content contentuid="h595a70f6gbe63g4b4fgaa87g614407d097f8" version="1">10. Ellie May's ring</content>
+	<!-- "SCL_10" --> <content contentuid="hd11be90cgd9b8g4dd0gb748gdc4075f72259" version="1">Something is missing from Ellie May's grave. Return her ring and talk to her spirit for a permanent Wisdom bonus.</content>
 	<!-- "SCL_11" --> <content contentuid="hfe5cd5b5g422cg4279g8669g67edbf8c20ca" version="1">11. Balthazar event #1</content>
+	<!-- "SCL_11" --> <content contentuid="h7c49cc18g2691g476fg9ecdg889d0a4a8ab8" version="1">Balthazar raises five zombies in town: Damon Eyesz, Rekin Ky, Edin Mesic, Farsee Yer and Harry Ispup.</content>
 	<!-- "SCL_12" --> <content contentuid="he15b8bd3gba71g4a89ga4c6ge61d4ec2e799" version="1">12. Spider King</content>
-	<!-- "SCL_12" --> <content contentuid="hb0d452c2g6f95g4c3agba18gdf3dc6ecc63a" version="1">Spiders and the chestburster already spawned in a fight won't be hidden by turning this off.</content>
+	<!-- "SCL_12" --> <content contentuid="hb0d452c2g6f95g4c3agba18gdf3dc6ecc63a" version="1">The Spider King. He bursts into a chestburster that keeps calling in more tiny spiders. Spiders and the chestburster already spawned in a fight won't be hidden by turning this off.</content>
 	<!-- "SCL_13" --> <content contentuid="h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8" version="1">13. Balthazar event #2</content>
+	<!-- "SCL_13" --> <content contentuid="h53aa4736g2c61g4022ga1bbgc6bcf7064824" version="1">Balthazar is back, this time with Necrofex.</content>
 
 	<!-- "Tab BGO" --> <content contentuid="h47135a8egc729g4085ga80cg87fbdaa54048" version="1">Act 3</content>
-	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Untick an encounter to turn it off.</content>
+	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Untick an encounter to turn it off. Descriptions contain spoilers.</content>
 	<!-- "BGO_2" --> <content contentuid="h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7" version="1">2. Hill giant and the chicken</content>
+	<!-- "BGO_2" --> <content contentuid="h775ab66cg5b5bg4185g99e6g6602f94a556c" version="1">Don't get the chicken smell on you or you might attract something. Loot the dead chicken and a hill giant leaps in.</content>
 	<!-- "BGO_3" --> <content contentuid="h8a6e9cf8gd295g4448g8480gc5bc00389064" version="1">3. Sea creatures on the beach</content>
+	<!-- "BGO_3" --> <content contentuid="h3adc854eg8c83g4333gbacagb3b9fd56dd1d" version="1">Four sea creatures hiding on the beach. A Perception check spots them before they jump out.</content>
 	<!-- "BGO_4" --> <content contentuid="hd79a9abdg69d1g42d2g89d8g0a8377694856" version="1">4. Sea creatures at the wreck</content>
+	<!-- "BGO_4" --> <content contentuid="h888b51c1g1627g4210gbe49g3fe57e1eb7ac" version="1">Four sea creatures hiding at the wrecked ship. A Perception check spots them before they jump out.</content>
 	<!-- "BGO_5" --> <content contentuid="h8c6e3bd3g7363g4353gb2bfg59685734f1a9" version="1">5. Murdered refugees</content>
+	<!-- "BGO_5" --> <content contentuid="he270e5fdgd291g4b44g8cceg77a76cfbaa3d" version="1">Mozz, Durr and Zumm, the murdered refugees.</content>
 	<!-- "BGO_6" --> <content contentuid="h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1" version="1">6. BODE</content>
-	<!-- "BGO_6" --> <content contentuid="hb4bc8dbdgf3d6g4f8eg92efg7ee98f15fe78" version="1">The succubus and incubus won't be hidden by turning this off if they've already been summoned.</content>
+	<!-- "BGO_6" --> <content contentuid="hb4bc8dbdgf3d6g4f8eg92efg7ee98f15fe78" version="1">The Book of Demonic Ecstasy. Read it and a succubus and incubus come out a few seconds later. An Arcana check gives you a heads-up. They won't be hidden by turning this off if they've already been summoned.</content>
 	<!-- "BGO_7" --> <content contentuid="h2fd999c3g7d94g4966gac99gb822a1f1e5af" version="1">7. Githyanki patrol</content>
+	<!-- "BGO_7" --> <content contentuid="h1fe2d961g616fg4143ga818gdc032183b128" version="1">A githyanki patrol of five veterans: Ka'zith, Velra, Zerith, Tza'veth and Vey'quor.</content>
 
 	<!-- ==================================== ... ==================================== -->
 

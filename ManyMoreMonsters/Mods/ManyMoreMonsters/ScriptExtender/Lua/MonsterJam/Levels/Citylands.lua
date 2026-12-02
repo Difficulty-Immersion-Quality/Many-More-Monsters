@@ -63,7 +63,7 @@ local function ModifyMonstersCity()
     end
 end
 
--- ==================================== 1. Team Trajectile event #5 ====================================
+-- ==================================== 1. Team Trajectile events #5 and #6 ====================================
 
 -- Team Trajectile Boss intro, once per session so it doesn't replay for every party member walking in.
 local function TeamTrajectileBoss()
