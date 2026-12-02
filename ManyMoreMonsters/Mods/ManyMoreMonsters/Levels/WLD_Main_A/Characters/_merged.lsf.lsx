@@ -15751,13 +15751,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="TradeTreasures">
+						<!-- <node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
 									<attribute id="Object" type="FixedString" value="PLA_ZhentarimTrader_Common" />
 								</node>
 							</children>
-						</node>
+						</node> -->
 						<node id="Treasures">
 							<children>
 								<node id="TreasureItem">
