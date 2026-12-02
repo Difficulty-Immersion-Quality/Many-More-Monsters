@@ -873,7 +873,7 @@ local function DawnmasterExecution()
     if DawnmasterRollResult >= 1 then
         local DawnmasterSelector = Ext.Math.Random(1, 2)
         if DawnmasterSelector == 1 then
-            Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERFLAMESTRIKE", 6, 1, E.Dawnmaster)
+            Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERFLAMESTRIKE", -1, 1, E.Dawnmaster)
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
@@ -891,7 +891,7 @@ local function DawnmasterExecution()
                 end
             end
         elseif DawnmasterSelector == 2 then
-            Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERSUNBEAM", 6, 1, E.Dawnmaster)
+            Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERSUNBEAM", -1, 1, E.Dawnmaster)
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)
             local DMpos = DMEntity.Transform.Transform.Translate
             for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
@@ -909,7 +909,7 @@ local function DawnmasterExecution()
             end
         end
     elseif DawnmasterRollResult <= 0 then
-        Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERGENERIC", 6, 1, E.Dawnmaster)
+        Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERGENERIC", -1, 1, E.Dawnmaster)
         local DawnmasterSelector = Ext.Math.Random(1, 2)
         if DawnmasterSelector == 1 then
             local DMEntity = Ext.Entity.Get(E.Dawnmaster)

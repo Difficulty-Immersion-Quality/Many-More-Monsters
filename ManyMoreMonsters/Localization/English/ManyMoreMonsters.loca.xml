@@ -190,9 +190,8 @@
 	<!-- "MMM_LATHANDERSBLESSING" --> <content contentuid="h7d02862fg1f4eg47e7g9f43g6e32bd632763" version="1">Lathander's Blessing</content>
 	<!-- "MMM_LATHANDERSBLESSING" --> <content contentuid="h88d02f89g21c2g4b8cgba4egedbfe8fea673" version="1">Lathander is empowering Dawnmaster Vaseid, making him invulnerable and granting him a powerful spell.</content>
 	<!-- "MMM_DAWNMASTERGENERIC" --> <content contentuid="hbf7bbc37gde41g46a1gb53bg8ff3aed90b60" version="1">Lathander is empowering Dawnmaster Vaseid!</content>
-	<!-- "MMM_DAWNMASTERGENERIC" --> <content contentuid="h0428c939g637eg4066ga658g6ae9c2ae103d" version="1">Unfortunately you don't recognise it.</content>
-	<!-- "MMM_DAWNMASTERFLAMESTRIKE" --> <content contentuid="h086b5a23gb552g449eg8b81g5c26ebd7ba46" version="1">Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Target_FlameStrike_Lathander"&gt;Flame Strikes&lt;/LSTag&gt;!</content>
-	<!-- "MMM_DAWNMASTERSUNBEAM" --> <content contentuid="hffd7ab2ag4c9fg41cfgad38g462fc47ae591" version="1">Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Zone_Sunbeam_Lathander"&gt;Sunbeams&lt;/LSTag&gt;!</content>
+	<!-- "MMM_DAWNMASTERFLAMESTRIKE" --> <content contentuid="h086b5a23gb552g449eg8b81g5c26ebd7ba46" version="1">Lathander is empowering Dawnmaster Vaseid to cast Flame Strikes!</content>
+	<!-- "MMM_DAWNMASTERSUNBEAM" --> <content contentuid="hffd7ab2ag4c9fg41cfgad38g462fc47ae591" version="1">Lathander is empowering Dawnmaster Vaseid to cast Sunbeams!</content>
 
 	<!-- "MMM_SUPER_SHADOWCURSE" --> <content contentuid="h66abd1cag0a0eg412bg8babg70d4b7d8580a" version="1">Shadow-Infused Undead</content>
 	<!-- "MMM_SUPER_SHADOWCURSE" --> <content contentuid="he382272ag1f07g482agb5b5gec7c480a231b" version="1">Something has caused this shadow-cursed being to infuse itself with the shadows.</content>

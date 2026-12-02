@@ -1081,6 +1081,7 @@ data "StatsFunctors" "TriggerRandomCast(1,,WildMagic)"
 // A check is preformed when you approach him based on how many good vs evil acts you've done to this point.
 // Low enough score (aka Good) he will let you pass, grants full exp.
 // Too high of score (Neutral into Evil) and he won't let you pass.  At half hp Lathander will bless him to cast one of two massive spells.  A successful Arcana check will show you what spell it is and where it's targeted, otherwise better heal up!
+// TODO: Confirm the VFX works, looks like it's for a cast and not a continuous visual.
 
 new entry "MMM_LATHANDERSBLESSING"
 type "StatusData"
@@ -1092,7 +1093,7 @@ data "Description" "h88d02f89g21c2g4b8cgba4egedbfe8fea673;1"
 data "Icon" "Action_Cleric_RadianceOfTheDawn"
 data "FormatColor" "White"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog"
-data "Boosts" "ActionResourceBlock(Movement);ActionResourceBlock(BonusActionPoint);ActionResourceBlock(ReactionActionPoint);ActionResourceBlock(ActionPoint)"
+data "Boosts" "Invulnerable();ActionResourceBlock(Movement);ActionResourceBlock(BonusActionPoint);ActionResourceBlock(ReactionActionPoint);ActionResourceBlock(ActionPoint)"
 data "StatusEffect" "b21ec9bd-5f35-446e-cc8f-5458962c118e"
 
 // TODO: What is this description?
@@ -1101,21 +1102,16 @@ type "StatusData"
 data "StatusType" "BOOST"
 // Lathander is empowering Dawnmaster Vaseid!
 data "DisplayName" "hbf7bbc37gde41g46a1gb53bg8ff3aed90b60;1"
-// Unfortunately you don't recognise it.
-data "Description" "h0428c939g637eg4066ga658g6ae9c2ae103d;1"
 data "Icon" "Action_Cleric_RadianceOfTheDawn"
 data "FormatColor" "Yellow"
-data "StatusPropertyFlags" "ExcludeFromPortraitRendering;DisablePortraitIndicator"
-data "Boosts" "ActionResourceBlock(Movement);ActionResourceBlock(BonusActionPoint);ActionResourceBlock(ReactionActionPoint);ActionResourceBlock(ActionPoint)"
+data "StatusPropertyFlags" "ExcludeFromPortraitRendering;DisablePortraitIndicator;DisableCombatlog;ApplyToDead;IgnoreResting"
 
 new entry "MMM_DAWNMASTERSUNBEAM"
 type "StatusData"
 data "StatusType" "BOOST"
 using "MMM_DAWNMASTERGENERIC"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Zone_Sunbeam_Lathander"&gt;Sunbeams&lt;/LSTag&gt;!
+// Lathander is empowering Dawnmaster Vaseid to cast Sunbeams!
 data "DisplayName" "hffd7ab2ag4c9fg41cfgad38g462fc47ae591;1"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Zone_Sunbeam_Lathander"&gt;Sunbeams&lt;/LSTag&gt;!
-data "Description" "hffd7ab2ag4c9fg41cfgad38g462fc47ae591;1"
 
 new entry "MMM_Zone_Sunbeam_Lathander"
 type "SpellData"
@@ -1148,10 +1144,8 @@ new entry "MMM_DAWNMASTERFLAMESTRIKE"
 type "StatusData"
 data "StatusType" "BOOST"
 using "MMM_DAWNMASTERGENERIC"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Target_FlameStrike_Lathander"&gt;Flame Strikes&lt;/LSTag&gt;!
+// Lathander is empowering Dawnmaster Vaseid to cast Flame Strikes!
 data "DisplayName" "h086b5a23gb552g449eg8b81g5c26ebd7ba46;1"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Target_FlameStrike_Lathander"&gt;Flame Strikes&lt;/LSTag&gt;!
-data "Description" "h086b5a23gb552g449eg8b81g5c26ebd7ba46;1"
 
 new entry "MMM_Target_FlameStrike_Lathander"
 type "SpellData"
