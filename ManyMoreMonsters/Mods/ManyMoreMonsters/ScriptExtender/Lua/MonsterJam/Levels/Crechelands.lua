@@ -10,6 +10,7 @@ local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
 local DCs      = Data.DCs
+local Text     = Data.Text
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -20,6 +21,8 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local Notify        = Helpers.Notify
+local MessageBox    = Helpers.MessageBox
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
 local EncounterOn   = Encounters.EncounterOn("CRE")
 local Log           = Helpers.Logger("CRE")
@@ -275,8 +278,7 @@ end
 function CRE.GondolaRollResult(resultType)
     Log("Gondola roll: %s", resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- "There are Gith on that Gondola! Prepare yourselves!"
-        Channels.LogToPlayerOverhead:Broadcast(Osi.ResolveTranslatedString("hb8227ba6g2f82g424dga330gb3817681a77a"))
+        Channels.LogToPlayerOverhead:Broadcast(Ext.Loca.GetTranslatedString(Text.GondolaGith))
         PreparedBoost(30)
     end
 end
@@ -384,8 +386,7 @@ CRE.GishraAmbush = GishraAmbush
 function CRE.GishraRollResult(roller, resultType)
     Log("Gish'ra roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- "I feel eyes staring at me..."
-        Channels.LogToPlayerOverhead:SendToClient(Osi.ResolveTranslatedString("ha66b6be6g4799g4e71g97fag8eb6156541e6"), Osi.GetReservedUserID(roller))
+        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), Osi.GetReservedUserID(roller))
         PreparedBoost(18)
         Osi.RemoveStatus(E.CrecheGishra1, "INVISIBLE", "")
         Osi.RemoveStatus(E.CrecheGishra2, "INVISIBLE", "")
@@ -400,8 +401,7 @@ local function LathanderStealing()
     for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
         local charIDstealing = v.Uuid.EntityUuid
         if Osi.IsPlayer(charIDstealing) == 1 then
-            -- TODO: Localise?
-            Osi.ShowNotification(charIDstealing, "You think you can just steal the Blood of Lathander?")
+            Notify(charIDstealing, Text.LathanderTheft)
         end
     end
     Ext.Timer.WaitFor(2000, function()
@@ -842,8 +842,7 @@ local function DawnmasterCheck()
                 Ext.Timer.WaitFor(100, function()
                     local DawnmasterBad = v.Uuid.EntityUuid
                     if Osi.IsPlayer(DawnmasterBad) == 1 then
-                        -- TODO: Localise?
-                        Osi.ShowNotification(DawnmasterBad, "You are not worthy to gaze upon the Blood of Lathander")
+                        Notify(DawnmasterBad, Text.DawnmasterUnworthy)
                         Ext.Timer.WaitFor(2000, function()
                             Osi.SetFaction(E.Dawnmaster, Factions.Evil)
                             Osi.SetHostileAndEnterCombat(Factions.Evil,
@@ -857,8 +856,7 @@ local function DawnmasterCheck()
                 Ext.Timer.WaitFor(100, function()
                     local DawnmasterGood = v.Uuid.EntityUuid
                     if Osi.IsPlayer(DawnmasterGood) == 1 then
-                        -- TODO: Localise?
-                        Osi.ShowNotification(DawnmasterGood, "You are worthy of the Blood of Lathander")
+                        Notify(DawnmasterGood, Text.DawnmasterWorthy)
                         Ext.Timer.WaitFor(1000, function()
                             Osi.PlayEffect(E.Dawnmaster, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
                             Osi.SetOnStage(E.Dawnmaster, 0)

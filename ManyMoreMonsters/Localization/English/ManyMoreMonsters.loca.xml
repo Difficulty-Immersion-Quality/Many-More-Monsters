@@ -338,10 +338,23 @@
 
 	<!-- "Brainlands.lua" --> <content contentuid="hdeb59186gf202g4468gac92gf1542bae1d28" version="1">Team Trajectile is making good on their debt to you for freeing them.&lt;br&gt;&lt;br&gt;Speak to each member with the player that wants to control them.</content>
 
-	<!-- ==================================== Voice barks and overheads - Unimplemented -->
+	<!-- ==================================== Notifications ==================================== -->
 
-	<!-- "" --> <content contentuid="heaabda15gc321g44fbg9b7dgcf45c39ba9a5" version="1">I'm Ol' Gregg!</content>
-	<!-- "" --> <content contentuid="hfe1c7dffg007dg4e90g93d7g6599449db603" version="1">You ever drink Bailey's from a shoe?</content>
+	<!-- "BGO.SeaCreatureRollResult()" --> <content contentuid="hea5ff4eeg6416g4d60gb88bgd153beacb283" version="1">You notice something moving in the water.</content>
+	<!-- "BGO.BodeRollResult()" --> <content contentuid="h9d69cf59ga541g4427gb8c2g01391ed6be56" version="1">You see the book emitting magic.</content>
+
+	<!-- "SCL.ChildWraithRollResult()" --> <content contentuid="ha9e042e2g47beg4122gb11fgaf6c2a283bb4" version="1">You sense evil magic at work in the child.</content>
+
+	<!-- "ZakrugReinforcements()" --> <content contentuid="h95f60a98g21f0g4f7ega964gcb69ed95a5b4" version="1">Za'krug is calling reinforcements!</content>
+	<!-- "WLD.DuergarRollResult()" --> <content contentuid="h180bbdb2g9355g4482gbbf3gf2e494e7d649" version="1">You hear heavy footsteps approaching.</content>
+	<!-- "WLD.CaveInRollResult()" --> <content contentuid="he5c68072g5717g4058g98f6gf8ff803bd4ad" version="1">You hear something approaching, get ready!</content>
+	<!-- "OlGreggAppears()" --> <content contentuid="heaabda15gc321g44fbg9b7dgcf45c39ba9a5" version="1">I'm Ol' Gregg!</content>
+	<!-- "StartGreggEvent()" --> <content contentuid="hfe1c7dffg007dg4e90g93d7g6599449db603" version="1">You ever drink Bailey's from a shoe..?</content>
+	<!-- "LolthEvent()" --> <content contentuid="h519d2423g8cdfg4200g8d84g6a8866079522" version="1">You dare to call upon Lolth?</content>
+
+	<!-- "LathanderStealing()" --> <content contentuid="h982be68cgcc53g4c64gb197g762bba4c4fec" version="1">You think you can just steal the Blood of Lathander?</content>
+	<!-- "DawnmasterCheck()" --> <content contentuid="h13d0990eg3c9dg4b35gbd07g81b16b812e63" version="1">You are not worthy to gaze upon the Blood of Lathander</content>
+	<!-- "DawnmasterCheck()" --> <content contentuid="hfd2be88dg35f5g45f2g98b5ga0f789752fe5" version="1">You are worthy of the Blood of Lathander</content>
 
 	<!-- ==================================== Utility ==================================== -->
 

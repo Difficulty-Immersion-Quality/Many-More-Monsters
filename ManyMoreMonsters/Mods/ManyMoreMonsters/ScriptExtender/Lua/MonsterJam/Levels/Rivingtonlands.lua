@@ -10,6 +10,7 @@ local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
 local DCs      = Data.DCs
+local Text     = Data.Text
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -20,6 +21,8 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local Notify        = Helpers.Notify
+local MessageBox    = Helpers.MessageBox
 local OnLevel       = Helpers.OnLevel("BGO_Main_A")
 local EncounterOn   = Encounters.EncounterOn("BGO")
 local Log           = Helpers.Logger("BGO")
@@ -267,8 +270,7 @@ BGO.SeaCreatureAmbush2 = SeaCreatureAmbush2
 function BGO.SeaCreatureRollResult(roller, resultType)
     Log("Sea creature roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- TODO: Localise?
-        Osi.ShowNotification(roller, "You notice something moving in the water.")
+        Notify(roller, Text.SeaCreature)
         PreparedBoost(12)
     end
 end
@@ -307,8 +309,7 @@ end
 function BGO.BodeRollResult(roller, resultType)
     Log("BODE roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- TODO: Localise?
-        Osi.ShowNotification(roller, "You see the book emitting magic.")
+        Notify(roller, Text.Bode)
         PreparedBoost(12)
     end
 end

@@ -17512,6 +17512,7 @@
 				</node>
 		<!-- 37. Clear the cave-in to reveal a damaged beholder. -->
 			<!-- Weakened Beholder -->
+                <!-- TODO: He won't be so weak if he gets to leave combat and heals his ass to full... -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultMonster" />
 					<attribute id="Archetype" type="FixedString" value="beholder" />

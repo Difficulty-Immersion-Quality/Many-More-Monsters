@@ -10,6 +10,7 @@ local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
 local DCs      = Data.DCs
+local Text     = Data.Text
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -20,6 +21,8 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local Notify        = Helpers.Notify
+local MessageBox    = Helpers.MessageBox
 local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local EncounterOn   = Encounters.EncounterOn("WLD")
 local Log           = Helpers.Logger("WLD")
@@ -424,8 +427,7 @@ local function ZakrugReinforcements()
     Osi.SetFlag(Flags.Oof, Null, 0, 1)
     Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
     Osi.PlayEffect(E.Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
-    -- TODO: Localise?
-    Osi.ShowNotification(Osi.GetHostCharacter(), "Za'krug is calling reinforcements!")
+    Notify(Osi.GetHostCharacter(), Text.ZakrugHorn)
     -- Oof comes running once the horn's had a sec to play
     Ext.Timer.WaitFor(2000, SpawnOof)
 end
@@ -1021,8 +1023,7 @@ function WLD.DuergarRollResult(which, resultType)
     Osi.RemoveStatus(E.DuergarTrigger1, "MMM_DETECTION_DUERGAR1_AURA", "")
     Osi.RemoveStatus(E.DuergarTrigger2, "MMM_DETECTION_DUERGAR2_AURA", "")
     if resultType == 1 then
-        -- TODO: Localise?
-        Osi.ShowNotification(Osi.GetHostCharacter(), "You hear heavy footsteps approaching.")
+        Notify(Osi.GetHostCharacter(), Text.DuergarFootsteps)
         if which == 1 then
             PreparedBoost(24)
         else
@@ -1063,8 +1064,7 @@ end
 function WLD.CaveInRollResult(resultType)
     Log("Cave-in roll: %s", resultType == 1 and "heard it" or "missed")
     if resultType == 1 then
-        -- TODO: Localise?
-        Osi.ShowNotification(Osi.GetHostCharacter(), "You hear something approaching, get ready!")
+        Notify(Osi.GetHostCharacter(), Text.CaveIn)
         PreparedBoost(24)
         Ext.Timer.WaitFor(6000, function()
             CaveIn()
@@ -1343,8 +1343,7 @@ local function OlGreggAppears()
     if WentPastGregg() then
         return
     end
-    -- TODO: Localise?
-    Osi.ShowNotification(Osi.GetHostCharacter(), "I'm Ol' Gregg!")
+    Notify(Osi.GetHostCharacter(), Text.OlGregg)
     -- TODO: First arg should be an effect, not Gregg, so nothing plays. The shoe's one (5fb9e2fa-...)?
     Osi.PlayEffectAtPosition(E.OlGregg, -443.29486083984, 27.8359375, -523.27209472656, 2)
     Osi.PlaySound(E.OlGregg, "Spell_Impact_Utility_Jump_L1to3")
@@ -1373,8 +1372,7 @@ local function StartGreggEvent()
         if WentPastGregg() then
             return
         end
-        -- TODO: Localise?
-        Osi.ShowNotification(Osi.GetHostCharacter(), "You ever drink Bailey's from a shoe..?")
+        Notify(Osi.GetHostCharacter(), Text.GreggShoe)
         ThrowShoe()
         SetEventState("GreggShoeThrown", true)
         Ext.Timer.WaitFor(30000, OlGreggAppears)
@@ -1422,8 +1420,7 @@ local function LolthEvent()
         Ext.Timer.WaitFor(15000, LolthArrives)
         return
     end
-    -- TODO: Localise?
-    Osi.ShowNotification(Osi.GetHostCharacter(), "You dare to call upon Lolth?")
+    Notify(Osi.GetHostCharacter(), Text.Lolth)
     Ext.Timer.WaitFor(3000, function()
         Osi.UseSpellAtPosition(E.LolthTrigger, "Projectile_Fireball", -16.75, 25.0751953125, -69.25, 1)
         Osi.SetOnStage(E.LolthTrigger, 0)

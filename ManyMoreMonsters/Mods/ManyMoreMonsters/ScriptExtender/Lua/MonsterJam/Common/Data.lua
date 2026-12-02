@@ -1,5 +1,5 @@
 -- ==================================== Data ====================================
--- Flags, factions, tags and roll difficulties. Characters and items are in Encounters.lua
+-- Flags, factions, tags, roll difficulties and loca handles. Characters and items are in Encounters.lua
 
 local Data = {}
 
@@ -110,10 +110,34 @@ Data.DCs = {
     Act3VeryHard    = "Act3_VeryHard_60916b01-ba4c-418e-9f30-19a669704b4d",
 }
 
+-- Loca handles for text shown from script
+Data.Text = {
+    ZakrugHorn         = "h95f60a98g21f0g4f7ega964gcb69ed95a5b4",
+    DuergarFootsteps   = "h180bbdb2g9355g4482gbbf3gf2e494e7d649",
+    CaveIn             = "he5c68072g5717g4058g98f6gf8ff803bd4ad",
+    OlGregg            = "heaabda15gc321g44fbg9b7dgcf45c39ba9a5",
+    GreggShoe          = "hfe1c7dffg007dg4e90g93d7g6599449db603",
+    Lolth              = "h519d2423g8cdfg4200g8d84g6a8866079522",
+
+    GondolaGith        = "hb8227ba6g2f82g424dga330gb3817681a77a",
+    GishraEyes         = "ha66b6be6g4799g4e71g97fag8eb6156541e6",
+    LathanderTheft     = "h982be68cgcc53g4c64gb197g762bba4c4fec",
+    DawnmasterUnworthy = "h13d0990eg3c9dg4b35gbd07g81b16b812e63",
+    DawnmasterWorthy   = "hfd2be88dg35f5g45f2g98b5ga0f789752fe5",
+
+    ChildWraith        = "ha9e042e2g47beg4122gb11fgaf6c2a283bb4",
+    EllieMayBlessing   = "ha6267b39ga602g434cg9db1g557da2a3e17b",
+
+    SeaCreature        = "hea5ff4eeg6416g4d60gb88bgd153beacb283",
+    Bode               = "h9d69cf59ga541g4427gb8c2g01391ed6be56",
+
+    TrajectileArrives  = "hdeb59186gf202g4468gac92gf1542bae1d28",
+}
+
 -- ==================================== Lookups ====================================
 
 -- Log warnings for doing table lookup of something that doesn't exist
-for name, list in pairs({ Factions = Data.Factions, Flags = Data.Flags, Tags = Data.Tags, DCs = Data.DCs }) do
+for name, list in pairs({ Factions = Data.Factions, Flags = Data.Flags, Tags = Data.Tags, DCs = Data.DCs, Text = Data.Text }) do
     setmetatable(list, {
         __index = function(_, key)
             Logger:BasicWarning("Nothing called %s in Data.%s", tostring(key), name)

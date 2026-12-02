@@ -10,6 +10,7 @@ local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
 local DCs      = Data.DCs
+local Text     = Data.Text
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -20,6 +21,8 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local Notify        = Helpers.Notify
+local MessageBox    = Helpers.MessageBox
 local OnLevel       = Helpers.OnLevel("CTY_Main_A")
 local EncounterOn   = Encounters.EncounterOn("CTY")
 local Log           = Helpers.Logger("CTY")

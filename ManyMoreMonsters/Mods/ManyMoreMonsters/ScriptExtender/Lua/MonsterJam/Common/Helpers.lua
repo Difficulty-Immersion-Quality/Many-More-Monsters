@@ -94,6 +94,16 @@ function Helpers.EventState(name, log)
     return Get, Set
 end
 
+-- ==================================== Helpers - Text
+
+function Helpers.Notify(character, handle)
+    Osi.ShowNotification(character, Ext.Loca.GetTranslatedString(handle))
+end
+
+function Helpers.MessageBox(character, handle)
+    Osi.OpenMessageBox(character, Ext.Loca.GetTranslatedString(handle))
+end
+
 -- ==================================== Helpers - Display name
 -- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
 

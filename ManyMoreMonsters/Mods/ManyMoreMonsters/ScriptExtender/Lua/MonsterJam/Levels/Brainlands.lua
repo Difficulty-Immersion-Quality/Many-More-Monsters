@@ -10,6 +10,7 @@ local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
 local DCs      = Data.DCs
+local Text     = Data.Text
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -20,6 +21,8 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local Notify        = Helpers.Notify
+local MessageBox    = Helpers.MessageBox
 local OnLevel       = Helpers.OnLevel("END_Main")
 local EncounterOn   = Encounters.EncounterOn("END")
 local Log           = Helpers.Logger("END")
@@ -62,7 +65,7 @@ function END.TrioArrives(object)
     running.TrioArrived = true
     Log("Team Trajectile turn up to help")
     Osi.RemoveStatus(E.Liam3c, "MMM_DETECTION_THIEFTRIOEND_AURA")
-    Osi.OpenMessageBox(object, Osi.ResolveTranslatedString("hdeb59186gf202g4468gac92gf1542bae1d28"))
+    MessageBox(object, Text.TrajectileArrives)
 end
 
 function END.TrioJoins(target, player)

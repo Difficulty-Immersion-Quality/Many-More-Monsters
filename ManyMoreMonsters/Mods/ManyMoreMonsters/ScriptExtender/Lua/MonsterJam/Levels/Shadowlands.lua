@@ -10,6 +10,7 @@ local Factions = Data.Factions
 local Flags    = Data.Flags
 local Tags     = Data.Tags
 local DCs      = Data.DCs
+local Text     = Data.Text
 
 local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
@@ -20,6 +21,8 @@ local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
+local Notify        = Helpers.Notify
+local MessageBox    = Helpers.MessageBox
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
@@ -251,8 +254,7 @@ end
 function SCL.ChildWraithRollResult(roller, resultType)
     Log("Child wraith roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- TODO: Localise?
-        Osi.ShowNotification(roller, "You sense evil magic at work in the child.")
+        Notify(roller, Text.ChildWraith)
         PreparedBoost(12)
     end
 end
@@ -319,8 +321,7 @@ local function ReturnRingEvent()
                 Ext.Timer.WaitFor(100, function()
                     local EllieMayTextBox = v.Uuid.EntityUuid
                     if Osi.IsPlayer(EllieMayTextBox) == 1 then
-                        Osi.OpenMessageBox(EllieMayTextBox,
-                            Osi.ResolveTranslatedString("ha6267b39ga602g434cg9db1g557da2a3e17b"))
+                        MessageBox(EllieMayTextBox, Text.EllieMayBlessing)
                     end
                 end)
             end
