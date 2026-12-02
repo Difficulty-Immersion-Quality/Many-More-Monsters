@@ -36,7 +36,7 @@
         {
             "TabId": "WLD",
             "TabName": "Act 1",
-            "TabDescription": "Wilderness, Underdark and Grymforge. Untick an encounter to turn it off. Changes apply next time you load into the level.",
+            "TabDescription": "Wilderness, Underdark and Grymforge. Untick an encounter to turn it off.",
             "Handles": {
                 "NameHandle": "hd7b8167ag0ed8g4005g938cg81be35eefb93",
                 "DescriptionHandle": "h6c80edfbg0c7ag420fga5fag1ccdbd7cb189"
@@ -416,7 +416,7 @@
         {
             "TabId": "CRE",
             "TabName": "Act 1b",
-            "TabDescription": "Mountain pass and the Creche. Untick an encounter to turn it off. Changes apply next time you load into the level.",
+            "TabDescription": "Mountain pass and the Creche. Untick an encounter to turn it off.",
             "Handles": {
                 "NameHandle": "h04ba3737g6899g4b41gab23g4c92ff3e2386",
                 "DescriptionHandle": "h9def75f3gf443g4448g9d60g845dddd4ebcc"
@@ -526,7 +526,7 @@
         {
             "TabId": "SCL",
             "TabName": "Act 2",
-            "TabDescription": "Shadow-Cursed Lands. Untick an encounter to turn it off. Changes apply next time you load into the level.",
+            "TabDescription": "Shadow-Cursed Lands. Untick an encounter to turn it off.",
             "Handles": {
                 "NameHandle": "hec128fe2g051eg41b4gb5a9gceb3e5d94928",
                 "DescriptionHandle": "h8e0600c8g0e4dg454bga829ga56ed43aba49"
@@ -656,7 +656,7 @@
         {
             "TabId": "BGO",
             "TabName": "Act 3",
-            "TabDescription": "Rivington. Untick an encounter to turn it off. Changes apply next time you load into the level.",
+            "TabDescription": "Rivington. Untick an encounter to turn it off.",
             "Handles": {
                 "NameHandle": "h47135a8egc729g4085ga80cg87fbdaa54048",
                 "DescriptionHandle": "he4d139dag093ag4571gb9c7ga6f92a2c9d38"

@@ -16,9 +16,4 @@ function Config.Get(id, fallback)
     return value
 end
 
--- Encounter toggles are named after the level and the encounter header, e.g. Config.EncounterOn("WLD", 9) or Config.EncounterOn("WLD", "Boss1")
-function Config.EncounterOn(level, encounter)
-    return Config.Get(level .. "_" .. encounter, true)
-end
-
 return Config

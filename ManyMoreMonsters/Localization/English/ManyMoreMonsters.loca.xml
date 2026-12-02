@@ -361,7 +361,7 @@
 	<!-- "TeamTrajectile" --> <content contentuid="hbaa5fee5g27bdg41c6g9aeag3a9e3ea752f9" version="1">Toggle off to disable all six Team Trajectile events, across every act.</content>
 
 	<!-- "Tab WLD" --> <content contentuid="hd7b8167ag0ed8g4005g938cg81be35eefb93" version="1">Act 1</content>
-	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
+	<!-- "Tab WLD" --> <content contentuid="h6c80edfbg0c7ag420fga5fag1ccdbd7cb189" version="1">Wilderness, Underdark and Grymforge. Untick an encounter to turn it off.</content>
 	<!-- "WLD_1" --> <content contentuid="hb498605cg17dcg4177gbfe7g082cb08da26b" version="1">1. Lost Intellect Devourer</content>
 	<!-- "WLD_2" --> <content contentuid="ha3b1eee2g351bg4651g9866g598f87b1c9d7" version="1">2. Kuo-toa on the docks</content>
 	<!-- "WLD_4" --> <content contentuid="h89a734ebg5f72g4c9agbcabg3d6e5241acf9" version="1">4. Wolves eating a dead mind flayer</content>
@@ -405,7 +405,7 @@
 	<!-- "WLD_Boss2" --> <content contentuid="hf40dbea2gbe95g436dgbd1dg5e71269a3ddb" version="1">Boss #2. Servants of Lolth</content>
 
 	<!-- "Tab CRE" --> <content contentuid="h04ba3737g6899g4b41gab23g4c92ff3e2386" version="1">Act 1b</content>
-	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
+	<!-- "Tab CRE" --> <content contentuid="h9def75f3gf443g4448g9d60g845dddd4ebcc" version="1">Mountain pass and the Creche. Untick an encounter to turn it off.</content>
 	<!-- "CRE_1" --> <content contentuid="h9ffa7e67g9875g4ff9gba06g9b5106c6e130" version="1">1. Mountain goblins</content>
 	<!-- "CRE_2" --> <content contentuid="h19e99db7gf631g45cfg987eg271a7d8ec4c1" version="1">2. Three-way battlefield</content>
 	<!-- "CRE_3" --> <content contentuid="hf43eca3agdb83g47ecg9a09gd14bda60b3d6" version="1">3. The darkness encroaches</content>
@@ -419,7 +419,7 @@
 	<!-- "CRE_12" --> <content contentuid="ha7258e93g6631g4dcdgbc27g9c5171907048" version="1">12. Dawnmaster Vaseid</content>
 
 	<!-- "Tab SCL" --> <content contentuid="hec128fe2g051eg41b4gb5a9gceb3e5d94928" version="1">Act 2</content>
-	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
+	<!-- "Tab SCL" --> <content contentuid="h8e0600c8g0e4dg454bga829ga56ed43aba49" version="1">Shadow-Cursed Lands. Untick an encounter to turn it off.</content>
 	<!-- "SCL_1" --> <content contentuid="haf7dc645ga877g4e19gbc76g2b8aefa8ab5c" version="1">1. Shadowcursed Githyanki</content>
 	<!-- "SCL_2" --> <content contentuid="h2390359cg3f05g4e59g9aefg1788ea82620f" version="1">2. Shadow-cursed on the toilet</content>
 	<!-- "SCL_3" --> <content contentuid="h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3" version="1">3. Shadowcursed family</content>
@@ -436,7 +436,7 @@
 	<!-- "SCL_13" --> <content contentuid="h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8" version="1">13. Balthazar event #2</content>
 
 	<!-- "Tab BGO" --> <content contentuid="h47135a8egc729g4085ga80cg87fbdaa54048" version="1">Act 3</content>
-	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Untick an encounter to turn it off. Changes apply next time you load into the level.</content>
+	<!-- "Tab BGO" --> <content contentuid="he4d139dag093ag4571gb9c7ga6f92a2c9d38" version="1">Rivington. Untick an encounter to turn it off.</content>
 	<!-- "BGO_2" --> <content contentuid="h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7" version="1">2. Hill giant and the chicken</content>
 	<!-- "BGO_3" --> <content contentuid="h8a6e9cf8gd295g4448g8480gc5bc00389064" version="1">3. Sea creatures on the beach</content>
 	<!-- "BGO_4" --> <content contentuid="hd79a9abdg69d1g42d2g89d8g0a8377694856" version="1">4. Sea creatures at the wreck</content>

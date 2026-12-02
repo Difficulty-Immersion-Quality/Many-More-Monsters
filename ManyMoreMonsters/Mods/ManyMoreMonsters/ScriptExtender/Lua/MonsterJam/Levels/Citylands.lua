@@ -21,6 +21,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("CTY_Main_A")
+local EncounterOn   = Encounters.EncounterOn("CTY")
 local Log           = Helpers.Logger("CTY")
 
 local CTY = {}
@@ -33,7 +34,8 @@ local function InitiateMonstersCitylands()
 end
 
 local function ModifyMonstersCity()
-    if Osi.GetFlag(Flags.Act3Adam, Null) == 1 and
+    if EncounterOn(1) and
+        Osi.GetFlag(Flags.Act3Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act3Mike, Null) == 1 and
         Osi.GetFlag(Flags.Act3Liam, Null) == 1 and
         Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 0 then
@@ -45,7 +47,8 @@ local function ModifyMonstersCity()
         Osi.SetOnStage(E.Mike3b, 0)
         Osi.SetOnStage(E.Liam3b, 0)
     end
-    if Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 and
+    if EncounterOn(1) and
+        Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 and
         Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 0 then
         Osi.SetOnStage(E.Adam3j, 1)
         Osi.SetOnStage(E.Mike3j, 1)
@@ -112,7 +115,7 @@ end
 
 --Prison Break, first time the cell door gets opened.
 local function PrisonBreak()
-    if Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
+    if not EncounterOn(1) or Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
         return
     end
     SpeakOverhead(E.Liam3j, "MMM_TRAJECTILEJAILSPEAK2")

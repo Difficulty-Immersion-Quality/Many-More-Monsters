@@ -1,9 +1,13 @@
 -- ==================================== Encounters ====================================
 -- entities: MMM dudes that can be toggled off
 -- vanilla: vanilla dudes can't be toggled off, just here for logging and all that
+-- templates: spawned with CreateAt, not removed by toggling an encounter off after spawning
+-- toggle: uses the name given instead of the usual encounter name, false for non-configurable dudes added by the mod
 
 local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Config  = Ext.Require("MonsterJam/Common/Config.lua")
 local UUID    = Helpers.UUID
+local Log     = Helpers.Logger("Encounters")
 
 local Encounters = {}
 
@@ -24,7 +28,8 @@ Encounters.All = {
         },
     },
     WLD_3 = {
-        name = "3. Team Trajectile event #1",
+        name   = "3. Team Trajectile event #1",
+        toggle = "TeamTrajectile",
         entities = {
             Adam1 = "MMM_THIEFTRIO_ab8be8db-2ad3-4a8f-819f-e58a3d1eacc5",
             Mike1 = "MMM_THIEFTRIO_ccdeaaba-50e9-4e61-8f3c-912839e0a930",
@@ -158,8 +163,9 @@ Encounters.All = {
     WLD_21 = {
         name = "21. It's Complicated",
         entities = {
-            Bogsnap    = "MMM_ITSCOMPLICATED_fee2b522-e440-4fae-9b9a-a597cf03c434",
-            Slegbezzle = "MMM_ITSCOMPLICATED_4295596a-1cae-45ff-a481-e29ca6d616ec",
+            Bogsnap      = "MMM_ITSCOMPLICATED_fee2b522-e440-4fae-9b9a-a597cf03c434",
+            Slegbezzle   = "MMM_ITSCOMPLICATED_4295596a-1cae-45ff-a481-e29ca6d616ec",
+            VoyeurBarrel = "MMM_QUESTIONABLEBARREL_2dff1009-962a-4f24-a94d-76253102237a",
         },
         vanilla = {
             Buthir  = "S_FOR_OgreMate_489c7f56-b461-41a6-b519-7ef5f1a1bbdc",
@@ -310,6 +316,7 @@ Encounters.All = {
         name = "37. Cave-in",
         entities = {
             WeakBeholder = "MMM_CAVEIN_558beb96-818b-4377-997e-2958aaad0645",
+            CaveInRock   = "MMM_CAVEIN_c9e44fb1-98b5-4677-930f-dceee8a52200",
         },
     },
     WLD_38 = {
@@ -387,7 +394,8 @@ Encounters.All = {
         },
     },
     WLD_Other = {
-        name = "Other",
+        name   = "Other",
+        toggle = false,
         entities = {
             GoblinPee = "MMM_OVERLOG_8ab4d871-bc1c-4045-93d2-91234ff163d8",
         },
@@ -442,7 +450,8 @@ Encounters.All = {
         },
     },
     CRE_5 = {
-        name = "5. Team Trajectile event #2",
+        name   = "5. Team Trajectile event #2",
+        toggle = "TeamTrajectile",
         entities = {
             Adam1b = "MMM_THIEFTRIO1B_54e633bb-07f6-467e-b7a5-f2293d7ecee4",
             Liam1b = "MMM_THIEFTRIO1B_f7b34dfd-62e2-488e-bd9b-e04ac9b4b4f9",
@@ -513,7 +522,8 @@ Encounters.All = {
         },
     },
     CRE_Other = {
-        name = "Other",
+        name   = "Other",
+        toggle = false,
         entities = {
             EstherMerc1    = "MMM_ESTHERMERC_54ce2dee-7a19-4192-8687-b1d3a84b8c9e",
             EstherMerc2    = "MMM_ESTHERMERC_b3d4d2e6-a6fe-4860-a951-3f893633f716",
@@ -676,14 +686,15 @@ Encounters.All = {
     SCL_12 = {
         name = "12. Spider King",
         entities = {
-            SpiderKing             = "MMM_SPIDERKING_0683b560-c29e-4a0b-b15f-f02703d3e219",
-            -- TODO: Chestburster and Summon are templates spawned with CreateAt, not placed in the level. Hiding the encounter won't stop them, the CreateAt calls need an EncounterOn check
+            SpiderKing        = "MMM_SPIDERKING_0683b560-c29e-4a0b-b15f-f02703d3e219",
+            SpiderKingSpider1 = "MMM_TINYSPIDY_211dc42d-76c1-41f5-9658-26fea4592ca0",
+            SpiderKingSpider2 = "MMM_TINYSPIDY_5b278a88-dd16-4191-9ef3-9a4859a07a52",
+            SpiderKingSpider3 = "MMM_TINYSPIDY_28a41258-c933-43b8-bac3-46212a290c28",
+            SpiderKingSpider4 = "MMM_TINYSPIDY_5e00c1e9-caef-4be9-b399-c725d67e40cd",
+        },
+        templates = {
             SpiderKingChestburster = "MMM_SPIDERKING_14abb173-f375-4dfd-96e2-afc6e7cba83f",
             SpiderKingSummon       = "MMM_TINYSPIDY_04c2d10f-b08e-4966-9a71-352629e4f16f",
-            SpiderKingSpider1      = "MMM_TINYSPIDY_211dc42d-76c1-41f5-9658-26fea4592ca0",
-            SpiderKingSpider2      = "MMM_TINYSPIDY_5b278a88-dd16-4191-9ef3-9a4859a07a52",
-            SpiderKingSpider3      = "MMM_TINYSPIDY_28a41258-c933-43b8-bac3-46212a290c28",
-            SpiderKingSpider4      = "MMM_TINYSPIDY_5e00c1e9-caef-4be9-b399-c725d67e40cd",
         },
     },
     SCL_13 = {
@@ -695,7 +706,8 @@ Encounters.All = {
         },
     },
     SCL_14 = {
-        name = "14. Team Trajectile event #3",
+        name   = "14. Team Trajectile event #3",
+        toggle = "TeamTrajectile",
         entities = {
             Adam2      = "MMM_THIEFTRIO2_a240a700-d98a-47aa-acd6-02d555a188b4",
             Liam2      = "MMM_THIEFTRIO2_6fb1c8ce-5874-44dd-9061-3315edeb3121",
@@ -706,7 +718,8 @@ Encounters.All = {
 
     -- Act 3: Rivington
     BGO_1 = {
-        name = "1. Team Trajectile event #4",
+        name   = "1. Team Trajectile event #4",
+        toggle = "TeamTrajectile",
         entities = {
             Adam3 = "MMM_THIEFTRIO3_70a7129a-f413-4d07-b297-4cf540d0c6cc",
             Liam3 = "MMM_THIEFTRIO3_db593fe5-9fb7-48a6-b5f9-d7a6becc7865",
@@ -757,10 +770,11 @@ Encounters.All = {
     BGO_6 = {
         name = "6. BODE",
         entities = {
-            -- TODO: Succubus and Incubus are templates spawned with CreateAtObject, not placed in the level. Hiding the encounter won't stop them, the CreateAtObject calls need an EncounterOn check
+            BODE = "MMM_BODE_803e4140-5d5d-45d1-bc01-af309f8d94ee",
+        },
+        templates = {
             SuccubusRoot = "MMM_SUCCUBUS_7ecffc82-c69e-46d4-95ab-fe1737334116",
             IncubusRoot  = "MMM_INCUBUS_caa4cb59-d5b0-4dfe-a5da-fba628830896",
-            BODE         = "MMM_BODE_803e4140-5d5d-45d1-bc01-af309f8d94ee",
         },
     },
     BGO_7 = {
@@ -776,7 +790,8 @@ Encounters.All = {
 
     -- Act 3b: Lower City
     CTY_1 = {
-        name = "1. Team Trajectile event #5",
+        name   = "1. Team Trajectile event #5",
+        toggle = "TeamTrajectile",
         entities = {
             Adam3b = "MMM_THIEFTRIO3B_6d0c7554-12aa-4f16-bb96-78dff9ca6709",
             Liam3b = "MMM_THIEFTRIO3B_f420416e-edf0-46fe-98dc-0984574dd1bb",
@@ -792,7 +807,8 @@ Encounters.All = {
 
     -- Act 3c: Upper City
     END_2 = {
-        name = "2. Team Trajectile event #6",
+        name   = "2. Team Trajectile event #6",
+        toggle = "TeamTrajectile",
         entities = {
             Adam3c = "MMM_THIEFTRIO3C_87dcbb53-0485-4790-855f-5a769f96e747",
             Liam3c = "MMM_THIEFTRIO3C_68f5754e-5b91-4e46-882b-fad46244a787",
@@ -819,6 +835,9 @@ function Encounters.Level(code)
                     names[name] = uuid
                 end
                 for name, uuid in pairs(encounter.vanilla or {}) do
+                    names[name] = uuid
+                end
+                for name, uuid in pairs(encounter.templates or {}) do
                     names[name] = uuid
                 end
             end
@@ -851,6 +870,67 @@ function Encounters.Find(object)
     local entry = byUuid[UUID(object)]
     if entry then
         return entry.label, entry.name
+    end
+end
+
+-- ==================================== MCM ====================================
+-- Turning an encounter off hides whatever of it is out when you next load the level, and turning it back on brings those back.
+-- Anything that hasn't come out yet stays put, the level files check EncounterOn before starting it.
+
+local GetHidden, SetHidden = Helpers.EventState("HiddenEncounters", Log)
+
+function Encounters.On(id)
+    local encounter = Encounters.All[id]
+    if not encounter then
+        Logger:BasicWarning("Nothing called %s in Encounters.All", tostring(id))
+        return true
+    end
+    if encounter.toggle == false then
+        return true
+    end
+    return Config.Get(encounter.toggle or id, true) ~= false
+end
+
+-- local EncounterOn, e.g. Encounters.EncounterOn("WLD"), then EncounterOn(9) or EncounterOn("Boss1")
+function Encounters.EncounterOn(code)
+    return function(encounter)
+        return Encounters.On(code .. "_" .. encounter)
+    end
+end
+
+-- Before the level's Load, so the level sees them back where they were
+function Encounters.Restore(code)
+    for id, encounter in pairs(Encounters.All) do
+        if string.sub(id, 1, 4) == code .. "_" then
+            local hidden = GetHidden(id)
+            if hidden and Encounters.On(id) then
+                Log("%s %s turned back on, bringing back %s", code, encounter.name, #hidden)
+                for _, entity in ipairs(hidden) do
+                    Osi.SetOnStage(entity, 1)
+                end
+                SetHidden(id, nil)
+            end
+        end
+    end
+end
+
+-- After the level's Load, dudes already set OffStage
+function Encounters.Hide(code)
+    for id, encounter in pairs(Encounters.All) do
+        if string.sub(id, 1, 4) == code .. "_" and not Encounters.On(id) then
+            local hidden = GetHidden(id) or {}
+            local before = #hidden
+            for _, entity in pairs(encounter.entities or {}) do
+                if Osi.IsOnStage(entity) == 1 and Osi.IsDead(entity) == 0 then
+                    Osi.SetOnStage(entity, 0)
+                    table.insert(hidden, entity)
+                end
+            end
+            if #hidden > before then
+                Log("%s %s turned off, hid %s", code, encounter.name, #hidden - before)
+                SetHidden(id, hidden)
+            end
+        end
     end
 end
 

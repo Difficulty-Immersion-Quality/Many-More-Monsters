@@ -21,6 +21,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("END_Main")
+local EncounterOn   = Encounters.EncounterOn("END")
 local Log           = Helpers.Logger("END")
 
 local GetEventState, SetEventState = Helpers.EventState("BrainlandsEvents", Log)
@@ -32,7 +33,7 @@ local running = {}
 
 --On Load
 local function InitiateMonstersBrainlands()
-    if Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
+    if EncounterOn(2) and Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
         Log("Team Trajectile were freed, putting them out")
         Osi.SetOnStage(E.Adam3c, 1)
         Osi.SetOnStage(E.Mike3c, 1)

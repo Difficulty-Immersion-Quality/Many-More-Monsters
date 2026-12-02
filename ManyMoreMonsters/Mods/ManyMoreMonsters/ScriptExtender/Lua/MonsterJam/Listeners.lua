@@ -48,9 +48,25 @@ end)
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
     level = level_name
     Log("Level loaded: %s", level_name)
+    local code = string.sub(level_name, 1, 3)
+    Encounters.Restore(code)
     Mimics.Create(level_name)
     Dispatch("Load")
+    Encounters.Hide(code)
 end)
+
+-- Immediate disabling/enabling of encounters, no loading required
+if Ext.ModEvents.BG3MCM then
+    Ext.ModEvents.BG3MCM["MCM_Setting_Saved"]:Subscribe(function(payload)
+        if payload.modUUID ~= ModuleUUID or not level then
+            return
+        end
+        Log("MCM %s set to %s", payload.settingId, tostring(payload.value))
+        local code = string.sub(level, 1, 3)
+        Encounters.Restore(code)
+        Encounters.Hide(code)
+    end)
+end
 
 -- ==================================== Combat ====================================
 

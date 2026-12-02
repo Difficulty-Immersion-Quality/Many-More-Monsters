@@ -21,6 +21,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("BGO_Main_A")
+local EncounterOn   = Encounters.EncounterOn("BGO")
 local Log           = Helpers.Logger("BGO")
 
 local BGO = {}
@@ -52,7 +53,8 @@ end
 
 local function ModifyMonstersRivington()
     -- 1. Team Trajectile event #4
-    if Osi.GetFlag(Flags.Act2Adam, Null) == 1 and
+    if EncounterOn(1) and
+        Osi.GetFlag(Flags.Act2Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act2Mike, Null) == 1 and
         Osi.GetFlag(Flags.Act2Liam, Null) == 1 and
         Osi.GetFlag(Flags.Act3Adam, Null) == 0 and
@@ -147,7 +149,7 @@ end
 -- ==================================== 2. Hill giant and the chicken ====================================
 
 local function HillGiantAttack()
-    if Osi.GetFlag(Flags.Act3HillGiant, Null) == 1 then
+    if not EncounterOn(2) or Osi.GetFlag(Flags.Act3HillGiant, Null) == 1 then
         return
     end
     Osi.SetFlag(Flags.Act3HillGiant, Null, 0, 1)
@@ -168,8 +170,7 @@ end
 -- ==================================== 3. Sea creatures on the beach ====================================
 
 local function SeaCreatureAmbush1()
-    -- Already jumped out
-    if not NeverAppeared(E.SeaCreature101) then
+    if not EncounterOn(3) or not NeverAppeared(E.SeaCreature101) then
         return
     end
     -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
@@ -215,8 +216,7 @@ end
 -- ==================================== 4. Sea creatures at the wreck ====================================
 
 local function SeaCreatureAmbush2()
-    -- Already jumped out
-    if not NeverAppeared(E.SeaCreature201) then
+    if not EncounterOn(4) or not NeverAppeared(E.SeaCreature201) then
         return
     end
     -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
@@ -277,7 +277,7 @@ end
 
 -- Read the book and something comes out of it
 function BGO.BodeClosed(item, character)
-    if UUID(item) == UUID(E.BODE) then
+    if UUID(item) == UUID(E.BODE) and EncounterOn(6) then
         Log("BODE read by %n", character)
         local CWEntity = Ext.Entity.Get(character)
         local CWpos = CWEntity.Transform.Transform.Translate

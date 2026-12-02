@@ -21,6 +21,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
+local EncounterOn   = Encounters.EncounterOn("CRE")
 local Log           = Helpers.Logger("CRE")
 
 local GetEventState, SetEventState = Helpers.EventState("CrechelandsEvents", Log)
@@ -42,7 +43,8 @@ local function InitiateMonstersCreche()
 end
 
 local function ModifyMonstersCreche()
-    if Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
+    if EncounterOn(5) and
+        Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act1Mike, Null) == 1 and
         Osi.GetFlag(Flags.Act1Liam, Null) == 1 and
         Osi.GetFlag(Flags.Act1bAdam, Null) == 0 and
@@ -175,7 +177,7 @@ end
 
 --Gith Troops, either trigger starts it
 local function MountainArmyMarch()
-    if running.MountainMarch then
+    if not EncounterOn(2) or running.MountainMarch then
         return
     end
     running.MountainMarch = true
@@ -195,7 +197,7 @@ end
 
 --Absolute Troops join on round 3 of the Death Shepherd fight
 local function AbsoluteMarch()
-    if running.AbsoluteMarch or Osi.IsInCombat(E.DeathShephard) == 0 then
+    if not EncounterOn(2) or running.AbsoluteMarch or Osi.IsInCombat(E.DeathShephard) == 0 then
         return
     end
     running.AbsoluteMarch = true
@@ -226,6 +228,9 @@ end
 ---Gondola Disembark
 -- Started from the ferry flag, and again on load if a save cut it off. Walking to where they already are does nothing
 local function GondolaDisembark()
+    if not EncounterOn(4) then
+        return
+    end
     Ext.Timer.WaitFor(19000, function()
         if Osi.IsInCombat(E.GithGondola1) == 0 then
             Osi.CharacterMoveToPosition(E.GithGondola1, -50.037498474121, 51.1728515625, -79.485023498535, "Walk", "", 0)
@@ -241,7 +246,7 @@ end
 
 -- Gondola gith get off once the ferry first goes up, and the host gets a roll to spot them
 local function GondolaArrives()
-    if Osi.GetFlag(Flags.GithGondola, Null) == 1 then
+    if not EncounterOn(4) or Osi.GetFlag(Flags.GithGondola, Null) == 1 then
         return
     end
     Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
@@ -270,7 +275,7 @@ end
 function CRE.GondolaRollResult(resultType)
     Log("Gondola roll: %s", resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- "There are Gith on that Gondola! Prepare yourselves!""
+        -- "There are Gith on that Gondola! Prepare yourselves!"
         Channels.LogToPlayerOverhead:Broadcast(Osi.ResolveTranslatedString("hb8227ba6g2f82g424dga330gb3817681a77a"))
         PreparedBoost(30)
     end
@@ -413,7 +418,8 @@ function CRE.LathanderRoll(rollsubject, resultType, isActiveRoll)
     --Stealing Blood of Lathander thing
     if UUID(rollsubject) == UUID("S_CRE_WeaponsPuzzle_HiddenDoor_5e2d9891-0dfb-4d00-9691-6ed69a50c58a") and
         resultType == 1 and
-        isActiveRoll == 1 then
+        isActiveRoll == 1 and
+        EncounterOn(9) then
         LathanderStealing()
     end
 end
@@ -442,7 +448,7 @@ end
 
 -- They join in when the checkpoint fight kicks off
 function CRE.PrisonBreakFight(object)
-    if UUID(object) == UUID(E.CrecheCheckpoint) then
+    if UUID(object) == UUID(E.CrecheCheckpoint) and EncounterOn(10) then
         Log("Checkpoint fight, gith prisoners break out")
         Osi.SetFaction(E.Prisoner1, Factions.AbsoluteUndead)
         Osi.SetFaction(E.Prisoner2, Factions.AbsoluteUndead)
@@ -1053,7 +1059,6 @@ end
 -- ==================================== Events ====================================
 
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished
--- TODO: MCM hiding MountainTrigger1 will make this think the march started. Needs an EncounterOn check
 local function ResumeInterruptedEvents()
     -- Mountain gith: the triggers go off the moment they march but the fight only starts 2s later.
     -- Checked here rather than in MountainArmyMarch in case they count as enemies before the march
@@ -1163,13 +1168,17 @@ function CRE.Load()
     end
     ModifyMonstersCreche()
     HostileGith()
-    MountainChickenSoccer()
-    ChickenKillTimer()
-    MadHand1Running()
-    MadHand2Running()
-    MadHand3Running()
-    MadHand4Running()
-    MadHand5Running()
+    if EncounterOn(1) then
+        MountainChickenSoccer()
+        ChickenKillTimer()
+    end
+    if EncounterOn(11) then
+        MadHand1Running()
+        MadHand2Running()
+        MadHand3Running()
+        MadHand4Running()
+        MadHand5Running()
+    end
     -- Pick up anything a save cut off halfway
     ResumeInterruptedEvents()
 end

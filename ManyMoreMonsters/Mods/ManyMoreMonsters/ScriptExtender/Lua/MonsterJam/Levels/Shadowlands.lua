@@ -21,6 +21,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
+local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
 
 local GetEventState, SetEventState = Helpers.EventState("ShadowlandsEvents", Log)
@@ -71,7 +72,8 @@ local function InitiateMonstersShadowlands()
 end
 
 local function ModifyMonstersShadowlands()
-    if Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
+    if EncounterOn(14) and
+        Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
         Osi.GetFlag(Flags.Act1bMike, Null) == 1 and
         Osi.GetFlag(Flags.Act1bLiam, Null) == 1 and
         Osi.GetFlag(Flags.Act2Adam, Null) == 0 and
@@ -97,14 +99,14 @@ end
 
 --Toilet Guy Sit Down  --IS THERE A FART EFFECT?
 local function ToiletGuyTrigger()
-    if Osi.IsDead(E.ShadowToiletGuy) == 0 then
+    if EncounterOn(2) and Osi.IsDead(E.ShadowToiletGuy) == 0 then
         Osi.Use(E.ShadowToiletGuy, E.ShadowToiletSeat, -1, 1, "shadowtoiletsitdown")
     end
 end
 
 -- Open the door on him and he's not happy about it
 function SCL.ToiletDoorUsed(character, item)
-    if UUID(item) == UUID(E.ShadowToiletDoor) then
+    if UUID(item) == UUID(E.ShadowToiletDoor) and EncounterOn(2) then
         Log("Toilet door opened, he's not happy")
         Ext.Timer.WaitFor(2000, function()
             Osi.SetHostileAndEnterCombat(Factions.ShadowCreature, Factions.Player, E.ShadowToiletGuy, character)
@@ -116,8 +118,7 @@ end
 
 --Raise Druids
 local function RaiseDruids()
-    -- Already rising, or the last one's already up
-    if running.Druids or not NeverAppeared(E.HarperDruid7) then
+    if not EncounterOn(4) or running.Druids or not NeverAppeared(E.HarperDruid7) then
         return
     end
     running.Druids = true
@@ -169,8 +170,7 @@ SCL.RaiseDruids = RaiseDruids
 
 --Meazels Ambush
 local function MeazelsAmbush()
-    -- Already coming, or the last one's already out
-    if running.Meazels or not NeverAppeared(E.MeazelAmbush4) then
+    if not EncounterOn(6) or running.Meazels or not NeverAppeared(E.MeazelAmbush4) then
         return
     end
     running.Meazels = true
@@ -198,8 +198,7 @@ SCL.MeazelsAmbush = MeazelsAmbush
 
 --Child Wraith Event
 local function ChildWraithEvent()
-    -- Already turning, or already turned
-    if running.ChildWraith or not NeverAppeared(E.ChildWraithUndead) then
+    if not EncounterOn(7) or running.ChildWraith or not NeverAppeared(E.ChildWraithUndead) then
         return
     end
     running.ChildWraith = true
@@ -262,8 +261,7 @@ end
 
 --Crazed Squirrels
 local function CrazedSquirrelEvent()
-    -- Already coming, or the last batch is already out
-    if running.Squirrels or not NeverAppeared(E.CrazedSquirrel14) then
+    if not EncounterOn(8) or running.Squirrels or not NeverAppeared(E.CrazedSquirrel14) then
         return
     end
     running.Squirrels = true
@@ -332,7 +330,7 @@ end
 
 -- Put it back in her grave and she thanks you
 function SCL.RingReturned(object, inventoryHolder)
-    if UUID(object) == UUID(E.RobberWifeRing) and UUID(inventoryHolder) == UUID(E.RobberWifeGrave) then
+    if UUID(object) == UUID(E.RobberWifeRing) and UUID(inventoryHolder) == UUID(E.RobberWifeGrave) and EncounterOn(10) then
         ReturnRingEvent()
     end
 end
@@ -351,8 +349,7 @@ local BalthyZombies = { E.BalthazarZombie1, E.BalthazarZombie2, E.BalthazarZombi
 
 --First Balthazar Event
 local function BalthazarEventTown()
-    -- Already going, or the last zombie's already up
-    if running.BalthazarTown or not NeverAppeared(E.BalthazarZombie5) then
+    if not EncounterOn(11) or running.BalthazarTown or not NeverAppeared(E.BalthazarZombie5) then
         return
     end
     running.BalthazarTown = true
@@ -612,7 +609,7 @@ end
 
 --Spider King Chestburster
 local function SpiderKingTransform()
-    if Osi.GetFlag(Flags.Act2SpiderKing, Null) == 1 then
+    if not EncounterOn(12) or Osi.GetFlag(Flags.Act2SpiderKing, Null) == 1 then
         return
     end
     Osi.SetFlag(Flags.Act2SpiderKing, Null, 0, 1)
@@ -642,7 +639,7 @@ local function SummonTinySpiders(count)
 end
 
 local function SpiderKingTurn()
-    if Osi.IsDead(E.SpiderKing) == 1 then
+    if not EncounterOn(12) or Osi.IsDead(E.SpiderKing) == 1 then
         return
     end
     if Osi.IsInCombat(E.SpiderKing) == 1 then
@@ -684,8 +681,7 @@ end
 
 --Second Balthazar Event
 local function BalthazarEventMausoleum()
-    -- Already going, or the skeleton boss is already out
-    if running.BalthazarMausoleum or not NeverAppeared(E.BalthazarSkeletonBoss) then
+    if not EncounterOn(13) or running.BalthazarMausoleum or not NeverAppeared(E.BalthazarSkeletonBoss) then
         return
     end
     running.BalthazarMausoleum = true
@@ -828,7 +824,6 @@ end
 
 -- ==================================== Events ====================================
 
--- TODO: MCM hiding the triggers will make these think they've started. Needs EncounterOn checks
 local function ResumeInterruptedEvents()
     -- Each trigger goes off stage the moment its event starts
     if Osi.IsOnStage(E.HarperDruidTrigger1) == 0 then

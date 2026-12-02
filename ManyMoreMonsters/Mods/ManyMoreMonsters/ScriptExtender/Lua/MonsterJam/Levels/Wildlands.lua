@@ -21,6 +21,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local OnLevel       = Helpers.OnLevel("WLD_Main_A")
+local EncounterOn   = Encounters.EncounterOn("WLD")
 local Log           = Helpers.Logger("WLD")
 
 local GetEventState, SetEventState = Helpers.EventState("WildlandsEvents", Log)
@@ -383,7 +384,7 @@ end
 
 --Za'krug call reinforcements, once, while he's alive and fighting
 local function ZakrugReinforcements()
-    if Osi.GetFlag(Flags.Oof, Null) == 1 or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
+    if not EncounterOn(9) or Osi.GetFlag(Flags.Oof, Null) == 1 or Osi.IsDead(E.Zakrug) == 1 or Osi.IsInCombat(E.Zakrug) == 0 then
         return
     end
     Log("Za'krug calls reinforcements")
@@ -397,7 +398,7 @@ end
 -- TODO: Oof will walk a good bit of the way but then teleport for the last little bit. Clean this up some, might just need to give him more movement speed resource or something.
 --Spawn Oof, once, only after Za'krug's horn
 local function SpawnOof()
-    if running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 then
+    if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 then
         return
     end
     if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
@@ -464,20 +465,11 @@ WLD.ZakrugReinforcements = ZakrugReinforcements
 WLD.SpawnOof = SpawnOof
 
 function WLD.OofTurn(object)
-    Ext.Timer.WaitFor(100, function()
-        if UUID(object) == UUID(E.Oof) then
+    if UUID(object) == UUID(E.Oof) then
+        Ext.Timer.WaitFor(100, function()
             ClumsyOof(E.Oof)
-        end
-
-        -- if object == Grym2
-        -- and Osi.GetHitpoints(Grym2) <= 100
-        -- and Osi.IsOnStage(ForgeMephit1) == 0 then
-        --     Osi.SetOnStage(ForgeMephit1, 1)
-        --     Osi.SetOnStage(ForgeMephit2, 1)
-        --     Osi.SetOnStage(ForgeMephit3, 1)
-        --     Osi.SetOnStage(ForgeMephit4, 1)
-        -- end
-    end)
+        end)
+    end
 end
 
 -- Zevlor summoning more units
@@ -520,6 +512,9 @@ end
 -- TODO: Funny dialogue for ex boyfriend and maybe the vanilla characters too?
 --Ex walks over to fight, ex and bf hate each other
 local function ItsComplicated()
+    if not EncounterOn(21) then
+        return
+    end
     if ((Osi.IsDead(E.Buthir) == 0) and (Osi.IsInCombat(E.Buthir) == 1) and (Osi.IsOnStage(E.Bogsnap) == 0)) then
         Osi.SetOnStage(E.Bogsnap, 1)
         Log("It's Complicated: Bogsnap turns up")
@@ -536,16 +531,16 @@ WLD.ItsComplicated = ItsComplicated
 
 function WLD.VoyeurBarrelOpened(item)
     --Destroy voyeur barrel when opening
-    if (UUID(item) == UUID("MMM_QUESTIONABLEBARREL_2dff1009-962a-4f24-a94d-76253102237a")) then
-        Osi.ApplyDamage("2dff1009-962a-4f24-a94d-76253102237a", 20, "Bludgeoning", "")
+    if UUID(item) == UUID(E.VoyeurBarrel) then
+        Osi.ApplyDamage(E.VoyeurBarrel, 20, "Bludgeoning", "")
         Log("Voyeur barrel opened, breaking it")
     end
 end
 
 function WLD.VoyeurBarrelBroken(item)
     --Put voyeur on stage
-    if (UUID(item) == UUID("MMM_QUESTIONABLEBARREL_2dff1009-962a-4f24-a94d-76253102237a")) then
-        local x, y, z = Osi.GetPosition("2dff1009-962a-4f24-a94d-76253102237a")
+    if UUID(item) == UUID(E.VoyeurBarrel) then
+        local x, y, z = Osi.GetPosition(E.VoyeurBarrel)
         Osi.AppearAtPosition(E.Slegbezzle, x, y, z, 1, "", "", 0)
         Osi.SetOnStage(E.Slegbezzle, 1)
         Log("Voyeur barrel broken, Slegbezzle's out")
@@ -557,8 +552,7 @@ end
 
 --Run chicken event
 local function ChickenEvent()
-    -- Already running, or already over (they all get killed off at the end)
-    if running.Chicken or Osi.IsDead(E.Chickenrunner) == 1 then
+    if not EncounterOn(28) or running.Chicken or Osi.IsDead(E.Chickenrunner) == 1 then
         return
     end
     running.Chicken = true
@@ -841,8 +835,7 @@ local SpiderWave1 = { E.DSpider11, E.DSpider12, E.DSpider13, E.DSpider14, E.DSpi
     E.DSpider110, E.DSpider111, E.DSpider112 }
 
 local function CheckSpiderWave2()
-    -- Already went
-    if Osi.IsOnStage(E.DSpider21) == 1 or Osi.IsDead(E.DSpider21) == 1 then
+    if not EncounterOn(30) or Osi.IsOnStage(E.DSpider21) == 1 or Osi.IsDead(E.DSpider21) == 1 then
         return
     end
     if CountDead(SpiderWave1) >= 7 then
@@ -865,7 +858,7 @@ end
 -- They walk in and set off the trap, unless you went in the front
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
     if Osi.IsPlayer(character) == 1 and
-        UUID(targetcharacter) == UUID("MMM_CAVEBACKDOOR_31da9358-a6a4-4a98-a199-85e09dea5b0e") and
+        UUID(targetcharacter) == UUID(E.BackdoorGnoll3) and
         Osi.IsDestroyed("S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99") == 0 and
         not running.GnollBackdoor then
         running.GnollBackdoor = true
@@ -947,7 +940,7 @@ end
 
 -- Break the tombstone to let him out, he sides with the gith
 function WLD.DragonJoinsFight(object)
-    if (UUID(object) == UUID("S_GLO_GithCaptain_27fa0802-fa38-4eea-9c03-496f2e022259")) then
+    if UUID(object) == UUID("S_GLO_GithCaptain_27fa0802-fa38-4eea-9c03-496f2e022259") and EncounterOn(33) then
         Osi.SetFaction(E.JuvDragon, Factions.HostileGith)
         Log("Red dragon sides with the gith")
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.Player, E.JuvDragon, Osi.GetHostCharacter())
@@ -1034,8 +1027,7 @@ end
 
 --Cave In Spawner
 local function CaveIn()
-    -- Already dropped in
-    if not NeverAppeared(E.WeakBeholder) then
+    if not EncounterOn(37) or not NeverAppeared(E.WeakBeholder) then
         return
     end
     Osi.SetOnStage(E.WeakBeholder, 1)
@@ -1046,7 +1038,7 @@ end
 
 -- Break the rock, roll to hear it coming, then the beholder drops in
 function WLD.CaveInRockBroken(item, character)
-    if UUID(item) == UUID("MMM_CAVEIN_c9e44fb1-98b5-4677-930f-dceee8a52200") then
+    if UUID(item) == UUID(E.CaveInRock) then
         SetEventState("CaveInStarted", true)
         Log("Cave-in rock broken by %n", character)
         Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception",
@@ -1074,6 +1066,9 @@ end
 
 --Hatch all the baby bulettes that aren't out yet
 local function BULETTEHATCH()
+    if not EncounterOn(39) then
+        return
+    end
     Osi.SetOnStage(E.BuletteTrigger, 0)
     Log("Bulette nest hatching")
     if NeverAppeared(E.Bulette1) then --Baby Bulette 1
@@ -1175,8 +1170,7 @@ end
 local HarperMimics = { E.HarperMimic1, E.HarperMimic2, E.HarperMimic3 }
 
 local function CheckMimicBoss()
-    -- Already merged
-    if Osi.IsOnStage(E.MegaMimic) == 1 or Osi.IsDead(E.MegaMimic) == 1 then
+    if not EncounterOn(40) or Osi.IsOnStage(E.MegaMimic) == 1 or Osi.IsDead(E.MegaMimic) == 1 then
         return
     end
     if CountDead(HarperMimics) == #HarperMimics then
@@ -1186,6 +1180,9 @@ end
 
 -- Each Harper mimic gets pulled to the middle when it dies, the effect grows with each one, then they merge
 local function HarperMimicDied(character)
+    if not EncounterOn(40) then
+        return
+    end
     Log("Harper mimic died, %s of 3 down", CountDead(HarperMimics))
     if Osi.IsDead(E.MegaMimic) == 0 then
         if UUID(character) == UUID(E.HarperMimic1) then
@@ -1221,7 +1218,7 @@ end
 
 -- Comes out of the mithral vein when you break it
 function WLD.MithralVeinBroken(item)
-    if (UUID(item) == UUID("S_UND_MithralVein_df5366a7-aa59-4104-9a1f-f744e8883f06")) then
+    if UUID(item) == UUID("S_UND_MithralVein_df5366a7-aa59-4104-9a1f-f744e8883f06") and EncounterOn(41) then
         Osi.SetOnStage(E.LavaElemental, 1)
         Log("Mithral vein broken, lava elemental out")
         Osi.CharacterMoveToPosition(E.LavaElemental, -633.51263427734, 10.690246582031, 258.11077880859, "Run", "", 0)
@@ -1240,7 +1237,7 @@ local function GrymFailsafe()
     end
 end
 
--- 33 and 43. The boss marker tombstones: reading one explains it, breaking it lets the boss out
+-- 33 and 43. Boss marker tombstones. Interact for message box and destroy to let the boss out
 function WLD.BossMarkerUsed(character, item)
     if UUID(item) == UUID(E.GrymBossMarker) then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_GRYM")
@@ -1263,7 +1260,7 @@ end
 
 -- With the tombstone broken, the forge spirits come out instead of regular Grym
 function WLD.GrymOnStage(object)
-    if UUID(object) == UUID(E.Grym) then
+    if UUID(object) == UUID(E.Grym) and EncounterOn(43) then
         if Osi.IsDestroyed(E.GrymBossMarker) == 0 then
             return
         elseif Osi.IsDestroyed(E.GrymBossMarker) == 1 then
@@ -1342,10 +1339,9 @@ local function OlGreggAppears()
 end
 
 local function StartGreggEvent()
-    if running.Gregg or WentPastGregg() then
+    if not EncounterOn("Boss1") or running.Gregg or WentPastGregg() then
         return
     end
-    -- Already showed up
     if Osi.IsOnStage(E.OlGregg) == 1 or Osi.IsDead(E.OlGregg) == 1 then
         return
     end
@@ -1401,8 +1397,7 @@ local function LolthArrives()
 end
 
 local function LolthEvent()
-    -- Already on the way, or the drow are already out
-    if running.Lolth or not NeverAppeared(E.LolthDrider) then
+    if not EncounterOn("Boss2") or running.Lolth or not NeverAppeared(E.LolthDrider) then
         return
     end
     running.Lolth = true
@@ -1432,8 +1427,7 @@ end
 -- ==================================== Events ====================================
 
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished.
--- Every event function skips whatever's already done, so this just kicks off the ones that had started
--- TODO: MCM hiding BuletteTrigger will make this think they hatched. Needs an EncounterOn check
+-- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
     CheckSpiderWave2()
     StartGreggEvent()
@@ -1576,9 +1570,13 @@ function WLD.Load()
         RemoveItems()
     end
     ModifyMonsters()
-    ID1WalkAround()
-    ID2WalkAround()
-    SpiderWalkAround()
+    if EncounterOn(5) then
+        ID1WalkAround()
+        ID2WalkAround()
+    end
+    if EncounterOn(30) then
+        SpiderWalkAround()
+    end
     UrinatingGoblin()
     -- Patrols are in Common/Patrols.lua
     GrymFailsafe()

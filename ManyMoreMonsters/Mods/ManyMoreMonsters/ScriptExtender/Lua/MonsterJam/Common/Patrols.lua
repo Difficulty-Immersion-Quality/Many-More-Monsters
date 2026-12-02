@@ -169,6 +169,7 @@ local activeDestinations = {}
 local function CanPatrol(patrol)
     for _, character in ipairs(patrol.members) do
         if Osi.IsDead(character) ~= 0 or
+            Osi.IsOnStage(character) == 0 or
             Osi.IsInCombat(character) ~= 0 or
             Osi.IsTagged(character, Data.Tags.SporeServant) ~= 0 then
             return false
