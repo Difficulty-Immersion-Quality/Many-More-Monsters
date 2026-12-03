@@ -893,21 +893,25 @@ function Encounters.Level(code)
     return levels[code]
 end
 
-local byUuid
+local byLevel = {} -- built per level, so vanilla characters in two acts' encounters (e.g. Zevlor) get this level's label
 
--- Which encounter something's in, for the logs. Gives the label and its name, or nil
-function Encounters.Find(object)
+-- Which encounter on this level something's in, for the logs. Gives the label and its name, or nil
+function Encounters.Find(object, code)
+    local byUuid = byLevel[code]
     if not byUuid then
         byUuid = {}
         for id, encounter in pairs(Encounters.All) do
-            local label = string.sub(id, 1, 3) .. " " .. encounter.name
-            for name, uuid in pairs(encounter.entities or {}) do
-                byUuid[UUID(uuid)] = { label = label, name = name }
-            end
-            for name, uuid in pairs(encounter.vanilla or {}) do
-                byUuid[UUID(uuid)] = { label = label, name = name }
+            if string.sub(id, 1, 3) == code then
+                local label = code .. " " .. encounter.name
+                for name, uuid in pairs(encounter.entities or {}) do
+                    byUuid[UUID(uuid)] = { label = label, name = name }
+                end
+                for name, uuid in pairs(encounter.vanilla or {}) do
+                    byUuid[UUID(uuid)] = { label = label, name = name }
+                end
             end
         end
+        byLevel[code] = byUuid
     end
     local entry = byUuid[UUID(object)]
     if entry then
