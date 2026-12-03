@@ -1,0 +1,875 @@
+{
+    "SchemaVersion": 1,
+    "Optional": true,
+    "Tabs": [
+        {
+            "TabId": "general",
+            "TabName": "General",
+            "TabDescription": "Encounter tab descriptions contain spoilers.",
+            "Handles": {
+                "NameHandle": "h4905ddc7g4485g4fa0ga74eg9def61412d09",
+                "DescriptionHandle": "hdf926938g2db3g487fgbcfbgdc87eb7178b5"
+            },
+            "Settings": [
+                {
+                    "Id": "debug",
+                    "Name": "Debug logging",
+                    "Type": "checkbox",
+                    "Default": false,
+                    "Description": "Writes everything the mod's doing to log.txt in %localappdata%\\Larian Studios\\Baldur's Gate 3\\Script Extender\\ManyMoreMonsters.",
+                    "Handles": {
+                        "NameHandle": "h6219276cg2747g49a1gb71cg8d17493e3aad",
+                        "DescriptionHandle": "h97df2a25gc342g4741g842dg0bf8e1519769"
+                    }
+                }
+            ]
+        },
+        {
+            "TabId": "global",
+            "TabName": "Global",
+            "TabDescription": "Encounters that span more than one act.",
+            "Handles": {
+                "NameHandle": "h2a5c7abagae42g45ffgb5dcgbbbe66411c8c",
+                "DescriptionHandle": "h7d6bf5d5ga23cg4572gbc35gbda5618b3604"
+            },
+            "Settings": [
+                {
+                    "Id": "TeamTrajectile",
+                    "Name": "Team Trajectile",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Adam \"Buggy\" Wright, Mikey \"Wiggles\" Pridgen and Lyin' Liam Layton, three hapless adventurers you keep running into, across seven events from Act 1 all the way to the High Hall. They get knocked down and run for it rather than dying, until the showdown in the city sewers lands them in Heapside Prison. Break them out and they'll turn up to help at the end. Turning this off hides all seven events.",
+                    "Handles": {
+                        "NameHandle": "hf1b1e9a8g174bg4480gbb65gf69329af56e5",
+                        "DescriptionHandle": "hbaa5fee5g27bdg41c6g9aeag3a9e3ea752f9"
+                    }
+                }
+            ]
+        },
+        {
+            "TabId": "WLD",
+            "TabName": "Act 1",
+            "TabDescription": "Wilderness, Underdark and Grymforge. Untick an encounter to turn it off. Descriptions contain spoilers.",
+            "Handles": {
+                "NameHandle": "hd7b8167ag0ed8g4005g938cg81be35eefb93",
+                "DescriptionHandle": "h6c80edfbg0c7ag420fga5fag1ccdbd7cb189"
+            },
+            "Settings": [
+                {
+                    "Id": "WLD_1",
+                    "Name": "1. Lost Intellect Devourer",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A lone intellect devourer on the cliff, a breadcrumb for anyone who didn't realise the cliff was there. Joins the fight with the other intellect devourers.",
+                    "Handles": {
+                        "NameHandle": "hb498605cg17dcg4177gbfe7g082cb08da26b",
+                        "DescriptionHandle": "h9d437427gb523g4064g8cdeg29f84cdb9255"
+                    }
+                },
+                {
+                    "Id": "WLD_2",
+                    "Name": "2. Kuo-toa on the docks",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Two kuo-toa and a kuo-toa priest on the docks. Easy to walk past if you aren't ready to fight.",
+                    "Handles": {
+                        "NameHandle": "ha3b1eee2g351bg4651g9866g598f87b1c9d7",
+                        "DescriptionHandle": "hb5e5ac5fgf423g4569g9209g1a95167093d1"
+                    }
+                },
+                {
+                    "Id": "WLD_4",
+                    "Name": "4. Wolves eating a dead mind flayer",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Two wolves eating a dead mind flayer. The body has decent starting potions and alchemy ingredients.",
+                    "Handles": {
+                        "NameHandle": "h89a734ebg5f72g4c9agbcabg3d6e5241acf9",
+                        "DescriptionHandle": "h572df6fbg7e2cg453cga13bg64370303b550"
+                    }
+                },
+                {
+                    "Id": "WLD_5",
+                    "Name": "5. Mind flayer ambush",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A weakened mind flayer and two intellect devourers, using another mind flayer as bait to ambush you. Its attacks are about a third as strong as a standard mind flayer's.",
+                    "Handles": {
+                        "NameHandle": "h492a9258gfaa5g4565g9935gc1c2c0707e72",
+                        "DescriptionHandle": "hfbe7403cg9325g4a06g86e6ge0168987aa47"
+                    }
+                },
+                {
+                    "Id": "WLD_6",
+                    "Name": "6. Goblin scout ambush",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Three goblins scouting the area. A Perception check lets you spot them, otherwise they ambush you when you get closer. Can be challenging if you approach from the bottom of the hill.",
+                    "Handles": {
+                        "NameHandle": "hc05b53adgc880g4a66gaedegc090d8b46260",
+                        "DescriptionHandle": "h3e581e15g9a4ag4e0cg9bd5g1b8d98064107"
+                    }
+                },
+                {
+                    "Id": "WLD_7",
+                    "Name": "7. Crypt spiders",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Ten tiny spiders. They have a very small aggro range, so if you don't step on them you can get through without a fight.",
+                    "Handles": {
+                        "NameHandle": "hb89af609g9598g4c6eg9736g4bab71aa50ff",
+                        "DescriptionHandle": "hf7d7e9e2g960cg442cg91eage6aca16ded32"
+                    }
+                },
+                {
+                    "Id": "WLD_8",
+                    "Name": "8. Kobold looters",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Three kobolds come in to loot the place. They may join the battle if you aggro the skeletons first while the door's open.",
+                    "Handles": {
+                        "NameHandle": "h04e07175ga5b4g4545g9b92gc0716e104764",
+                        "DescriptionHandle": "he903b2d8g16b5g4992gae99ga7fc5796f5c8"
+                    }
+                },
+                {
+                    "Id": "WLD_9",
+                    "Name": "9. Oof the clumsy ogre",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Oof the ogre comes running in to help the goblin raiders as soon as Za'krug blows his horn. Yes, he's meant to randomly slip and fall over, he's clumsy.",
+                    "Handles": {
+                        "NameHandle": "hda6bdf10gf2b9g4a5dgb563g02b6152c045b",
+                        "DescriptionHandle": "h51f0a4a9g1ebdg46b5g835fgc0420959645d"
+                    }
+                },
+                {
+                    "Id": "WLD_10",
+                    "Name": "10. Thieves hiding treasure",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Two grove bandits hiding their treasure.",
+                    "Handles": {
+                        "NameHandle": "hc0b7fb14g1a6eg4ff5g9cd2gd6c12aff2e0d",
+                        "DescriptionHandle": "h5c39c95dga3deg4ca2gbdbbgbc8c1f963606"
+                    }
+                },
+                {
+                    "Id": "WLD_11",
+                    "Name": "11. Kuo-toa on the cove beach",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Two kuo-toa and a kuo-toa priest on the beach past the harpies.",
+                    "Handles": {
+                        "NameHandle": "haeb90520g3331g405aga4degf8b5fb52d651",
+                        "DescriptionHandle": "h01b110aag08f8g4beag968dg42d84f54f616"
+                    }
+                },
+                {
+                    "Id": "WLD_12",
+                    "Name": "12. Harpy Matriarch",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "The Harpy Matriarch, stronger than the other harpies but not quite a boss.",
+                    "Handles": {
+                        "NameHandle": "h5ca4c1e1g99b7g4bfag8333g6f8a7250e8af",
+                        "DescriptionHandle": "hf8977de3g6cccg4e98g9b23g77dd77160e81"
+                    }
+                },
+                {
+                    "Id": "WLD_13",
+                    "Name": "13. Eagle on the cliff",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "An eagle chilling on the cliff at the highest accessible area in the grove.",
+                    "Handles": {
+                        "NameHandle": "had33651dg8db4g4fa6gafa2g51eb0d52ffdb",
+                        "DescriptionHandle": "h39beb69egbce5g4f0cg8645gac1a6c994432"
+                    }
+                },
+                {
+                    "Id": "WLD_15",
+                    "Name": "15. Goblins at the Harper lookout",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Five goblins taking over the Harper lookout. The archers may climb the ladder and aggro the group above if you aren't careful.",
+                    "Handles": {
+                        "NameHandle": "h8a4b18c7g9c2dg46a5g9b13g77d92f00e007",
+                        "DescriptionHandle": "h65f1021ega403g49dbg8bccg44cf8b58f09d"
+                    }
+                },
+                {
+                    "Id": "WLD_16",
+                    "Name": "16. Harper lookout commander",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "The commander of the goblin group at the Harper lookout.",
+                    "Handles": {
+                        "NameHandle": "h34815deeg2df0g43d6g942cga078bd2d4720",
+                        "DescriptionHandle": "ha3f01e20gea78g44a8g9a76gcac3478414a4"
+                    }
+                },
+                {
+                    "Id": "WLD_17",
+                    "Name": "17. Troll under the bridge",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A troll under the bridge, a miniboss. It shouldn't aggro if you just walk over the bridge.",
+                    "Handles": {
+                        "NameHandle": "h4f1e111dg7bdfg4ff6g81a7gaf4988102ab0",
+                        "DescriptionHandle": "h0d96ba47gae4fg48ccg927egee6a7e4a72e1"
+                    }
+                },
+                {
+                    "Id": "WLD_18",
+                    "Name": "18. Bugbear champion",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Bonesnappah, the bugbear champion. If he's alive and Aradin left the grove, his group will be locked in combat with him.",
+                    "Handles": {
+                        "NameHandle": "he08dd118g83a4g4b00g82eagb609e8a2f859",
+                        "DescriptionHandle": "h11038da5g41c0g4005g97cdgdd2bf229d3eb"
+                    }
+                },
+                {
+                    "Id": "WLD_19",
+                    "Name": "19. Ancient Owlbear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "An Ancient Owlbear chilling on a dock. Not hostile unless you kill the other owlbears.",
+                    "Handles": {
+                        "NameHandle": "heb3ce1acgb68dg4544gb824gb7300b60a064",
+                        "DescriptionHandle": "hc2ec9bddgb7e4g4b61gb673g705798622369"
+                    }
+                },
+                {
+                    "Id": "WLD_20",
+                    "Name": "20. Fishing bear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A bear fishing in the stream.",
+                    "Handles": {
+                        "NameHandle": "hf801b163g7b7dg42f7g88c6g86c489afa6cc",
+                        "DescriptionHandle": "h0e452ce5ga3dfg44cfgabc6g179e64ffd8e2"
+                    }
+                },
+                {
+                    "Id": "WLD_21",
+                    "Name": "21. It's Complicated",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Bogsnap, Buthir's jealous ex, is looking for her. And is there a suspicious sound coming from one of those barrels? Open it to find Slegbezzle.",
+                    "Handles": {
+                        "NameHandle": "h04969edcg0da4g460agaea5g49049959a3e4",
+                        "DescriptionHandle": "h5738846ag3e95g40d6ga06ag520017f8843d"
+                    }
+                },
+                {
+                    "Id": "WLD_22",
+                    "Name": "22. Murderous bugbear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A bugbear standing over Arka's corpse, if you let her murder the goblin.",
+                    "Handles": {
+                        "NameHandle": "h626e3e7bge7deg4094gb285ge53697ac0ae7",
+                        "DescriptionHandle": "h993a5784g6f4bg4790gad80g7660bb10f47b"
+                    }
+                },
+                {
+                    "Id": "WLD_24",
+                    "Name": "24. Mama bear and baby bear",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Mama Bear and Baby Bear at a log crossing, a breadcrumb for anyone who didn't realise there's a passage there.",
+                    "Handles": {
+                        "NameHandle": "h1d797f93gb728g43c7g93cdg745dde41d24e",
+                        "DescriptionHandle": "h89cacd53ge44bg4d6cgb9d2g5976078c8043"
+                    }
+                },
+                {
+                    "Id": "WLD_25",
+                    "Name": "25. Will-o'-wisps",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Five will-o'-wisps. Be careful, they do lightning damage and you're standing in a swamp.",
+                    "Handles": {
+                        "NameHandle": "h535b3bf2g6ec2g47a9gb104g4db6a8c9cf75",
+                        "DescriptionHandle": "hde7077f5g31a7g4d7eg83edge0159a51730c"
+                    }
+                },
+                {
+                    "Id": "WLD_26",
+                    "Name": "26. Will-o'-wisp over the child",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A will-o'-wisp over the presumed dead child.",
+                    "Handles": {
+                        "NameHandle": "he4f35b01g3c66g4d08gbf77g07c3c6051d89",
+                        "DescriptionHandle": "hb82b9acfg744fg4dc2g91fbg1f7f99bc8cc4"
+                    }
+                },
+                {
+                    "Id": "WLD_27",
+                    "Name": "27. Kuo-toa behind the hag's house",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Three kuo-toa on the beach behind the hag's house.",
+                    "Handles": {
+                        "NameHandle": "h5859e2b8ga321g4008gbbbdge2be4ebe4761",
+                        "DescriptionHandle": "h731b7e16g8360g4e85g8d11g90b91d55dbe4"
+                    }
+                },
+                {
+                    "Id": "WLD_28",
+                    "Name": "28. Chicken run",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Approach from the bridge and a goblin chicken wrangler and Ziznut chase down five loose chickens. No fight, just flavour.",
+                    "Handles": {
+                        "NameHandle": "h61afb30fg94d0g4966g895ag3da52e0537ff",
+                        "DescriptionHandle": "hfc2b41cbgb037g49afg8fbbgf4b4da6e8ca6"
+                    }
+                },
+                {
+                    "Id": "WLD_29",
+                    "Name": "29. Bathing goblins",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Two stanky goblins bathing in the goblin bath under the bridge.",
+                    "Handles": {
+                        "NameHandle": "h47a00d57g13adg47a5gbd4bg845d62f23c3f",
+                        "DescriptionHandle": "hcc00f6e5g066eg4cbeg9ceag737cda807c7f"
+                    }
+                },
+                {
+                    "Id": "WLD_30",
+                    "Name": "30. Defiled temple spiders",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Even more spiders, 25 of them in two waves. Also avoidable if you don't step on them.",
+                    "Handles": {
+                        "NameHandle": "hcccb3149g8f30g491fg9e12g6de0fe57de97",
+                        "DescriptionHandle": "h1a7105dagdd3ag44cegb8aegd5bf6757a936"
+                    }
+                },
+                {
+                    "Id": "WLD_31",
+                    "Name": "31. Gnoll backdoor",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Three gnolls trying to figure out the backdoor to ambush the group inside. They'll set off the trap if you let them, and leave if you kill the boss out front first.",
+                    "Handles": {
+                        "NameHandle": "hb171dc7dg1d00g4169g8e32gaa444d86d67a",
+                        "DescriptionHandle": "h93300489g75f8g4bc6ga81bgf1b8f90dbc44"
+                    }
+                },
+                {
+                    "Id": "WLD_32",
+                    "Name": "32. Drow assassins",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Three drow assassins hiding, because drow don't give up that easily. Each has its own Perception check to spot it before it attacks you.",
+                    "Handles": {
+                        "NameHandle": "h101cc030g7a50g41a0g8c57g9deccaf9fd48",
+                        "DescriptionHandle": "h0d2a1530gc49eg4f4ag943eg4789bc11873a"
+                    }
+                },
+                {
+                    "Id": "WLD_33",
+                    "Name": "33. Juvenile red dragon",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Optional. A juvenile red dragon, awww he's just a baby. Break the tombstone on the road leading to the bridge to let him out, and he'll join the gith patrol's fight.",
+                    "Handles": {
+                        "NameHandle": "h1df75ae0g14acg4292g9346g38267aec3dd7",
+                        "DescriptionHandle": "hcfb16853gaf8eg460dga79fg7cb86fb59657"
+                    }
+                },
+                {
+                    "Id": "WLD_34",
+                    "Name": "34. Alpha Minotaur",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "An Alpha Minotaur patrolling with the other minotaurs.",
+                    "Handles": {
+                        "NameHandle": "h1d7f4fc9g4b30g4234gbc09g80c1c940399a",
+                        "DescriptionHandle": "h86729bf8g8de9g47b8ga3ceg244184dd8e71"
+                    }
+                },
+                {
+                    "Id": "WLD_35",
+                    "Name": "35. Zhentarim storage",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Freyja, Alister, Mustaf, Bobb and Theo, Zhentarim in the storage area. Same faction as the Zhentarim in the hideout.",
+                    "Handles": {
+                        "NameHandle": "h640eef39g9bf2g4d06gb1f8g81b0eb2520f9",
+                        "DescriptionHandle": "h95fc1fd0g7a6dg4292gb509g459bfdc4aab9"
+                    }
+                },
+                {
+                    "Id": "WLD_36",
+                    "Name": "36. Duergar patrol",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A duergar patrol of five: Slevnir, Irkse, Coekk, Ismi and Eislie. You might hear them coming.",
+                    "Handles": {
+                        "NameHandle": "h97cf351cgb337g4aa3g8518g5b02c7706f72",
+                        "DescriptionHandle": "h9ed439f9gb6c8g45fbgb6c8gd4b491fe9b7c"
+                    }
+                },
+                {
+                    "Id": "WLD_37",
+                    "Name": "37. Cave-in",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Break the boulder blocking the mineshaft to clear the cave-in and reveal a damaged beholder.",
+                    "Handles": {
+                        "NameHandle": "hc5da81a0g7786g4a3cgb852g53059799e565",
+                        "DescriptionHandle": "h5450966ag9d40g4246g9752gc827fb99396c"
+                    }
+                },
+                {
+                    "Id": "WLD_38",
+                    "Name": "38. Duergar on the other dock",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Sie, Widdle and Imeh, duergar on the other dock.",
+                    "Handles": {
+                        "NameHandle": "hb0f4c0eeg39feg4c07gb440gec28f0a4ba1c",
+                        "DescriptionHandle": "h145f4275g02aeg4deeg84c0g8b8ac8a181db"
+                    }
+                },
+                {
+                    "Id": "WLD_39",
+                    "Name": "39. Bulette nest",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A bulette nest. Nine baby bulettes hatch when you get close. Fun fact, baby bulettes kill and eat their mother.",
+                    "Handles": {
+                        "NameHandle": "hec39349dgfe6fg455cg9a59g2213d3141618",
+                        "DescriptionHandle": "h67df3780gbc83g462fg9b81gdcacbe68eec2"
+                    }
+                },
+                {
+                    "Id": "WLD_40",
+                    "Name": "40. Mega Mimic",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "The three Harper mimics merge into a Mega Mimic, and split back up when it dies.",
+                    "Handles": {
+                        "NameHandle": "hfb205295g4a33g4ddega092g38bd0a8a0f43",
+                        "DescriptionHandle": "hf49cd32eg3408g42efgaba8gb850b8114126"
+                    }
+                },
+                {
+                    "Id": "WLD_41",
+                    "Name": "41. Lava elemental",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A lava elemental comes out of the mithral vein when you break it.",
+                    "Handles": {
+                        "NameHandle": "h9cc59a4dg457bg475ega44egec9b80dbbb5d",
+                        "DescriptionHandle": "h4f21f903g5cb5g43d7g8028g0ddbb3c26f3f"
+                    }
+                },
+                {
+                    "Id": "WLD_43",
+                    "Name": "43. Grym upgrade",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Optional. Break the tombstone to unleash two Spirits of the Forge and upgrade Grym to Grym 2.0, making him harder to cheese.",
+                    "Handles": {
+                        "NameHandle": "h5177e495gc184g475cgb978g87245415d01c",
+                        "DescriptionHandle": "h06b9ed00g59b9g4568g95deg0234cd942bf1"
+                    }
+                },
+                {
+                    "Id": "WLD_Boss1",
+                    "Name": "Boss #1. Ol' Gregg",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Hidden boss, missable. You should never go out on Black Lake when the moon be full. On the boat to Grymforge, kill all the duergar then wait 60 seconds. Ol' Gregg won't show if you've already gone past him.",
+                    "Handles": {
+                        "NameHandle": "heaf29fe9g52cag4561g91edg7eac2f7dbdd9",
+                        "DescriptionHandle": "h5221edb2gde46g469fgbbaegf8f06179e470"
+                    }
+                },
+                {
+                    "Id": "WLD_Boss2",
+                    "Name": "Boss #2. Servants of Lolth",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Hidden boss. Light a candle to Lolth: light the candle in the shrine in the corner of the bibberbang field. Three Servants of Lolth answer the call.",
+                    "Handles": {
+                        "NameHandle": "hf40dbea2gbe95g436dgbd1dg5e71269a3ddb",
+                        "DescriptionHandle": "h07601b52gfdbag4aaeg90beg8ded00d22b19"
+                    }
+                }
+            ]
+        },
+        {
+            "TabId": "CRE",
+            "TabName": "Act 1b",
+            "TabDescription": "Mountain pass and the Creche. Untick an encounter to turn it off. Descriptions contain spoilers.",
+            "Handles": {
+                "NameHandle": "h04ba3737g6899g4b41gab23g4c92ff3e2386",
+                "DescriptionHandle": "h9def75f3gf443g4448g9d60g845dddd4ebcc"
+            },
+            "Settings": [
+                {
+                    "Id": "CRE_1",
+                    "Name": "1. Mountain goblins",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Six goblins found their way up to the mountains, with Cuckles the chicken. Cuckles bolts once the fight starts.",
+                    "Handles": {
+                        "NameHandle": "h9ffa7e67g9875g4ff9gba06g9b5106c6e130",
+                        "DescriptionHandle": "he6c19cf8g5462g47cfg8b3ag026dbf3306db"
+                    }
+                },
+                {
+                    "Id": "CRE_2",
+                    "Name": "2. Three-way battlefield",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "This is now a battlefield. Five githyanki march on the Death Shepherd, and three Absolute troops join on round 3, so get ready for a three-way fight.",
+                    "Handles": {
+                        "NameHandle": "h19e99db7gf631g45cfg987eg271a7d8ec4c1",
+                        "DescriptionHandle": "h8a2df9c9gf5fdg45ebg92d0g790de1fcda9d"
+                    }
+                },
+                {
+                    "Id": "CRE_3",
+                    "Name": "3. The darkness encroaches",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "The darkness encroaches. A shadow knight comes through the door.",
+                    "Handles": {
+                        "NameHandle": "hf43eca3agdb83g47ecg9a09gd14bda60b3d6",
+                        "DescriptionHandle": "h0829a76cg46fcg4b61ga6fdg57e94f7a8a7c"
+                    }
+                },
+                {
+                    "Id": "CRE_4",
+                    "Name": "4. Gondola gith",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Githyanki learnt how to operate a gondola, good job guys! Kara'i, Catfey, Zio, Iek'd and Ci'e'sm get off when the ferry goes up. A Perception check warns you first.",
+                    "Handles": {
+                        "NameHandle": "h795c5da4gbb48g44c0ga735ga4c5eba7de8d",
+                        "DescriptionHandle": "hbfd2adccgcd50g4718gaa25g2777500bc815"
+                    }
+                },
+                {
+                    "Id": "CRE_6",
+                    "Name": "6. Harpies",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Three harpies have settled in.",
+                    "Handles": {
+                        "NameHandle": "h762af556g65a0g4986ga989g8851536d4f6b",
+                        "DescriptionHandle": "h1882f4b7g7876g4084g9ed4g8b97f0020249"
+                    }
+                },
+                {
+                    "Id": "CRE_7",
+                    "Name": "7. Kobold picnic",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Aww, a cute picnic with Konran and Kemono.",
+                    "Handles": {
+                        "NameHandle": "h8dead620gc502g4d9dg8827gc5e40f35f3f6",
+                        "DescriptionHandle": "hb21763ccg8ad7g42d2g8480g7f4b1954d74d"
+                    }
+                },
+                {
+                    "Id": "CRE_8",
+                    "Name": "8. Gish'ra in the Creche",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Something is watching you... High Gish'ra F'a'de and Ember Gish'ra Hel'dom wait in the creche. A Perception check reveals them before they strike.",
+                    "Handles": {
+                        "NameHandle": "ha91765b9gaaa3g43d4gaee5gd613b560049e",
+                        "DescriptionHandle": "h8dd91318g8fb3g4664g93cfg315e0aafdc4f"
+                    }
+                },
+                {
+                    "Id": "CRE_9",
+                    "Name": "9. Spiritual weapons",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Find out what happens when you try to steal from a god. Taking the Blood of Lathander summons four spiritual weapons.",
+                    "Handles": {
+                        "NameHandle": "h2d656836g08f9g481bgb84ag1c9bee33a234",
+                        "DescriptionHandle": "hbada19bfge359g461fg9298g68b49d282270"
+                    }
+                },
+                {
+                    "Id": "CRE_10",
+                    "Name": "10. Gith prisoners",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Yani and two other gith prisoners. They break out and join in when the checkpoint fight kicks off.",
+                    "Handles": {
+                        "NameHandle": "he8220d38gec73g4ed1gbac5g841cfbc114bd",
+                        "DescriptionHandle": "hf613fe7egf1ceg4b3fga9a1g8ca2ecd82dca"
+                    }
+                },
+                {
+                    "Id": "CRE_11",
+                    "Name": "11. Mad Hand sorcerer",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Let's just say this fight is... hands on. Vinly Desh and her eight Mad Hands.",
+                    "Handles": {
+                        "NameHandle": "haaf8a085g5a55g4546g85a0g66c244fce417",
+                        "DescriptionHandle": "hed6126b9gf4abg49d7g98c6g7b7479438350"
+                    }
+                },
+                {
+                    "Id": "CRE_12",
+                    "Name": "12. Dawnmaster Vaseid",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Boss. Dawnmaster Vaseid gave his life to protect the Blood of Lathander, and now he'll judge if you're worthy. Good enough and he lets you pass with full XP. Neutral or evil and he fights, and at half HP Lathander blesses him to cast one of two massive spells. A successful Arcana check shows you which spell and where it's aimed, otherwise better heal up!",
+                    "Handles": {
+                        "NameHandle": "ha7258e93g6631g4dcdgbc27g9c5171907048",
+                        "DescriptionHandle": "h437afd3eg1684g434bg963ag475763287fbf"
+                    }
+                }
+            ]
+        },
+        {
+            "TabId": "SCL",
+            "TabName": "Act 2",
+            "TabDescription": "Shadow-Cursed Lands. Untick an encounter to turn it off. Descriptions contain spoilers.",
+            "Handles": {
+                "NameHandle": "hec128fe2g051eg41b4gb5a9gceb3e5d94928",
+                "DescriptionHandle": "h8e0600c8g0e4dg454bga829ga56ed43aba49"
+            },
+            "Settings": [
+                {
+                    "Id": "SCL_1",
+                    "Name": "1. Shadowcursed Githyanki",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Four shadow-cursed githyanki.",
+                    "Handles": {
+                        "NameHandle": "haf7dc645ga877g4e19gbc76g2b8aefa8ab5c",
+                        "DescriptionHandle": "h6107ba92gd710g4468gb118g3166e0d4c03d"
+                    }
+                },
+                {
+                    "Id": "SCL_2",
+                    "Name": "2. Shadow-cursed on the toilet",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A shadow-cursed guy on the toilet. Open the door on him and he's not happy about it.",
+                    "Handles": {
+                        "NameHandle": "h2390359cg3f05g4e59g9aefg1788ea82620f",
+                        "DescriptionHandle": "h521adb61g2801g4c2fgabc7g4a245eacbb56"
+                    }
+                },
+                {
+                    "Id": "SCL_3",
+                    "Name": "3. Shadowcursed family",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A shadow-cursed family of four.",
+                    "Handles": {
+                        "NameHandle": "h1f0f78a5g819dg4f35g91f5g0bd4d23d1bd3",
+                        "DescriptionHandle": "h845ec275g458fg4d88g9977ge7838dab9081"
+                    }
+                },
+                {
+                    "Id": "SCL_4",
+                    "Name": "4. Restless druids and Harpers",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Four Harpers and three druids rise from the dead as you pass.",
+                    "Handles": {
+                        "NameHandle": "h9a79ff8bg9917g4b02g9d34gf3ea1adc2a63",
+                        "DescriptionHandle": "hb73c1c94g8f92g4469g8ce1gc3eca5157456"
+                    }
+                },
+                {
+                    "Id": "SCL_5",
+                    "Name": "5. Shadowcursed druids and Harpers",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Two shadow-cursed druids and two shadow-cursed Harpers.",
+                    "Handles": {
+                        "NameHandle": "h9a60e23agbe0eg4580g9348gb461dc5885ff",
+                        "DescriptionHandle": "hd27983afg476ag4dc5gab5agfe39149431c5"
+                    }
+                },
+                {
+                    "Id": "SCL_6",
+                    "Name": "6. Meazel ambush",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Four meazels ambush you.",
+                    "Handles": {
+                        "NameHandle": "h80282472gac31g49e4g961dgcadf8cfd588b",
+                        "DescriptionHandle": "h50579739g3e27g43b9gab09g5c67edda9e26"
+                    }
+                },
+                {
+                    "Id": "SCL_7",
+                    "Name": "7. A lost child",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Andi, a lost child. An Arcana check senses the evil magic at work in him before he turns.",
+                    "Handles": {
+                        "NameHandle": "hb7492450g89d6g48d9g874bg1321c638021b",
+                        "DescriptionHandle": "h6ba41f6fge125g497bgbc21g6c34d80e0742"
+                    }
+                },
+                {
+                    "Id": "SCL_8",
+                    "Name": "8. Crazed squirrel chest",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "What could have done this to this chest... Open it and 15 crazed squirrels burst out.",
+                    "Handles": {
+                        "NameHandle": "h1ce03dd2g0798g4c9cg8766g79edf66a55f4",
+                        "DescriptionHandle": "h255f8cc9g4d34g47eeg9327g96540a17a53b"
+                    }
+                },
+                {
+                    "Id": "SCL_9",
+                    "Name": "9. Shadar-kai",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "N'saneh Att'er, a Shadar-Kai Soul Monger, with a Shadow Dancer and a Gloom Weaver.",
+                    "Handles": {
+                        "NameHandle": "h0a564956g35aag4f5fga957g9a9f6b887baf",
+                        "DescriptionHandle": "hc15acf3fgabc6g4717g8e21g40a5c552338d"
+                    }
+                },
+                {
+                    "Id": "SCL_10",
+                    "Name": "10. Ellie May's ring",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Something is missing from Ellie May's grave. Return her ring and talk to her spirit for a permanent Wisdom bonus.",
+                    "Handles": {
+                        "NameHandle": "h595a70f6gbe63g4b4fgaa87g614407d097f8",
+                        "DescriptionHandle": "hd11be90cgd9b8g4dd0gb748gdc4075f72259"
+                    }
+                },
+                {
+                    "Id": "SCL_11",
+                    "Name": "11. Balthazar event #1",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Balthazar raises five zombies in town: Damon Eyesz, Rekin Ky, Edin Mesic, Farsee Yer and Harry Ispup.",
+                    "Handles": {
+                        "NameHandle": "hfe5cd5b5g422cg4279g8669g67edbf8c20ca",
+                        "DescriptionHandle": "h7c49cc18g2691g476fg9ecdg889d0a4a8ab8"
+                    }
+                },
+                {
+                    "Id": "SCL_12",
+                    "Name": "12. Spider King",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "The Spider King. He bursts into a chestburster that keeps calling in more tiny spiders. Spiders and the chestburster already spawned in a fight won't be hidden by turning this off.",
+                    "Handles": {
+                        "NameHandle": "he15b8bd3gba71g4a89ga4c6ge61d4ec2e799",
+                        "DescriptionHandle": "hb0d452c2g6f95g4c3agba18gdf3dc6ecc63a"
+                    }
+                },
+                {
+                    "Id": "SCL_13",
+                    "Name": "13. Balthazar event #2",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Balthazar is back, this time with Necrofex.",
+                    "Handles": {
+                        "NameHandle": "h3285a1b6g18bdg4c44g871bgfe3d49d5ffa8",
+                        "DescriptionHandle": "h53aa4736g2c61g4022ga1bbgc6bcf7064824"
+                    }
+                }
+            ]
+        },
+        {
+            "TabId": "BGO",
+            "TabName": "Act 3",
+            "TabDescription": "Rivington. Untick an encounter to turn it off. Descriptions contain spoilers.",
+            "Handles": {
+                "NameHandle": "h47135a8egc729g4085ga80cg87fbdaa54048",
+                "DescriptionHandle": "he4d139dag093ag4571gb9c7ga6f92a2c9d38"
+            },
+            "Settings": [
+                {
+                    "Id": "BGO_2",
+                    "Name": "2. Hill giant and the chicken",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Don't get the chicken smell on you or you might attract something. Loot the dead chicken and a hill giant leaps in.",
+                    "Handles": {
+                        "NameHandle": "h9baa0601gf5c3g4cc7g83dbg91b9e0fd49c7",
+                        "DescriptionHandle": "h775ab66cg5b5bg4185g99e6g6602f94a556c"
+                    }
+                },
+                {
+                    "Id": "BGO_3",
+                    "Name": "3. Sea creatures on the beach",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Four sea creatures hiding on the beach. A Perception check spots them before they jump out.",
+                    "Handles": {
+                        "NameHandle": "h8a6e9cf8gd295g4448g8480gc5bc00389064",
+                        "DescriptionHandle": "h3adc854eg8c83g4333gbacagb3b9fd56dd1d"
+                    }
+                },
+                {
+                    "Id": "BGO_4",
+                    "Name": "4. Sea creatures at the wreck",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Four sea creatures hiding at the wrecked ship. A Perception check spots them before they jump out.",
+                    "Handles": {
+                        "NameHandle": "hd79a9abdg69d1g42d2g89d8g0a8377694856",
+                        "DescriptionHandle": "h888b51c1g1627g4210gbe49g3fe57e1eb7ac"
+                    }
+                },
+                {
+                    "Id": "BGO_5",
+                    "Name": "5. Murdered refugees",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "Mozz, Durr and Zumm, the \"murdered refugees\".",
+                    "Handles": {
+                        "NameHandle": "h8c6e3bd3g7363g4353gb2bfg59685734f1a9",
+                        "DescriptionHandle": "he270e5fdgd291g4b44g8cceg77a76cfbaa3d"
+                    }
+                },
+                {
+                    "Id": "BGO_6",
+                    "Name": "6. BODE",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "The Book of Demonic Ecstasy. Read it and a succubus and incubus come out a few seconds later. An Arcana check gives you a heads-up. They won't be hidden by turning this off if they've already been summoned.",
+                    "Handles": {
+                        "NameHandle": "h11f2c61egd5c3g48f8ga2a9g9fde96cc69f1",
+                        "DescriptionHandle": "hb4bc8dbdgf3d6g4f8eg92efg7ee98f15fe78"
+                    }
+                },
+                {
+                    "Id": "BGO_7",
+                    "Name": "7. Githyanki patrol",
+                    "Type": "checkbox",
+                    "Default": true,
+                    "Description": "A githyanki patrol of five veterans: Ka'zith, Velra, Zerith, Tza'veth and Vey'quor.",
+                    "Handles": {
+                        "NameHandle": "h2fd999c3g7d94g4966gac99gb822a1f1e5af",
+                        "DescriptionHandle": "h1fe2d961g616fg4143ga818gdc032183b128"
+                    }
+                }
+            ]
+        }
+    ]
+}

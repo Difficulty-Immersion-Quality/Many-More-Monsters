@@ -1,6 +1,8 @@
 -- ==================================== Helpers ====================================
 -- Load with: local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 
+local Data = Ext.Require("MonsterJam/Common/Data.lua")
+
 local Helpers = {}
 
 -- ==================================== Helpers - Overhead dialogue
@@ -25,11 +27,8 @@ end
 -- Gives the party MMM_PREPARED for the given number of turns, for when they spot an ambush coming
 
 function Helpers.PreparedBoost(duration)
-    for _, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-        local character = v.Uuid.EntityUuid
-        if Osi.IsTagged(character, "9f55390e-06b7-4f43-9b20-c96b7ee8462e") == 1 then
-            Osi.ApplyStatus(character, "MMM_PREPARED", duration, 1, character)
-        end
+    for _, row in ipairs(Osi.DB_Players:Get(nil)) do
+        Osi.ApplyStatus(row[1], "MMM_PREPARED", duration, 1, row[1])
     end
 end
 
@@ -62,18 +61,144 @@ function Helpers.InList(list, character)
     return false
 end
 
+-- ==================================== Helpers - Players
+
+function Helpers.Players()
+    local players = {}
+    for i, row in ipairs(Osi.DB_Players:Get(nil)) do
+        players[i] = row[1]
+    end
+    return players
+end
+
+function Helpers.PlayersNear(object, range)
+    local near = {}
+    for _, row in ipairs(Osi.DB_Players:Get(nil)) do
+        local distance = Osi.GetDistanceTo(object, row[1])
+        if distance and distance <= range then
+            near[#near + 1] = row[1]
+        end
+    end
+    return near
+end
+
+-- ==================================== Helpers - Level
+
+function Helpers.OnLevel(level)
+    return function()
+        return Osi.GetRegion(Osi.GetHostCharacter()) == level
+    end
+end
+
+-- ==================================== Helpers - Event state
+-- local GetEventState, SetEventState = Helpers.EventState("WildlandsEvents", Log), saves with the game
+
+function Helpers.EventState(name, log)
+    Ext.Vars.RegisterModVariable(ModuleUUID, name, { Server = true, Client = false, SyncToClient = false, Persistent = true })
+
+    local function Get(key)
+        local saved = Ext.Vars.GetModVariables(ModuleUUID)[name]
+        return saved and saved[key]
+    end
+
+    local function Set(key, value)
+        local vars  = Ext.Vars.GetModVariables(ModuleUUID)
+        local saved = vars[name] or {}
+        saved[key]  = value
+        vars[name]  = saved
+        log("Saved %s.%s: %s", name, key, type(value) == "table" and Ext.Json.Stringify(value) or tostring(value))
+    end
+
+    return Get, Set
+end
+
+-- ==================================== Helpers - Text
+
+function Helpers.Notify(character, handle)
+    Osi.ShowNotification(character, Ext.Loca.GetTranslatedString(handle))
+end
+
+function Helpers.MessageBox(character, handle)
+    Osi.OpenMessageBox(character, Ext.Loca.GetTranslatedString(handle))
+end
+
+-- ==================================== Helpers - Team Trajectile
+-- They get knocked down, get back up and run for it. Same in every act, only the escape spot changes
+
+local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
+
+function Helpers.TrioRunsOff(character, trio, escape, log)
+    for _, member in ipairs(trio) do
+        local thief = member.thief
+        if Helpers.UUID(character) == Helpers.UUID(thief) then
+            Osi.SetFlag(member.flag, Data.Null, 0, 1)
+            log("Team Trajectile: %s goes down and runs for it", member.name)
+            Osi.SetCanFight(thief, 0)
+            Osi.Resurrect(thief, "", 0)
+            Osi.AddBoosts(thief, "Invulnerable", "", thief)
+            Ext.Timer.WaitFor(2000, function()
+                Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
+                Helpers.SpeakOverhead(thief, "MMM_" .. string.upper(member.name) .. "RUNAWAY1")
+                Osi.ApplyStatus(thief, "MMM_IGNOREAOO", 60, 1, "")
+                Ext.Timer.WaitFor(2500, function()
+                    -- Second nudge in case the first move got interrupted
+                    Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
+                    Ext.Timer.WaitFor(4000, function()
+                        Osi.PlayEffect(thief, TrioPoof, "", 1)
+                        Ext.Timer.WaitFor(500, function()
+                            Osi.SetOnStage(thief, 0)
+                        end)
+                    end)
+                end)
+            end)
+            return
+        end
+    end
+end
+
+-- ==================================== Helpers - Display name
+-- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
+
+function Helpers.DisplayName(object)
+    local entity = Ext.Entity.Get(Helpers.UUID(object))
+    if not (entity and entity.DisplayName) then
+        return nil
+    end
+    local name = Ext.Loca.GetTranslatedString(entity.DisplayName.NameKey.Handle.Handle)
+    if name ~= "" then
+        return name
+    end
+end
+
+-- Just print the UUID if there's no DisplayName
+function Helpers.Print(object)
+    local name = Helpers.DisplayName(object)
+    local uuid = Helpers.UUID(object)
+    return name and ('"' .. name .. '" (' .. uuid .. ")") or uuid
+end
+
 -- ==================================== Helpers - Logging
 -- local Log = Helpers.Logger("WLD"), then Log("Oof spawned on round %s", round). Goes to log.txt only
 
 function Helpers.Logger(tag)
     return function(message, ...)
-        local args = table.pack(...)
-        local i = 0
-        -- Fills each %s by hand, so a nil or a missing value prints as nil instead of erroring
-        local text = string.gsub(message, "%%s", function()
-            i = i + 1
-            return tostring(args[i])
-        end)
+        if not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
+            return
+        end
+        local text
+        if not string.find(message, "%n", 1, true) then
+            text = string.format(message, ...)
+        else
+            local args = table.pack(...)
+            local i = 0
+            text = string.gsub(message, "%%([sn])", function(placeholder)
+                i = i + 1
+                if placeholder == "n" then
+                    return Helpers.Print(args[i])
+                end
+                return tostring(args[i])
+            end)
+        end
         Logger:BasicDebug("%s", "[" .. tag .. "] " .. text)
     end
 end

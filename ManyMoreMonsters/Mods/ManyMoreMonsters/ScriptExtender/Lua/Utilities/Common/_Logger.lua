@@ -99,11 +99,9 @@ local function GetRainbowText(text)
     return coloredText
 end
 
--- MMM doesn't have an MCM blueprint, so MCM.Get("log_level") warns and gives nil, and comparing nil throws
--- TODO: Put the MCM check back once there's a log_level setting
+-- Debug on/off. On by default without MCM
 function Logger:IsLogLevelEnabled(logLevel)
-    -- return not MCM and true or (MCM.Get("log_level") >= logLevel)
-    return true
+    return logLevel <= self.PrintTypes.INFO or MCM == nil or MCM.Get("debug")
 end
 
 --- Function to print text with custom colors, message type, custom prefix, rainbowText, and prefix length

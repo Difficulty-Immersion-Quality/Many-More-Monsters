@@ -1,27 +1,20 @@
 -- ==================================== Listeners ====================================
 -- Every Osiris event the mod cares about, registered once for the whole mod.
 
-local Mimics = Ext.Require("MonsterJam/Common/Mimics.lua")
-local WLD    = Ext.Require("MonsterJam/Levels/Wildlands.lua")      -- Act 1: Wilderness, Underdark, Grymforge
-local CRE    = Ext.Require("MonsterJam/Levels/Crechelands.lua")    -- Act 1b: Mountain Pass and Creche
-local SCL    = Ext.Require("MonsterJam/Levels/Shadowlands.lua")    -- Act 2: Shadow-Cursed Lands
-local BGO    = Ext.Require("MonsterJam/Levels/Rivingtonlands.lua") -- Act 3: Rivington
-local CTY    = Ext.Require("MonsterJam/Levels/Citylands.lua")      -- Act 3b: Lower City
-local END    = Ext.Require("MonsterJam/Levels/Brainlands.lua")     -- Act 3c: Upper City
-
+local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
-local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua") or {}
-local UUID       = Helpers.UUID
+local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Log        = Helpers.Logger("Listeners")
 local LogEntity  = Helpers.Logger("Entities")
 
 local LEVEL_MODULES = {
-    WLD_Main_A = WLD,
-    CRE_Main_A = CRE,
-    SCL_Main_A = SCL,
-    BGO_Main_A = BGO,
-    CTY_Main_A = CTY,
-    END_Main   = END,
+    WLD_Main_A = Ext.Require("MonsterJam/Levels/Wildlands.lua"),      -- Act 1: Wilderness, Underdark, Grymforge
+    CRE_Main_A = Ext.Require("MonsterJam/Levels/Crechelands.lua"),    -- Act 1b: Mountain Pass and Creche
+    SCL_Main_A = Ext.Require("MonsterJam/Levels/Shadowlands.lua"),    -- Act 2: Shadow-Cursed Lands
+    BGO_Main_A = Ext.Require("MonsterJam/Levels/Rivingtonlands.lua"), -- Act 3: Rivington
+    CTY_Main_A = Ext.Require("MonsterJam/Levels/Citylands.lua"),      -- Act 3b: Lower City
+    END_Main   = Ext.Require("MonsterJam/Levels/Brainlands.lua"),     -- Act 3c: Upper City
 }
 
 -- The level you're on. Set every time a level finishes loading
@@ -35,29 +28,46 @@ local function Dispatch(handler, ...)
     end
 end
 
--- TODO: Scrap the regex after putting all the dudes into SE.
+-- Logs anything that's in Encounters.lua
 local function LogEntityEvent(what, object)
-    local entry = Encounters[UUID(object)]
-    if entry then
-        LogEntity("%s: [%s] %s (%s)", what, entry.encounter, entry.name, object)
-    elseif string.find(object, "^MMM_") then
-        LogEntity("%s: %s", what, object)
+    if not level or not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
+        return
+    end
+    local label, name = Encounters.Find(object, string.sub(level, 1, 3))
+    if label then
+        LogEntity("%s: [%s] %s %n", what, label, name, object)
     end
 end
 
 -- ==================================== Loading ====================================
 
 Ext.Events.SessionLoaded:Subscribe(function()
-    CRE.ResetCounters()
     Log("Session loaded")
 end)
 
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
     level = level_name
     Log("Level loaded: %s", level_name)
+    local code = string.sub(level_name, 1, 3)
+    Encounters.Restore(code)
     Mimics.Create(level_name)
     Dispatch("Load")
+    Encounters.Hide(code)
 end)
+
+-- Immediate disabling/enabling of encounters, no loading required
+if Ext.ModEvents.BG3MCM then
+    Ext.ModEvents.BG3MCM["MCM_Setting_Saved"]:Subscribe(function(payload)
+        if payload.modUUID ~= ModuleUUID or not level then
+            return
+        end
+        Log("MCM %s set to %s", payload.settingId, tostring(payload.value))
+        local code = string.sub(level, 1, 3)
+        Encounters.Restore(code)
+        Encounters.Hide(code)
+        Ext.Timer.WaitFor(500, Patrols.Restart)
+    end)
+end
 
 -- ==================================== Combat ====================================
 
@@ -81,6 +91,7 @@ end)
 
 Ext.Osiris.RegisterListener("AttackedBy", 7, "after",
     function(defender, attackerOwner, attacker2, damageType, damageAmount, damageCause, storyActionID)
+        Mimics.TurnIntoMimic(defender, attackerOwner)
         Dispatch("OnAttackedBy", defender, attackerOwner)
     end)
 
@@ -108,7 +119,6 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "before", function(object, statu
     Dispatch("OnStatusApplied", object, status, cause)
 end)
 
--- TODO: Shouldn't they just be hidden instead of Invisible? (This is based on vanilla stuff and Invisible is used there... but is that good enough?)
 Ext.Osiris.RegisterListener("RollResult", 6, "after",
     function(eventName, roller, rollsubject, resultType, isActiveRoll, criticality)
         Dispatch("OnRollResult", eventName, roller, rollsubject, resultType, isActiveRoll)

@@ -252,10 +252,8 @@ using "PRONE_FALLEN"
 data "DisplayName" "hd4944a6bg7362g4af0g8411ga36d3e250148;1"
 // Can't move or take actions, bonus actions, or reactions, and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on Strength and Dexterity &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;. &lt;br&gt;&lt;br&gt;Attacks against a Prone creature have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; if they're made within [1] of the creature.&lt;br&gt;&lt;br&gt;A Prone creature must spend half its &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; to stand up.
 // data "Description" "hfe0869e3g3954g4eb1g915agd39ade42ecde;3"
-// Can't move or take actions, bonus actions, or reactions, and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on Strength and Dexterity &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;. &lt;br&gt;&lt;br&gt;Attacks against a Prone creature have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; if they're made within [1] of the creature.&lt;br&gt;&lt;br&gt;A Prone creature must spend half its &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; to stand up.
-data "Description" "hfe0869e3g3954g4eb1g915agd39ade42ecde;3"
-// Oof fell down and went boom! He is unable to use &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; to stand up.
-data "ExtraDescription" "h6cd48362g053dg47d7ga763g48feba5bea03;1"
+// Oof fell down and went boom! Can't move or take &lt;LSTag Tooltip="Action"&gt;actions&lt;/LSTag&gt;, &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;bonus actions&lt;/LSTag&gt;, or &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;reactions&lt;/LSTag&gt;, and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; and &lt;LSTag Tooltip="Dexterity"&gt;Dexterity&lt;/LSTag&gt; &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Attacks against a &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt; creature have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; if they're made within [1] of the creature.&lt;br&gt;&lt;br&gt;He is unable to use &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; to stand up.
+data "Description" "h6cd48362g053dg47d7ga763g48feba5bea03;1"
 // data "RemoveConditions" "(HasActionResource('Movement', 50, 0, true) and not HasPassive('Athlete_StandUp') and not HasPassive('LeapToYourFeet')) or (HasPassive('Athlete_StandUp') and HasActionResource('Movement', 1.5, 0)) or (HasActionResource('Movement', 1, 0, true) and HasPassive('Athlete_StandUp')) or (HasPassive('LeapToYourFeet') and HasActionResource('Movement', 1.5, 0)) or (HasActionResource('Movement', 1, 0, true) and HasPassive('LeapToYourFeet'))"
 data "RemoveConditions" ""
 // data "StatusPropertyFlags" "IgnoredByImmobilized;InitiateCombat"
@@ -285,7 +283,7 @@ using "DISARM"
 data "DisplayName" "hf6062eeegce12g4f15gaff8g698a47f35a2f;1"
 // An enemy has made you drop your weapon to the ground.
 // data "Description" "ha50fbaf7g046bg4255g8adegeb7ea837cc46;2"
-// Oof dropped his weapon mid-battle, how embarassing.
+// Oof dropped his weapon mid-battle, how embarrassing.
 data "Description" "hd1b30279gb513g4bbaga881g5725bfd1efe1;1"
 // data "Icon" "Action_DisarmingAttack_Melee"
 data "Icon" "statIcons_Disarmed"
@@ -1083,6 +1081,7 @@ data "StatsFunctors" "TriggerRandomCast(1,,WildMagic)"
 // A check is preformed when you approach him based on how many good vs evil acts you've done to this point.
 // Low enough score (aka Good) he will let you pass, grants full exp.
 // Too high of score (Neutral into Evil) and he won't let you pass.  At half hp Lathander will bless him to cast one of two massive spells.  A successful Arcana check will show you what spell it is and where it's targeted, otherwise better heal up!
+// TODO: Confirm the VFX works, looks like it's for a cast and not a continuous visual.
 
 new entry "MMM_LATHANDERSBLESSING"
 type "StatusData"
@@ -1094,7 +1093,7 @@ data "Description" "h88d02f89g21c2g4b8cgba4egedbfe8fea673;1"
 data "Icon" "Action_Cleric_RadianceOfTheDawn"
 data "FormatColor" "White"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog"
-data "Boosts" "ActionResourceBlock(Movement);ActionResourceBlock(BonusActionPoint);ActionResourceBlock(ReactionActionPoint);ActionResourceBlock(ActionPoint)"
+data "Boosts" "Invulnerable();ActionResourceBlock(Movement);ActionResourceBlock(BonusActionPoint);ActionResourceBlock(ReactionActionPoint);ActionResourceBlock(ActionPoint)"
 data "StatusEffect" "b21ec9bd-5f35-446e-cc8f-5458962c118e"
 
 // TODO: What is this description?
@@ -1103,21 +1102,16 @@ type "StatusData"
 data "StatusType" "BOOST"
 // Lathander is empowering Dawnmaster Vaseid!
 data "DisplayName" "hbf7bbc37gde41g46a1gb53bg8ff3aed90b60;1"
-// Unfortunately you don't recognize it.
-data "Description" "h0428c939g637eg4066ga658g6ae9c2ae103d;1"
 data "Icon" "Action_Cleric_RadianceOfTheDawn"
 data "FormatColor" "Yellow"
-data "StatusPropertyFlags" "ExcludeFromPortraitRendering;DisablePortraitIndicator"
-data "Boosts" "ActionResourceBlock(Movement);ActionResourceBlock(BonusActionPoint);ActionResourceBlock(ReactionActionPoint);ActionResourceBlock(ActionPoint)"
+data "StatusPropertyFlags" "ExcludeFromPortraitRendering;DisablePortraitIndicator;DisableCombatlog;ApplyToDead;IgnoreResting"
 
 new entry "MMM_DAWNMASTERSUNBEAM"
 type "StatusData"
 data "StatusType" "BOOST"
 using "MMM_DAWNMASTERGENERIC"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Zone_Sunbeam_Lathander"&gt;Sunbeams&lt;/LSTag&gt;!
+// Lathander is empowering Dawnmaster Vaseid to cast Sunbeams!
 data "DisplayName" "hffd7ab2ag4c9fg41cfgad38g462fc47ae591;1"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Zone_Sunbeam_Lathander"&gt;Sunbeams&lt;/LSTag&gt;!
-data "Description" "hffd7ab2ag4c9fg41cfgad38g462fc47ae591;1"
 
 new entry "MMM_Zone_Sunbeam_Lathander"
 type "SpellData"
@@ -1150,10 +1144,8 @@ new entry "MMM_DAWNMASTERFLAMESTRIKE"
 type "StatusData"
 data "StatusType" "BOOST"
 using "MMM_DAWNMASTERGENERIC"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Target_FlameStrike_Lathander"&gt;Flame Strikes&lt;/LSTag&gt;!
+// Lathander is empowering Dawnmaster Vaseid to cast Flame Strikes!
 data "DisplayName" "h086b5a23gb552g449eg8b81g5c26ebd7ba46;1"
-// Lathander is empowering Dawnmaster Vaseid to cast &lt;LSTag Type="Spell" Tooltip="MMM_Target_FlameStrike_Lathander"&gt;Flame Strikes&lt;/LSTag&gt;!
-data "Description" "h086b5a23gb552g449eg8b81g5c26ebd7ba46;1"
 
 new entry "MMM_Target_FlameStrike_Lathander"
 type "SpellData"
