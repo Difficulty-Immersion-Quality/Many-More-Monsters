@@ -152,24 +152,8 @@ SeaCreatures = {
     },
 }
 
-local function SeaCreatureAmbush(ambush)
-    local first = ambush.creatures[1]
-    if not EncounterOn(ambush.encounter) or not NeverAppeared(first) then
-        return
-    end
-    -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
-    if Osi.GetFlag(ambush.flag, Null) == 0 then
-        Osi.SetFlag(ambush.flag, Null, 0, 1)
-        Log("Sea creatures %s triggered", ambush.where)
-        Osi.RemoveStatus(ambush.hideout, ambush.aura)
-        for _, player in ipairs(PlayersNear(first, 30)) do
-            Log("%n rolls Perception for the sea creatures %s", player, ambush.where)
-            Osi.RequestPassiveRoll(player, first, "", "Perception",
-                DCs.Act3Challenging, 0, ambush.roll)
-        end
-        Ext.Timer.WaitFor(3000, function()
-            SeaCreatureAmbush(ambush)
-        end)
+local function SeaCreaturesJump(ambush)
+    if not EncounterOn(ambush.encounter) or not NeverAppeared(ambush.creatures[1]) then
         return
     end
     Log("Sea creatures %s jump out", ambush.where)
@@ -186,6 +170,32 @@ local function SeaCreatureAmbush(ambush)
         Ext.Timer.WaitFor(1000, function()
             Osi.Die(ambush.hideout, 0, ambush.hideout, 0, 1, 500)
         end)
+    end)
+end
+
+-- First time: switch the aura off, anyone close gets a roll to spot them, then they jump out 3s later.
+-- Anyone else walking in during those 3s doesn't set them off early
+local function SeaCreatureAmbush(ambush)
+    local first = ambush.creatures[1]
+    if not EncounterOn(ambush.encounter) or running[ambush] or not NeverAppeared(first) then
+        return
+    end
+    running[ambush] = true
+    if Osi.GetFlag(ambush.flag, Null) == 1 then
+        -- Already triggered before a save, straight to the jump
+        SeaCreaturesJump(ambush)
+        return
+    end
+    Osi.SetFlag(ambush.flag, Null, 0, 1)
+    Log("Sea creatures %s triggered", ambush.where)
+    Osi.RemoveStatus(ambush.hideout, ambush.aura)
+    for _, player in ipairs(PlayersNear(first, 30)) do
+        Log("%n rolls Perception for the sea creatures %s", player, ambush.where)
+        Osi.RequestPassiveRoll(player, first, "", "Perception",
+            DCs.Act3Challenging, 0, ambush.roll)
+    end
+    Ext.Timer.WaitFor(3000, function()
+        SeaCreaturesJump(ambush)
     end)
 end
 
