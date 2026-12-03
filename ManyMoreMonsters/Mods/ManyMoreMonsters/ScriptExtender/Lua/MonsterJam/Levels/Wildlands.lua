@@ -82,8 +82,12 @@ local function ModifyMonsters()
     for _, character in ipairs(NoSelfHealing) do
         Osi.PROC_SelfHealing_Disable(character)
     end
-    Osi.AddBoosts(E.AmbushID1, "StatusImmunity(BURNING)", "", E.AmbushID1) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
-    Osi.AddBoosts(E.AmbushID2, "StatusImmunity(BURNING)", "", E.AmbushID2) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
+    if Osi.IsInCombat(E.AmbushID1) == 0 then
+        Osi.AddBoosts(E.AmbushID1, "StatusImmunity(BURNING)", "", E.AmbushID1) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
+    end
+    if Osi.IsInCombat(E.AmbushID2) == 0 then
+        Osi.AddBoosts(E.AmbushID2, "StatusImmunity(BURNING)", "", E.AmbushID2) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
+    end
 end
 
 --if anything needs to be removed
