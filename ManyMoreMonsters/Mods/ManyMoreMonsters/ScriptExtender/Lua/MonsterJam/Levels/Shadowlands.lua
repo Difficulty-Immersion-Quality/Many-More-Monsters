@@ -2,6 +2,7 @@
 
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 
 local E        = Encounters.Level("SCL")

@@ -2,6 +2,7 @@
 
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 
 local E        = Encounters.Level("WLD")
@@ -146,104 +147,6 @@ function WLD.TrajectileDied(character)
 end
 
 -- ==================================== 5. Mind flayer ambush ====================================
-
---Intellect devourer 1 moving randomly
-local function ID1WalkAround()
-    if not OnLevel() then
-        return
-    end
-    if ((Osi.IsDead(E.AmbushID1) == 0) and Osi.IsInCombat(E.AmbushID1) == 0) then
-        local ID1RandomNumber = Ext.Math.Random(1, 6)
-        if ID1RandomNumber == 1 then
-            Osi.CharacterMoveToPosition(E.AmbushID1, 175.19821166992, 11.845703125, 321.48937988281, "Walk", "", 0)
-        elseif ID1RandomNumber == 2 then
-            Osi.CharacterMoveToPosition(E.AmbushID1, 178.29122924805, 11.8056640625, 326.66683959961, "Walk", "", 0)
-        elseif ID1RandomNumber == 3 then
-            Osi.CharacterMoveToPosition(E.AmbushID1, 183.79467773438, 12.64453125, 324.28033447266, "Walk", "", 0)
-        elseif ID1RandomNumber == 4 then
-            Osi.CharacterMoveToPosition(E.AmbushID1, 171.04406738281, 12.0458984375, 324.17138671875, "Walk", "", 0)
-        elseif ID1RandomNumber == 5 then
-            Osi.CharacterMoveToPosition(E.AmbushID1, 173.46469116211, 12.380859375, 332.41180419922, "Walk", "", 0)
-        elseif ID1RandomNumber == 6 then
-            Osi.CharacterMoveToPosition(E.AmbushID1, 179.89080810547, 11.873046875, 320.41668701172, "Walk", "", 0)
-        end
-        local ID1WaitTImer = Ext.Math.Random(1, 6)
-        if ID1WaitTImer == 1 then
-            Ext.Timer.WaitFor(6000, function()
-                ID1WalkAround()
-            end)
-        elseif ID1WaitTImer == 2 then
-            Ext.Timer.WaitFor(4000, function()
-                ID1WalkAround()
-            end)
-        elseif ID1WaitTImer == 3 then
-            Ext.Timer.WaitFor(6000, function()
-                ID1WalkAround()
-            end)
-        elseif ID1WaitTImer == 4 then
-            Ext.Timer.WaitFor(8000, function()
-                ID1WalkAround()
-            end)
-        elseif ID1WaitTImer == 5 then
-            Ext.Timer.WaitFor(10000, function()
-                ID1WalkAround()
-            end)
-        elseif ID1WaitTImer == 6 then
-            Ext.Timer.WaitFor(12000, function()
-                ID1WalkAround()
-            end)
-        end
-    end
-end
-
---Intellect devourer 2 moving randomly
-local function ID2WalkAround()
-    if not OnLevel() then
-        return
-    end
-    if ((Osi.IsDead(E.AmbushID2) == 0) and Osi.IsInCombat(E.AmbushID2) == 0) then
-        local ID1RandomNumber = Ext.Math.Random(1, 6)
-        if ID1RandomNumber == 1 then
-            Osi.CharacterMoveToPosition(E.AmbushID2, 175.19821166992, 11.845703125, 321.48937988281, "Walk", "", 0)
-        elseif ID1RandomNumber == 2 then
-            Osi.CharacterMoveToPosition(E.AmbushID2, 178.29122924805, 11.8056640625, 326.66683959961, "Walk", "", 0)
-        elseif ID1RandomNumber == 3 then
-            Osi.CharacterMoveToPosition(E.AmbushID2, 183.79467773438, 12.64453125, 324.28033447266, "Walk", "", 0)
-        elseif ID1RandomNumber == 4 then
-            Osi.CharacterMoveToPosition(E.AmbushID2, 171.04406738281, 12.0458984375, 324.17138671875, "Walk", "", 0)
-        elseif ID1RandomNumber == 5 then
-            Osi.CharacterMoveToPosition(E.AmbushID2, 173.46469116211, 12.380859375, 332.41180419922, "Walk", "", 0)
-        elseif ID1RandomNumber == 6 then
-            Osi.CharacterMoveToPosition(E.AmbushID2, 179.89080810547, 11.873046875, 320.41668701172, "Walk", "", 0)
-        end
-        local ID1WaitTImer = Ext.Math.Random(1, 6)
-        if ID1WaitTImer == 1 then
-            Ext.Timer.WaitFor(6000, function()
-                ID2WalkAround()
-            end)
-        elseif ID1WaitTImer == 2 then
-            Ext.Timer.WaitFor(4000, function()
-                ID2WalkAround()
-            end)
-        elseif ID1WaitTImer == 3 then
-            Ext.Timer.WaitFor(6000, function()
-                ID2WalkAround()
-            end)
-        elseif ID1WaitTImer == 4 then
-            Ext.Timer.WaitFor(8000, function()
-                ID2WalkAround()
-            end)
-        elseif ID1WaitTImer == 5 then
-            Ext.Timer.WaitFor(10000, function()
-                ID2WalkAround()
-            end)
-        elseif ID1WaitTImer == 6 then
-            Ext.Timer.WaitFor(12000, function()
-                ID2WalkAround()
-            end)
-        end
-    end
-end
 
 -- The patrolling Intellect Devourers lose their fire immunity once the fight starts
 function WLD.FlayerAmbushFight(object)
@@ -551,57 +454,6 @@ end
 
 -- ==================================== 30. Defiled temple spiders ====================================
 
---Defiled Spider moving randomly
-local function SpiderWalkAround()
-    if not OnLevel() then
-        return
-    end
-    if ((Osi.IsDead(E.DSpider0) == 0) and Osi.IsInCombat(E.DSpider0) == 0) then
-        local SpiderRandomNumber = Ext.Math.Random(1, 7)
-        if SpiderRandomNumber == 1 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 438.22686767578, 25.8388671875, 57.966297149658, "Walk", "", 0)
-        elseif SpiderRandomNumber == 2 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 442.64138793945, 26.888671875, 56.68480682373, "Walk", "", 0)
-        elseif SpiderRandomNumber == 3 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 444.71240234375, 26.8505859375, 51.396965026855, "Walk", "", 0)
-        elseif SpiderRandomNumber == 4 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 436.45941162109, 26.681640625, 48.620922088623, "Walk", "", 0)
-        elseif SpiderRandomNumber == 5 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 433.31500244141, 25.83984375, 51.7145652771, "Walk", "", 0)
-        elseif SpiderRandomNumber == 6 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 428.85806274414, 27.0302734375, 52.572315216064, "Walk", "", 0)
-        elseif SpiderRandomNumber == 7 then
-            Osi.CharacterMoveToPosition(E.DSpider0, 430.55804443359, 26.470703125, 57.241092681885, "Walk", "", 0)
-        end
-        local SpiderWaitTImer = Ext.Math.Random(1, 6)
-        if SpiderWaitTImer == 1 then
-            Ext.Timer.WaitFor(1000, function()
-                SpiderWalkAround()
-            end)
-        elseif SpiderWaitTImer == 2 then
-            Ext.Timer.WaitFor(2000, function()
-                SpiderWalkAround()
-            end)
-        elseif SpiderWaitTImer == 3 then
-            Ext.Timer.WaitFor(3000, function()
-                SpiderWalkAround()
-            end)
-        elseif SpiderWaitTImer == 4 then
-            Ext.Timer.WaitFor(4000, function()
-                SpiderWalkAround()
-            end)
-        elseif SpiderWaitTImer == 5 then
-            Ext.Timer.WaitFor(5000, function()
-                SpiderWalkAround()
-            end)
-        elseif SpiderWaitTImer == 6 then
-            Ext.Timer.WaitFor(6000, function()
-                SpiderWalkAround()
-            end)
-        end
-    end
-end
-
 --Summon the spider horde wave 1
 local function SpiderHorde()
     Log("Defiled spiders: wave 1")
@@ -877,22 +729,14 @@ end
 
 --DUERGAR Army 1
 local function DUERGARARMYMARCH1()
-    Osi.CharacterMoveToPosition(E.DArmyRanger, 110.90492248535, 35.689453125, -139.38722229004, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyCleric1, 112.53665924072, 35.4873046875, -142.98348999023, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyNecro, 114.25225067139, 35.4716796875, -146.46734619141, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyFighter, 115.45721435547, 35.5302734375, -142.65972900391, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyCleric2, 110.30414581299, 35.236328125, -143.58641052246, "Walk", "", 0)
+    Patrols.GoTo(E.DArmyRanger, 2) -- east end, by the first trigger
     Osi.SetOnStage(E.DuergarTrigger1, 0)
     Osi.SetOnStage(E.DuergarTrigger2, 0)
 end
 
 --DUERGAR Army 2
 local function DUERGARARMYMARCH2()
-    Osi.CharacterMoveToPosition(E.DArmyRanger, 34.75, 23.7255859375, -159.75, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyCleric1, 31.695579528809, 23.3232421875, -160.90824890137, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyNecro, 28.343914031982, 22.9306640625, -162.59091186523, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyFighter, 31.629081726074, 24.56640625, -156.77754211426, "Walk", "", 0)
-    Osi.CharacterMoveToPosition(E.DArmyCleric2, 29.215038299561, 24.3291015625, -157.20526123047, "Walk", "", 0)
+    Patrols.GoTo(E.DArmyRanger, 4) -- west end, by the second trigger
     Osi.SetOnStage(E.DuergarTrigger1, 0)
     Osi.SetOnStage(E.DuergarTrigger2, 0)
 end
@@ -1521,15 +1365,8 @@ function WLD.Load()
         RemoveItems()
     end
     ModifyMonsters()
-    if EncounterOn(5) then
-        ID1WalkAround()
-        ID2WalkAround()
-    end
-    if EncounterOn(30) then
-        SpiderWalkAround()
-    end
     UrinatingGoblin()
-    -- Patrols are in Common/Patrols.lua
+    -- Patrols and wanderers are in Common/Patrols.lua
     GrymFailsafe()
     -- MikeTalking()
     ResumeInterruptedEvents()

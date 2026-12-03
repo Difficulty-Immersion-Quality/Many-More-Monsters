@@ -1,8 +1,8 @@
 -- ==================================== Patrols ====================================
--- Patrols walk from point to point. If one gets stuck for 5 seconds, they skip that point and head for the next.
+-- Patrols walk from destination to destination. If one gets stuck for 5 seconds, they skip that destination and head for the next.
 -- When a fight starts they stop patrolling, otherwise the engine just teleports they asses to their destination.
 -- When they leave combat they just resume what they were doing without issue.
--- The point they're heading to gets saved and they'll continue from where they left off. 
+-- The destination they're heading to gets saved and they'll continue from where they left off. 
 -- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load.
 
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
@@ -11,45 +11,61 @@ local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 local UUID       = Helpers.UUID
 local Log        = Helpers.Logger("Patrols")
 
+local Patrols = {}
+
 local WLD = Encounters.Level("WLD")
 local BGO = Encounters.Level("BGO")
 
 -- ==================================== Routes ====================================
--- Each point has one { x, y, z } per member, in the same order as members. They don't continue the patrol until everyone gets to their spot.
+-- Each destination has one { x, y, z } per member, in the same order as members. They don't continue the patrol until everyone gets to their spot.
 -- Speed options: "Stroll", "Walk", "Run" or "Sprint".
 
 -- Template: single dude
 -- {
 --     members = { WLD.SomeCharacter },
---     speed = "Walk",                                      -- how they move between points, unless a point says otherwise
---     pause = 2000,                                        -- how long they wait at each point in ms, unless a point says otherwise
---     points = {
+--     speed = "Walk",                                      -- how they move between destinations, unless a destination says otherwise
+--     pause = 2000,                                        -- how long they wait at each destination in ms, unless a destination says otherwise
+--     destinations = {
 --         { 0.0, 0.0, 0.0 },                               -- uses the defaults above
---         { 0.0, 0.0, 0.0, speed = "Run" },                -- runs to this point
+--         { 0.0, 0.0, 0.0, speed = "Run" },                -- runs to this destination
 --         { 0.0, 0.0, 0.0, pause = 6000 },                 -- waits 6 seconds once here
 --         { 0.0, 0.0, 0.0, speed = "Sprint", pause = 0 },  -- sprints here and moves straight on
 --     },
 -- },
 
 -- Template: group
--- Same as above, but each point lists one position per member, in the same order as members.
+-- Same as above, but each destination lists one position per member, in the same order as members.
 -- {
 --     members = { BGO.Member1, BGO.Member2 },
 --     speed = "Walk",
 --     pause = 4000,
---     points = {
---         -- Point A
+--     destinations = {
+--         -- Destination A
 --         {
 --             { 0.0, 0.0, 0.0 }, -- where Member1 stands
 --             { 0.0, 0.0, 0.0 }, -- where Member2 stands
 --         },
---         -- Point B, they run here and wait 8 seconds
+--         -- Destination B, they run here and wait 8 seconds
 --         {
 --             { 0.0, 0.0, 0.0 }, -- where Member1 stands
 --             { 0.0, 0.0, 0.0 }, -- where Member2 stands
 --             speed = "Run",
 --             pause = 8000,
 --         },
+--     },
+-- },
+
+-- Template: wanderer
+-- Picks a random destination each time instead of going in order, and a list of pauses picks one at random.
+-- {
+--     members = { WLD.SomeCharacter },
+--     speed = "Walk",
+--     pause = { 2000, 4000, 6000 },
+--     wander = true,
+--     destinations = {
+--         { 0.0, 0.0, 0.0 },
+--         { 0.0, 0.0, 0.0 },
+--         { 0.0, 0.0, 0.0 },
 --     },
 -- },
 
@@ -61,7 +77,7 @@ local patrolsByLevel = {
             members = { WLD.AlphaM },
             speed = "Walk",
             pause = 2000,
-            points = {
+            destinations = {
                 { 169.73611450195, 53.6142578125, -183.00788879395 },
                 { 156.88412475586, 52.0478515625, -190.68255615234 },
                 { 142.38371276855, 48.875, -166.44003295898 },
@@ -80,7 +96,7 @@ local patrolsByLevel = {
             members = { WLD.ZhentDog },
             speed = "Walk",
             pause = 3000,
-            points = {
+            destinations = {
                 { 152.68583679199, 61.4921875, -95.309364318848 },
                 { 152.83081054688, 60.166015625, -76.960983276367 },
             },
@@ -90,7 +106,7 @@ local patrolsByLevel = {
             members = { WLD.DockDuergar },
             speed = "Walk",
             pause = 2000,
-            points = {
+            destinations = {
                 { -8.5683917999268, -0.0341796875, -242.24417114258, pause = 5000 },
                 { -7.3731317520142, 0.0478515625, -240.70755004883 },
                 { -14.048858642578, 0.609375, -233.88357543945 },
@@ -104,9 +120,94 @@ local patrolsByLevel = {
             members = { WLD.MamaBear },
             speed = "Walk",
             pause = 4000,
-            points = {
+            destinations = {
                 { -37.9689, 12.90234, 310.9056 },
                 { -45.38582, 16.61328, 321.6407, speed = "Stroll" },
+            },
+        },
+        -- Mind flayer ambush devourers wandering
+        {
+            members = { WLD.AmbushID1 },
+            speed = "Walk",
+            pause = { 6000, 4000, 6000, 8000, 10000, 12000 },
+            wander = true,
+            destinations = {
+                { 175.19821166992, 11.845703125, 321.48937988281 },
+                { 178.29122924805, 11.8056640625, 326.66683959961 },
+                { 183.79467773438, 12.64453125, 324.28033447266 },
+                { 171.04406738281, 12.0458984375, 324.17138671875 },
+                { 173.46469116211, 12.380859375, 332.41180419922 },
+                { 179.89080810547, 11.873046875, 320.41668701172 },
+            },
+        },
+        {
+            members = { WLD.AmbushID2 },
+            speed = "Walk",
+            pause = { 6000, 4000, 6000, 8000, 10000, 12000 },
+            wander = true,
+            destinations = {
+                { 175.19821166992, 11.845703125, 321.48937988281 },
+                { 178.29122924805, 11.8056640625, 326.66683959961 },
+                { 183.79467773438, 12.64453125, 324.28033447266 },
+                { 171.04406738281, 12.0458984375, 324.17138671875 },
+                { 173.46469116211, 12.380859375, 332.41180419922 },
+                { 179.89080810547, 11.873046875, 320.41668701172 },
+            },
+        },
+        -- Duergar patrol, back and forth through where they start to each end of the route
+        {
+            members = { WLD.DArmyRanger, WLD.DArmyCleric1, WLD.DArmyNecro, WLD.DArmyFighter, WLD.DArmyCleric2 },
+            speed = "Walk",
+            pause = 4000,
+            destinations = {
+                -- Start
+                {
+                    { 69.11038, 23.570312, -161.34369 },
+                    { 70.923256, 24.261719, -164.5007 },
+                    { 74.39152, 24.564453, -165.55455 },
+                    { 76.466736, 24.47754, -161.34323 },
+                    { 66.25, 23.28711, -164.25 },
+                },
+                -- East end, by the first trigger
+                {
+                    { 110.90492248535, 35.689453125, -139.38722229004 },
+                    { 112.53665924072, 35.4873046875, -142.98348999023 },
+                    { 114.25225067139, 35.4716796875, -146.46734619141 },
+                    { 115.45721435547, 35.5302734375, -142.65972900391 },
+                    { 110.30414581299, 35.236328125, -143.58641052246 },
+                },
+                -- Start
+                {
+                    { 69.11038, 23.570312, -161.34369 },
+                    { 70.923256, 24.261719, -164.5007 },
+                    { 74.39152, 24.564453, -165.55455 },
+                    { 76.466736, 24.47754, -161.34323 },
+                    { 66.25, 23.28711, -164.25 },
+                },
+                -- West end, by the second trigger
+                {
+                    { 34.75, 23.7255859375, -159.75 },
+                    { 31.695579528809, 23.3232421875, -160.90824890137 },
+                    { 28.343914031982, 22.9306640625, -162.59091186523 },
+                    { 31.629081726074, 24.56640625, -156.77754211426 },
+                    { 29.215038299561, 24.3291015625, -157.20526123047 },
+                },
+            },
+        },
+        -- Defiled temple bait spider wandering
+        {
+            members = { WLD.DSpider0 },
+            speed = "Walk",
+            pause = { 1000, 2000, 3000, 4000, 5000, 6000 },
+            wander = true,
+            destinations = {
+                { 438.22686767578, 25.8388671875, 57.966297149658 },
+                { 442.64138793945, 26.888671875, 56.68480682373 },
+                { 444.71240234375, 26.8505859375, 51.396965026855 },
+                { 436.45941162109, 26.681640625, 48.620922088623 },
+                { 433.31500244141, 25.83984375, 51.7145652771 },
+                { 428.85806274414, 27.0302734375, 52.572315216064 },
+                { 430.55804443359, 26.470703125, 57.241092681885 },
             },
         },
     },
@@ -117,7 +218,7 @@ local patrolsByLevel = {
             members = { BGO.RivingtonPatrol1, BGO.RivingtonPatrol2, BGO.RivingtonPatrol3, BGO.RivingtonPatrol4, BGO.RivingtonPatrol5 },
             speed = "Walk",
             pause = 4000,
-            points = {
+            destinations = {
                 -- B
                 {
                     { 21.68291, 0.721924, 89.51641 },
@@ -139,22 +240,6 @@ local patrolsByLevel = {
     },
 }
 
--- Not patrols, but they walk around on scripts and also need cancelling on combat
-local cancelOnCombatByLevel = {
-    WLD_Main_A = {
-        -- Random wanderers
-        WLD.AmbushID1,
-        WLD.AmbushID2,
-        WLD.DSpider0,
-        -- Duergar army march
-        WLD.DArmyRanger,
-        WLD.DArmyCleric1,
-        WLD.DArmyNecro,
-        WLD.DArmyFighter,
-        WLD.DArmyCleric2,
-    },
-}
-
 -- ==================================== Runner ====================================
 
 local patrolTolerance = 2
@@ -162,7 +247,6 @@ local patrolStallTimeout = 5000
 local patrolProgressMin = 0.5
 
 local activePatrols      = {}
-local activeCancels      = {}
 local activeDestinations = {}
 
 -- TODO: This blacklisting needs to be much more robust. Just check for Player?
@@ -184,14 +268,14 @@ local function KeepPatrolling(patrol)
 end
 
 -- ==================================== Runner - Save Destinations
--- Save the point each patrol is heading for and update it as they reach their destinations, so they can resume what they were doing after loading.
+-- Save the destination each patrol is heading for and update it as they reach their destinations, so they can resume what they were doing after loading.
 
 Ext.Vars.RegisterModVariable(ModuleUUID, "PatrolNext", { Server = true, Client = false, SyncToClient = false, Persistent = true })
 
 local function StoredPatrolDestination(patrol)
     local saved = Ext.Vars.GetModVariables(ModuleUUID).PatrolNext
     local index = saved and saved[UUID(patrol.members[1])]
-    if not index or index > #patrol.points then
+    if not index or index > #patrol.destinations then
         return 1
     end
     return index
@@ -206,19 +290,38 @@ end
 
 -- ==================================== Runner - Core
 
-local function PatrolLocation(point, memberIndex)
-    if type(point[1]) == "table" then
-        return point[memberIndex]
+-- A list of pauses to pick from at random
+local function PatrolPause(patrol, destination)
+    local pause = destination.pause or patrol.pause
+    if type(pause) == "table" then
+        return pause[Ext.Math.Random(1, #pause)]
     end
-    return point
+    return pause
+end
+
+-- Destinations in order, or anywhere but where they are for wanderers
+local function NextPatrolDestination(patrol, index)
+    local count = #patrol.destinations
+    if patrol.wander and count > 1 then
+        local pick = Ext.Math.Random(1, count - 1)
+        return pick >= index and pick + 1 or pick
+    end
+    return index % count + 1
+end
+
+local function PatrolLocation(destination, memberIndex)
+    if type(destination[1]) == "table" then
+        return destination[memberIndex]
+    end
+    return destination
 end
 
 -- Check how far the whole patrol still has to go and if everyone's arrived
-local function CheckPatrolProgress(patrol, point)
+local function CheckPatrolProgress(patrol, destination)
     local total = 0
     local arrived = true
     for i, character in ipairs(patrol.members) do
-        local pos = PatrolLocation(point, i)
+        local pos = PatrolLocation(destination, i)
         local dist = Osi.GetDistanceToPosition(character, pos[1], pos[2], pos[3])
         if not dist then
             return nil, false
@@ -235,12 +338,12 @@ local function PatrolDeezNuts(patrol, index)
     if not KeepPatrolling(patrol) then
         return
     end
-    local point = patrol.points[index]
+    local destination = patrol.destinations[index]
     activeDestinations[patrol] = index
     StorePatrolDestination(patrol, index)
     for i, character in ipairs(patrol.members) do
-        local pos = PatrolLocation(point, i)
-        Osi.CharacterMoveToPosition(character, pos[1], pos[2], pos[3], point.speed or patrol.speed, "", 0)
+        local pos = PatrolLocation(destination, i)
+        Osi.CharacterMoveToPosition(character, pos[1], pos[2], pos[3], destination.speed or patrol.speed, "", 0)
     end
     local stalled = 0
     local lastLeft = nil
@@ -248,7 +351,7 @@ local function PatrolDeezNuts(patrol, index)
         if activeDestinations[patrol] ~= index or not KeepPatrolling(patrol) then
             return
         end
-        local left, arrived = CheckPatrolProgress(patrol, point)
+        local left, arrived = CheckPatrolProgress(patrol, destination)
         if left and lastLeft and lastLeft - left >= patrolProgressMin then
             stalled = 0
         else
@@ -258,13 +361,13 @@ local function PatrolDeezNuts(patrol, index)
         -- Arrived, or stuck
         if arrived or stalled >= patrolStallTimeout then
             if not arrived then
-                Log("Patrol %n stuck, skipping point %s", patrol.members[1], index)
+                Log("Patrol %n stuck, skipping destination %s", patrol.members[1], index)
             end
-            Ext.Timer.WaitFor(point.pause or patrol.pause, function()
+            Ext.Timer.WaitFor(PatrolPause(patrol, destination), function()
                 if activeDestinations[patrol] ~= index then
                     return
                 end
-                PatrolDeezNuts(patrol, index % #patrol.points + 1)
+                PatrolDeezNuts(patrol, NextPatrolDestination(patrol, index))
             end)
         else
             Ext.Timer.WaitFor(1000, WaitForArrival)
@@ -276,15 +379,28 @@ end
 -- ==================================== Runner - Start & Stop
 
 local function StartPatrol(patrol)
-    Log("Patrol starting: %n, heading for point %s", patrol.members[1], StoredPatrolDestination(patrol))
+    Log("Patrol starting: %n, heading for destination %s", patrol.members[1], StoredPatrolDestination(patrol))
     PatrolDeezNuts(patrol, StoredPatrolDestination(patrol))
 end
 
 -- Yeet all
 local function StopAllPatrols()
     activePatrols      = {}
-    activeCancels      = {}
     activeDestinations = {}
+end
+
+-- For more dynamic patrolling that can react to something in a level file, e.g. a trigger sending them toward the party
+function Patrols.GoTo(character, index)
+    local patrol = activePatrols[UUID(character)]
+    if not patrol or activeDestinations[patrol] == index then
+        return
+    end
+    if not activeDestinations[patrol] then
+        StorePatrolDestination(patrol, index)
+        return
+    end
+    Log("Patrol %n sent to destination %s", character, index)
+    PatrolDeezNuts(patrol, index)
 end
 
 -- ==================================== Runner - Cancel Movement
@@ -310,9 +426,6 @@ end
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
     -- _P("Patrols", level_name, #(patrolsByLevel[level_name] or {}))
     StopAllPatrols()
-    for _, character in ipairs(cancelOnCombatByLevel[level_name] or {}) do
-        activeCancels[UUID(character)] = true
-    end
     for _, patrol in ipairs(patrolsByLevel[level_name] or {}) do
         for _, character in ipairs(patrol.members) do
             activePatrols[UUID(character)] = patrol
@@ -336,12 +449,8 @@ end)
 -- ==================================== Listeners - Combat
 
 Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, combatGuid)
-    local id = UUID(object)
-    local patrol = activePatrols[id]
-    if patrol then
+    if activePatrols[UUID(object)] then
         Log("Patrol %n in combat, stopping", object)
-    end
-    if patrol or activeCancels[id] then
         CancelScriptedMove(object)
     end
 end)
@@ -355,12 +464,16 @@ Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object, combatGui
         Ext.Timer.WaitFor(3000, function()
             restartPending[patrol] = nil
             if activePatrols[UUID(object)] == patrol then
-                Log("Patrol %n left combat, heading for point %s", object, StoredPatrolDestination(patrol))
+                Log("Patrol %n left combat, heading for destination %s", object, StoredPatrolDestination(patrol))
                 StartPatrol(patrol)
             end
         end)
     end
 end)
+
+-- ==================================== Return ====================================
+
+return Patrols
 
 -- ==================================== Old versions - 4.4.8.0 and prior ====================================
 
