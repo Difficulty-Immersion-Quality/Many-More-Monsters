@@ -1,7 +1,7 @@
 -- ==================================== Console helpers ====================================
 -- TODO: register console commands > globals. But this was not really used anyway.
 
--- Lists every character within radius of the host, closest first. Global on purpose so the console can reach it
+-- Lists every character within radius of the host, closest first
 local function GetNearbyCharacters(radius)
     local host   = Ext.Entity.Get(Osi.GetHostCharacter())
     local nearby = {}

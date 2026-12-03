@@ -847,9 +847,9 @@ function WLD.BossMarkerBroken(item)
     end
 end
 
--- With the tombstone broken, the forge spirits come out instead of regular Grym
-function WLD.GrymOnStage(object)
-    if UUID(object) == UUID(E.Grym) and EncounterOn(43) then
+-- With the tombstone broken, the forge spirits come out instead of regular Grym. Only when he goes on, not off
+function WLD.GrymOnStage(object, isOnStageNow)
+    if isOnStageNow == 1 and UUID(object) == UUID(E.Grym) and EncounterOn(43) then
         if Osi.IsDestroyed(E.GrymBossMarker) == 0 then
             return
         end
@@ -1171,7 +1171,7 @@ function WLD.OnFlagSet(flag)
 end
 
 function WLD.OnWentOnStage(object, isOnStageNow)
-    WLD.GrymOnStage(object) -- 43
+    WLD.GrymOnStage(object, isOnStageNow) -- 43
 end
 
 -- ==================================== Load ====================================
