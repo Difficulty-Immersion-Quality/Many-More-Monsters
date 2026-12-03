@@ -101,9 +101,7 @@ end
 --set urinating goblin animation
 local function UrinatingGoblin()
     if (Osi.IsDead(E.GoblinPee) == 0) then
-        Osi.PlayLoopingAnimation(E.GoblinPee, "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b",
-            "CUST_Urinating_01_d7b689ac-2183-4c62-a481-eb5db76ac243",
-            "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b", "", "", "", "")
+        Osi.PlayLoopingAnimation(E.GoblinPee, "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b", "CUST_Urinating_01_d7b689ac-2183-4c62-a481-eb5db76ac243", "CUST_Stretching_01_9af703b0-c02f-4c17-bfee-7e11f1f80d6b", "", "", "", "")
     end
 end
 
@@ -460,10 +458,8 @@ local SpiderHoles = {
 }
 local SpiderSpawnAnim = "SPIDER_Rig_DFLT_UTIL_Spawn_01_93c4751e-baab-8074-9c84-22e0662fd79c"
 
-local SpiderWave1 = { E.DSpider11, E.DSpider12, E.DSpider13, E.DSpider14, E.DSpider15, E.DSpider16, E.DSpider17, E.DSpider18, E.DSpider19,
-    E.DSpider110, E.DSpider111, E.DSpider112 }
-local SpiderWave2 = { E.DSpider21, E.DSpider22, E.DSpider23, E.DSpider24, E.DSpider25, E.DSpider26, E.DSpider27, E.DSpider28, E.DSpider29,
-    E.DSpider210, E.DSpider211, E.DSpider212 }
+local SpiderWave1 = { E.DSpider11, E.DSpider12, E.DSpider13, E.DSpider14, E.DSpider15, E.DSpider16, E.DSpider17, E.DSpider18, E.DSpider19, E.DSpider110, E.DSpider111, E.DSpider112 }
+local SpiderWave2 = { E.DSpider21, E.DSpider22, E.DSpider23, E.DSpider24, E.DSpider25, E.DSpider26, E.DSpider27, E.DSpider28, E.DSpider29, E.DSpider210, E.DSpider211, E.DSpider212 }
 
 --Summon a spider horde wave
 local function SpiderHorde(wave, number)
@@ -515,11 +511,9 @@ function WLD.GnollBackdoorSpotted(character, targetcharacter)
             Osi.Attack(E.BackdoorGnoll3, E.BackdoorBarricade, 1)
             Osi.ApplyDamage(E.BackdoorBarricade, 25, "Bludgeoning", E.BackdoorGnoll3)
             Ext.Timer.WaitFor(2000, function()
-                Osi.CharacterMoveToPosition(E.BackdoorGnoll1, 50.958168029785, 30.1865234375, 591.98620605469, "Walk", "",
-                    0)
+                Osi.CharacterMoveToPosition(E.BackdoorGnoll1, 50.958168029785, 30.1865234375, 591.98620605469, "Walk", "", 0)
                 Osi.CharacterMoveToPosition(E.BackdoorGnoll2, 49.56689453125, 29.6904296875, 588.1772460937, "Walk", "", 0)
-                Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 52.401023864746, 29.3310546875, 587.01403808594, "Walk", "",
-                    0)
+                Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 52.401023864746, 29.3310546875, 587.01403808594, "Walk", "", 0)
             end)
         end)
     end
@@ -662,8 +656,7 @@ function WLD.CaveInRockBroken(item, character)
     if UUID(item) == UUID(E.CaveInRock) and EncounterOn(37) then
         SetEventState("CaveInStarted", true)
         Log("Cave-in rock broken by %n", character)
-        Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception",
-            DCs.Act1Challenging, 0, "CAVEINROLL")
+        Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception", DCs.Act1Challenging, 0, "CAVEINROLL")
     end
 end
 
@@ -749,8 +742,7 @@ local function MimicBossFight()
             Osi.SetOnStage(mimic, 0)
         end
         Ext.Timer.WaitFor(100, function()
-            Osi.PlayEffectAtPosition("350a65d5-3bc6-9656-87f9-cec27d891882", -687.18841552734, -6.3623046875,
-                376.60565185547, 7)
+            Osi.PlayEffectAtPosition("350a65d5-3bc6-9656-87f9-cec27d891882", -687.18841552734, -6.3623046875, 376.60565185547, 7)
             Osi.SetOnStage(E.MegaMimic, 1)
         end)
     end)
@@ -779,8 +771,7 @@ local function HarperMimicDied(character)
                 Osi.TeleportToPosition(mimic, spot[1], spot[2], spot[3], spot[4], 0, 0, 0, 1, 1)
             end
         end
-        Osi.PlayEffectAtPosition("3e398ec8-03ca-ba6d-ceaa-c1cf2cac7c3e", -687.05163574219, -6.490234375, 374.89181518555,
-            CountDead(HarperMimics))
+        Osi.PlayEffectAtPosition("3e398ec8-03ca-ba6d-ceaa-c1cf2cac7c3e", -687.05163574219, -6.490234375, 374.89181518555, CountDead(HarperMimics))
     end
     CheckMimicBoss()
 end
@@ -888,8 +879,7 @@ local function ThrowShoe()
     Ext.Timer.WaitFor(100, function()
         Log("Shoe spawned: %n", BaileyShoe)
         Osi.ItemDragToPosition(BaileyShoe, -443.29486083984, 27.8359375, -523.27209472656)
-        Osi.PlayEffectAtPosition("5fb9e2fa-2b54-26ac-8d10-d9dfa9ef9da0", -443.29486083984, 27.8359375, -523.27209472656,
-            2)
+        Osi.PlayEffectAtPosition("5fb9e2fa-2b54-26ac-8d10-d9dfa9ef9da0", -443.29486083984, 27.8359375, -523.27209472656, 2)
         Osi.PlaySound(BaileyShoe, "Spell_Impact_Utility_Jump_L1to3")
     end)
 end
@@ -1041,8 +1031,7 @@ end
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished.
 -- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
-    if Osi.IsInCombat(E.BugbearChallenger) == 1 and
-        Osi.CombatGetInvolvedPlayersCount(Osi.CombatGetGuidFor(E.BugbearChallenger)) == 0 then
+    if Osi.IsInCombat(E.BugbearChallenger) == 1 and Osi.CombatGetInvolvedPlayersCount(Osi.CombatGetGuidFor(E.BugbearChallenger)) == 0 then
         Log("Bugbear champion fight still going, invulnerable again")
         BugbearInvulnerable()
     end

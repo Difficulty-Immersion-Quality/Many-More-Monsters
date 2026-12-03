@@ -191,8 +191,7 @@ local function SeaCreatureAmbush(ambush)
     Osi.RemoveStatus(ambush.hideout, ambush.aura)
     for _, player in ipairs(PlayersNear(first, 30)) do
         Log("%n rolls Perception for the sea creatures %s", player, ambush.where)
-        Osi.RequestPassiveRoll(player, first, "", "Perception",
-            DCs.Act3Challenging, 0, ambush.roll)
+        Osi.RequestPassiveRoll(player, first, "", "Perception", DCs.Act3Challenging, 0, ambush.roll)
     end
     Ext.Timer.WaitFor(3000, function()
         SeaCreaturesJump(ambush)

@@ -252,8 +252,7 @@ local function GondolaArrives()
     GondolaDisembark()
     Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
-        Osi.RequestPassiveRoll(Osi.GetHostCharacter(), E.GithGondola1, "SkillCheckRoll", "Perception",
-            DCs.Act1VeryHard, 0, "GondolaRoll")
+        Osi.RequestPassiveRoll(Osi.GetHostCharacter(), E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
     end)
 end
 
@@ -493,15 +492,13 @@ local function DawnmasterCheck()
             if unworthy then
                 Ext.Timer.WaitFor(2000, function()
                     Osi.SetFaction(E.Dawnmaster, Factions.Evil)
-                    Osi.SetHostileAndEnterCombat(Factions.Evil,
-                        Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
+                    Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
                 end)
             else
                 Ext.Timer.WaitFor(1000, function()
                     Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
                     Osi.SetOnStage(E.Dawnmaster, 0)
-                    Osi.ApplyStatus(E.Dawnmaster,
-                        "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
+                    Osi.ApplyStatus(E.Dawnmaster, "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
                 end)
             end
         end)
@@ -562,8 +559,7 @@ function CRE.DawnmasterTurn(object)
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
         for _, player in ipairs(PlayersNear(E.Dawnmaster, 30)) do
             if Osi.IsDead(player) == 0 then
-                Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana",
-                    DCs.Act1Challenging, 0, "DawnmasterRoll")
+                Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana", DCs.Act1Challenging, 0, "DawnmasterRoll")
             end
         end
     end

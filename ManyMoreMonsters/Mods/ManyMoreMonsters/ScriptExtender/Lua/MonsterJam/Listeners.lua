@@ -89,11 +89,10 @@ Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object)
     Dispatch("OnTurnStartedAfter", object)
 end)
 
-Ext.Osiris.RegisterListener("AttackedBy", 7, "after",
-    function(defender, attackerOwner, attacker2, damageType, damageAmount, damageCause, storyActionID)
-        Mimics.TurnIntoMimic(defender, attackerOwner)
-        Dispatch("OnAttackedBy", defender, attackerOwner)
-    end)
+Ext.Osiris.RegisterListener("AttackedBy", 7, "after", function(defender, attackerOwner, attacker2, damageType, damageAmount, damageCause, storyActionID)
+    Mimics.TurnIntoMimic(defender, attackerOwner)
+    Dispatch("OnAttackedBy", defender, attackerOwner)
+end)
 
 Ext.Osiris.RegisterListener("CombatEnded", 1, "after", function(combatGuid)
     Dispatch("OnCombatEnded", combatGuid)
@@ -119,10 +118,9 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "before", function(object, statu
     Dispatch("OnStatusApplied", object, status, cause)
 end)
 
-Ext.Osiris.RegisterListener("RollResult", 6, "after",
-    function(eventName, roller, rollsubject, resultType, isActiveRoll, criticality)
-        Dispatch("OnRollResult", eventName, roller, rollsubject, resultType, isActiveRoll)
-    end)
+Ext.Osiris.RegisterListener("RollResult", 6, "after", function(eventName, roller, rollsubject, resultType, isActiveRoll, criticality)
+    Dispatch("OnRollResult", eventName, roller, rollsubject, resultType, isActiveRoll)
+end)
 
 -- ==================================== Items ====================================
 
@@ -159,10 +157,9 @@ Ext.Osiris.RegisterListener("GameBookInterfaceClosed", 2, "after", function(item
     Dispatch("OnGameBookInterfaceClosed", item, character)
 end)
 
-Ext.Osiris.RegisterListener("UsingSpellOnTarget", 6, "after",
-    function(caster, target, spell, spellType, spellElement, storyActionID)
-        Dispatch("OnUsingSpellOnTarget", caster, target, spell)
-    end)
+Ext.Osiris.RegisterListener("UsingSpellOnTarget", 6, "after", function(caster, target, spell, spellType, spellElement, storyActionID)
+    Dispatch("OnUsingSpellOnTarget", caster, target, spell)
+end)
 
 -- ==================================== Everything else ====================================
 

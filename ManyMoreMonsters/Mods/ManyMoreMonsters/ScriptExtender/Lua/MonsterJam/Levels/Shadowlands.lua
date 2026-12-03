@@ -187,8 +187,7 @@ local function ChildWraithEvent()
     Ext.Timer.WaitFor(1500, function()
         SpeakOverhead(E.ChildWraithKid, "MMM_CHILDWRAITHSPEAK1")
         Ext.Timer.WaitFor(2500, function()
-            Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", 140.89486694336, 55.865234375,
-                65.303916931152, 1)
+            Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", 140.89486694336, 55.865234375, 65.303916931152, 1)
             Ext.Timer.WaitFor(900, function()
                 Osi.SetOnStage(E.ChildWraithKid, 0)
                 Osi.SetOnStage(E.ChildWraithUndead, 1)
@@ -212,8 +211,7 @@ local function ChildWraithSpotted()
 end
 
 function SCL.ChildWraithSeen(character, targetcharacter)
-    if UUID(character) == UUID(E.ChildWraithKid) and
-        Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == UUID(E.ChildWraithKid) and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
         ChildWraithSpotted()
     end
 end
@@ -324,8 +322,7 @@ local function BalthazarEventTown()
         Ext.Timer.WaitFor(3000, function()
             SpeakOverhead(E.BalthazarEvent1, "MMM_BALTHAZARSPEAK1")
             Ext.Timer.WaitFor(4000, function()
-                Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", -19.632179260254, 27.7001953125,
-                    217.4959564209, 1)
+                Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", -19.632179260254, 27.7001953125, 217.4959564209, 1)
                 Ext.Timer.WaitFor(900, function()
                     Osi.SetOnStage(E.BalthazarEvent1, 0)
                     for _, torch in ipairs(GraveyardTorches) do
@@ -486,20 +483,17 @@ local function BalthazarEventMausoleum()
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(E.BalthazarEvent2, 1)
         Osi.PlayEffect(E.BalthazarEvent2, RiseEffect, "", 4)
-        local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324,
-            31.7490234375, 70.596000671387, 1)
+        local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324, 31.7490234375, 70.596000671387, 1)
         Ext.Timer.WaitFor(3000, function()
             SpeakOverhead(E.BalthazarEvent2, "MMM_BALTHAZARSPEAK2")
             Ext.Timer.WaitFor(4000, function()
-                Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", -155.74822998047, 31.6103515625,
-                    64.118644714355, 1)
+                Osi.PlayEffectAtPosition("55015577-edce-13a7-bfc7-a71f41994b01", -155.74822998047, 31.6103515625, 64.118644714355, 1)
                 Ext.Timer.WaitFor(900, function()
                     Osi.SetOnStage(E.BalthazarEvent2, 0)
                     Ext.Timer.WaitFor(100, function()
                         Osi.SetOnStage(E.BalthazarSkeletonBoss, 1)
                         Osi.PlayEffect(E.BalthazarSkeletonBoss, ZombieRiseEffect, "", 4)
-                        Osi.CharacterMoveToPosition(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505,
-                            62.25838470459, "Walk", "", 0)
+                        Osi.CharacterMoveToPosition(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505, 62.25838470459, "Walk", "", 0)
                         Ext.Timer.WaitFor(3000, function()
                             Osi.StopLoopEffect(SkeletonSpawnAura)
                             Osi.SetCanFight(E.BalthazarSkeletonBoss, 1)
@@ -513,8 +507,7 @@ end
 
 -- When the trigger spots a party member
 function SCL.MausoleumSeen(character, targetcharacter)
-    if UUID(character) == UUID(E.BalthazerTrigger2) and
-        Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == UUID(E.BalthazerTrigger2) and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
         BalthazarEventMausoleum()
     end
 end
