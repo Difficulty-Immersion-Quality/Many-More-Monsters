@@ -338,6 +338,7 @@ local patrolProgressMin = 0.5
 
 local activePatrols      = {}
 local activeDestinations = {}
+local patrolRuns         = {}
 
 -- TODO: This blacklisting needs to be much more robust. Just check for Player?
 local function CanPatrol(patrol)
@@ -429,6 +430,8 @@ local function PatrolDeezNuts(patrol, index)
         return
     end
     local destination = patrol.destinations[index]
+    local run = (patrolRuns[patrol] or 0) + 1
+    patrolRuns[patrol] = run
     activeDestinations[patrol] = index
     StorePatrolDestination(patrol, index)
     for i, character in ipairs(patrol.members) do
@@ -438,7 +441,7 @@ local function PatrolDeezNuts(patrol, index)
     local stalled = 0
     local lastLeft = nil
     local function WaitForArrival()
-        if activeDestinations[patrol] ~= index or not KeepPatrolling(patrol) then
+        if patrolRuns[patrol] ~= run or not KeepPatrolling(patrol) then
             return
         end
         local left, arrived = CheckPatrolProgress(patrol, destination)
@@ -454,7 +457,7 @@ local function PatrolDeezNuts(patrol, index)
                 Log("Patrol %n stuck, skipping destination %s", patrol.members[1], index)
             end
             Ext.Timer.WaitFor(PatrolPause(patrol, destination), function()
-                if activeDestinations[patrol] ~= index then
+                if patrolRuns[patrol] ~= run then
                     return
                 end
                 PatrolDeezNuts(patrol, NextPatrolDestination(patrol, index))
@@ -477,6 +480,7 @@ end
 local function StopAllPatrols()
     activePatrols      = {}
     activeDestinations = {}
+    patrolRuns         = {}
 end
 
 -- For more dynamic patrolling that can react to something in a level file, e.g. a trigger sending them toward the party
@@ -491,6 +495,17 @@ function Patrols.GoTo(character, index)
     end
     Log("Patrol %n sent to destination %s", character, index)
     PatrolDeezNuts(patrol, index)
+end
+
+-- Restarts every patrol on the level, e.g. after MCM brings an encounter back
+function Patrols.Restart()
+    local seen = {}
+    for _, patrol in pairs(activePatrols) do
+        if not seen[patrol] then
+            seen[patrol] = true
+            StartPatrol(patrol)
+        end
+    end
 end
 
 -- ==================================== Runner - Cancel Movement

@@ -4,6 +4,7 @@
 local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
+local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Log        = Helpers.Logger("Listeners")
 local LogEntity  = Helpers.Logger("Entities")
 
@@ -65,6 +66,7 @@ if Ext.ModEvents.BG3MCM then
         local code = string.sub(level, 1, 3)
         Encounters.Restore(code)
         Encounters.Hide(code)
+        Ext.Timer.WaitFor(500, Patrols.Restart)
     end)
 end
 

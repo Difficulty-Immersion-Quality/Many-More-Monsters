@@ -213,6 +213,9 @@ local function OofRunsIn()
     Log("Oof running in")
     Osi.CharacterMoveToPosition(E.Oof, OofDestination[1], OofDestination[2], OofDestination[3], "Run", "", 0)
     local function WaitForOof()
+        if Osi.IsDead(E.Oof) == 1 or Osi.IsOnStage(E.Oof) == 0 then
+            return
+        end
         if Osi.GetDistanceToPosition(E.Oof, OofDestination[1], OofDestination[2], OofDestination[3]) < 3 then
             Log("Oof arrived, pulling him into combat")
             Osi.SetHostileAndEnterCombat(Factions.GoblinRaiders, Factions.Zevlor, E.Oof, E.Zevlor)
@@ -643,7 +646,7 @@ end
 
 -- Break the rock, roll to hear it coming, then the beholder drops in
 function WLD.CaveInRockBroken(item, character)
-    if UUID(item) == UUID(E.CaveInRock) then
+    if UUID(item) == UUID(E.CaveInRock) and EncounterOn(37) then
         SetEventState("CaveInStarted", true)
         Log("Cave-in rock broken by %n", character)
         Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception",

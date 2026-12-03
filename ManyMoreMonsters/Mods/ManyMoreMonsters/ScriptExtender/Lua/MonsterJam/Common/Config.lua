@@ -12,6 +12,7 @@ function Config.Get(id, fallback)
     local value = MCM.Get(id)
     if value == nil then
         Logger:BasicWarning("Nothing called %s in MCM_blueprint.json", id)
+        return fallback
     end
     return value
 end
