@@ -4,4 +4,4 @@ Ext.Require("Utilities/Advanced/_ECSPrinter.lua")
 
 Ext.Require("MonsterJam/_Init.lua")
 
-Ext.Require("Debug/Debugger.lua")
+-- Ext.Require("Debug/Debugger.lua")

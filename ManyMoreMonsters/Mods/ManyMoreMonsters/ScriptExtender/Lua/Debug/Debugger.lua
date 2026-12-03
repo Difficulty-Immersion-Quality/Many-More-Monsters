@@ -1,28 +1,35 @@
-function GetNearbyCharacters(radius)
-    local sourceEntity = Ext.Entity.Get(Osi.GetHostCharacter())
-    local nearbyCharacters = {}
-    if sourceEntity then
-        local pos = sourceEntity.Transform.Transform.Translate
-        for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            if entity.ServerCharacter ~= nil then
-                local target = entity.Transform.Transform.Translate
-                local distance = math.sqrt((pos[1] - target[1])^2 + (pos[2] - target[2])^2 + (pos[3] - target[3])^2)
-                if distance <= radius then
-                    table.insert(nearbyCharacters, {
-                        Entity = entity,
-                        Guid = entity.Uuid.EntityUuid,
-                        Name = entity.ServerCharacter.Template.Name,
-                        Distance = distance,
-                        Handle = Ext.Loca.GetTranslatedString(entity.DisplayName.NameKey.Handle.Handle),
-                    })
-                end
-            end
+-- ==================================== Console helpers ====================================
+-- TODO: register console commands > globals. But this was not really used anyway.
+
+-- Lists every character within radius of the host, closest first. Global on purpose so the console can reach it
+local function GetNearbyCharacters(radius)
+    local host   = Ext.Entity.Get(Osi.GetHostCharacter())
+    local nearby = {}
+    if not host then return nearby end
+
+    local pos      = host.Transform.Transform.Translate
+    local radiusSq = radius * radius                                           -- compare squared, only sqrt the hits
+    for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
+        local target     = entity.Transform.Transform.Translate
+        local dx, dy, dz = pos[1] - target[1], pos[2] - target[2], pos[3] - target[3]
+        local distanceSq = dx * dx + dy * dy + dz * dz
+        if distanceSq <= radiusSq then
+            local displayName = entity.DisplayName                             -- not every character has one
+            nearby[#nearby + 1] = {
+                Entity   = entity,
+                Guid     = entity.Uuid and entity.Uuid.EntityUuid,
+                Name     = entity.ServerCharacter.Template and entity.ServerCharacter.Template.Name,
+                Distance = math.sqrt(distanceSq),
+                Handle   = displayName and Ext.Loca.GetTranslatedString(displayName.NameKey.Handle.Handle),
+            }
         end
     end
 
-    table.sort(nearbyCharacters, function(a,b) return a.Distance < b.Distance end)
-    return nearbyCharacters
+    table.sort(nearby, function(a, b) return a.Distance < b.Distance end)
+    return nearby
 end
+
+-- ==================================== Event dumps ====================================
 
 -- Ext.Osiris.RegisterListener("DoorTemplateClosing", 3, "after", function(itemTemplate, item2, character)
 --     _D{"DoorTemplateClosing;", {
