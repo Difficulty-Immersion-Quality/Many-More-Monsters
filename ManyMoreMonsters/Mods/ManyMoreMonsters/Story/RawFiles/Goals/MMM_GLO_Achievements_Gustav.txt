@@ -1192,12 +1192,12 @@ NOT DB_Achievements_BG3_Quest33_AchievementBlocked(1)
 THEN
 PROC_Achievements_Unlock("BG3_Quest33");
 
-IF
-Died((CHARACTER)MMM_GRYM2_a251f7c6-5a4e-49d9-984b-501c8a3aba65)
-AND
-DB_Achievements_BG3_Quest33_AchievementBlocked(1)
-THEN
-NOT DB_Achievements_BG3_Quest33_AchievementBlocked(1);
+// IF
+// Died((CHARACTER)MMM_GRYM2_a251f7c6-5a4e-49d9-984b-501c8a3aba65)
+// AND
+// DB_Achievements_BG3_Quest33_AchievementBlocked(1)
+// THEN
+// NOT DB_Achievements_BG3_Quest33_AchievementBlocked(1);
 
 
 
