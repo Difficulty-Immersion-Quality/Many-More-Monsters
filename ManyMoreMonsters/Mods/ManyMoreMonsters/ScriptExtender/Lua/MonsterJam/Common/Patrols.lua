@@ -568,7 +568,7 @@ Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object, combatGui
         restartPending[patrol] = true
         Ext.Timer.WaitFor(3000, function()
             restartPending[patrol] = nil
-            if activePatrols[UUID(object)] == patrol then
+            if activePatrols[UUID(object)] == patrol and CanPatrol(patrol) then
                 Log("Patrol %n left combat, heading for destination %s", object, StoredPatrolDestination(patrol))
                 StartPatrol(patrol)
             end
