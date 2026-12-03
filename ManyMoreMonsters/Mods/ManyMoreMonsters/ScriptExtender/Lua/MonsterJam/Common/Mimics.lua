@@ -2,11 +2,20 @@
 -- Every act's mimic chests in one place. On the first visit to a level each chest rolls:
 -- 1 in 5 becomes a mimic, 2 in 5 get hidden, the rest stay as normal chests.
 -- Load with: local Mimics = Ext.Require("MonsterJam/Common/Mimics.lua")
+-- TODO: Some chests are smaller than the mimic, so it looks oversized and can get nudged off the chest position
 
-local Null = Ext.Require("MonsterJam/Common/Data.lua").Null
+local Null    = Ext.Require("MonsterJam/Common/Data.lua").Null
+local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
 
-local Log = Ext.Require("MonsterJam/Common/Helpers.lua").Logger("Mimics")
+local UUID   = Helpers.UUID
+local Log    = Helpers.Logger("Mimics")
 local Mimics = {}
+
+local GetMimics, SetMimics = Helpers.EventState("Mimics", Log)
+
+-- The mimic chests still waiting on the level you're on, by UUID. Saved per level so they survive a load
+local currentLevel
+local sleeping = {}
 
 -- Keyed by the level name LevelGameplayStarted gives
 local Levels = {
@@ -154,50 +163,68 @@ local Levels = {
 
 -- Roll every chest on the level, once per save
 function Mimics.Create(levelName)
+    sleeping = {}
     local level = Levels[levelName]
-    if not level or Osi.GetFlag(level.flag, Null) == 1 then
+    currentLevel = level and levelName
+    if not level then
         return
     end
-    if not Ext.Stats.Get(level.status) then
-        Log("%s doesn't exist in the stats, no mimics on %s", level.status, levelName)
+    if Osi.GetFlag(level.flag, Null) == 0 then
+        Osi.SetFlag(level.flag, Null, 0, 1)
+        Log("Rolling %s chests on %s", #level.chests, levelName)
+        for _, chest in ipairs(level.chests) do
+            local roll = Ext.Math.Random(1, 5)
+            if roll == 1 then
+                sleeping[UUID(chest)] = true
+                Log("%n is a mimic", chest)
+            elseif roll == 4 or roll == 5 then
+                Osi.SetOnStage(chest, 0)
+            end
+        end
+        SetMimics(levelName, sleeping)
         return
     end
-    Osi.SetFlag(level.flag, Null, 0, 1)
-    Log("Rolling %s chests on %s", #level.chests, levelName)
+    local saved = GetMimics(levelName)
+    if saved then
+        for key in pairs(saved) do
+            sleeping[key] = true
+        end
+        return
+    end
+    -- Saves from before 5.0 marked them with a status instead, carry those over once
     for _, chest in ipairs(level.chests) do
-        local roll = Ext.Math.Random(1, 5)
-        if roll == 1 then
-            Osi.ApplyStatus(chest, level.status, -1, 1, chest)
-            Log("%n is a mimic", chest)
-        elseif roll == 4 or roll == 5 then
-            Osi.SetOnStage(chest, 0)
+        if Osi.HasActiveStatus(chest, level.status) == 1 then
+            sleeping[UUID(chest)] = true
         end
     end
+    SetMimics(levelName, sleeping)
 end
 
--- Swap a mimic chest for the real thing when someone opens or breaks it
+-- Swap a mimic chest for the real thing when someone opens, hits or breaks it
 function Mimics.TurnIntoMimic(item, character)
-    if Osi.IsDead(item) == 1 then
+    local key = UUID(item)
+    if not sleeping[key] then
         return
     end
-    for _, level in pairs(Levels) do
-        if Osi.HasActiveStatus(item, level.status) == 1 then
-            local x, y, z = Osi.GetPosition(item)
-            local MimicSpawnID = Osi.CreateAt(level.mimic, x, y, z, 0, 1, '')
-            if MimicSpawnID then
-                Log("%n woke up a mimic: %n, spawned %n", character, item, MimicSpawnID)
-                if Osi.IsPlayer(character) == 1 then
-                    if Osi.IsImmuneToStatus(character, "SURPRISED", Null) == 1 then
-                        Log("%n can't be surprised", character)
-                        Osi.QRY_StartDialog_Fixed("GLO_PAD_Mimic_Revealed_55471c86-3b69-ccae-d0e3-e8749cf41d9e", character)
-                    else
-                        Osi.QRY_StartDialog_Fixed("GLO_PAD_Mimic_Surprised_cb5f94c8-ee5b-c17a-959c-64bc6f88b417", character)
-                    end
-                end
-                Osi.MoveAllItemsTo(item, MimicSpawnID, 0, 0, 1)
-            end
-            Osi.SetOnStage(item, 0)
-            return
+    local x, y, z = Osi.GetPosition(item)
+    -- Chest goes first so the mimic can spawn right where it was, rather than getting pushed off to the side
+    Osi.SetOnStage(item, 0)
+    local MimicSpawnID = Osi.CreateAt(Levels[currentLevel].mimic, x, y, z, 0, 1, '')
+    if not MimicSpawnID then
+        Osi.SetOnStage(item, 1) -- failsafe for putting the chest back if the mimic doesn't want to spawn
+        return
+    end
+    sleeping[key] = nil
+    Log("%n woke up a mimic: %n, spawned %n", character, item, MimicSpawnID)
+    SetMimics(currentLevel, sleeping)
+    Osi.MoveAllItemsTo(item, MimicSpawnID, 0, 0, 1)
+    if Osi.IsPlayer(character) == 1 then
+        if Osi.IsImmuneToStatus(character, "SURPRISED", Null) == 1 then
+            Log("%n can't be surprised", character)
+            Osi.QRY_StartDialogCustom_Fixed("GLO_PAD_Mimic_Revealed_55471c86-3b69-ccae-d0e3-e8749cf41d9e", character, Null, Null, Null, Null, Null, 1, 1, -1, 1)
+        else
+            Osi.QRY_StartDialogCustom_Fixed("GLO_PAD_Mimic_Surprised_cb5f94c8-ee5b-c17a-959c-64bc6f88b417", character, Null, Null, Null, Null, Null, 1, 1, -1, 1)
+            Osi.ApplyStatus(character, "SURPRISED", 6, 1, MimicSpawnID)
         end
     end
 end

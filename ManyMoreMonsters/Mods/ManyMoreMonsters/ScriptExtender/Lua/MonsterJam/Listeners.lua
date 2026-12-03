@@ -91,6 +91,7 @@ end)
 
 Ext.Osiris.RegisterListener("AttackedBy", 7, "after",
     function(defender, attackerOwner, attacker2, damageType, damageAmount, damageCause, storyActionID)
+        Mimics.TurnIntoMimic(defender, attackerOwner)
         Dispatch("OnAttackedBy", defender, attackerOwner)
     end)
 
