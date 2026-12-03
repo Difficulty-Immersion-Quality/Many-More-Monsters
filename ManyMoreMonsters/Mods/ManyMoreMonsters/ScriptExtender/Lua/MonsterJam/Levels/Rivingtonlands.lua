@@ -42,6 +42,8 @@ local HiddenAtStart = {
     E.SeaCreature201, E.SeaCreature202, E.SeaCreature203, E.SeaCreature204, -- 4. Sea creatures at the wreck
 }
 
+local SeaCreatures
+
 --On Load
 local function InitiateMonstersRivingtonlands()
     -- 3 and 4. Sea creatures on the beach and at the wreck
@@ -112,102 +114,83 @@ function BGO.ChickenLooted(lootedCharacter)
     end
 end
 
--- ==================================== 3. Sea creatures on the beach ====================================
+-- ==================================== 3 and 4. Sea creatures on the beach and at the wreck ====================================
 
-local function SeaCreatureAmbush1()
-    if not EncounterOn(3) or not NeverAppeared(E.SeaCreature101) then
+-- 3 and 4. Each lot hides under something with a detection aura, then jumps out to their spots
+SeaCreatures = {
+    {
+        encounter = 3,
+        flag      = Flags.Act3SeaCreatures1,
+        hideout   = E.SeaCreatureMound,
+        aura      = "MMM_DETECTION_SAHUAGIN1_AURA",
+        roll      = "SeaCreature1Roll",
+        where     = "on the beach",
+        creatures = { E.SeaCreature101, E.SeaCreature102, E.SeaCreature103, E.SeaCreature104 },
+        jumps     = {
+            { 65.64143371582, 0.8603515625, 92.970504760742 },
+            { 69.11190032959, 1.2705078125, 91.941635131836 },
+            { 71.75, 0.369140625, 96.75 },
+            { 69.18742, 0.3857422, 95.10631 },
+        },
+        splash    = { 70.75, 0.052566528320312, 99.75 },
+    },
+    {
+        encounter = 4,
+        flag      = Flags.Act3SeaCreatures2,
+        hideout   = E.SeaCreatureChest,
+        aura      = "MMM_DETECTION_SAHUAGIN2_AURA",
+        roll      = "SeaCreature2Roll",
+        where     = "at the wreck",
+        creatures = { E.SeaCreature201, E.SeaCreature202, E.SeaCreature203, E.SeaCreature204 },
+        jumps     = {
+            { -91.25, -0.30078125, 102.25 },
+            { -86.25, -0.115234375, 97.25 },
+            { -90.487930297852, 2.4921875, 107.23223114014 },
+            { -94.87745, 2.40625, 105.5744 },
+        },
+        splash    = { -80.329879760742, -2.1445188522339, 107.9024810791 },
+    },
+}
+
+local function SeaCreatureAmbush(ambush)
+    local first = ambush.creatures[1]
+    if not EncounterOn(ambush.encounter) or not NeverAppeared(first) then
         return
     end
     -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
-    if Osi.GetFlag(Flags.Act3SeaCreatures1, Null) == 0 then
-        Osi.SetFlag(Flags.Act3SeaCreatures1, Null, 0, 1)
-        Log("Sea creatures on the beach triggered")
-        Osi.RemoveStatus(E.SeaCreatureMound, "MMM_DETECTION_SAHUAGIN1_AURA")
-        local CWEntity = Ext.Entity.Get(E.SeaCreature101)
-        local CWpos = CWEntity.Transform.Transform.Translate
-        for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            local Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsTagged(Playeruuid, Tags.Player) == 1 then
-                local CWtarget = entity.Transform.Transform.Translate
-                local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
-                    (CWpos[3] - CWtarget[3]) ^ 2)
-                if distance <= 30 then
-                    Log("%n rolls Perception for the beach sea creatures", Playeruuid)
-                    Osi.RequestPassiveRoll(Playeruuid, E.SeaCreature101, "", "Perception",
-                        DCs.Act3Challenging, 0, "SeaCreature1Roll")
-                end
-            end
+    if Osi.GetFlag(ambush.flag, Null) == 0 then
+        Osi.SetFlag(ambush.flag, Null, 0, 1)
+        Log("Sea creatures %s triggered", ambush.where)
+        Osi.RemoveStatus(ambush.hideout, ambush.aura)
+        for _, player in ipairs(PlayersNear(first, 30)) do
+            Log("%n rolls Perception for the sea creatures %s", player, ambush.where)
+            Osi.RequestPassiveRoll(player, first, "", "Perception",
+                DCs.Act3Challenging, 0, ambush.roll)
         end
-        Ext.Timer.WaitFor(3000, SeaCreatureAmbush1)
+        Ext.Timer.WaitFor(3000, function()
+            SeaCreatureAmbush(ambush)
+        end)
         return
     end
-    Log("Sea creatures on the beach jump out")
-    Osi.SetOnStage(E.SeaCreature101, 1)
-    Osi.SetOnStage(E.SeaCreature102, 1)
-    Osi.SetOnStage(E.SeaCreature103, 1)
-    Osi.SetOnStage(E.SeaCreature104, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature101, "Projectile_Jump", 65.64143371582, 0.8603515625, 92.970504760742, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature102, "Projectile_Jump", 69.11190032959, 1.2705078125, 91.941635131836, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature103, "Projectile_Jump", 71.75, 0.369140625, 96.75, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature104, "Projectile_Jump", 69.18742, 0.3857422, 95.10631, 1)
+    Log("Sea creatures %s jump out", ambush.where)
+    for _, creature in ipairs(ambush.creatures) do
+        Osi.SetOnStage(creature, 1)
+    end
+    for i, creature in ipairs(ambush.creatures) do
+        local spot = ambush.jumps[i]
+        Osi.UseSpellAtPosition(creature, "Projectile_Jump", spot[1], spot[2], spot[3], 1)
+    end
     Ext.Timer.WaitFor(700, function()
-        Osi.PlayEffectAtPosition("7e3869fb-18e6-bf38-378e-eb8807ed1641", 70.75, 0.052566528320312, 99.75, 20)
+        local splash = ambush.splash
+        Osi.PlayEffectAtPosition("7e3869fb-18e6-bf38-378e-eb8807ed1641", splash[1], splash[2], splash[3], 20)
         Ext.Timer.WaitFor(1000, function()
-            Osi.Die(E.SeaCreatureMound, 0, E.SeaCreatureMound, 0, 1, 500)
+            Osi.Die(ambush.hideout, 0, ambush.hideout, 0, 1, 500)
         end)
     end)
 end
 
--- ==================================== 4. Sea creatures at the wreck ====================================
-
-local function SeaCreatureAmbush2()
-    if not EncounterOn(4) or not NeverAppeared(E.SeaCreature201) then
-        return
-    end
-    -- First time: switch the aura off, anyone close gets a roll to spot them, then come back in 3s to jump out
-    if Osi.GetFlag(Flags.Act3SeaCreatures2, Null) == 0 then
-        Osi.SetFlag(Flags.Act3SeaCreatures2, Null, 0, 1)
-        Log("Sea creatures at the wreck triggered")
-        Osi.RemoveStatus(E.SeaCreatureChest, "MMM_DETECTION_SAHUAGIN2_AURA")
-        local CWEntity = Ext.Entity.Get(E.SeaCreature201)
-        local CWpos = CWEntity.Transform.Transform.Translate
-        for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            local Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsTagged(Playeruuid, Tags.Player) == 1 then
-                local CWtarget = entity.Transform.Transform.Translate
-                local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
-                    (CWpos[3] - CWtarget[3]) ^ 2)
-                if distance <= 30 then
-                    Log("%n rolls Perception for the wreck sea creatures", Playeruuid)
-                    Osi.RequestPassiveRoll(Playeruuid, E.SeaCreature201, "", "Perception",
-                        DCs.Act3Challenging, 0, "SeaCreature2Roll")
-                end
-            end
-        end
-        Ext.Timer.WaitFor(3000, SeaCreatureAmbush2)
-        return
-    end
-    Log("Sea creatures at the wreck jump out")
-    Osi.SetOnStage(E.SeaCreature201, 1)
-    Osi.SetOnStage(E.SeaCreature202, 1)
-    Osi.SetOnStage(E.SeaCreature203, 1)
-    Osi.SetOnStage(E.SeaCreature204, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature201, "Projectile_Jump", -91.25, -0.30078125, 102.25, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature202, "Projectile_Jump", -86.25, -0.115234375, 97.25, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature203, "Projectile_Jump", -90.487930297852, 2.4921875, 107.23223114014, 1)
-    Osi.UseSpellAtPosition(E.SeaCreature204, "Projectile_Jump", -94.87745, 2.40625, 105.5744, 1)
-    Ext.Timer.WaitFor(700, function()
-        Osi.PlayEffectAtPosition("7e3869fb-18e6-bf38-378e-eb8807ed1641", -80.329879760742, -2.1445188522339,
-            107.9024810791, 20)
-        Ext.Timer.WaitFor(1000, function()
-            Osi.Die(E.SeaCreatureChest, 0, E.SeaCreatureChest, 0, 1, 500)
-        end)
-    end)
-end
-
--- 3 and 4. Sea creatures on the beach and at the wreck
-BGO.SeaCreatureAmbush1 = SeaCreatureAmbush1
-BGO.SeaCreatureAmbush2 = SeaCreatureAmbush2
+BGO.SeaCreatureAmbush1 = function() SeaCreatureAmbush(SeaCreatures[1]) end
+BGO.SeaCreatureAmbush2 = function() SeaCreatureAmbush(SeaCreatures[2]) end
 
 function BGO.SeaCreatureRollResult(roller, resultType)
     Log("Sea creature roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
