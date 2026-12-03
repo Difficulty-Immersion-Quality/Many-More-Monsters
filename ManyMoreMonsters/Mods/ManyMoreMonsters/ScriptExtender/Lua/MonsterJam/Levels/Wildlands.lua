@@ -62,15 +62,14 @@ local function InitiateMonsters()
     end
 end
 
+-- Entities that start with less than max hp, so they shouldn't heal back up out of combat
+local NoSelfHealing = { E.LostID, E.AmbushMF, E.AmbushID1, E.AmbushID2, E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3, E.WeakBeholder }
+
 --Things to run each time the map loads
 local function ModifyMonsters()
-    Osi.PROC_SelfHealing_Disable(E.LostID)
-    Osi.PROC_SelfHealing_Disable(E.AmbushMF)
-    Osi.PROC_SelfHealing_Disable(E.AmbushID1)
-    Osi.PROC_SelfHealing_Disable(E.AmbushID2)
-    Osi.PROC_SelfHealing_Disable(E.BackdoorGnoll1)
-    Osi.PROC_SelfHealing_Disable(E.BackdoorGnoll2)
-    Osi.PROC_SelfHealing_Disable(E.BackdoorGnoll3)
+    for _, character in ipairs(NoSelfHealing) do
+        Osi.PROC_SelfHealing_Disable(character)
+    end
     Ext.Timer.WaitFor(100, function()
         -- Osi.SetHitpointsPercentage(LostID, 60.0)
         Osi.SetHitpointsPercentage(E.LostID, 45.0)
