@@ -393,199 +393,9 @@ end
 local MadHandPunLines = { "MMM_HANDPUN5", "MMM_20MOREHANDS", "MMM_HANDPUN1", "MMM_HANDPUN2", "MMM_HANDPUN3", "MMM_HANDPUN4", "MMM_HANDPUN6" }
 local MadHandPuns = {} -- rounds with a pun waiting to be said
 
-local ExtraHands = { E.MadHand6, E.MadHand7, E.MadHand8 }
+-- The hands running about are in Common/Patrols.lua
 
---Mad Hands Running Around
-local function MadHand1Running()
-    if not OnLevel() then
-        return
-    end
-    if Osi.IsDead(E.MadHand1) == 0 and Osi.IsInCombat(E.MadHand1) == 0 then
-        Ext.Timer.WaitFor(1300, function()
-            local MadHand1Roller = Ext.Math.Random(1, 9)
-            if MadHand1Roller == 1 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -108.28685760498, 69.9150390625, -85.434692382812, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 2 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -104.75, 69.861328125, -84.25, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 3 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -105.6577911377, 69.974609375, -87.631683349609, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 4 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -107.755027771, 70.31640625, -90.004768371582, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 5 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -101.25, 70.1123046875, -88.25, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 6 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -104.25651550293, 70.04296875, -90.273735046387, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 7 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -100.54127502441, 69.9443359375, -92.354736328125, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 8 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -106.45620727539, 70.009895324707, -94.76277923584, "Sprint", "", 0)
-                MadHand1Running()
-            elseif MadHand1Roller == 9 then
-                Osi.CharacterMoveToPosition(E.MadHand1, -102.72969055176, 69.994140625, -96.102996826172, "Sprint", "", 0)
-                MadHand1Running()
-            end
-        end)
-    end
-end
-local function MadHand2Running()
-    if not OnLevel() then
-        return
-    end
-    if Osi.IsDead(E.MadHand2) == 0 and Osi.IsInCombat(E.MadHand2) == 0 then
-        Ext.Timer.WaitFor(1600, function()
-            local MadHand2Roller = Ext.Math.Random(1, 9)
-            if MadHand2Roller == 1 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -108.28685760498, 69.9150390625, -85.434692382812, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 2 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -104.75, 69.861328125, -84.25, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 3 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -105.6577911377, 69.974609375, -87.631683349609, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 4 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -107.755027771, 70.31640625, -90.004768371582, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 5 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -101.25, 70.1123046875, -88.25, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 6 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -104.25651550293, 70.04296875, -90.273735046387, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 7 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -100.54127502441, 69.9443359375, -92.354736328125, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 8 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -106.45620727539, 70.009895324707, -94.76277923584, "Sprint", "", 0)
-                MadHand2Running()
-            elseif MadHand2Roller == 9 then
-                Osi.CharacterMoveToPosition(E.MadHand2, -102.72969055176, 69.994140625, -96.102996826172, "Sprint", "", 0)
-                MadHand2Running()
-            end
-        end)
-    end
-end
-local function MadHand3Running()
-    if not OnLevel() then
-        return
-    end
-    if Osi.IsDead(E.MadHand3) == 0 and Osi.IsInCombat(E.MadHand3) == 0 then
-        Ext.Timer.WaitFor(2100, function()
-            local MadHand3Roller = Ext.Math.Random(1, 9)
-            if MadHand3Roller == 1 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -108.28685760498, 69.9150390625, -85.434692382812, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 2 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -104.75, 69.861328125, -84.25, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 3 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -105.6577911377, 69.974609375, -87.631683349609, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 4 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -107.755027771, 70.31640625, -90.004768371582, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 5 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -101.25, 70.1123046875, -88.25, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 6 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -104.25651550293, 70.04296875, -90.273735046387, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 7 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -100.54127502441, 69.9443359375, -92.354736328125, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 8 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -106.45620727539, 70.009895324707, -94.76277923584, "Sprint", "", 0)
-                MadHand3Running()
-            elseif MadHand3Roller == 9 then
-                Osi.CharacterMoveToPosition(E.MadHand3, -102.72969055176, 69.994140625, -96.102996826172, "Sprint", "", 0)
-                MadHand3Running()
-            end
-        end)
-    end
-end
-local function MadHand4Running()
-    if not OnLevel() then
-        return
-    end
-    if Osi.IsDead(E.MadHand4) == 0 and Osi.IsInCombat(E.MadHand4) == 0 then
-        Ext.Timer.WaitFor(2400, function()
-            local MadHand4Roller = Ext.Math.Random(1, 9)
-            if MadHand4Roller == 1 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -108.28685760498, 69.9150390625, -85.434692382812, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 2 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -104.75, 69.861328125, -84.25, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 3 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -105.6577911377, 69.974609375, -87.631683349609, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 4 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -107.755027771, 70.31640625, -90.004768371582, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 5 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -101.25, 70.1123046875, -88.25, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 6 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -104.25651550293, 70.04296875, -90.273735046387, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 7 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -100.54127502441, 69.9443359375, -92.354736328125, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 8 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -106.45620727539, 70.009895324707, -94.76277923584, "Sprint", "", 0)
-                MadHand4Running()
-            elseif MadHand4Roller == 9 then
-                Osi.CharacterMoveToPosition(E.MadHand4, -102.72969055176, 69.994140625, -96.102996826172, "Sprint", "", 0)
-                MadHand4Running()
-            end
-        end)
-    end
-end
-local function MadHand5Running()
-    if not OnLevel() then
-        return
-    end
-    if Osi.IsDead(E.MadHand5) == 0 and Osi.IsInCombat(E.MadHand5) == 0 then
-        Ext.Timer.WaitFor(2700, function()
-            local MadHand5Roller = Ext.Math.Random(1, 9)
-            if MadHand5Roller == 1 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -108.28685760498, 69.9150390625, -85.434692382812, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 2 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -104.75, 69.861328125, -84.25, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 3 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -105.6577911377, 69.974609375, -87.631683349609, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 4 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -107.755027771, 70.31640625, -90.004768371582, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 5 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -101.25, 70.1123046875, -88.25, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 6 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -104.25651550293, 70.04296875, -90.273735046387, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 7 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -100.54127502441, 69.9443359375, -92.354736328125, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 8 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -106.45620727539, 70.009895324707, -94.76277923584, "Sprint", "", 0)
-                MadHand5Running()
-            elseif MadHand5Roller == 9 then
-                Osi.CharacterMoveToPosition(E.MadHand5, -102.72969055176, 69.994140625, -96.102996826172, "Sprint", "", 0)
-                MadHand5Running()
-            end
-        end)
-    end
-end
+local ExtraHands = { E.MadHand6, E.MadHand7, E.MadHand8 }
 
 --Summon more hands
 local function MadHandSummon()
@@ -715,6 +525,7 @@ local function DawnmasterExecution()
             if warned then
                 Osi.CreateAtObject(TargetingHelper, player, 0, 0, pick.marker, 1)
             end
+            -- TODO: not using helpers
             local distance = Osi.GetDistanceTo(E.Dawnmaster, player)
             if not strike and distance and distance <= 50 then
                 local x, y, z = Osi.GetPosition(player)
@@ -930,13 +741,6 @@ function CRE.Load()
     if EncounterOn(1) then
         MountainChickenSoccer()
         ChickenKillTimer()
-    end
-    if EncounterOn(11) then
-        MadHand1Running()
-        MadHand2Running()
-        MadHand3Running()
-        MadHand4Running()
-        MadHand5Running()
     end
     -- Pick up anything a save cut off halfway
     ResumeInterruptedEvents()
