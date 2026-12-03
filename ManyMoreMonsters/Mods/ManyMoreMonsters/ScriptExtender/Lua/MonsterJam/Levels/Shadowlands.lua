@@ -20,6 +20,8 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead     = Helpers.CountDead
 local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
+local Players       = Helpers.Players
+local PlayersNear   = Helpers.PlayersNear
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
@@ -55,29 +57,46 @@ local function InitiateMonstersShadowlands()
     end
 end
 
+local TrajectileTrio = { E.Adam2, E.Liam2, E.Mike2 }
+
 local function ModifyMonstersShadowlands()
-    if EncounterOn(14) and
+    local trioOut = EncounterOn(14) and
         Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
         Osi.GetFlag(Flags.Act1bMike, Null) == 1 and
         Osi.GetFlag(Flags.Act1bLiam, Null) == 1 and
         Osi.GetFlag(Flags.Act2Adam, Null) == 0 and
         Osi.GetFlag(Flags.Act2Mike, Null) == 0 and
-        Osi.GetFlag(Flags.Act2Liam, Null) == 0 then
-        Osi.SetOnStage(E.Adam2, 1)
-        Osi.SetOnStage(E.Mike2, 1)
-        Osi.SetOnStage(E.Liam2, 1)
-        -- TODO: Restore this pixie for the thief trio? For now they're just arbitrarily immune to the shadowcurse directly in their stat entries.
-        -- Osi.SetOnStage(ThiefPixie, 1)
-        -- Osi.ApplyStatus(Adam2, "GLO_PIXIESHIELD", -1, 1, Adam2)
-        -- Osi.ApplyStatus(Mike2, "GLO_PIXIESHIELD", -1, 1, Mike2)
-        -- Osi.ApplyStatus(Liam2, "GLO_PIXIESHIELD", -1, 1, Liam2)
-    else
-        Osi.SetOnStage(E.Adam2, 0)
-        Osi.SetOnStage(E.Mike2, 0)
-        Osi.SetOnStage(E.Liam2, 0)
-        -- Osi.SetOnStage(ThiefPixie, 0)
+        Osi.GetFlag(Flags.Act2Liam, Null) == 0
+    for _, thief in ipairs(TrajectileTrio) do
+        Osi.SetOnStage(thief, trioOut and 1 or 0)
+    end
+    -- TODO: Restore this pixie for the thief trio? For now they're just arbitrarily immune to the shadowcurse directly in their stat entries.
+    -- if trioOut then
+    --     Osi.SetOnStage(ThiefPixie, 1)
+    --     Osi.ApplyStatus(Adam2, "GLO_PIXIESHIELD", -1, 1, Adam2)
+    --     Osi.ApplyStatus(Mike2, "GLO_PIXIESHIELD", -1, 1, Mike2)
+    --     Osi.ApplyStatus(Liam2, "GLO_PIXIESHIELD", -1, 1, Liam2)
+    -- else
+    --     Osi.SetOnStage(ThiefPixie, 0)
+    -- end
+end
+
+-- Runs fn on each step in order, each one step.delay ms after the one before
+local function OneAfterAnother(steps, fn)
+    local wait = 0
+    for _, step in ipairs(steps) do
+        wait = wait + step.delay
+        if wait == 0 then
+            fn(step)
+        else
+            Ext.Timer.WaitFor(wait, function()
+                fn(step)
+            end)
+        end
     end
 end
+
+local RiseEffect = "3c48f934-629d-0e94-4b6f-66f359cafb03"
 
 -- ==================================== 2. Shadow-cursed on the toilet ====================================
 
@@ -100,6 +119,17 @@ end
 
 -- ==================================== 4. Restless druids and Harpers ====================================
 
+-- Each druid climbs out of its skeleton, the first three say something
+local DruidRising = {
+    { delay = 5000, druid = E.HarperDruid1, skeleton = E.HarperDruidSkeleton1, speak = "MMM_SHADOWDRUIDSPEAK1" },
+    { delay = 2000, druid = E.HarperDruid6, skeleton = E.HarperDruidSkeleton6, speak = "MMM_SHADOWDRUIDSPEAK2" },
+    { delay = 1000, druid = E.HarperDruid4, skeleton = E.HarperDruidSkeleton4, speak = "MMM_SHADOWDRUIDSPEAK3" },
+    { delay = 4000, druid = E.HarperDruid3, skeleton = E.HarperDruidSkeleton3 },
+    { delay = 500,  druid = E.HarperDruid5, skeleton = E.HarperDruidSkeleton5 },
+    { delay = 700,  druid = E.HarperDruid2, skeleton = E.HarperDruidSkeleton2 },
+    { delay = 300,  druid = E.HarperDruid7, skeleton = E.HarperDruidSkeleton7 },
+}
+
 --Raise Druids
 local function RaiseDruids()
     if not EncounterOn(4) or running.Druids or not NeverAppeared(E.HarperDruid7) then
@@ -108,49 +138,26 @@ local function RaiseDruids()
     running.Druids = true
     Log("Restless druids rising")
     Osi.SetOnStage(E.HarperDruidTrigger1, 0)
-    Ext.Timer.WaitFor(5000, function()
-        Osi.SetOnStage(E.HarperDruid1, 1)
-        Osi.PlayEffect(E.HarperDruid1, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-        Osi.SetOnStage(E.HarperDruidSkeleton1, 0)
-        SpeakOverhead(E.HarperDruid1, "MMM_SHADOWDRUIDSPEAK1")
-        Ext.Timer.WaitFor(2000, function()
-            Osi.SetOnStage(E.HarperDruid6, 1)
-            Osi.PlayEffect(E.HarperDruid6, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-            Osi.SetOnStage(E.HarperDruidSkeleton6, 0)
-            SpeakOverhead(E.HarperDruid6, "MMM_SHADOWDRUIDSPEAK2")
-            Ext.Timer.WaitFor(1000, function()
-                Osi.SetOnStage(E.HarperDruid4, 1)
-                Osi.PlayEffect(E.HarperDruid4, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-                Osi.SetOnStage(E.HarperDruidSkeleton4, 0)
-                SpeakOverhead(E.HarperDruid4, "MMM_SHADOWDRUIDSPEAK3")
-                Ext.Timer.WaitFor(4000, function()
-                    Osi.SetOnStage(E.HarperDruid3, 1)
-                    Osi.PlayEffect(E.HarperDruid3, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-                    Osi.SetOnStage(E.HarperDruidSkeleton3, 0)
-                    Ext.Timer.WaitFor(500, function()
-                        Osi.SetOnStage(E.HarperDruid5, 1)
-                        Osi.PlayEffect(E.HarperDruid5, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-                        Osi.SetOnStage(E.HarperDruidSkeleton5, 0)
-                        Ext.Timer.WaitFor(700, function()
-                            Osi.SetOnStage(E.HarperDruid2, 1)
-                            Osi.PlayEffect(E.HarperDruid2, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-                            Osi.SetOnStage(E.HarperDruidSkeleton2, 0)
-                            Ext.Timer.WaitFor(300, function()
-                                Osi.SetOnStage(E.HarperDruid7, 1)
-                                Osi.PlayEffect(E.HarperDruid7, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-                                Osi.SetOnStage(E.HarperDruidSkeleton7, 0)
-                            end)
-                        end)
-                    end)
-                end)
-            end)
-        end)
+    OneAfterAnother(DruidRising, function(step)
+        Osi.SetOnStage(step.druid, 1)
+        Osi.PlayEffect(step.druid, RiseEffect, "", 2)
+        Osi.SetOnStage(step.skeleton, 0)
+        if step.speak then
+            SpeakOverhead(step.druid, step.speak)
+        end
     end)
 end
 
 SCL.RaiseDruids = RaiseDruids
 
 -- ==================================== 6. Meazel ambush ====================================
+
+local MeazelsRising = {
+    { delay = 0,    meazel = E.MeazelAmbush1 },
+    { delay = 1500, meazel = E.MeazelAmbush2 },
+    { delay = 2000, meazel = E.MeazelAmbush3 },
+    { delay = 400,  meazel = E.MeazelAmbush4 },
+}
 
 --Meazels Ambush
 local function MeazelsAmbush()
@@ -160,19 +167,9 @@ local function MeazelsAmbush()
     running.Meazels = true
     Log("Meazel ambush")
     Osi.SetOnStage(E.MeazelAmbushTrigger, 0)
-    Osi.SetOnStage(E.MeazelAmbush1, 1)
-    Osi.PlayEffect(E.MeazelAmbush1, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-    Ext.Timer.WaitFor(1500, function()
-        Osi.SetOnStage(E.MeazelAmbush2, 1)
-        Osi.PlayEffect(E.MeazelAmbush2, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-        Ext.Timer.WaitFor(2000, function()
-            Osi.SetOnStage(E.MeazelAmbush3, 1)
-            Osi.PlayEffect(E.MeazelAmbush3, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-            Ext.Timer.WaitFor(400, function()
-                Osi.SetOnStage(E.MeazelAmbush4, 1)
-                Osi.PlayEffect(E.MeazelAmbush4, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 2)
-            end)
-        end)
+    OneAfterAnother(MeazelsRising, function(step)
+        Osi.SetOnStage(step.meazel, 1)
+        Osi.PlayEffect(step.meazel, RiseEffect, "", 2)
     end)
 end
 
@@ -208,20 +205,9 @@ local function ChildWraithSpotted()
     end
     Osi.SetFlag(Flags.Act2ChildWraith, Null, 0, 1)
     ChildWraithEvent()
-    local CWEntity = Ext.Entity.Get(E.ChildWraithKid)
-    local CWpos = CWEntity.Transform.Transform.Translate
-    for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-        local Playeruuid = entity.Uuid.EntityUuid
-        if Osi.IsPlayer(Playeruuid) == 1 then
-            local CWtarget = entity.Transform.Transform.Translate
-            local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
-                (CWpos[3] - CWtarget[3]) ^ 2)
-            if distance <= 30 then
-                Log("%n rolls Arcana for the child wraith", Playeruuid)
-                Osi.RequestPassiveRoll(Playeruuid, E.ChildWraithKid, "", "Arcana",
-                    DCs.Act2Challenging, 0, "ChildWrathRoll")
-            end
-        end
+    for _, player in ipairs(PlayersNear(E.ChildWraithKid, 30)) do
+        Log("%n rolls Arcana for the child wraith", player)
+        Osi.RequestPassiveRoll(player, E.ChildWraithKid, "", "Arcana", DCs.Act2Challenging, 0, "ChildWrathRoll")
     end
 end
 
@@ -242,6 +228,16 @@ end
 
 -- ==================================== 8. Crazed squirrel chest ====================================
 
+-- They pour out of the chest a few at a time
+local SquirrelsPouring = {
+    { delay = 200, E.CrazedSquirrel1, E.CrazedSquirrel10 },
+    { delay = 300, E.CrazedSquirrel6, E.CrazedSquirrel11 },
+    { delay = 500, E.CrazedSquirrel8, E.CrazedSquirrel15 },
+    { delay = 100, E.CrazedSquirrel4, E.CrazedSquirrel13 },
+    { delay = 400, E.CrazedSquirrel5, E.CrazedSquirrel12, E.CrazedSquirrel2 },
+    { delay = 700, E.CrazedSquirrel3, E.CrazedSquirrel9, E.CrazedSquirrel7, E.CrazedSquirrel14 },
+}
+
 --Crazed Squirrels
 local function CrazedSquirrelEvent()
     if not EncounterOn(8) or running.Squirrels or not NeverAppeared(E.CrazedSquirrel14) then
@@ -249,32 +245,10 @@ local function CrazedSquirrelEvent()
     end
     running.Squirrels = true
     Log("Crazed squirrels")
-    Ext.Timer.WaitFor(200, function()
-        Osi.SetOnStage(E.CrazedSquirrel1, 1)
-        Osi.SetOnStage(E.CrazedSquirrel10, 1)
-        Ext.Timer.WaitFor(300, function()
-            Osi.SetOnStage(E.CrazedSquirrel6, 1)
-            Osi.SetOnStage(E.CrazedSquirrel11, 1)
-            Ext.Timer.WaitFor(500, function()
-                Osi.SetOnStage(E.CrazedSquirrel8, 1)
-                Osi.SetOnStage(E.CrazedSquirrel15, 1)
-                Ext.Timer.WaitFor(100, function()
-                    Osi.SetOnStage(E.CrazedSquirrel4, 1)
-                    Osi.SetOnStage(E.CrazedSquirrel13, 1)
-                    Ext.Timer.WaitFor(400, function()
-                        Osi.SetOnStage(E.CrazedSquirrel5, 1)
-                        Osi.SetOnStage(E.CrazedSquirrel12, 1)
-                        Osi.SetOnStage(E.CrazedSquirrel2, 1)
-                        Ext.Timer.WaitFor(700, function()
-                            Osi.SetOnStage(E.CrazedSquirrel3, 1)
-                            Osi.SetOnStage(E.CrazedSquirrel9, 1)
-                            Osi.SetOnStage(E.CrazedSquirrel7, 1)
-                            Osi.SetOnStage(E.CrazedSquirrel14, 1)
-                        end)
-                    end)
-                end)
-            end)
-        end)
+    OneAfterAnother(SquirrelsPouring, function(step)
+        for _, squirrel in ipairs(step) do
+            Osi.SetOnStage(squirrel, 1)
+        end
     end)
 end
 
@@ -298,12 +272,9 @@ local function ReturnRingEvent()
         SpeakOverhead(E.EllieMay, "MMM_ELLIEMAYSPEAK1")
         Ext.Timer.WaitFor(3000, function()
             Osi.SetHasDialog(E.EllieMay, 1)
-            for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
+            for _, player in ipairs(Players()) do
                 Ext.Timer.WaitFor(100, function()
-                    local EllieMayTextBox = v.Uuid.EntityUuid
-                    if Osi.IsPlayer(EllieMayTextBox) == 1 then
-                        MessageBox(EllieMayTextBox, Text.EllieMayBlessing)
-                    end
+                    MessageBox(player, Text.EllieMayBlessing)
                 end)
             end
         end)
@@ -328,6 +299,16 @@ end
 -- ==================================== 11. Balthazar event #1 ====================================
 
 local BalthyZombies = { E.BalthazarZombie1, E.BalthazarZombie2, E.BalthazarZombie3, E.BalthazarZombie4, E.BalthazarZombie5 }
+local GraveyardTorches = { E.GraveyardTorch1, E.GraveyardTorch2, E.GraveyardTorch3, E.GraveyardTorch4, E.GraveyardTorch5, E.GraveyardTorch6, E.GraveyardTorch7 }
+local ZombieRiseEffect = "0fd4132b-444c-a82d-d844-c4ee70706def"
+
+local ZombiesRising = {
+    { delay = 1500, zombie = E.BalthazarZombie1 },
+    { delay = 250,  zombie = E.BalthazarZombie2 },
+    { delay = 300,  zombie = E.BalthazarZombie3 },
+    { delay = 150,  zombie = E.BalthazarZombie4 },
+    { delay = 300,  zombie = E.BalthazarZombie5 },
+}
 
 --First Balthazar Event
 local function BalthazarEventTown()
@@ -339,7 +320,7 @@ local function BalthazarEventTown()
     Osi.SetOnStage(E.BalthazerTrigger1, 0)
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(E.BalthazarEvent1, 1)
-        Osi.PlayEffect(E.BalthazarEvent1, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 4)
+        Osi.PlayEffect(E.BalthazarEvent1, RiseEffect, "", 4)
         Ext.Timer.WaitFor(3000, function()
             SpeakOverhead(E.BalthazarEvent1, "MMM_BALTHAZARSPEAK1")
             Ext.Timer.WaitFor(4000, function()
@@ -347,32 +328,12 @@ local function BalthazarEventTown()
                     217.4959564209, 1)
                 Ext.Timer.WaitFor(900, function()
                     Osi.SetOnStage(E.BalthazarEvent1, 0)
-                    Osi.RemoveStatus(E.GraveyardTorch1, "BURNING")
-                    Osi.RemoveStatus(E.GraveyardTorch2, "BURNING")
-                    Osi.RemoveStatus(E.GraveyardTorch3, "BURNING")
-                    Osi.RemoveStatus(E.GraveyardTorch4, "BURNING")
-                    Osi.RemoveStatus(E.GraveyardTorch5, "BURNING")
-                    Osi.RemoveStatus(E.GraveyardTorch6, "BURNING")
-                    Osi.RemoveStatus(E.GraveyardTorch7, "BURNING")
-                    Ext.Timer.WaitFor(1500, function()
-                        Osi.SetOnStage(E.BalthazarZombie1, 1)
-                        Osi.PlayEffect(E.BalthazarZombie1, "0fd4132b-444c-a82d-d844-c4ee70706def", "", 4)
-                        Ext.Timer.WaitFor(250, function()
-                            Osi.SetOnStage(E.BalthazarZombie2, 1)
-                            Osi.PlayEffect(E.BalthazarZombie2, "0fd4132b-444c-a82d-d844-c4ee70706def", "", 4)
-                            Ext.Timer.WaitFor(300, function()
-                                Osi.SetOnStage(E.BalthazarZombie3, 1)
-                                Osi.PlayEffect(E.BalthazarZombie3, "0fd4132b-444c-a82d-d844-c4ee70706def", "", 4)
-                                Ext.Timer.WaitFor(150, function()
-                                    Osi.SetOnStage(E.BalthazarZombie4, 1)
-                                    Osi.PlayEffect(E.BalthazarZombie4, "0fd4132b-444c-a82d-d844-c4ee70706def", "", 4)
-                                    Ext.Timer.WaitFor(300, function()
-                                        Osi.SetOnStage(E.BalthazarZombie5, 1)
-                                        Osi.PlayEffect(E.BalthazarZombie5, "0fd4132b-444c-a82d-d844-c4ee70706def", "", 4)
-                                    end)
-                                end)
-                            end)
-                        end)
+                    for _, torch in ipairs(GraveyardTorches) do
+                        Osi.RemoveStatus(torch, "BURNING")
+                    end
+                    OneAfterAnother(ZombiesRising, function(step)
+                        Osi.SetOnStage(step.zombie, 1)
+                        Osi.PlayEffect(step.zombie, ZombieRiseEffect, "", 4)
                     end)
                 end)
             end)
@@ -380,162 +341,18 @@ local function BalthazarEventTown()
     end)
 end
 
-local function ZombieSpeakSelector1()
-    Ext.Timer.WaitFor(15000, function()
-        if Osi.IsDead(E.BalthazarZombie1) == 0 then
-            local ZombieSpeakRoll1 = Ext.Math.Random(1, 10)
-            if ZombieSpeakRoll1 == 1 then
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 2 then
-                SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT1")
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 3 then
-                SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT2")
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 4 then
-                SpeakOverhead(E.BalthazarZombie1, "MMM_ZOMBIESPEAKTEXT3")
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 5 then
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 6 then
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 7 then
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 8 then
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 9 then
-                ZombieSpeakSelector1()
-            elseif ZombieSpeakRoll1 == 10 then
-                ZombieSpeakSelector1()
-            end
-        end
-    end)
-end
+-- Each zombie mutters on its own timer while it's alive. 3 in 10 chance of a line each time
+local ZombieChatterDelays = { 15000, 14500, 12200, 10300, 8800 }
+local ZombieLines = { "MMM_ZOMBIESPEAKTEXT1", "MMM_ZOMBIESPEAKTEXT2", "MMM_ZOMBIESPEAKTEXT3" }
 
-local function ZombieSpeakSelector2()
-    Ext.Timer.WaitFor(14500, function()
-        if Osi.IsDead(E.BalthazarZombie2) == 0 then
-            local ZombieSpeakRoll2 = Ext.Math.Random(1, 10)
-            if ZombieSpeakRoll2 == 1 then
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 2 then
-                SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT1")
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 3 then
-                SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT2")
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 4 then
-                SpeakOverhead(E.BalthazarZombie2, "MMM_ZOMBIESPEAKTEXT3")
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 5 then
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 6 then
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 7 then
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 8 then
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 9 then
-                ZombieSpeakSelector2()
-            elseif ZombieSpeakRoll2 == 10 then
-                ZombieSpeakSelector2()
+local function ZombieMutters(zombie, delay)
+    Ext.Timer.WaitFor(delay, function()
+        if Osi.IsDead(zombie) == 0 then
+            local line = ZombieLines[Ext.Math.Random(1, 10) - 1]
+            if line then
+                SpeakOverhead(zombie, line)
             end
-        end
-    end)
-end
-
-local function ZombieSpeakSelector3()
-    Ext.Timer.WaitFor(12200, function()
-        if Osi.IsDead(E.BalthazarZombie3) == 0 then
-            local ZombieSpeakRoll3 = Ext.Math.Random(1, 10)
-            if ZombieSpeakRoll3 == 1 then
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 2 then
-                SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT1")
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 3 then
-                SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT2")
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 4 then
-                SpeakOverhead(E.BalthazarZombie3, "MMM_ZOMBIESPEAKTEXT3")
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 5 then
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 6 then
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 7 then
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 8 then
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 9 then
-                ZombieSpeakSelector3()
-            elseif ZombieSpeakRoll3 == 10 then
-                ZombieSpeakSelector3()
-            end
-        end
-    end)
-end
-
-local function ZombieSpeakSelector4()
-    Ext.Timer.WaitFor(10300, function()
-        if Osi.IsDead(E.BalthazarZombie4) == 0 then
-            local ZombieSpeakRoll4 = Ext.Math.Random(1, 10)
-            if ZombieSpeakRoll4 == 1 then
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 2 then
-                SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT1")
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 3 then
-                SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT2")
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 4 then
-                SpeakOverhead(E.BalthazarZombie4, "MMM_ZOMBIESPEAKTEXT3")
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 5 then
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 6 then
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 7 then
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 8 then
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 9 then
-                ZombieSpeakSelector4()
-            elseif ZombieSpeakRoll4 == 10 then
-                ZombieSpeakSelector4()
-            end
-        end
-    end)
-end
-
-local function ZombieSpeakSelector5()
-    Ext.Timer.WaitFor(8800, function()
-        if Osi.IsDead(E.BalthazarZombie5) == 0 then
-            local ZombieSpeakRoll5 = Ext.Math.Random(1, 10)
-            if ZombieSpeakRoll5 == 1 then
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 2 then
-                SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT1")
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 3 then
-                SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT2")
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 4 then
-                SpeakOverhead(E.BalthazarZombie5, "MMM_ZOMBIESPEAKTEXT3")
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 5 then
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 6 then
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 7 then
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 8 then
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 9 then
-                ZombieSpeakSelector5()
-            elseif ZombieSpeakRoll5 == 10 then
-                ZombieSpeakSelector5()
-            end
+            ZombieMutters(zombie, delay)
         end
     end)
 end
@@ -547,11 +364,9 @@ local function StartZombieChatter()
     end
     running.ZombieChatter = true
     Log("Zombie chatter started")
-    ZombieSpeakSelector1()
-    ZombieSpeakSelector2()
-    ZombieSpeakSelector3()
-    ZombieSpeakSelector4()
-    ZombieSpeakSelector5()
+    for i, zombie in ipairs(BalthyZombies) do
+        ZombieMutters(zombie, ZombieChatterDelays[i])
+    end
 end
 
 -- Balthazar puts the graveyard torches out, they come back once all his zombies are dead
@@ -561,13 +376,9 @@ local function RelightGraveyardTorches()
     end
     SetEventState("TorchesRelit", true)
     Log("All Balthazar's zombies dead, torches relit")
-    Osi.ApplyStatus(E.GraveyardTorch1, "BURNING", -1, 1)
-    Osi.ApplyStatus(E.GraveyardTorch2, "BURNING", -1, 1)
-    Osi.ApplyStatus(E.GraveyardTorch3, "BURNING", -1, 1)
-    Osi.ApplyStatus(E.GraveyardTorch4, "BURNING", -1, 1)
-    Osi.ApplyStatus(E.GraveyardTorch5, "BURNING", -1, 1)
-    Osi.ApplyStatus(E.GraveyardTorch6, "BURNING", -1, 1)
-    Osi.ApplyStatus(E.GraveyardTorch7, "BURNING", -1, 1)
+    for _, torch in ipairs(GraveyardTorches) do
+        Osi.ApplyStatus(torch, "BURNING", -1, 1)
+    end
 end
 
 SCL.BalthazarEventTown = BalthazarEventTown
@@ -671,7 +482,7 @@ local function BalthazarEventMausoleum()
     Osi.SetOnStage(E.BalthazerTrigger2, 0)
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(E.BalthazarEvent2, 1)
-        Osi.PlayEffect(E.BalthazarEvent2, "3c48f934-629d-0e94-4b6f-66f359cafb03", "", 4)
+        Osi.PlayEffect(E.BalthazarEvent2, RiseEffect, "", 4)
         local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324,
             31.7490234375, 70.596000671387, 1)
         Ext.Timer.WaitFor(3000, function()
@@ -683,7 +494,7 @@ local function BalthazarEventMausoleum()
                     Osi.SetOnStage(E.BalthazarEvent2, 0)
                     Ext.Timer.WaitFor(100, function()
                         Osi.SetOnStage(E.BalthazarSkeletonBoss, 1)
-                        Osi.PlayEffect(E.BalthazarSkeletonBoss, "0fd4132b-444c-a82d-d844-c4ee70706def", "", 4)
+                        Osi.PlayEffect(E.BalthazarSkeletonBoss, ZombieRiseEffect, "", 4)
                         Osi.CharacterMoveToPosition(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505,
                             62.25838470459, "Walk", "", 0)
                         Ext.Timer.WaitFor(3000, function()

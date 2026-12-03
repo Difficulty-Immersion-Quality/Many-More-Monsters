@@ -20,6 +20,8 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead     = Helpers.CountDead
 local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
+local Players       = Helpers.Players
+local PlayersNear   = Helpers.PlayersNear
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
@@ -36,6 +38,8 @@ local running = {}
 
 local BossTrio = { E.Adam3b, E.Liam3b, E.Mike3b }
 local JailTrio = { E.Adam3j, E.Liam3j, E.Mike3j }
+local CellSpot = { -1.0690089464188, 24.9501953125, 777.80303955078 }
+local JailExit = { -1256.0815429688, 5.4235373681877, 742.35620117188 }
 
 --On Load
 -- local function InitiateMonstersCitylands()
@@ -97,7 +101,7 @@ local function TeamTrajectileLoss(character)
     SpeakOverhead(E.Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
     Ext.Timer.WaitFor(3200, function()
         for _, trio in ipairs(BossTrio) do
-            Osi.UseSpellAtPosition(trio, "MMM_Shout_MassDimensionDoor", -1.0690089464188, 24.9501953125, 777.80303955078, 1)
+            Osi.UseSpellAtPosition(trio, "MMM_Shout_MassDimensionDoor", CellSpot[1], CellSpot[2], CellSpot[3], 1)
         end
         Ext.Timer.WaitFor(1200, function()
             for _, trio in ipairs(BossTrio) do
@@ -123,11 +127,11 @@ local function PrisonBreak()
     Osi.SetFlag(Flags.Act3TrajectileJail, Null, 0, 1)
     Log("Cell door opened, Team Trajectile escape")
     Ext.Timer.WaitFor(500, function()
-        Osi.CharacterMoveToPosition(E.Adam3j, -1256.0815429688, 5.4235373681877, 742.35620117188, "Sprint", "", 0)
-        Osi.CharacterMoveToPosition(E.Liam3j, -1256.0815429688, 5.4235373681877, 742.35620117188, "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Adam3j, JailExit[1], JailExit[2], JailExit[3], "Sprint", "", 0)
+        Osi.CharacterMoveToPosition(E.Liam3j, JailExit[1], JailExit[2], JailExit[3], "Sprint", "", 0)
         Ext.Timer.WaitFor(2000, function()
             SpeakOverhead(E.Mike3j, "MMM_TRAJECTILEJAILSPEAK3")
-            Osi.CharacterMoveToPosition(E.Mike3j, -1256.0815429688, 5.4235373681877, 742.35620117188, "Sprint", "", 0)
+            Osi.CharacterMoveToPosition(E.Mike3j, JailExit[1], JailExit[2], JailExit[3], "Sprint", "", 0)
             Ext.Timer.WaitFor(4000, function()
                 for _, trio in ipairs(JailTrio) do
                     Osi.SetOnStage(trio, 0)

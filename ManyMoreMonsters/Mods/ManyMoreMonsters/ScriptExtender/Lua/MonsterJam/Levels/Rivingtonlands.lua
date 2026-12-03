@@ -20,6 +20,8 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead     = Helpers.CountDead
 local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
+local Players       = Helpers.Players
+local PlayersNear   = Helpers.PlayersNear
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
@@ -42,35 +44,29 @@ local HiddenAtStart = {
 
 --On Load
 local function InitiateMonstersRivingtonlands()
-    -- 3. Sea creatures on the beach
-    if Osi.GetFlag(Flags.Act3SeaCreatures1, Null) == 0 then
-        Osi.ApplyStatus(E.SeaCreatureMound, "MMM_DETECTION_SAHUAGIN1_AURA", -1, 1, E.SeaCreatureMound)
-    end
-    -- 4. Sea creatures at the wreck
-    if Osi.GetFlag(Flags.Act3SeaCreatures2, Null) == 0 then
-        Osi.ApplyStatus(E.SeaCreatureChest, "MMM_DETECTION_SAHUAGIN2_AURA", -1, 1, E.SeaCreatureChest)
+    -- 3 and 4. Sea creatures on the beach and at the wreck
+    for _, ambush in ipairs(SeaCreatures) do
+        if Osi.GetFlag(ambush.flag, Null) == 0 then
+            Osi.ApplyStatus(ambush.hideout, ambush.aura, -1, 1, ambush.hideout)
+        end
     end
     for _, character in ipairs(HiddenAtStart) do
         Osi.SetOnStage(character, 0)
     end
 end
 
+local TrajectileTrio = { E.Adam3, E.Liam3, E.Mike3 }
+
 local function ModifyMonstersRivington()
-    -- 1. Team Trajectile event #4
-    if EncounterOn(1) and
+    local trioOut = EncounterOn(1) and
         Osi.GetFlag(Flags.Act2Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act2Mike, Null) == 1 and
         Osi.GetFlag(Flags.Act2Liam, Null) == 1 and
         Osi.GetFlag(Flags.Act3Adam, Null) == 0 and
         Osi.GetFlag(Flags.Act3Mike, Null) == 0 and
-        Osi.GetFlag(Flags.Act3Liam, Null) == 0 then
-        Osi.SetOnStage(E.Adam3, 1)
-        Osi.SetOnStage(E.Mike3, 1)
-        Osi.SetOnStage(E.Liam3, 1)
-    else
-        Osi.SetOnStage(E.Adam3, 0)
-        Osi.SetOnStage(E.Mike3, 0)
-        Osi.SetOnStage(E.Liam3, 0)
+        Osi.GetFlag(Flags.Act3Liam, Null) == 0
+    for _, thief in ipairs(TrajectileTrio) do
+        Osi.SetOnStage(thief, trioOut and 1 or 0)
     end
 end
 
@@ -227,19 +223,8 @@ end
 function BGO.BodeClosed(item, character)
     if UUID(item) == UUID(E.BODE) and EncounterOn(6) then
         Log("BODE read by %n", character)
-        local CWEntity = Ext.Entity.Get(character)
-        local CWpos = CWEntity.Transform.Transform.Translate
-        for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            local Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsPlayer(Playeruuid) == 1 then
-                local CWtarget = entity.Transform.Transform.Translate
-                local distance = math.sqrt((CWpos[1] - CWtarget[1]) ^ 2 + (CWpos[2] - CWtarget[2]) ^ 2 +
-                    (CWpos[3] - CWtarget[3]) ^ 2)
-                if distance <= 10 then
-                    Osi.RequestPassiveRoll(Playeruuid, Null, "", "Arcana",
-                        DCs.Act3Challenging, 0, "BODERoll")
-                end
-            end
+        for _, player in ipairs(PlayersNear(character, 10)) do
+            Osi.RequestPassiveRoll(player, Null, "", "Arcana", DCs.Act3Challenging, 0, "BODERoll")
         end
         Osi.Die(E.BODE, 0, E.BODE, 0, 1, 500)
         Ext.Timer.WaitFor(3000, function()
@@ -273,11 +258,10 @@ end
 
 -- Failsafes for events getting interrupted by saving/loading.
 local function ResumeInterruptedEvents()
-    if Osi.GetFlag(Flags.Act3SeaCreatures1, Null) == 1 then
-        SeaCreatureAmbush1()
-    end
-    if Osi.GetFlag(Flags.Act3SeaCreatures2, Null) == 1 then
-        SeaCreatureAmbush2()
+    for _, ambush in ipairs(SeaCreatures) do
+        if Osi.GetFlag(ambush.flag, Null) == 1 then
+            SeaCreatureAmbush(ambush)
+        end
     end
 end
 

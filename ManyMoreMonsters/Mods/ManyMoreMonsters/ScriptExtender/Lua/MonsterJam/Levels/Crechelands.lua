@@ -20,6 +20,8 @@ local NeverAppeared = Helpers.NeverAppeared
 local CountDead     = Helpers.CountDead
 local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
+local Players       = Helpers.Players
+local PlayersNear   = Helpers.PlayersNear
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
@@ -48,59 +50,68 @@ local function InitiateMonstersCreche()
     end
 end
 
+local TrajectileTrio = { E.Adam1b, E.Liam1b, E.Mike1b }
+
 local function ModifyMonstersCreche()
-    if EncounterOn(5) and
+    local trioOut = EncounterOn(5) and
         Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act1Mike, Null) == 1 and
         Osi.GetFlag(Flags.Act1Liam, Null) == 1 and
         Osi.GetFlag(Flags.Act1bAdam, Null) == 0 and
         Osi.GetFlag(Flags.Act1bLiam, Null) == 0 and
-        Osi.GetFlag(Flags.Act1bMike, Null) == 0 then
-        Osi.SetOnStage(E.Adam1b, 1)
-        Osi.SetOnStage(E.Mike1b, 1)
-        Osi.SetOnStage(E.Liam1b, 1)
-    else
-        Osi.SetOnStage(E.Adam1b, 0)
-        Osi.SetOnStage(E.Mike1b, 0)
-        Osi.SetOnStage(E.Liam1b, 0)
+        Osi.GetFlag(Flags.Act1bMike, Null) == 0
+    for _, thief in ipairs(TrajectileTrio) do
+        Osi.SetOnStage(thief, trioOut and 1 or 0)
     end
 end
 
+local MountainMines = { E.MountainMine1, E.MountainMine2, E.MountainMine3, E.MountainMine4, E.MountainMine5, E.MountainMine6 }
+
 --if anything needs to be removed
 local function RemoveItemsCreche()
-    Osi.SetOnStage(E.MountainMine1, 0)
-    Osi.SetOnStage(E.MountainMine2, 0)
-    Osi.SetOnStage(E.MountainMine3, 0)
-    Osi.SetOnStage(E.MountainMine4, 0)
-    Osi.SetOnStage(E.MountainMine5, 0)
-    Osi.SetOnStage(E.MountainMine6, 0)
+    for _, mine in ipairs(MountainMines) do
+        Osi.SetOnStage(mine, 0)
+    end
 end
+
+-- Everyone the mod adds who sides with the gith
+local CrecheGith = {
+    E.GithTroop1, E.GithTroop2, E.GithTroop3, E.GithTroop4, E.GithTroop5,
+    E.GithGondola1, E.GithGondola2, E.GithGondola3, E.GithGondola4, E.GithGondola5,
+    E.GithCathGuard1, E.GithCathGuard2, E.GithCathGuard3, E.GithCathGuard4, E.GithCathGuard5,
+}
 
 --If Gith are hostile
 local function HostileGith()
     if (Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
         Log("Gith are hostile, switching factions")
-        Osi.SetFaction(E.GithTroop1, Factions.HostileGith)
-        Osi.SetFaction(E.GithTroop2, Factions.HostileGith)
-        Osi.SetFaction(E.GithTroop3, Factions.HostileGith)
-        Osi.SetFaction(E.GithTroop4, Factions.HostileGith)
-        Osi.SetFaction(E.GithTroop5, Factions.HostileGith)
-        Osi.SetFaction(E.GithGondola1, Factions.HostileGith)
-        Osi.SetFaction(E.GithGondola2, Factions.HostileGith)
-        Osi.SetFaction(E.GithGondola3, Factions.HostileGith)
-        Osi.SetFaction(E.GithGondola4, Factions.HostileGith)
-        Osi.SetFaction(E.GithGondola5, Factions.HostileGith)
-        Osi.SetFaction(E.GithCathGuard1, Factions.HostileGith)
-        Osi.SetFaction(E.GithCathGuard2, Factions.HostileGith)
-        Osi.SetFaction(E.GithCathGuard3, Factions.HostileGith)
-        Osi.SetFaction(E.GithCathGuard4, Factions.HostileGith)
-        Osi.SetFaction(E.GithCathGuard5, Factions.HostileGith)
+        for _, gith in ipairs(CrecheGith) do
+            Osi.SetFaction(gith, Factions.HostileGith)
+        end
+    end
+end
+
+-- Sends each dude to their own spot, { character, x, y, z }
+local function MoveEach(moves, speed)
+    for _, move in ipairs(moves) do
+        Osi.CharacterMoveToPosition(move[1], move[2], move[3], move[4], speed, "", 0)
     end
 end
 
 -- ==================================== 1. Mountain goblins ====================================
 
 local MountainChickenTracker = 0
+
+-- Where the chicken gets booted to next, and which goblin kicks it there
+local ChickenKicks = {
+    { -89.75, 67.1611328125, -195.75, kicker = E.MountainGob4 },
+    { -88.25, 67.1611328125, -196.75, kicker = E.MountainGob3 },
+    { -90.25, 67.162109375, -198.75, kicker = E.MountainGob1 },
+    { -91.863105773926, 67.162109375, -199.76995849609, kicker = E.MountainGob5 },
+    { -92.75, 67.2587890625, -198.75, kicker = E.MountainGob2 },
+    { -91.75, 67.169921875, -196.75 }, -- nobody kicks this one
+}
+local KickAnimation = "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df"
 
 --Chicken Event 2
 local function MountainChickenSoccer()
@@ -111,41 +122,13 @@ local function MountainChickenSoccer()
         Osi.IsDead(E.MountainGob1) == 0 and
         Osi.IsDead(E.MountainChicken) == 0 then
         Ext.Timer.WaitFor(1000, function()
-            local ChickenLottery = Ext.Math.Random(1, 6)
-            if ChickenLottery == 1 then
-                Osi.CharacterMoveToPosition(E.MountainChicken, -89.75, 67.1611328125, -195.75, "Sprint", "", 0)
-                MountainChickenSoccer()
+            local kick = ChickenKicks[Ext.Math.Random(1, #ChickenKicks)]
+            Osi.CharacterMoveToPosition(E.MountainChicken, kick[1], kick[2], kick[3], "Sprint", "", 0)
+            MountainChickenSoccer()
+            if kick.kicker then
                 Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(E.MountainGob4, "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df", "")
+                    Osi.PlayAnimation(kick.kicker, KickAnimation, "")
                 end)
-            elseif ChickenLottery == 2 then
-                Osi.CharacterMoveToPosition(E.MountainChicken, -88.25, 67.1611328125, -196.75, "Sprint", "", 0)
-                MountainChickenSoccer()
-                Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(E.MountainGob3, "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df", "")
-                end)
-            elseif ChickenLottery == 3 then
-                Osi.CharacterMoveToPosition(E.MountainChicken, -90.25, 67.162109375, -198.75, "Sprint", "", 0)
-                MountainChickenSoccer()
-                Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(E.MountainGob1, "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df", "")
-                end)
-            elseif ChickenLottery == 4 then
-                Osi.CharacterMoveToPosition(E.MountainChicken, -91.863105773926, 67.162109375, -199.76995849609, "Sprint",
-                    "", 0)
-                MountainChickenSoccer()
-                Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(E.MountainGob5, "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df", "")
-                end)
-            elseif ChickenLottery == 5 then
-                Osi.CharacterMoveToPosition(E.MountainChicken, -92.75, 67.2587890625, -198.75, "Sprint", "", 0)
-                MountainChickenSoccer()
-                Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(E.MountainGob2, "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df", "")
-                end)
-            elseif ChickenLottery == 6 then
-                Osi.CharacterMoveToPosition(E.MountainChicken, -91.75, 67.169921875, -196.75, "Sprint", "", 0)
-                MountainChickenSoccer()
             end
         end)
     end
@@ -181,6 +164,19 @@ end
 
 -- ==================================== 2. Three-way battlefield ====================================
 
+local GithTroopsCharge = {
+    { E.GithTroop1, -75.302528381348, 60.90625, -113.02704620361 },
+    { E.GithTroop2, -76.977813720703, 61.296875, -114.75482177734 },
+    { E.GithTroop3, -76.75, 61.6982421875, -111.25 },
+    { E.GithTroop4, -73.935775756836, 60.646484375, -111.71125030518 },
+    { E.GithTroop5, -72.959915161133, 60.1796875, -116.07563781738 },
+}
+local AbsoluteTroopsCharge = {
+    { E.AbsoluteTroop1, -91.041519165039, 65.4560546875, -119.41915893555 },
+    { E.AbsoluteTroop2, -90.889595031738, 65.4453125, -114.77012634277 },
+    { E.AbsoluteTroop3, -89.532600402832, 65.25390625, -116.68051147461 },
+}
+
 --Gith Troops, either trigger starts it
 local function MountainArmyMarch()
     if not EncounterOn(2) or running.MountainMarch then
@@ -190,11 +186,7 @@ local function MountainArmyMarch()
     Log("Gith troops march on the Death Shepherd")
     Osi.SetOnStage(E.MountainTrigger1, 0)
     Osi.SetOnStage(E.MountainTrigger2, 0)
-    Osi.CharacterMoveToPosition(E.GithTroop1, -75.302528381348, 60.90625, -113.02704620361, "Sprint", "", 0)
-    Osi.CharacterMoveToPosition(E.GithTroop2, -76.977813720703, 61.296875, -114.75482177734, "Sprint", "", 0)
-    Osi.CharacterMoveToPosition(E.GithTroop3, -76.75, 61.6982421875, -111.25, "Sprint", "", 0)
-    Osi.CharacterMoveToPosition(E.GithTroop4, -73.935775756836, 60.646484375, -111.71125030518, "Sprint", "", 0)
-    Osi.CharacterMoveToPosition(E.GithTroop5, -72.959915161133, 60.1796875, -116.07563781738, "Sprint", "", 0)
+    MoveEach(GithTroopsCharge, "Sprint")
     Ext.Timer.WaitFor(2000, function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
@@ -208,9 +200,7 @@ local function AbsoluteMarch()
     end
     running.AbsoluteMarch = true
     Log("Absolute troops join on round 3")
-    Osi.CharacterMoveToPosition(E.AbsoluteTroop1, -91.041519165039, 65.4560546875, -119.41915893555, "Run", "", 0)
-    Osi.CharacterMoveToPosition(E.AbsoluteTroop2, -90.889595031738, 65.4453125, -114.77012634277, "Run", "", 0)
-    Osi.CharacterMoveToPosition(E.AbsoluteTroop3, -89.532600402832, 65.25390625, -116.68051147461, "Run", "", 0)
+    MoveEach(AbsoluteTroopsCharge, "Run")
     Ext.Timer.WaitFor(3000, function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
@@ -231,6 +221,14 @@ end
 
 -- ==================================== 4. Gondola gith ====================================
 
+local GondolaGithSpots = {
+    { E.GithGondola1, -50.037498474121, 51.1728515625, -79.485023498535 },
+    { E.GithGondola2, -51.25, 51.4482421875, -76.25 },
+    { E.GithGondola3, -46.783931732178, 51.2421875, -77.92219543457 },
+    { E.GithGondola4, -49.690654754639, 51.1728515625, -74.994194030762 },
+    { E.GithGondola5, -46.64875793457, 51.216796875, -75.075157165527 },
+}
+
 ---Gondola Disembark
 -- Started from the ferry flag, and again on load if a save cut it off. Walking to where they already are does nothing
 local function GondolaDisembark()
@@ -239,13 +237,7 @@ local function GondolaDisembark()
     end
     Ext.Timer.WaitFor(19000, function()
         if Osi.IsInCombat(E.GithGondola1) == 0 then
-            Osi.CharacterMoveToPosition(E.GithGondola1, -50.037498474121, 51.1728515625, -79.485023498535, "Walk", "", 0)
-            Osi.CharacterMoveToPosition(E.GithGondola2, -51.25, 51.4482421875, -76.25, "Walk", "", 0)
-            Osi.CharacterMoveToPosition(E.GithGondola3, -46.783931732178, 51.2421875, -77.92219543457, "Walk", "", 0)
-            Osi.CharacterMoveToPosition(E.GithGondola4, -49.690654754639, 51.1728515625, -74.994194030762, "Walk", "", 0)
-            Osi.CharacterMoveToPosition(E.GithGondola5, -46.64875793457, 51.216796875, -75.075157165527, "Walk", "", 0)
-        elseif Osi.IsInCombat(E.GithGondola1) == 1 then
-            return
+            MoveEach(GondolaGithSpots, "Walk")
         end
     end)
 end
@@ -308,6 +300,8 @@ end
 -- TODO: Set the flag and turn the trigger off in GishraRollResult when someone spots her, not up front
 -- TODO: Maybe a GishraFight on EnteredCombat to stop the rolls, and a Saw ambush like the goblins if nobody spots her
 
+local Gishras = { E.CrecheGishra1, E.CrecheGishra2 }
+
 local function GishraAmbush()
     if Osi.GetFlag(Flags.Gishra, Null) == 1 then
         return
@@ -316,16 +310,9 @@ local function GishraAmbush()
     Osi.SetOnStage(E.GishCrechTrigger, 0)
     Osi.SetFlag(Flags.Gishra, Null, 0, 1)
     Log("Gish'ra ambush triggered")
-    for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-        local GishraTag = entity.Uuid.EntityUuid
-        if Osi.IsTagged(GishraTag, Tags.Player) == 1 then
-            local distance = Osi.GetDistanceTo(E.GishCrechTrigger, GishraTag)
-            if distance and distance <= 20 then
-                Log("%n rolls Perception for Gish'ra", GishraTag)
-                Osi.RequestPassiveRoll(GishraTag, E.CrecheGishra1, "", "Perception",
-                    DCs.Act1VeryHard, 0, "GishraDetectRoll")
-            end
-        end
+    for _, player in ipairs(PlayersNear(E.GishCrechTrigger, 20)) do
+        Log("%n rolls Perception for Gish'ra", player)
+        Osi.RequestPassiveRoll(player, E.CrecheGishra1, "", "Perception", DCs.Act1VeryHard, 0, "GishraDetectRoll")
     end
 end
 
@@ -336,35 +323,35 @@ function CRE.GishraRollResult(roller, resultType)
     if resultType == 1 then
         Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), Osi.GetReservedUserID(roller))
         PreparedBoost(18)
-        Osi.RemoveStatus(E.CrecheGishra1, "INVISIBLE", "")
-        Osi.RemoveStatus(E.CrecheGishra2, "INVISIBLE", "")
+        for _, gishra in ipairs(Gishras) do
+            Osi.RemoveStatus(gishra, "INVISIBLE", "")
+        end
     end
 end
 
 -- ==================================== 9. Spiritual weapons ====================================
 
+local SpiritualWeapons = { E.SpiritualMonestary1, E.SpiritualMonestary2, E.SpiritualMonestary3, E.SpiritualMonestary4 }
+local LathanderPoof    = "b21ec9bd-5f35-446e-cc8f-5458962c118e"
+
 --Lathander Stealing Summon Spiritweapons
 local function LathanderStealing()
     Log("Blood of Lathander stolen, spiritual weapons summoned")
-    for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-        local charIDstealing = v.Uuid.EntityUuid
-        if Osi.IsPlayer(charIDstealing) == 1 then
-            Notify(charIDstealing, Text.LathanderTheft)
-        end
+    for _, player in ipairs(Players()) do
+        Notify(player, Text.LathanderTheft)
     end
     Ext.Timer.WaitFor(2000, function()
-        Osi.PlayEffectAtPosition("b21ec9bd-5f35-446e-cc8f-5458962c118e", 74, 23.5, 72, 10)
-        Osi.SetOnStage(E.SpiritualMonestary1, 1)
-        Osi.SetOnStage(E.SpiritualMonestary2, 1)
-        Osi.SetOnStage(E.SpiritualMonestary3, 1)
-        Osi.SetOnStage(E.SpiritualMonestary4, 1)
+        Osi.PlayEffectAtPosition(LathanderPoof, 74, 23.5, 72, 10)
+        for _, weapon in ipairs(SpiritualWeapons) do
+            Osi.SetOnStage(weapon, 1)
+        end
     end)
 end
 
 -- Try to steal the Blood of Lathander and find out
 function CRE.LathanderRoll(rollsubject, resultType, isActiveRoll)
     --Stealing Blood of Lathander thing
-    if UUID(rollsubject) == UUID("S_CRE_WeaponsPuzzle_HiddenDoor_5e2d9891-0dfb-4d00-9691-6ed69a50c58a") and
+    if UUID(rollsubject) == UUID(E.WeaponsPuzzleDoor) and
         resultType == 1 and
         isActiveRoll == 1 and
         EncounterOn(9) then
@@ -374,43 +361,39 @@ end
 
 -- They vanish when killed
 function CRE.SpiritualWeaponDied(character)
-    if UUID(character) == UUID(E.SpiritualMonestary1) then
-        Osi.PlayEffect(E.SpiritualMonestary1, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
-        Osi.SetOnStage(E.SpiritualMonestary1, 0)
-    end
-    if UUID(character) == UUID(E.SpiritualMonestary2) then
-        Osi.PlayEffect(E.SpiritualMonestary2, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
-        Osi.SetOnStage(E.SpiritualMonestary2, 0)
-    end
-    if UUID(character) == UUID(E.SpiritualMonestary3) then
-        Osi.PlayEffect(E.SpiritualMonestary3, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
-        Osi.SetOnStage(E.SpiritualMonestary3, 0)
-    end
-    if UUID(character) == UUID(E.SpiritualMonestary4) then
-        Osi.PlayEffect(E.SpiritualMonestary4, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
-        Osi.SetOnStage(E.SpiritualMonestary4, 0)
+    for _, weapon in ipairs(SpiritualWeapons) do
+        if UUID(character) == UUID(weapon) then
+            Osi.PlayEffect(weapon, LathanderPoof, "", 2)
+            Osi.SetOnStage(weapon, 0)
+        end
     end
 end
 
 -- ==================================== 10. Gith prisoners ====================================
 
+local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
+
 -- They join in when the checkpoint fight kicks off
 function CRE.PrisonBreakFight(object)
     if UUID(object) == UUID(E.CrecheCheckpoint) and EncounterOn(10) then
         Log("Checkpoint fight, gith prisoners break out")
-        Osi.SetFaction(E.Prisoner1, Factions.AbsoluteUndead)
-        Osi.SetFaction(E.Prisoner2, Factions.AbsoluteUndead)
-        Osi.SetFaction(E.Prisoner3, Factions.AbsoluteUndead)
-        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, E.Prisoner1, E.CrecheCheckpoint)
-        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, E.Prisoner2, E.CrecheCheckpoint)
-        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, E.Prisoner3, E.CrecheCheckpoint)
+        for _, prisoner in ipairs(GithPrisoners) do
+            Osi.SetFaction(prisoner, Factions.AbsoluteUndead)
+        end
+        for _, prisoner in ipairs(GithPrisoners) do
+            Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, prisoner, E.CrecheCheckpoint)
+        end
         SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
     end
 end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
 
-local MadHandPun1, MadHandPun2, MadHandPun3, MadHandPun4, MadHandPun5, MadHandPun6, MadHandPun7 = 0, 0, 0, 0, 0, 0, 0
+-- What she says on each round's turn, in order. Round 2 calls in more hands
+local MadHandPunLines = { "MMM_HANDPUN5", "MMM_20MOREHANDS", "MMM_HANDPUN1", "MMM_HANDPUN2", "MMM_HANDPUN3", "MMM_HANDPUN4", "MMM_HANDPUN6" }
+local MadHandPuns = {} -- rounds with a pun waiting to be said
+
+local ExtraHands = { E.MadHand6, E.MadHand7, E.MadHand8 }
 
 --Mad Hands Running Around
 local function MadHand1Running()
@@ -606,9 +589,9 @@ end
 
 --Summon more hands
 local function MadHandSummon()
-    Osi.SetOnStage(E.MadHand6, 1)
-    Osi.SetOnStage(E.MadHand7, 1)
-    Osi.SetOnStage(E.MadHand8, 1)
+    for _, hand in ipairs(ExtraHands) do
+        Osi.SetOnStage(hand, 1)
+    end
 end
 
 -- Mad hand puns.
@@ -616,26 +599,8 @@ local function MadHandPunRound(round)
     if Osi.IsInCombat(E.MadHandSorc) == 0 then
         return
     end
-    if round == 1 then
-        MadHandPun1 = 1
-    end
-    if round == 2 then
-        MadHandPun2 = 1
-    end
-    if round == 3 then
-        MadHandPun3 = 1
-    end
-    if round == 4 then
-        MadHandPun4 = 1
-    end
-    if round == 5 then
-        MadHandPun5 = 1
-    end
-    if round == 6 then
-        MadHandPun6 = 1
-    end
-    if round == 7 then
-        MadHandPun7 = 1
+    if MadHandPunLines[round] then
+        MadHandPuns[round] = true
     end
 end
 
@@ -645,48 +610,28 @@ CRE.MadHandPunRound = MadHandPunRound
 -- TODO: When she runs out of puns, clear the 0s but don't allow the extra hands to SetOnStage... or do allow it?
 -- TODO: Actually, make a pool and have them used randomly.
 function CRE.MadHandTurn(object)
-    if UUID(object) == UUID(E.MadHandSorc) then
-        Log("Mad Hand's turn, puns queued: %s %s %s %s %s %s %s", MadHandPun1, MadHandPun2, MadHandPun3, MadHandPun4, MadHandPun5, MadHandPun6, MadHandPun7)
-        if MadHandPun1 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN5")
-            Ext.Timer.WaitFor(3000, function()
-                MadHandPun1 = 0
-            end)
-        elseif MadHandPun2 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_20MOREHANDS")
-            Ext.Timer.WaitFor(3000, function()
-                Osi.SetOnStage(E.MadHand6, 1)
-                Osi.SetOnStage(E.MadHand7, 1)
-                Osi.SetOnStage(E.MadHand8, 1)
-                MadHandPun2 = 0
-            end)
-        elseif MadHandPun3 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN1")
-            Ext.Timer.WaitFor(3000, function()
-                MadHandPun3 = 0
-            end)
-        elseif MadHandPun4 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN2")
-            Ext.Timer.WaitFor(3000, function()
-                MadHandPun4 = 0
-            end)
-        elseif MadHandPun5 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN3")
-            Ext.Timer.WaitFor(3000, function()
-                MadHandPun5 = 0
-            end)
-        elseif MadHandPun6 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN4")
-            Ext.Timer.WaitFor(3000, function()
-                MadHandPun6 = 0
-            end)
-        elseif MadHandPun7 == 1 then
-            SpeakOverhead(E.MadHandSorc, "MMM_HANDPUN6")
-            Ext.Timer.WaitFor(3000, function()
-                MadHandPun7 = 0
-            end)
+    if UUID(object) ~= UUID(E.MadHandSorc) then
+        return
+    end
+    local queued = {}
+    for round = 1, #MadHandPunLines do
+        if MadHandPuns[round] then
+            table.insert(queued, round)
         end
     end
+    Log("Mad Hand's turn, puns queued for rounds: %s", #queued > 0 and table.concat(queued, ", ") or "none")
+    -- Says the earliest one waiting
+    local round = queued[1]
+    if not round then
+        return
+    end
+    SpeakOverhead(E.MadHandSorc, MadHandPunLines[round])
+    Ext.Timer.WaitFor(3000, function()
+        if round == 2 then
+            MadHandSummon()
+        end
+        MadHandPuns[round] = nil
+    end)
 end
 
 -- ==================================== 12. Dawnmaster Vaseid ====================================
@@ -694,204 +639,86 @@ end
 local DawnmasterTally      = 0
 local DawnmasterRollResult = 0
 
+-- Each thing he judges you on and what it adds to the tally
+local DawnmasterJudgements = {
+    { "Zevlor", 1, function() return Osi.IsDead(E.Zevlor) == 1 end },
+    { "Kagha", 1, function() return Osi.IsDead(E.Kagha) == 1 end },
+    { "Gale Hand", 1, function() return Osi.GetFlag(Flags.HackedGale, Osi.GetHostCharacter()) == 1 end },
+    { "Paralyzed Girl", -1, function() return Osi.GetFlag(Flags.TieflingHealed, E.ParalysedTiefling) == 1 end },
+    { "Barcus", 1, function() return Osi.IsDead(E.Barcus) == 1 end },
+    { "Arabella", 1, function() return Osi.IsDead(E.Arabella) == 1 end },
+    { "Alfira", 1, function() return Osi.GetFlag(Flags.AlfiraDefeated, Osi.GetHostCharacter()) == 1 end },
+    { "Priestess Gut", 1, function() return Osi.IsDead(E.PriestessGut) == 0 end },
+    { "Dror Ragzlin", 1, function() return Osi.IsDead(E.DrorRagzlin) == 0 end },
+    { "Hag, Mayrina died", 1, function() return Osi.GetFlag(Flags.MayrinaDied, Osi.GetHostCharacter()) == 1 end },
+    { "Hag, Mayrina taken", 1, function() return Osi.GetFlag(Flags.HagTookMother, Osi.GetHostCharacter()) == 1 end },
+    { "Gith peaceful", -1, function() return Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 1 end },
+    { "Myconids", 1, function() return Osi.IsDead(E.MyconidSovereign) == 1 end },
+    { "Noblestalk", 1, function() return Osi.GetFlag(Flags.AteMushroom, Osi.GetHostCharacter()) == 1 end },
+    { "Nere", 1, function() return Osi.GetFlag(Flags.SidedDrow, Osi.GetHostCharacter()) == 1 end },
+    { "Gith egg", 1, function() return Osi.GetFlag(Flags.GaveGithEgg, Osi.GetHostCharacter()) == 1 end },
+    { "Stole key", 3, function() return Osi.IsDead(E.SpiritualMonestary1) == 1 end },
+}
+
 --Dawnmaster Check
 local function DawnmasterCheck()
-    -- print("Checker Turned On")
-    --Zevlor
-    if Osi.IsDead("S_DEN_TieflingLeader_475200ee-cc3c-4dbe-84b1-1820c02ea26a") == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Zevlor " .. DawnmasterTally)
-    end
-    --Kagha
-    if Osi.IsDead("S_DEN_DruidLeader_95eb2b0b-a522-4ea5-8167-c5f4d1418156") == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Kagha " .. DawnmasterTally)
-    end
-    --Gale Hand
-    if Osi.GetFlag(Flags.HackedGale, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Gale " .. DawnmasterTally)
-    end
-    --Paralyzed Girl
-    if Osi.GetFlag(Flags.TieflingHealed, "S_DEN_Tiefling_005_e5319db6-ea86-43cc-9fd0-5ec1e0eab492") == 1 then
-        DawnmasterTally = DawnmasterTally - 1;
-        -- print("Paralyzed Girl " .. DawnmasterTally)
-    end
-    --Barcus
-    if Osi.IsDead("S_FOR_UnfortunateGnome_6e45a00b-bad2-40bb-9403-147b9e92d976") == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Barcus " .. DawnmasterTally)
-    end
-    --Arabella
-    if Osi.IsDead("S_DEN_SnakeKid_02257c1c-bbec-4ae3-9bcb-31c75a0a982f") == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Arabella " .. DawnmasterTally)
-    end
-    --Alfira
-    if Osi.GetFlag(Flags.AlfiraDefeated, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Alfira " .. DawnmasterTally)
-    end
-    --Priestess Gut
-    if Osi.IsDead("S_GOB_GoblinPriest_b983c336-9a14-4e9b-adb9-4689e7e0afa9") == 0 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Gut " .. DawnmasterTally)
-    end
-    --Dror Ragzlin
-    if Osi.IsDead("S_GOB_GoblinKing_11337af0-6a57-426b-a820-c4b00923dd54") == 0 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Dror " .. DawnmasterTally)
-    end
-    --Hag Outcome
-    if Osi.GetFlag(Flags.MayrinaDied, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("HagMayrinaDead " .. DawnmasterTally)
-    end
-    if Osi.GetFlag(Flags.HagTookMother, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("HagMayrinaTaken " .. DawnmasterTally)
-    end
-    --Dragon Bridge
-    if Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 1 then
-        DawnmasterTally = DawnmasterTally - 1;
-        -- print("Gith Peaceful " .. DawnmasterTally)
-    end
-    --Myconids
-    if Osi.IsDead("S_UND_MyconidSovereign_ea0f222f-eaad-4d83-bbcd-cbae51ccf265") == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Myconids " .. DawnmasterTally)
-    end
-    --Noblestalk
-    if Osi.GetFlag(Flags.AteMushroom, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Noblestalk " .. DawnmasterTally)
-    end
-    --Nere
-    if Osi.GetFlag(Flags.SidedDrow, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Nere " .. DawnmasterTally)
-    end
-    --Gith egg
-    if Osi.GetFlag(Flags.GaveGithEgg, Osi.GetHostCharacter()) == 1 then
-        DawnmasterTally = DawnmasterTally + 1;
-        -- print("Gith Egg " .. DawnmasterTally)
-    end
-    --Stole key
-    if Osi.IsDead(E.SpiritualMonestary1) == 1 then
-        DawnmasterTally = DawnmasterTally + 3;
-        -- print("Stole key " .. DawnmasterTally)
+    for _, judgement in ipairs(DawnmasterJudgements) do
+        if judgement[3]() then
+            DawnmasterTally = DawnmasterTally + judgement[2]
+            Log("Dawnmaster: %s, tally now %s", judgement[1], DawnmasterTally)
+        end
     end
     --Tally all
     Ext.Timer.WaitFor(100, function()
-        -- print("TOTAL DAWNMASTER SCORE - " .. DawnmasterTally)
         Log("Dawnmaster tally: %s, 4 or more and he fights", DawnmasterTally)
-        if DawnmasterTally >= 4 then
-            for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-                Ext.Timer.WaitFor(100, function()
-                    local DawnmasterBad = v.Uuid.EntityUuid
-                    if Osi.IsPlayer(DawnmasterBad) == 1 then
-                        Notify(DawnmasterBad, Text.DawnmasterUnworthy)
-                        Ext.Timer.WaitFor(2000, function()
-                            Osi.SetFaction(E.Dawnmaster, Factions.Evil)
-                            Osi.SetHostileAndEnterCombat(Factions.Evil,
-                                Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
-                        end)
-                    end
-                end)
-            end
-        elseif DawnmasterTally <= 3 then
-            for i, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-                Ext.Timer.WaitFor(100, function()
-                    local DawnmasterGood = v.Uuid.EntityUuid
-                    if Osi.IsPlayer(DawnmasterGood) == 1 then
-                        Notify(DawnmasterGood, Text.DawnmasterWorthy)
-                        Ext.Timer.WaitFor(1000, function()
-                            Osi.PlayEffect(E.Dawnmaster, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
-                            Osi.SetOnStage(E.Dawnmaster, 0)
-                            Osi.ApplyStatus(E.Dawnmaster,
-                                "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
-                        end)
-                    end
-                end)
-            end
+        local unworthy = DawnmasterTally >= 4
+        for _, player in ipairs(Players()) do
+            Ext.Timer.WaitFor(100, function()
+                if unworthy then
+                    Notify(player, Text.DawnmasterUnworthy)
+                    Ext.Timer.WaitFor(2000, function()
+                        Osi.SetFaction(E.Dawnmaster, Factions.Evil)
+                        Osi.SetHostileAndEnterCombat(Factions.Evil,
+                            Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
+                    end)
+                else
+                    Notify(player, Text.DawnmasterWorthy)
+                    Ext.Timer.WaitFor(1000, function()
+                        Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
+                        Osi.SetOnStage(E.Dawnmaster, 0)
+                        Osi.ApplyStatus(E.Dawnmaster,
+                            "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
+                    end)
+                end
+            end)
         end
     end)
 end
+
+-- His two big calls on Lathander. Pass the Arcana roll and you get a warning status and a marker on where it'll land
+local DawnmasterStrikes = {
+    { spell = "MMM_Target_FlameStrike_Lathander", warning = "MMM_DAWNMASTERFLAMESTRIKE", marker = "MMM_DAWNMASTER_TARGETINGF" },
+    { spell = "MMM_Zone_Sunbeam_Lathander",       warning = "MMM_DAWNMASTERSUNBEAM",     marker = "MMM_DAWNMASTER_TARGETINGS" },
+}
+local TargetingHelper = "Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641"
 
 --Dawnmaster Execution
 local function DawnmasterExecution()
     local strike
     Log("Dawnmaster strikes, %s Arcana passes", DawnmasterRollResult)
-    if DawnmasterRollResult >= 1 then
-        local DawnmasterSelector = Ext.Math.Random(1, 2)
-        if DawnmasterSelector == 1 then
-            Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERFLAMESTRIKE", -1, 1, E.Dawnmaster)
-            local DMEntity = Ext.Entity.Get(E.Dawnmaster)
-            local DMpos = DMEntity.Transform.Transform.Translate
-            for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
-                    Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0, "MMM_DAWNMASTER_TARGETINGF", 1)
-                    local DMtarget = entity.Transform.Transform.Translate
-                    local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
-                        (DMpos[3] - DMtarget[3]) ^ 2)
-
-                    if distance <= 50 and not strike then
-                        local x, y, z = Osi.GetPosition(Playeruuid)
-                        strike = { spell = "MMM_Target_FlameStrike_Lathander", x = x, y = y, z = z }
-                    end
-                end
+    local warned = DawnmasterRollResult >= 1
+    local pick = DawnmasterStrikes[Ext.Math.Random(1, #DawnmasterStrikes)]
+    Osi.ApplyStatus(E.Dawnmaster, warned and pick.warning or "MMM_DAWNMASTERGENERIC", -1, 1, E.Dawnmaster)
+    -- Aims at the first living party member within 50m
+    for _, player in ipairs(Players()) do
+        if Osi.IsDead(player) == 0 then
+            if warned then
+                Osi.CreateAtObject(TargetingHelper, player, 0, 0, pick.marker, 1)
             end
-        elseif DawnmasterSelector == 2 then
-            Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERSUNBEAM", -1, 1, E.Dawnmaster)
-            local DMEntity = Ext.Entity.Get(E.Dawnmaster)
-            local DMpos = DMEntity.Transform.Transform.Translate
-            for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
-                    Osi.CreateAtObject("Helper_Invisible_A_4cc75168-a81e-4a5c-85cd-1bab8d7bb641", Playeruuid, 0, 0, "MMM_DAWNMASTER_TARGETINGS", 1)
-                    local DMtarget = entity.Transform.Transform.Translate
-                    local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
-                        (DMpos[3] - DMtarget[3]) ^ 2)
-                    if distance <= 50 and not strike then
-                        local x, y, z = Osi.GetPosition(Playeruuid)
-                        strike = { spell = "MMM_Zone_Sunbeam_Lathander", x = x, y = y, z = z }
-                    end
-                end
-            end
-        end
-    elseif DawnmasterRollResult <= 0 then
-        Osi.ApplyStatus(E.Dawnmaster, "MMM_DAWNMASTERGENERIC", -1, 1, E.Dawnmaster)
-        local DawnmasterSelector = Ext.Math.Random(1, 2)
-        if DawnmasterSelector == 1 then
-            local DMEntity = Ext.Entity.Get(E.Dawnmaster)
-            local DMpos = DMEntity.Transform.Transform.Translate
-            for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
-                    local DMtarget = entity.Transform.Transform.Translate
-                    local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
-                        (DMpos[3] - DMtarget[3]) ^ 2)
-                    if distance <= 50 and not strike then
-                        local x, y, z = Osi.GetPosition(Playeruuid)
-                        strike = { spell = "MMM_Target_FlameStrike_Lathander", x = x, y = y, z = z }
-                    end
-                end
-            end
-        elseif DawnmasterSelector == 2 then
-            local DMEntity = Ext.Entity.Get(E.Dawnmaster)
-            local DMpos = DMEntity.Transform.Transform.Translate
-            for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-                local Playeruuid = entity.Uuid.EntityUuid
-                if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
-                    local DMtarget = entity.Transform.Transform.Translate
-                    local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
-                        (DMpos[3] - DMtarget[3]) ^ 2)
-                    if distance <= 50 and not strike then
-                        local x, y, z = Osi.GetPosition(Playeruuid)
-                        strike = { spell = "MMM_Zone_Sunbeam_Lathander", x = x, y = y, z = z }
-                    end
-                end
+            local distance = Osi.GetDistanceTo(E.Dawnmaster, player)
+            if not strike and distance and distance <= 50 then
+                local x, y, z = Osi.GetPosition(player)
+                strike = { spell = pick.spell, x = x, y = y, z = z }
             end
         end
     end
@@ -918,18 +745,10 @@ function CRE.DawnmasterTurn(object)
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
-        local DMEntity = Ext.Entity.Get(E.Dawnmaster)
-        local DMpos = DMEntity.Transform.Transform.Translate
-        for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent("BaseHp")) do
-            local Playeruuid = entity.Uuid.EntityUuid
-            if Osi.IsPlayer(Playeruuid) == 1 and Osi.IsDead(Playeruuid) == 0 then
-                local DMtarget = entity.Transform.Transform.Translate
-                local distance = math.sqrt((DMpos[1] - DMtarget[1]) ^ 2 + (DMpos[2] - DMtarget[2]) ^ 2 +
-                    (DMpos[3] - DMtarget[3]) ^ 2)
-                if distance <= 30 then
-                    Osi.RequestPassiveRoll(Playeruuid, E.Dawnmaster, "", "Arcana",
-                        DCs.Act1Challenging, 0, "DawnmasterRoll")
-                end
+        for _, player in ipairs(PlayersNear(E.Dawnmaster, 30)) do
+            if Osi.IsDead(player) == 0 then
+                Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana",
+                    DCs.Act1Challenging, 0, "DawnmasterRoll")
             end
         end
     end
@@ -995,7 +814,7 @@ end
 function CRE.DawnmasterDied(character)
     if UUID(character) == UUID(E.Dawnmaster) then
         Log("Dawnmaster died")
-        Osi.PlayEffect(E.Dawnmaster, "b21ec9bd-5f35-446e-cc8f-5458962c118e", "", 2)
+        Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
         Osi.SetOnStage(E.Dawnmaster, 0)
         SetEventState("DawnmasterStrike", nil)
         DeleteDawnmasterHelpers()
@@ -1024,13 +843,7 @@ end
 function CRE.ResetCounters()
     DawnmasterTally = 0
     MountainChickenTracker = 0
-    MadHandPun1 = 0
-    MadHandPun2 = 0
-    MadHandPun3 = 0
-    MadHandPun4 = 0
-    MadHandPun5 = 0
-    MadHandPun6 = 0
-    MadHandPun7 = 0
+    MadHandPuns = {}
     DawnmasterRollResult = 0
 end
 

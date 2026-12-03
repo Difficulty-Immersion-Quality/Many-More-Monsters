@@ -147,6 +147,11 @@ Encounters.All = {
         entities = {
             BugbearChallenger = "MMM_BUGBEARCHALLENGER_46545754-5089-4e85-b34d-81395e5ebb44",
         },
+        vanilla = {
+            Remira = "S_DEN_RaidAdventurer_4faf77a0-b883-4f7b-acbf-4500973f446d",
+            Barth  = "S_DEN_RobbedAdventurer_534bceaf-678c-40a0-8ca9-e1134f95ba0d",
+            Aradin = "S_DEN_AdventurerLeader_82d1b843-9e8c-48a5-9d87-caddea5c193c",
+        },
     },
     WLD_19 = {
         name = "19. Ancient Owlbear",
@@ -220,6 +225,9 @@ Encounters.All = {
             Chicken4      = "MMM_CHICKENRUN_399df9f7-510d-451e-a95d-39c94e01067a",
             Chicken5      = "MMM_CHICKENRUN_b62f031c-0fe7-4e12-9b0e-71867f2ce2c3",
         },
+        vanilla = {
+            FestivitiesTrader = "S_GOB_Festivities_Trader_3c9f9d17-835c-46bf-929d-240e3b4adb55",
+        },
     },
     WLD_29 = {
         name = "29. Bathing goblins",
@@ -266,7 +274,8 @@ Encounters.All = {
             BackdoorGnoll3 = "MMM_CAVEBACKDOOR_31da9358-a6a4-4a98-a199-85e09dea5b0e",
         },
         vanilla = {
-            Flind = "S_PLA_ConflictedFlind_Gnoll_Ranger_01_8c73365b-a23e-4aba-b556-fa7dedc8d33b",
+            Flind             = "S_PLA_ConflictedFlind_Gnoll_Ranger_01_8c73365b-a23e-4aba-b556-fa7dedc8d33b",
+            BackdoorBarricade = "S_PLA_BanditCave_PlatformBarricade_01_f82470f0-72b2-487e-9b0b-10a4a3388d99",
         },
     },
     WLD_32 = {
@@ -282,6 +291,9 @@ Encounters.All = {
         entities = {
             JuvDragon           = "MMM_JUVENILERED_c0ce95ee-8112-4977-a2bf-97f53d051cf7",
             RedDragonBossMarker = "MMM_BOSSMARKER_60a347be-473c-4b4f-b7a1-7622961e8659",
+        },
+        vanilla = {
+            GithCaptain = "S_GLO_GithCaptain_27fa0802-fa38-4eea-9c03-496f2e022259",
         },
     },
     WLD_34 = {
@@ -361,6 +373,9 @@ Encounters.All = {
         entities = {
             LavaElemental = "MMM_LAVAELEMENTAL_bc37c6a1-ed92-4f31-92a4-7ce718ffc5b6",
         },
+        vanilla = {
+            MithralVein = "S_UND_MithralVein_df5366a7-aa59-4104-9a1f-f744e8883f06",
+        },
     },
     WLD_43 = {
         name = "43. Grym upgrade",
@@ -382,6 +397,14 @@ Encounters.All = {
         name = "Boss #1. Ol' Gregg",
         entities = {
             OlGregg = "MMM_OLGREGG_14541d9b-7fcc-4cd4-adde-2a36ea204163",
+        },
+        vanilla = {
+            RaftCaptain   = "S_UND_DuergarRaftCaptain_473ae3b0-d8e9-428d-9129-bbffe449b8ec",
+            RaftAlchemist = "S_UND_DuergarSquadAlchemist_2243e892-f360-44cf-b2ef-90364059dd22",
+            RaftDefiant   = "S_UND_DuergarSquadDefiant_3cec487d-d5cf-42c9-a009-0124cb432341",
+            RaftDilligent = "S_UND_DuergarSquadDilligent_a7338653-4d88-440e-aee6-4d5b3e611a2d",
+            RaftRude      = "S_UND_DuergarSquadRude_b15669aa-831b-43d7-ac7b-efea2eb09018",
+            RaftRatty     = "S_UND_DuergarSquadRatty_64e38ef0-9779-499c-9f0a-ea013ee81442",
         },
     },
     WLD_Boss2 = {
@@ -494,6 +517,9 @@ Encounters.All = {
             SpiritualMonestary3 = "MMM_SPIRITUALMONESTARY_56886dc3-34ad-4062-98be-0e5d277f863c",
             SpiritualMonestary4 = "MMM_SPIRITUALMONESTARY_16731ec4-2a31-419f-97c4-903fd6f127b2",
         },
+        vanilla = {
+            WeaponsPuzzleDoor = "S_CRE_WeaponsPuzzle_HiddenDoor_5e2d9891-0dfb-4d00-9691-6ed69a50c58a",
+        },
     },
     CRE_10 = {
         name = "10. Gith prisoners",
@@ -524,6 +550,17 @@ Encounters.All = {
         name = "12. Dawnmaster Vaseid",
         entities = {
             Dawnmaster = "MMM_DAWNMASTER_e4c919df-5e52-4a68-ab65-4d550debfcdb",
+        },
+        -- Dawnmaster judgement largely based on if these characters died
+        vanilla = {
+            Zevlor            = "S_DEN_TieflingLeader_475200ee-cc3c-4dbe-84b1-1820c02ea26a",
+            Kagha             = "S_DEN_DruidLeader_95eb2b0b-a522-4ea5-8167-c5f4d1418156",
+            ParalysedTiefling = "S_DEN_Tiefling_005_e5319db6-ea86-43cc-9fd0-5ec1e0eab492",
+            Barcus            = "S_FOR_UnfortunateGnome_6e45a00b-bad2-40bb-9403-147b9e92d976",
+            Arabella          = "S_DEN_SnakeKid_02257c1c-bbec-4ae3-9bcb-31c75a0a982f",
+            PriestessGut      = "S_GOB_GoblinPriest_b983c336-9a14-4e9b-adb9-4689e7e0afa9",
+            DrorRagzlin       = "S_GOB_GoblinKing_11337af0-6a57-426b-a820-c4b00923dd54",
+            MyconidSovereign  = "S_UND_MyconidSovereign_ea0f222f-eaad-4d83-bbcd-cbae51ccf265",
         },
     },
     CRE_Other = {
@@ -911,8 +948,8 @@ function Encounters.Restore(code)
             if hidden and Encounters.On(id) then
                 Log("%s %s turned back on, bringing back %s", code, encounter.name, #hidden)
                 for _, entity in ipairs(hidden) do
-                        -- Encounter scripts (chicken killer) can kill dudes while they're hidden, leave off stage corpses off stage
-                        if Osi.IsDead(entity) == 0 then
+                    -- Encounter scripts (chicken killer) can kill dudes while they're hidden, leave off stage corpses off stage
+                    if Osi.IsDead(entity) == 0 then
                         Osi.SetOnStage(entity, 1)
                     end
                 end

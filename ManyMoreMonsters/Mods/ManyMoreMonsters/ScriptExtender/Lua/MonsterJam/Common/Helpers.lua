@@ -27,11 +27,8 @@ end
 -- Gives the party MMM_PREPARED for the given number of turns, for when they spot an ambush coming
 
 function Helpers.PreparedBoost(duration)
-    for _, v in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
-        local character = v.Uuid.EntityUuid
-        if Osi.IsTagged(character, Data.Tags.Player) == 1 then
-            Osi.ApplyStatus(character, "MMM_PREPARED", duration, 1, character)
-        end
+    for _, row in ipairs(Osi.DB_Players:Get(nil)) do
+        Osi.ApplyStatus(row[1], "MMM_PREPARED", duration, 1, row[1])
     end
 end
 
@@ -62,6 +59,27 @@ function Helpers.InList(list, character)
         end
     end
     return false
+end
+
+-- ==================================== Helpers - Players
+
+function Helpers.Players()
+    local players = {}
+    for i, row in ipairs(Osi.DB_Players:Get(nil)) do
+        players[i] = row[1]
+    end
+    return players
+end
+
+function Helpers.PlayersNear(object, range)
+    local near = {}
+    for _, row in ipairs(Osi.DB_Players:Get(nil)) do
+        local distance = Osi.GetDistanceTo(object, row[1])
+        if distance and distance <= range then
+            near[#near + 1] = row[1]
+        end
+    end
+    return near
 end
 
 -- ==================================== Helpers - Level
