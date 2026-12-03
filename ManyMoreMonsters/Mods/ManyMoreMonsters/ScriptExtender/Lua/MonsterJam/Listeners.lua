@@ -30,10 +30,10 @@ end
 
 -- Logs anything that's in Encounters.lua
 local function LogEntityEvent(what, object)
-    if not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
+    if not level or not Logger:IsLogLevelEnabled(Logger.PrintTypes.DEBUG) then
         return
     end
-    local label, name = Encounters.Find(object)
+    local label, name = Encounters.Find(object, string.sub(level, 1, 3))
     if label then
         LogEntity("%s: [%s] %s %n", what, label, name, object)
     end
@@ -42,7 +42,6 @@ end
 -- ==================================== Loading ====================================
 
 Ext.Events.SessionLoaded:Subscribe(function()
-    LEVEL_MODULES.CRE_Main_A.ResetCounters()
     Log("Session loaded")
 end)
 

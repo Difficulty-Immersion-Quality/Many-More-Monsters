@@ -109,7 +109,7 @@ end
 
 -- Open the door on him and he's not happy about it
 function SCL.ToiletDoorUsed(character, item)
-    if UUID(item) == UUID(E.ShadowToiletDoor) and EncounterOn(2) then
+    if UUID(item) == UUID(E.ShadowToiletDoor) and EncounterOn(2) and Osi.IsDead(E.ShadowToiletGuy) == 0 then
         Log("Toilet door opened, he's not happy")
         Ext.Timer.WaitFor(2000, function()
             Osi.SetHostileAndEnterCombat(Factions.ShadowCreature, Factions.Player, E.ShadowToiletGuy, character)

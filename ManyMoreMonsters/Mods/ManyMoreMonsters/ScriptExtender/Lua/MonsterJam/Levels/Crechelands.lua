@@ -521,18 +521,19 @@ local function DawnmasterExecution()
     local warned = DawnmasterRollResult >= 1
     local pick = DawnmasterStrikes[Ext.Math.Random(1, #DawnmasterStrikes)]
     Osi.ApplyStatus(E.Dawnmaster, warned and pick.warning or "MMM_DAWNMASTERGENERIC", -1, 1, E.Dawnmaster)
-    -- Aims at the first living party member within 50m
-    for _, player in ipairs(Players()) do
-        if Osi.IsDead(player) == 0 then
-            if warned then
+    if warned then
+        for _, player in ipairs(Players()) do
+            if Osi.IsDead(player) == 0 then
                 Osi.CreateAtObject(TargetingHelper, player, 0, 0, pick.marker, 1)
             end
-            -- TODO: not using helpers
-            local distance = Osi.GetDistanceTo(E.Dawnmaster, player)
-            if not strike and distance and distance <= 50 then
-                local x, y, z = Osi.GetPosition(player)
-                strike = { spell = pick.spell, x = x, y = y, z = z }
-            end
+        end
+    end
+    -- Aims at the first living party member within 50m
+    for _, player in ipairs(PlayersNear(E.Dawnmaster, 50)) do
+        if Osi.IsDead(player) == 0 then
+            local x, y, z = Osi.GetPosition(player)
+            strike = { spell = pick.spell, x = x, y = y, z = z }
+            break
         end
     end
     SetEventState("DawnmasterStrike", strike)
@@ -652,13 +653,6 @@ local function ResumeInterruptedEvents()
     end
 end
 
--- Counters, reset every time a save loads
-function CRE.ResetCounters()
-    DawnmasterTally = 0
-    MountainChickenTracker = 0
-    MadHandPuns = {}
-    DawnmasterRollResult = 0
-end
 
 -- ==================================== Listeners ====================================
 

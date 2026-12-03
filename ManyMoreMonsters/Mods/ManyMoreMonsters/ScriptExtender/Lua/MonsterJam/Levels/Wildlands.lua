@@ -256,24 +256,22 @@ local function ZakrugReinforcements()
     Ext.Timer.WaitFor(2000, SpawnOof)
 end
 
+local OofClumsiness = {
+    { status = "MMM_OOFDISARMED" },
+    { status = "MMM_OOFSPLINTER" },
+    { status = "MMM_OOFDRUNK" },
+    { status = "MMM_OOFBUMBLE", spell = "MMM_Projectile_AlchemistFire_Ogre" },
+    { status = "MMM_OOFHAMSTRING" },
+    { status = "MMM_OOFSLIPPED" },
+}
+
 --Oof clumsy roller
 local function ClumsyOof(character)
-    local OofClumsySelector = Ext.Math.Random(1, 6)
-    Log("Oof clumsy roll: %s", OofClumsySelector)
-
-    if OofClumsySelector == 1 then
-        Osi.ApplyStatus(character, "MMM_OOFDISARMED", 6, 1, character)
-    elseif OofClumsySelector == 2 then
-        Osi.ApplyStatus(character, "MMM_OOFSPLINTER", 6, 1, character)
-    elseif OofClumsySelector == 3 then
-        Osi.ApplyStatus(character, "MMM_OOFDRUNK", 6, 1, character)
-    elseif OofClumsySelector == 4 then
-        Osi.ApplyStatus(character, "MMM_OOFBUMBLE", 6, 1, character)
-        Osi.UseSpell(character, "MMM_Projectile_AlchemistFire_Ogre", character)
-    elseif OofClumsySelector == 5 then
-        Osi.ApplyStatus(character, "MMM_OOFHAMSTRING", 6, 1, character)
-    elseif OofClumsySelector == 6 then
-        Osi.ApplyStatus(character, "MMM_OOFSLIPPED", 6, 1, character)
+    local clumsy = OofClumsiness[Ext.Math.Random(1, #OofClumsiness)]
+    Log("Oof clumsy roll: %s", clumsy.status)
+    Osi.ApplyStatus(character, clumsy.status, 6, 1, character)
+    if clumsy.spell then
+        Osi.UseSpell(character, clumsy.spell, character)
     end
 end
 
@@ -424,9 +422,9 @@ local function ChickenEvent()
     end)
 end
 
---Kill chicken event
+-- Kill chicken event. If in progress just let it play out
 local function ChickenKiller()
-    if running.ChickenKilled then
+    if running.ChickenKilled or running.Chicken then
         return
     end
     running.ChickenKilled = true
@@ -967,12 +965,13 @@ local LolthPerches = {
     { trigger = E.LolthTrigger3, drow = E.LolthRanger },
 }
 
+-- TODO: Make this a helper?
 local function ClosestPartyMember(object)
     local target, closest
-    for _, row in pairs(Osi.DB_PartyMembers:Get(nil)) do
-        local distance = Osi.GetDistanceTo(object, row[1])
+    for _, player in ipairs(Players()) do
+        local distance = Osi.GetDistanceTo(object, player)
         if distance and (not closest or distance < closest) then
-            target, closest = row[1], distance
+            target, closest = player, distance
         end
     end
     return target, closest
