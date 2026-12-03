@@ -355,7 +355,8 @@ function CRE.LathanderRoll(rollsubject, resultType, isActiveRoll)
     if UUID(rollsubject) == UUID(E.WeaponsPuzzleDoor) and
         resultType == 1 and
         isActiveRoll == 1 and
-        EncounterOn(9) then
+        EncounterOn(9) and
+        NeverAppeared(E.SpiritualMonestary1) then
         LathanderStealing()
     end
 end

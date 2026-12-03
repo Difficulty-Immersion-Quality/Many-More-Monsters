@@ -581,6 +581,7 @@ function WLD.DrowAmbushFight(object)
 end
 
 -- ==================================== 33. Juvenile red dragon ====================================
+-- TODO: If chill with the gith and they all scurry off, the dragon should fly away or some shit.
 
 -- Takes after the gith patrol: neutral while they are, hostile once their fight kicks off
 local function DragonFollowsGith()
