@@ -120,7 +120,8 @@ local function MountainChickenSoccer()
     end
     if MountainChickenTracker == 0 and
         Osi.IsDead(E.MountainGob1) == 0 and
-        Osi.IsDead(E.MountainChicken) == 0 then
+        Osi.IsDead(E.MountainChicken) == 0 and
+        Osi.IsOnStage(E.MountainChicken) == 1 then
         Ext.Timer.WaitFor(1000, function()
             local kick = ChickenKicks[Ext.Math.Random(1, #ChickenKicks)]
             Osi.CharacterMoveToPosition(E.MountainChicken, kick[1], kick[2], kick[3], "Sprint", "", 0)
@@ -373,9 +374,10 @@ end
 
 local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
--- They join in when the checkpoint fight kicks off
+-- They join in when the checkpoint fight kicks off, once
 function CRE.PrisonBreakFight(object)
-    if UUID(object) == UUID(E.CrecheCheckpoint) and EncounterOn(10) then
+    if UUID(object) == UUID(E.CrecheCheckpoint) and EncounterOn(10) and not GetEventState("PrisonBreak") then
+        SetEventState("PrisonBreak", true)
         Log("Checkpoint fight, gith prisoners break out")
         for _, prisoner in ipairs(GithPrisoners) do
             Osi.SetFaction(prisoner, Factions.AbsoluteUndead)
@@ -482,26 +484,26 @@ local function DawnmasterCheck()
     Ext.Timer.WaitFor(100, function()
         Log("Dawnmaster tally: %s, 4 or more and he fights", DawnmasterTally)
         local unworthy = DawnmasterTally >= 4
-        for _, player in ipairs(Players()) do
-            Ext.Timer.WaitFor(100, function()
-                if unworthy then
-                    Notify(player, Text.DawnmasterUnworthy)
-                    Ext.Timer.WaitFor(2000, function()
-                        Osi.SetFaction(E.Dawnmaster, Factions.Evil)
-                        Osi.SetHostileAndEnterCombat(Factions.Evil,
-                            Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
-                    end)
-                else
-                    Notify(player, Text.DawnmasterWorthy)
-                    Ext.Timer.WaitFor(1000, function()
-                        Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
-                        Osi.SetOnStage(E.Dawnmaster, 0)
-                        Osi.ApplyStatus(E.Dawnmaster,
-                            "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
-                    end)
-                end
-            end)
-        end
+        Ext.Timer.WaitFor(100, function()
+            -- Everyone gets told, but the verdict only happens once
+            for _, player in ipairs(Players()) do
+                Notify(player, unworthy and Text.DawnmasterUnworthy or Text.DawnmasterWorthy)
+            end
+            if unworthy then
+                Ext.Timer.WaitFor(2000, function()
+                    Osi.SetFaction(E.Dawnmaster, Factions.Evil)
+                    Osi.SetHostileAndEnterCombat(Factions.Evil,
+                        Factions.Player, E.Dawnmaster, Osi.GetHostCharacter())
+                end)
+            else
+                Ext.Timer.WaitFor(1000, function()
+                    Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
+                    Osi.SetOnStage(E.Dawnmaster, 0)
+                    Osi.ApplyStatus(E.Dawnmaster,
+                        "PEACEFUL_RESOLUTION_XP", -1, 1, Osi.GetHostCharacter())
+                end)
+            end
+        end)
     end)
 end
 

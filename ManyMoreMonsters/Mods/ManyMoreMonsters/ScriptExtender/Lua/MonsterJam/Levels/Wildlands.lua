@@ -62,16 +62,6 @@ local function InitiateMonsters()
     for _, character in ipairs(HiddenAtStart) do
         Osi.SetOnStage(character, 0)
     end
-end
-
--- Entities that start with less than max hp, so they shouldn't heal back up out of combat
-local NoSelfHealing = { E.LostID, E.AmbushMF, E.AmbushID1, E.AmbushID2, E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3, E.WeakBeholder }
-
---Things to run each time the map loads
-local function ModifyMonsters()
-    for _, character in ipairs(NoSelfHealing) do
-        Osi.PROC_SelfHealing_Disable(character)
-    end
     Ext.Timer.WaitFor(100, function()
         -- Osi.SetHitpointsPercentage(LostID, 60.0)
         Osi.SetHitpointsPercentage(E.LostID, 45.0)
@@ -82,6 +72,16 @@ local function ModifyMonsters()
         -- Osi.SetHitpointsPercentage(AmbushID2, 60.0)
         Osi.SetHitpointsPercentage(E.AmbushID2, 45.0)
     end)
+end
+
+-- Entities that start with less than max hp, so they shouldn't heal back up out of combat
+local NoSelfHealing = { E.LostID, E.AmbushMF, E.AmbushID1, E.AmbushID2, E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3, E.WeakBeholder }
+
+--Things to run each time the map loads
+local function ModifyMonsters()
+    for _, character in ipairs(NoSelfHealing) do
+        Osi.PROC_SelfHealing_Disable(character)
+    end
     Osi.AddBoosts(E.AmbushID1, "StatusImmunity(BURNING)", "", E.AmbushID1) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
     Osi.AddBoosts(E.AmbushID2, "StatusImmunity(BURNING)", "", E.AmbushID2) -- prevent Intellect Devourers from being damaged in case they walk through fire surface
 end
@@ -107,7 +107,7 @@ end
 -- TODO: Move to Helpers.lua so Crechelands can use it for Gish'ra
 -- TODO: Shouldn't they just be hidden instead of Invisible? (This is based on vanilla stuff and Invisible is used there... but is that good enough?)
 local function AmbushRoll(character, ambusher, flag, tag, difficulty, rollName)
-    if Osi.GetFlag(flag, Null) == 1 or Osi.IsTagged(character, tag) == 1 then
+    if Osi.IsPlayer(character) == 0 or Osi.GetFlag(flag, Null) == 1 or Osi.IsTagged(character, tag) == 1 then
         return
     end
     Osi.SetTag(character, tag)
@@ -316,20 +316,25 @@ end
 -- Invulnerable while it's just him and Aradin's lot, normal once a player joins
 local BugbearAudience = { E.Remira, E.Barth, E.Aradin }
 
+-- Boosts don't survive a save, so this goes again on load if they're still at it
+local function BugbearInvulnerable()
+    Osi.AddBoosts(E.BugbearChallenger, "Invulnerable", "", E.BugbearChallenger)                  --Bugbear
+    Osi.AddBoosts(E.BugbearChallenger, "ActionResourceBlock(Movement)", "", E.BugbearChallenger) --Bugbear movement so he doesn't chase Remira
+    for _, character in ipairs(BugbearAudience) do
+        Osi.AddBoosts(character, "Invulnerable", "", character)
+    end
+end
+
 function WLD.BugbearChampionFight(object, combat)
     if UUID(object) == UUID(E.BugbearChallenger) then
-        running.BugbearCombat = combat
         Log("Bugbear champion fight, %s players involved", Osi.CombatGetInvolvedPlayersCount(combat))
         if Osi.CombatGetInvolvedPlayersCount(combat) == 0 then
-            Osi.AddBoosts(E.BugbearChallenger, "Invulnerable", "", E.BugbearChallenger)                  --Bugbear
-            Osi.AddBoosts(E.BugbearChallenger, "ActionResourceBlock(Movement)", "", E.BugbearChallenger) --Bugbear movement so he doesn't chase Remira
-            for _, character in ipairs(BugbearAudience) do
-                Osi.AddBoosts(character, "Invulnerable", "", character)
-            end
+            BugbearInvulnerable()
         end
     end
     --Remove bugbear immunities when player arrives
-    if ((Osi.IsPlayer(object) == 1) and (combat == running.BugbearCombat)) then
+    -- Checks the bugbear's actual fight so it still works after a load
+    if ((Osi.IsPlayer(object) == 1) and (Osi.CombatGetGuidFor(E.BugbearChallenger) == combat)) then
         Log("%n joined the bugbear fight, invulnerability off", object)
         Osi.RemoveBoosts(E.BugbearChallenger, "Invulnerable", 0, "", E.BugbearChallenger)                  --Bugbear
         Osi.RemoveBoosts(E.BugbearChallenger, "ActionResourceBlock(Movement)", 0, "", E.BugbearChallenger) --Bugbear movement so he doesn't chase Remira
@@ -519,9 +524,9 @@ function WLD.GnollBackdoorSpotted(character, targetcharacter)
     end
 end
 
---If using front of cave turn off backdoor
+--If using front of cave turn off backdoor, unless they've already broken in
 function WLD.GnollBackdoorCancel(object)
-    if UUID(object) == UUID(E.Flind) then
+    if UUID(object) == UUID(E.Flind) and Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         Log("Gnoll backdoor: front door fight started, backdoor gnolls removed")
         for _, gnoll in ipairs(BackdoorGnolls) do
             Osi.SetOnStage(gnoll, 0)
@@ -579,12 +584,18 @@ end
 
 -- ==================================== 33. Juvenile red dragon ====================================
 
--- Break the tombstone to let him out, he sides with the gith
-function WLD.DragonJoinsFight(object)
-    if UUID(object) == UUID(E.GithCaptain) and EncounterOn(33) then
-        Osi.SetFaction(E.JuvDragon, Factions.HostileGith)
+-- Takes after the gith patrol: neutral while they are, hostile once their fight kicks off
+local function DragonFollowsGith()
+    if Osi.IsOnStage(E.JuvDragon) == 1 and Osi.IsDead(E.JuvDragon) == 0 then
+        Osi.SetFaction(E.JuvDragon, Osi.GetFaction(E.GithCaptain))
         Log("Red dragon sides with the gith")
-        Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.Player, E.JuvDragon, Osi.GetHostCharacter())
+    end
+end
+
+-- Vanilla turns the gith hostile right before their fight starts, so he catches up then
+function WLD.DragonGithFight(object)
+    if UUID(object) == UUID(E.GithCaptain) then
+        DragonFollowsGith()
     end
 end
 
@@ -709,6 +720,9 @@ function WLD.ConsumeBulette(target)
     Log("Mama bulette spits out %n's stuff", target)
     Ext.Timer.WaitFor(1500, function()
         local entity = Ext.Entity.Get(target)
+        if not (entity and entity.InventoryOwner) then
+            return
+        end
         for _, p in pairs(entity.InventoryOwner.PrimaryInventory.InventoryContainer.Items) do
             Osi.Drop(p.Item.Uuid.EntityUuid)
         end
@@ -821,6 +835,7 @@ end
 function WLD.BossMarkerBroken(item)
     if UUID(item) == UUID(E.RedDragonBossMarker) then
         Osi.SetOnStage(E.JuvDragon, 1)
+        DragonFollowsGith()
         Log("Dragon tombstone broken, dragon released")
     end
     if UUID(item) == UUID(E.GrymBossMarker) then
@@ -1023,6 +1038,11 @@ end
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished.
 -- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
+    if Osi.IsInCombat(E.BugbearChallenger) == 1 and
+        Osi.CombatGetInvolvedPlayersCount(Osi.CombatGetGuidFor(E.BugbearChallenger)) == 0 then
+        Log("Bugbear champion fight still going, invulnerable again")
+        BugbearInvulnerable()
+    end
     CheckSpiderWave2()
     StartGreggEvent()
     CheckMimicBoss()
@@ -1056,7 +1076,7 @@ function WLD.OnEnteredCombat(object, combat)
     WLD.BugbearChampionFight(object, combat) -- 18
     WLD.GnollBackdoorCancel(object)          -- 31
     WLD.DrowAmbushFight(object)              -- 32
-    WLD.DragonJoinsFight(object)             -- 33
+    WLD.DragonGithFight(object)              -- 33
     WLD.DuergarMarchFight(object)            -- 36
 end
 

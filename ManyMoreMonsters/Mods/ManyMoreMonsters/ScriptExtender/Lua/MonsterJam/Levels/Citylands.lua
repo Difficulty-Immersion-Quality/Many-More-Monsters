@@ -118,9 +118,9 @@ local function TeamTrajectileLoss(character)
     end)
 end
 
---Prison Break, first time the cell door gets opened.
+--Prison Break, first time the cell door gets opened once they're in it.
 local function PrisonBreak()
-    if not EncounterOn(1) or Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
+    if not EncounterOn(1) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 0 or Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
         return
     end
     SpeakOverhead(E.Liam3j, "MMM_TRAJECTILEJAILSPEAK2")

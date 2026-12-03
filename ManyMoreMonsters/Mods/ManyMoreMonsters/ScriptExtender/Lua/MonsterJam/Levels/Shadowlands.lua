@@ -341,19 +341,22 @@ local function BalthazarEventTown()
     end)
 end
 
--- Each zombie mutters on its own timer while it's alive. 3 in 10 chance of a line each time
+-- Each zombie mutters on its own timer while it's fighting. 3 in 10 chance of a line each time
 local ZombieChatterDelays = { 15000, 14500, 12200, 10300, 8800 }
 local ZombieLines = { "MMM_ZOMBIESPEAKTEXT1", "MMM_ZOMBIESPEAKTEXT2", "MMM_ZOMBIESPEAKTEXT3" }
 
 local function ZombieMutters(zombie, delay)
     Ext.Timer.WaitFor(delay, function()
-        if Osi.IsDead(zombie) == 0 then
+        if Osi.IsDead(zombie) == 1 then
+            return
+        end
+        if Osi.IsInCombat(zombie) == 1 then
             local line = ZombieLines[Ext.Math.Random(1, 10) - 1]
             if line then
                 SpeakOverhead(zombie, line)
             end
-            ZombieMutters(zombie, delay)
         end
+        ZombieMutters(zombie, delay)
     end)
 end
 
