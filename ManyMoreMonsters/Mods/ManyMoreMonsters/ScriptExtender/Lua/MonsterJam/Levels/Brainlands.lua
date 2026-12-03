@@ -47,7 +47,9 @@ local function InitiateMonstersBrainlands()
         for _, trio in ipairs(Trio) do
             Osi.SetOnStage(trio, 1)
         end
-        Osi.Die(E.TrioDemonKill, 0, E.Liam3c, 0, 1, 500)
+        if Osi.IsDead(E.TrioDemonKill) == 0 then
+            Osi.Die(E.TrioDemonKill, 0, E.Liam3c, 0, 1, 500)
+        end
         -- Only the ones who haven't joined yet get dialog.
         for _, trio in ipairs(Trio) do
             if not GetEventState(UUID(trio)) then

@@ -407,9 +407,9 @@ local function MadHandSummon()
     end
 end
 
--- Mad hand puns.
-local function MadHandPunRound(round)
-    if Osi.IsInCombat(E.MadHandSorc) == 0 then
+-- Mad hand puns
+local function MadHandPunRound(combatGuid, round)
+    if Osi.CombatGetGuidFor(E.MadHandSorc) ~= combatGuid then
         return
     end
     if MadHandPunLines[round] then
@@ -667,7 +667,7 @@ function CRE.OnCombatRoundStarted(combatGuid, round)
     if round == 3 then
         CRE.AbsoluteMarch()    -- 2
     end
-    CRE.MadHandPunRound(round) -- 11
+    CRE.MadHandPunRound(combatGuid, round) -- 11
 end
 
 function CRE.OnTurnStarted(object)

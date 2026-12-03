@@ -232,7 +232,7 @@ end
 
 --Spawn Oof, once, only after Za'krug's horn
 local function SpawnOof()
-    if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 then
+    if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 or not NeverAppeared(E.Oof) then
         return
     end
     if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
@@ -426,12 +426,11 @@ local function ChickenEvent()
     end)
 end
 
--- Kill chicken event. If in progress just let it play out
+-- Kill chicken event. If in progress just let it play out, and once the guard's dead it's already been done
 local function ChickenKiller()
-    if running.ChickenKilled or running.Chicken then
+    if running.Chicken or Osi.IsDead(E.Chickenguard) == 1 then
         return
     end
-    running.ChickenKilled = true
     Osi.SetOnStage(E.Chickenguard, 0)
     KillChickens()
 end
@@ -1066,6 +1065,8 @@ local function ResumeInterruptedEvents()
     if Osi.IsOnStage(E.Chickenrunner) == 1 then
         ChickenEvent()
     end
+    -- Oof: saved between the horn and him turning up
+    SpawnOof()
     -- Oof: saved while he was still running in
     if Osi.IsOnStage(E.Oof) == 1 and Osi.IsDead(E.Oof) == 0 and Osi.IsInCombat(E.Oof) == 0 and Osi.IsInCombat(E.Zevlor) == 1 then
         OofRunsIn()

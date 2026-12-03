@@ -31,6 +31,8 @@ local OnLevel       = Helpers.OnLevel("CTY_Main_A")
 local EncounterOn   = Encounters.EncounterOn("CTY")
 local Log           = Helpers.Logger("CTY")
 
+local GetEventState, SetEventState = Helpers.EventState("CitylandsEvents", Log)
+
 local CTY = {}
 local running = {}
 
@@ -67,12 +69,12 @@ end
 
 -- ==================================== 1. Team Trajectile events #5 and #6 ====================================
 
--- Team Trajectile Boss intro, once per session so it doesn't replay for every party member walking in.
+-- Team Trajectile Boss intro, once per save so it doesn't replay for every party member walking in or after a load.
 local function TeamTrajectileBoss()
-    if running.BossIntro then
+    if GetEventState("BossIntro") then
         return
     end
-    running.BossIntro = true
+    SetEventState("BossIntro", true)
     Log("Team Trajectile boss intro")
     SpeakOverhead(E.Mike3b, "MMM_TRAJECTILEBOSSSPEAK")
     Ext.Timer.WaitFor(1500, function()
