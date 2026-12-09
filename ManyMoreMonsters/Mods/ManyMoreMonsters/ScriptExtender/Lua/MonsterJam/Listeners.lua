@@ -17,14 +17,15 @@ local LEVEL_MODULES = {
     END_Main   = Ext.Require("MonsterJam/Levels/Brainlands.lua"),     -- Act 3c: Upper City
 }
 
--- The level you're on. Set every time a level finishes loading
+-- The level you're on and its file. Set every time a level finishes loading
 local level
+local current = {}
 
 -- Runs the current level's handler for an event, if it has one
 local function Dispatch(handler, ...)
-    local module = LEVEL_MODULES[level]
-    if module and module[handler] then
-        module[handler](...)
+    local levelHandler = current[handler]
+    if levelHandler then
+        levelHandler(...)
     end
 end
 
@@ -47,6 +48,7 @@ end)
 
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
     level = level_name
+    current = LEVEL_MODULES[level_name] or {}
     Log("Level loaded: %s", level_name)
     local code = string.sub(level_name, 1, 3)
     Encounters.Restore(code)
