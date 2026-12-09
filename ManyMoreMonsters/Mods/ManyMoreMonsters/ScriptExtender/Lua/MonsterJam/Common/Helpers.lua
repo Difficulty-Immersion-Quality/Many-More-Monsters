@@ -5,6 +5,9 @@ local Data = Ext.Require("MonsterJam/Common/Data.lua")
 
 local Helpers = {}
 
+local sub  = string.sub
+local find = string.find
+
 -- ==================================== Helpers - Overhead dialogue
 -- TODO: This could be more robust than just checking SG_Silenced.
 
@@ -19,9 +22,11 @@ end
 -- ==================================== Helpers - UUID
 -- Osiris gives objects and flags as "Name_uuid", this cuts it down to the uuid so comparisons work either way
 
-function Helpers.UUID(guid)
-    return guid and string.sub(guid, -36) or nil
+local function UUID(guid)
+    return guid and sub(guid, -36)
 end
+
+Helpers.UUID = UUID
 
 -- ==================================== Helpers - Prepared
 -- Gives the party MMM_PREPARED for the given number of turns, for when they spot an ambush coming
@@ -53,8 +58,9 @@ function Helpers.AllDead(list)
 end
 
 function Helpers.InList(list, character)
-    for _, member in ipairs(list) do
-        if Helpers.UUID(member) == Helpers.UUID(character) then
+    local id = UUID(character)
+    for i = 1, #list do
+        if sub(list[i], -36) == id then
             return true
         end
     end
@@ -130,7 +136,7 @@ local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
 function Helpers.TrioRunsOff(character, trio, escape, log)
     for _, member in ipairs(trio) do
         local thief = member.thief
-        if Helpers.UUID(character) == Helpers.UUID(thief) then
+        if UUID(character) == UUID(thief) then
             Osi.SetFlag(member.flag, Data.Null, 0, 1)
             log("Team Trajectile: %s goes down and runs for it", member.name)
             Osi.SetCanFight(thief, 0)
@@ -160,7 +166,7 @@ end
 -- In-game name of a character or item, e.g. "Damon Eyesz". Nil if it hasn't got one
 
 function Helpers.DisplayName(object)
-    local entity = Ext.Entity.Get(Helpers.UUID(object))
+    local entity = Ext.Entity.Get(UUID(object))
     if not (entity and entity.DisplayName) then
         return nil
     end
@@ -173,7 +179,7 @@ end
 -- Just print the UUID if there's no DisplayName
 function Helpers.Print(object)
     local name = Helpers.DisplayName(object)
-    local uuid = Helpers.UUID(object)
+    local uuid = UUID(object)
     return name and ('"' .. name .. '" (' .. uuid .. ")") or uuid
 end
 
@@ -186,7 +192,7 @@ function Helpers.Logger(tag)
             return
         end
         local text
-        if not string.find(message, "%n", 1, true) then
+        if not find(message, "%n", 1, true) then
             text = string.format(message, ...)
         else
             local args = table.pack(...)
