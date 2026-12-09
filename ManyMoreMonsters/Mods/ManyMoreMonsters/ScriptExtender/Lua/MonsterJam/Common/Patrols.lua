@@ -353,9 +353,12 @@ local function CanPatrol(patrol)
     return true
 end
 
--- Still on this level and nothing's stopping them
 local function KeepPatrolling(patrol)
     return activePatrols[UUID(patrol.members[1])] == patrol and CanPatrol(patrol)
+end
+
+local function StopPatrol(patrol)
+    patrolRuns[patrol] = (patrolRuns[patrol] or 0) + 1
 end
 
 -- ==================================== Runner - Save Destinations
@@ -441,7 +444,7 @@ local function PatrolDeezNuts(patrol, index)
     local stalled = 0
     local lastLeft = nil
     local function WaitForArrival()
-        if patrolRuns[patrol] ~= run or not KeepPatrolling(patrol) then
+        if patrolRuns[patrol] ~= run then
             return
         end
         local left, arrived = CheckPatrolProgress(patrol, destination)
@@ -525,10 +528,11 @@ local function CancelScriptedMove(character)
 end
 
 -- ==================================== Listeners ====================================
+-- Registered in Listeners.lua
 
 -- ==================================== Listeners - Level
 
-Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
+function Patrols.LevelStarted(level_name)
     -- _P("Patrols", level_name, #(patrolsByLevel[level_name] or {}))
     StopAllPatrols()
     for _, patrol in ipairs(patrolsByLevel[level_name] or {}) do
@@ -545,36 +549,56 @@ Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_n
             StartPatrol(patrol)
         end)
     end
-end)
+end
 
-Ext.Osiris.RegisterListener("LevelUnloading", 1, "before", function(level_name)
-    StopAllPatrols()
-end)
+Patrols.LevelUnloading = StopAllPatrols
 
 -- ==================================== Listeners - Combat
 
-Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, combatGuid)
-    if activePatrols[UUID(object)] then
+-- Has to run before combat starts, otherwise the queued move gets finished with a teleport
+function Patrols.EnteredCombat(object)
+    local patrol = activePatrols[UUID(object)]
+    if patrol then
         Log("Patrol %n in combat, stopping", object)
         CancelScriptedMove(object)
+        StopPatrol(patrol)
     end
-end)
+end
 
 local restartPending = {}
 
-Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object, combatGuid)
+function Patrols.LeftCombat(object)
     local patrol = activePatrols[UUID(object)]
     if patrol and not restartPending[patrol] then
         restartPending[patrol] = true
         Ext.Timer.WaitFor(3000, function()
             restartPending[patrol] = nil
+            -- Dying leaves combat too, so skip the restart if they can't patrol anyway
             if activePatrols[UUID(object)] == patrol and CanPatrol(patrol) then
                 Log("Patrol %n left combat, heading for destination %s", object, StoredPatrolDestination(patrol))
                 StartPatrol(patrol)
             end
         end)
     end
-end)
+end
+
+-- ==================================== Listeners - Death and stage
+
+function Patrols.Died(character)
+    local patrol = activePatrols[UUID(character)]
+    if patrol then
+        StopPatrol(patrol)
+    end
+end
+
+function Patrols.WentOnStage(object, isOnStageNow)
+    if isOnStageNow == 0 then
+        local patrol = activePatrols[UUID(object)]
+        if patrol then
+            StopPatrol(patrol)
+        end
+    end
+end
 
 -- ==================================== Return ====================================
 
