@@ -77,8 +77,9 @@ function END.TrioArrives(object)
 end
 
 function END.TrioJoins(target, player)
+    local uuid = UUID(target)
     for _, trio in ipairs(Trio) do
-        if UUID(target) == trio and not GetEventState(trio) then
+        if uuid == trio and not GetEventState(trio) then
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
             SetEventState(trio, true)

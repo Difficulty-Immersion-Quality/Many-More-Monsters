@@ -89,10 +89,7 @@ end
 
 -- The trio bail once any of them starts a turn under 50 HP.
 local function TeamTrajectileLoss(character)
-    if running.Leaving or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 then
-        return
-    end
-    if not InList(BossTrio, character) then
+    if running.Leaving or not InList(BossTrio, character) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 then
         return
     end
     if Osi.GetHitpoints(character) > 50 then

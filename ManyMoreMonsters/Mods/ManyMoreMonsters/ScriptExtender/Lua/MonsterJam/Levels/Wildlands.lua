@@ -153,11 +153,11 @@ end
 
 -- The patrolling Intellect Devourers lose their fire immunity once the fight starts
 function WLD.FlayerAmbushFight(object)
-    if UUID(object) == E.AmbushID1 then
+    local uuid = UUID(object)
+    if uuid == E.AmbushID1 then
         Osi.RemoveBoosts(E.AmbushID1, "StatusImmunity(BURNING)", 0, "", E.AmbushID1)
         Log("Mind flayer ambush: Intellect Devourer 1 loses fire immunity")
-    end
-    if UUID(object) == E.AmbushID2 then
+    elseif uuid == E.AmbushID2 then
         Osi.RemoveBoosts(E.AmbushID2, "StatusImmunity(BURNING)", 0, "", E.AmbushID2)
         Log("Mind flayer ambush: Intellect Devourer 2 loses fire immunity")
     end
@@ -435,15 +435,15 @@ end
 
 -- Starts when you see the guard, cleared up if you get to the trader first
 function WLD.ChickenRunSpotted(character, targetcharacter)
-    if Osi.IsPlayer(character) == 0 then
+    local target = UUID(targetcharacter)
+    if target ~= E.Chickenguard and target ~= E.FestivitiesTrader or Osi.IsPlayer(character) == 0 then
         return
     end
     --Set off chicken run event when seeing guard
-    if UUID(targetcharacter) == E.Chickenguard then
+    if target == E.Chickenguard then
         ChickenEvent()
-    end
     --Remove chicken run event if gone past it
-    if UUID(targetcharacter) == E.FestivitiesTrader then
+    else
         ChickenKiller()
     end
 end
@@ -500,10 +500,10 @@ local BackdoorGnolls = { E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3 }
 
 -- They walk in and set off the trap, unless you went in the front
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
-    if Osi.IsPlayer(character) == 1 and
-        UUID(targetcharacter) == E.BackdoorGnoll3 and
-        Osi.IsDestroyed(E.BackdoorBarricade) == 0 and
-        not running.GnollBackdoor then
+    if UUID(targetcharacter) == E.BackdoorGnoll3 and
+        not running.GnollBackdoor and
+        Osi.IsPlayer(character) == 1 and
+        Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         running.GnollBackdoor = true
         Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 49.923347473145, 28.5263671875, 563.97900390625, "Walk", "", 0)
         Log("Gnoll backdoor: they're breaking in")
@@ -556,8 +556,9 @@ end
 
 -- Not spotted, so they jump the first player they see
 function WLD.DrowAmbushSpring(character, targetcharacter)
+    local uuid = UUID(character)
     for _, drow in ipairs(DrowAssassins) do
-        if UUID(character) == UUID(drow.assassin) then
+        if uuid == drow.assassin then
             if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
                 Osi.UseSpell(character, "Projectile_SneakAttack", targetcharacter)
                 Log("Drow assassin ambush sprung on %n", targetcharacter)
@@ -569,8 +570,9 @@ function WLD.DrowAmbushSpring(character, targetcharacter)
 end
 
 function WLD.DrowAmbushFight(object)
+    local uuid = UUID(object)
     for _, drow in ipairs(DrowAssassins) do
-        if UUID(object) == UUID(drow.assassin) then
+        if uuid == drow.assassin then
             Osi.SetFlag(drow.flag, Null, 0, 1)
             Log("Drow assassin %n in combat, no more rolls", drow.assassin)
         end
@@ -765,8 +767,9 @@ local function HarperMimicDied(character)
     end
     Log("Harper mimic died, %s of 3 down", CountDead(HarperMimics))
     if Osi.IsDead(E.MegaMimic) == 0 then
+        local uuid = UUID(character)
         for i, mimic in ipairs(HarperMimics) do
-            if UUID(character) == UUID(mimic) then
+            if uuid == mimic then
                 local spot = HarperMimicSpots[i]
                 Osi.TeleportToPosition(mimic, spot[1], spot[2], spot[3], spot[4], 0, 0, 0, 1, 1)
             end
@@ -817,21 +820,21 @@ end
 
 -- 33 and 43. Boss marker tombstones. Interact for message box and destroy to let the boss out
 function WLD.BossMarkerUsed(character, item)
-    if UUID(item) == E.GrymBossMarker then
+    local uuid = UUID(item)
+    if uuid == E.GrymBossMarker then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_GRYM")
-    end
-    if UUID(item) == E.RedDragonBossMarker then
+    elseif uuid == E.RedDragonBossMarker then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_JUVENILERED")
     end
 end
 
 function WLD.BossMarkerBroken(item)
-    if UUID(item) == E.RedDragonBossMarker then
+    local uuid = UUID(item)
+    if uuid == E.RedDragonBossMarker then
         Osi.SetOnStage(E.JuvDragon, 1)
         DragonFollowsGith()
         Log("Dragon tombstone broken, dragon released")
-    end
-    if UUID(item) == E.GrymBossMarker then
+    elseif uuid == E.GrymBossMarker then
         Osi.SetFlag(Flags.Grym, Null, 0, 1)
         Log("Grym tombstone broken")
     end
@@ -943,8 +946,10 @@ function WLD.GreggDied(character)
 end
 
 -- Walking on to camp means you've missed him
+local GreggMoveToCamp = UUID(Flags.GreggMoveToCamp)
+
 function WLD.GreggFlagSet(flag)
-    if UUID(flag) == UUID(Flags.GreggMoveToCamp) then
+    if UUID(flag) == GreggMoveToCamp then
         SetEventState("WentPastGregg", true)
         Log("Went past Ol' Gregg, event skipped")
     end

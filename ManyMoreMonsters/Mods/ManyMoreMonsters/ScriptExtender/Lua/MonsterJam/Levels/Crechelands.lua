@@ -256,8 +256,10 @@ local function GondolaArrives()
     end)
 end
 
+local FerryActive = UUID(Flags.FerryActive)
+
 function CRE.FerryFlagSet(flag)
-    if UUID(flag) == UUID(Flags.FerryActive) then
+    if UUID(flag) == FerryActive then
         GondolaArrives()
     end
 end
@@ -362,8 +364,9 @@ end
 
 -- They vanish when killed
 function CRE.SpiritualWeaponDied(character)
+    local uuid = UUID(character)
     for _, weapon in ipairs(SpiritualWeapons) do
-        if UUID(character) == UUID(weapon) then
+        if uuid == weapon then
             Osi.PlayEffect(weapon, LathanderPoof, "", 2)
             Osi.SetOnStage(weapon, 0)
         end
@@ -550,10 +553,11 @@ function CRE.DawnmasterTrigger()
 end
 
 function CRE.DawnmasterTurn(object)
-    if UUID(object) == E.Dawnmaster then
-        Log("Dawnmaster's turn: %s HP, called on Lathander: %s", Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled") or false)
+    if UUID(object) ~= E.Dawnmaster then
+        return
     end
-    if UUID(object) == E.Dawnmaster and Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
+    Log("Dawnmaster's turn: %s HP, called on Lathander: %s", Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled") or false)
+    if Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)

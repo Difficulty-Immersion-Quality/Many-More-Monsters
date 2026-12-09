@@ -134,9 +134,10 @@ end
 local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
 
 function Helpers.TrioRunsOff(character, trio, escape, log)
+    local uuid = UUID(character)
     for _, member in ipairs(trio) do
         local thief = member.thief
-        if UUID(character) == UUID(thief) then
+        if uuid == UUID(thief) then
             Osi.SetFlag(member.flag, Data.Null, 0, 1)
             log("Team Trajectile: %s goes down and runs for it", member.name)
             Osi.SetCanFight(thief, 0)
