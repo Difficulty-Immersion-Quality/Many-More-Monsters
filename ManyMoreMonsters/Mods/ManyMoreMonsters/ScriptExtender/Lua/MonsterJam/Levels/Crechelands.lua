@@ -556,8 +556,9 @@ function CRE.DawnmasterTurn(object)
     if UUID(object) ~= E.Dawnmaster then
         return
     end
-    Log("Dawnmaster's turn: %s HP, called on Lathander: %s", Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled") or false)
-    if Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
+    local hp, called = Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled")
+    Log("Dawnmaster's turn: %s HP, called on Lathander: %s", hp, called or false)
+    if hp <= 200 and not called then
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)

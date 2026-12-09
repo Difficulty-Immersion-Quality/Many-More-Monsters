@@ -327,8 +327,9 @@ end
 
 function WLD.BugbearChampionFight(object, combat)
     if UUID(object) == E.BugbearChallenger then
-        Log("Bugbear champion fight, %s players involved", Osi.CombatGetInvolvedPlayersCount(combat))
-        if Osi.CombatGetInvolvedPlayersCount(combat) == 0 then
+        local players = Osi.CombatGetInvolvedPlayersCount(combat)
+        Log("Bugbear champion fight, %s players involved", players)
+        if players == 0 then
             BugbearInvulnerable()
         end
     end
@@ -765,7 +766,8 @@ local function HarperMimicDied(character)
     if not EncounterOn(40) then
         return
     end
-    Log("Harper mimic died, %s of 3 down", CountDead(HarperMimics))
+    local dead = CountDead(HarperMimics)
+    Log("Harper mimic died, %s of 3 down", dead)
     if Osi.IsDead(E.MegaMimic) == 0 then
         local uuid = UUID(character)
         for i, mimic in ipairs(HarperMimics) do
@@ -774,7 +776,7 @@ local function HarperMimicDied(character)
                 Osi.TeleportToPosition(mimic, spot[1], spot[2], spot[3], spot[4], 0, 0, 0, 1, 1)
             end
         end
-        Osi.PlayEffectAtPosition("3e398ec8-03ca-ba6d-ceaa-c1cf2cac7c3e", -687.05163574219, -6.490234375, 374.89181518555, CountDead(HarperMimics))
+        Osi.PlayEffectAtPosition("3e398ec8-03ca-ba6d-ceaa-c1cf2cac7c3e", -687.05163574219, -6.490234375, 374.89181518555, dead)
     end
     CheckMimicBoss()
 end
