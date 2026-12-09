@@ -157,7 +157,7 @@ CTY.TeamTrajectileLoss = TeamTrajectileLoss
 CTY.TrajectileJailTaunt = TrajectileJailTaunt
 
 function CTY.PrisonDoorOpened(item)
-    if UUID(item) == UUID(E.PrisonDoor) then
+    if UUID(item) == E.PrisonDoor then
         PrisonBreak()
     end
 end

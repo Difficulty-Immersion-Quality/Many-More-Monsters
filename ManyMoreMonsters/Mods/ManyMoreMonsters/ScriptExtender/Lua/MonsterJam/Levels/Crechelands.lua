@@ -153,7 +153,7 @@ end
 
 -- The chicken bolts once they're in a fight
 function CRE.MountainChickenFight(object)
-    if UUID(object) == UUID(E.MountainGob1) then
+    if UUID(object) == E.MountainGob1 then
         MountainChickenTracker = MountainChickenTracker + 1;
         Log("Mountain goblins in combat, chicken bolts")
         Osi.CharacterMoveToPosition(E.MountainChicken, -103.09066009521, 67.4404296875, -203.5530090332, "Sprint", "", 0)
@@ -264,7 +264,7 @@ end
 
 --Gondola Flag Set
 function CRE.GondolaFight(object)
-    if UUID(object) == UUID(E.GithGondola1) then
+    if UUID(object) == E.GithGondola1 then
         Log("Gondola gith in combat")
         Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
     end
@@ -351,7 +351,7 @@ end
 -- Try to steal the Blood of Lathander and find out
 function CRE.LathanderRoll(rollsubject, resultType, isActiveRoll)
     --Stealing Blood of Lathander thing
-    if UUID(rollsubject) == UUID(E.WeaponsPuzzleDoor) and
+    if UUID(rollsubject) == E.WeaponsPuzzleDoor and
         resultType == 1 and
         isActiveRoll == 1 and
         EncounterOn(9) and
@@ -376,7 +376,7 @@ local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
 -- They join in when the checkpoint fight kicks off, once
 function CRE.PrisonBreakFight(object)
-    if UUID(object) == UUID(E.CrecheCheckpoint) and EncounterOn(10) and not GetEventState("PrisonBreak") then
+    if UUID(object) == E.CrecheCheckpoint and EncounterOn(10) and not GetEventState("PrisonBreak") then
         SetEventState("PrisonBreak", true)
         Log("Checkpoint fight, gith prisoners break out")
         for _, prisoner in ipairs(GithPrisoners) do
@@ -422,7 +422,7 @@ CRE.MadHandPunRound = MadHandPunRound
 -- TODO: When she runs out of puns, clear the 0s but don't allow the extra hands to SetOnStage... or do allow it?
 -- TODO: Actually, make a pool and have them used randomly.
 function CRE.MadHandTurn(object)
-    if UUID(object) ~= UUID(E.MadHandSorc) then
+    if UUID(object) ~= E.MadHandSorc then
         return
     end
     local queued = {}
@@ -550,10 +550,10 @@ function CRE.DawnmasterTrigger()
 end
 
 function CRE.DawnmasterTurn(object)
-    if UUID(object) == UUID(E.Dawnmaster) then
+    if UUID(object) == E.Dawnmaster then
         Log("Dawnmaster's turn: %s HP, called on Lathander: %s", Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled") or false)
     end
-    if UUID(object) == UUID(E.Dawnmaster) and Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
+    if UUID(object) == E.Dawnmaster and Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
@@ -591,7 +591,7 @@ local function DeleteDawnmasterHelpers()
 end
 
 function CRE.DawnmasterStrike(object)
-    if UUID(object) ~= UUID(E.Dawnmaster) then
+    if UUID(object) ~= E.Dawnmaster then
         return
     end
     local strike = GetEventState("DawnmasterStrike")
@@ -623,7 +623,7 @@ function CRE.DawnmasterTargeting(object, event)
 end
 
 function CRE.DawnmasterDied(character)
-    if UUID(character) == UUID(E.Dawnmaster) then
+    if UUID(character) == E.Dawnmaster then
         Log("Dawnmaster died")
         Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
         Osi.SetOnStage(E.Dawnmaster, 0)

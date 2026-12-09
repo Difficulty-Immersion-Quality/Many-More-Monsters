@@ -153,11 +153,11 @@ end
 
 -- The patrolling Intellect Devourers lose their fire immunity once the fight starts
 function WLD.FlayerAmbushFight(object)
-    if UUID(object) == UUID(E.AmbushID1) then
+    if UUID(object) == E.AmbushID1 then
         Osi.RemoveBoosts(E.AmbushID1, "StatusImmunity(BURNING)", 0, "", E.AmbushID1)
         Log("Mind flayer ambush: Intellect Devourer 1 loses fire immunity")
     end
-    if UUID(object) == UUID(E.AmbushID2) then
+    if UUID(object) == E.AmbushID2 then
         Osi.RemoveBoosts(E.AmbushID2, "StatusImmunity(BURNING)", 0, "", E.AmbushID2)
         Log("Mind flayer ambush: Intellect Devourer 2 loses fire immunity")
     end
@@ -174,7 +174,7 @@ local function RevealGoblins()
 end
 
 function WLD.GoblinAmbushFight(object)
-    if UUID(object) == UUID(E.AmbushGob1) then
+    if UUID(object) == E.AmbushGob1 then
         Log("Goblin ambush: fight started, no more rolls")
         Osi.SetFlag(Flags.GoblinCrash, Null, 0, 1)
     end
@@ -300,7 +300,7 @@ end
 WLD.ZakrugReinforcements = ZakrugReinforcements
 
 function WLD.OofTurn(object)
-    if UUID(object) == UUID(E.Oof) then
+    if UUID(object) == E.Oof then
         Ext.Timer.WaitFor(100, function()
             ClumsyOof(E.Oof)
         end)
@@ -326,7 +326,7 @@ local function BugbearInvulnerable()
 end
 
 function WLD.BugbearChampionFight(object, combat)
-    if UUID(object) == UUID(E.BugbearChallenger) then
+    if UUID(object) == E.BugbearChallenger then
         Log("Bugbear champion fight, %s players involved", Osi.CombatGetInvolvedPlayersCount(combat))
         if Osi.CombatGetInvolvedPlayersCount(combat) == 0 then
             BugbearInvulnerable()
@@ -368,7 +368,7 @@ WLD.ItsComplicated = ItsComplicated
 
 function WLD.VoyeurBarrelOpened(item)
     --Destroy voyeur barrel when opening
-    if UUID(item) == UUID(E.VoyeurBarrel) then
+    if UUID(item) == E.VoyeurBarrel then
         Osi.ApplyDamage(E.VoyeurBarrel, 20, "Bludgeoning", "")
         Log("Voyeur barrel opened, breaking it")
     end
@@ -376,7 +376,7 @@ end
 
 function WLD.VoyeurBarrelBroken(item)
     --Put voyeur on stage
-    if UUID(item) == UUID(E.VoyeurBarrel) then
+    if UUID(item) == E.VoyeurBarrel then
         local x, y, z = Osi.GetPosition(E.VoyeurBarrel)
         Osi.AppearAtPosition(E.Slegbezzle, x, y, z, 1, "", "", 0)
         Osi.SetOnStage(E.Slegbezzle, 1)
@@ -439,11 +439,11 @@ function WLD.ChickenRunSpotted(character, targetcharacter)
         return
     end
     --Set off chicken run event when seeing guard
-    if UUID(targetcharacter) == UUID(E.Chickenguard) then
+    if UUID(targetcharacter) == E.Chickenguard then
         ChickenEvent()
     end
     --Remove chicken run event if gone past it
-    if UUID(targetcharacter) == UUID(E.FestivitiesTrader) then
+    if UUID(targetcharacter) == E.FestivitiesTrader then
         ChickenKiller()
     end
 end
@@ -486,7 +486,7 @@ end
 
 -- Kill the bait and the first wave comes, kill 7 of those and the second comes
 function WLD.SpiderHordeDied(character)
-    if (UUID(character) == UUID(E.DSpider0)) then
+    if (UUID(character) == E.DSpider0) then
         SpiderHorde(SpiderWave1, 1)
     end
     if InList(SpiderWave1, character) then
@@ -501,7 +501,7 @@ local BackdoorGnolls = { E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3 }
 -- They walk in and set off the trap, unless you went in the front
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
     if Osi.IsPlayer(character) == 1 and
-        UUID(targetcharacter) == UUID(E.BackdoorGnoll3) and
+        UUID(targetcharacter) == E.BackdoorGnoll3 and
         Osi.IsDestroyed(E.BackdoorBarricade) == 0 and
         not running.GnollBackdoor then
         running.GnollBackdoor = true
@@ -521,7 +521,7 @@ end
 
 --If using front of cave turn off backdoor, unless they've already broken in
 function WLD.GnollBackdoorCancel(object)
-    if UUID(object) == UUID(E.Flind) and Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
+    if UUID(object) == E.Flind and Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         Log("Gnoll backdoor: front door fight started, backdoor gnolls removed")
         for _, gnoll in ipairs(BackdoorGnolls) do
             Osi.SetOnStage(gnoll, 0)
@@ -590,7 +590,7 @@ end
 
 -- Vanilla turns the gith hostile right before their fight starts, so he catches up then
 function WLD.DragonGithFight(object)
-    if UUID(object) == UUID(E.GithCaptain) then
+    if UUID(object) == E.GithCaptain then
         DragonFollowsGith()
     end
 end
@@ -633,7 +633,7 @@ function WLD.DuergarRollResult(which, resultType)
 end
 
 function WLD.DuergarMarchFight(object)
-    if UUID(object) == UUID(E.DArmyNecro) then
+    if UUID(object) == E.DArmyNecro then
         Osi.SetFlag(Flags.DuergarMarch, Null, 0, 1)
     end
 end
@@ -653,7 +653,7 @@ end
 
 -- Break the rock, roll to hear it coming, then the beholder drops in
 function WLD.CaveInRockBroken(item, character)
-    if UUID(item) == UUID(E.CaveInRock) and EncounterOn(37) then
+    if UUID(item) == E.CaveInRock and EncounterOn(37) then
         SetEventState("CaveInStarted", true)
         Log("Cave-in rock broken by %n", character)
         Osi.RequestPassiveRoll(character, E.WeakBeholder, "", "Perception", DCs.Act1Challenging, 0, "CAVEINROLL")
@@ -781,7 +781,7 @@ function WLD.MimicBossDied(character)
     if InList(HarperMimics, character) then
         HarperMimicDied(character)
     end
-    if (UUID(character) == UUID(E.MegaMimic)) then
+    if (UUID(character) == E.MegaMimic) then
         Log("Mega Mimic died, splitting back up")
         Ext.Timer.WaitFor(1000, function()
             for _, mimic in ipairs(HarperMimics) do
@@ -796,7 +796,7 @@ end
 
 -- Comes out of the mithral vein when you break it
 function WLD.MithralVeinBroken(item)
-    if UUID(item) == UUID(E.MithralVein) and EncounterOn(41) then
+    if UUID(item) == E.MithralVein and EncounterOn(41) then
         Osi.SetOnStage(E.LavaElemental, 1)
         Log("Mithral vein broken, lava elemental out")
         Osi.CharacterMoveToPosition(E.LavaElemental, -633.51263427734, 10.690246582031, 258.11077880859, "Run", "", 0)
@@ -817,21 +817,21 @@ end
 
 -- 33 and 43. Boss marker tombstones. Interact for message box and destroy to let the boss out
 function WLD.BossMarkerUsed(character, item)
-    if UUID(item) == UUID(E.GrymBossMarker) then
+    if UUID(item) == E.GrymBossMarker then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_GRYM")
     end
-    if UUID(item) == UUID(E.RedDragonBossMarker) then
+    if UUID(item) == E.RedDragonBossMarker then
         Osi.OpenMessageBox(character, "MMM_BOSSMARKER_JUVENILERED")
     end
 end
 
 function WLD.BossMarkerBroken(item)
-    if UUID(item) == UUID(E.RedDragonBossMarker) then
+    if UUID(item) == E.RedDragonBossMarker then
         Osi.SetOnStage(E.JuvDragon, 1)
         DragonFollowsGith()
         Log("Dragon tombstone broken, dragon released")
     end
-    if UUID(item) == UUID(E.GrymBossMarker) then
+    if UUID(item) == E.GrymBossMarker then
         Osi.SetFlag(Flags.Grym, Null, 0, 1)
         Log("Grym tombstone broken")
     end
@@ -839,7 +839,7 @@ end
 
 -- With the tombstone broken, the forge spirits come out instead of regular Grym. Only when he goes on, not off
 function WLD.GrymOnStage(object, isOnStageNow)
-    if isOnStageNow == 1 and UUID(object) == UUID(E.Grym) and EncounterOn(43) then
+    if isOnStageNow == 1 and UUID(object) == E.Grym and EncounterOn(43) then
         if Osi.IsDestroyed(E.GrymBossMarker) == 0 then
             return
         end
@@ -853,7 +853,7 @@ function WLD.GrymOnStage(object, isOnStageNow)
 end
 
 function WLD.GrymDied(character)
-    if UUID(character) == UUID(E.Grym2) then
+    if UUID(character) == E.Grym2 then
         Log("Upgraded Grym died")
         Ext.Timer.WaitFor(100, function()
             -- Osi.LeaveCombat(ForgeGhost1)
@@ -1021,7 +1021,7 @@ end
 
 -- Light the candle in the shrine
 function WLD.CandleLit(object)
-    if UUID(object) == UUID(E.LolthCandle) then
+    if UUID(object) == E.LolthCandle then
         LolthEvent()
     end
 end

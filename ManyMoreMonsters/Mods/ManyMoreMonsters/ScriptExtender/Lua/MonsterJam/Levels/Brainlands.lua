@@ -52,7 +52,7 @@ local function InitiateMonstersBrainlands()
         end
         -- Only the ones who haven't joined yet get dialog.
         for _, trio in ipairs(Trio) do
-            if not GetEventState(UUID(trio)) then
+            if not GetEventState(trio) then
                 Osi.SetHasDialog(trio, 1)
             end
         end
@@ -78,10 +78,10 @@ end
 
 function END.TrioJoins(target, player)
     for _, trio in ipairs(Trio) do
-        if UUID(target) == UUID(trio) and not GetEventState(UUID(trio)) then
+        if UUID(target) == trio and not GetEventState(trio) then
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
-            SetEventState(UUID(trio), true)
+            SetEventState(trio, true)
             Log("%n joined the party", trio)
         end
     end

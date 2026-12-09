@@ -867,6 +867,7 @@ Encounters.All = {
 local levels = {}
 
 -- Everything on a level by name, e.g. local E = Encounters.Level("WLD") then E.Oof
+-- Stored as bare UUIDs so level files can compare UUID(object) == E.Oof without cutting both sides every time because osiris accepts either in this context
 -- Log warnings for doing table lookup of something that doesn't exist
 function Encounters.Level(code)
     if not levels[code] then
@@ -874,13 +875,13 @@ function Encounters.Level(code)
         for id, encounter in pairs(Encounters.All) do
             if string.sub(id, 1, 4) == code .. "_" then
                 for name, uuid in pairs(encounter.entities or {}) do
-                    names[name] = uuid
+                    names[name] = UUID(uuid)
                 end
                 for name, uuid in pairs(encounter.vanilla or {}) do
-                    names[name] = uuid
+                    names[name] = UUID(uuid)
                 end
                 for name, uuid in pairs(encounter.templates or {}) do
-                    names[name] = uuid
+                    names[name] = UUID(uuid)
                 end
             end
         end
