@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <save>
 	<version major="1" minor="0" revision="0" build="0" lslib_meta="v1,bswap_guids" />
 	<region id="Templates">
@@ -2583,7 +2583,7 @@
 				</node>
 			<!-- Shadow-Cursed Githyanki Warrior -->
 				<node id="GameObjects">
-					<attribute id="AnubisConfigName" type="FixedString" value="melee_smart" />
+					<attribute id="Archetype" type="FixedString" value="melee_smart" />
 					<attribute id="CharacterVisualResourceID" type="FixedString" value="be1daf5d-eea7-6957-af91-b0a4fa0a9157" />
 					<attribute id="CombatGroupID" type="FixedString" value="6a522fc5-46b5-466d-93da-87abcca0420d" />
 					<attribute id="DisplayName" type="TranslatedString" handle="h7a4d5803ga4ecg4a35gae9agd3f6e578e9e2" version="1" />
@@ -2627,7 +2627,7 @@
 						<node id="StatusList">
 							<children>
 								<node id="Status">
-									<attribute id="Object" type="FixedString" value="SCL_SHADOW_CURSE_UNDEAD_NEW_HALSINLAKESIDE" />
+									<attribute id="Object" type="FixedString" value="SCL_SHADOW_CURSE_UNDEAD_NEW" />
 								</node>
 							</children>
 						</node>
