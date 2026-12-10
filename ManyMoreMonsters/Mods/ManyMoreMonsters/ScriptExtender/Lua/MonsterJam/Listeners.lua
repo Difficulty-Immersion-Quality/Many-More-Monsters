@@ -17,14 +17,15 @@ local LEVEL_MODULES = {
     END_Main   = Ext.Require("MonsterJam/Levels/Brainlands.lua"),     -- Act 3c: Upper City
 }
 
--- The level you're on. Set every time a level finishes loading
+-- The level you're on and its file. Set every time a level finishes loading
 local level
+local current = {}
 
 -- Runs the current level's handler for an event, if it has one
 local function Dispatch(handler, ...)
-    local module = LEVEL_MODULES[level]
-    if module and module[handler] then
-        module[handler](...)
+    local levelHandler = current[handler]
+    if levelHandler then
+        levelHandler(...)
     end
 end
 
@@ -46,13 +47,19 @@ Ext.Events.SessionLoaded:Subscribe(function()
 end)
 
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
+    Patrols.LevelStarted(level_name)
     level = level_name
+    current = LEVEL_MODULES[level_name] or {}
     Log("Level loaded: %s", level_name)
     local code = string.sub(level_name, 1, 3)
     Encounters.Restore(code)
     Mimics.Create(level_name)
     Dispatch("Load")
     Encounters.Hide(code)
+end)
+
+Ext.Osiris.RegisterListener("LevelUnloading", 1, "before", function(level_name)
+    Patrols.LevelUnloading()
 end)
 
 -- Immediate disabling/enabling of encounters, no loading required
@@ -70,6 +77,11 @@ if Ext.ModEvents.BG3MCM then
 end
 
 -- ==================================== Combat ====================================
+
+-- Patrols need to drop their moves before the fight starts
+Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, combat)
+    Patrols.EnteredCombat(object)
+end)
 
 Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(object, combat)
     LogEntityEvent("Entered combat", object)
@@ -94,12 +106,17 @@ Ext.Osiris.RegisterListener("AttackedBy", 7, "after", function(defender, attacke
     Dispatch("OnAttackedBy", defender, attackerOwner)
 end)
 
+Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object, combatGuid)
+    Patrols.LeftCombat(object)
+end)
+
 Ext.Osiris.RegisterListener("CombatEnded", 1, "after", function(combatGuid)
     Dispatch("OnCombatEnded", combatGuid)
 end)
 
 Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
     LogEntityEvent("Died", character)
+    Patrols.Died(character)
     Dispatch("OnDied", character)
 end)
 
@@ -172,10 +189,12 @@ Ext.Osiris.RegisterListener("FlagSet", 3, "after", function(flag, speaker, dialo
 end)
 
 Ext.Osiris.RegisterListener("EntityEvent", 2, "before", function(object, event)
+    Patrols.MoveDone(object, event)
     Dispatch("OnEntityEvent", object, event)
 end)
 
 Ext.Osiris.RegisterListener("WentOnStage", 2, "after", function(object, isOnStageNow)
     LogEntityEvent(isOnStageNow == 1 and "On stage" or "Off stage", object)
+    Patrols.WentOnStage(object, isOnStageNow)
     Dispatch("OnWentOnStage", object, isOnStageNow)
 end)

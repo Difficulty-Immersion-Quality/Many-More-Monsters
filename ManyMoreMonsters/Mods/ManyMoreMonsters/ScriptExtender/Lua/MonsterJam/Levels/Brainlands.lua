@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("END_Main")
 local EncounterOn   = Encounters.EncounterOn("END")
 local Log           = Helpers.Logger("END")
@@ -52,7 +54,7 @@ local function InitiateMonstersBrainlands()
         end
         -- Only the ones who haven't joined yet get dialog.
         for _, trio in ipairs(Trio) do
-            if not GetEventState(UUID(trio)) then
+            if not GetEventState(trio) then
                 Osi.SetHasDialog(trio, 1)
             end
         end
@@ -77,11 +79,12 @@ function END.TrioArrives(object)
 end
 
 function END.TrioJoins(target, player)
+    local uuid = UUID(target)
     for _, trio in ipairs(Trio) do
-        if UUID(target) == UUID(trio) and not GetEventState(UUID(trio)) then
+        if uuid == trio and not GetEventState(trio) then
             Osi.AddPartyFollower(trio, player)
             Osi.SetHasDialog(trio, 0)
-            SetEventState(UUID(trio), true)
+            SetEventState(trio, true)
             Log("%n joined the party", trio)
         end
     end
@@ -91,7 +94,7 @@ end
 
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOEND = function(object) -- 2
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             END.TrioArrives(object)
         end
     end,

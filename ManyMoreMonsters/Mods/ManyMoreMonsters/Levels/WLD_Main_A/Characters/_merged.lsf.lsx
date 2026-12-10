@@ -37,6 +37,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="693d950b-2617-43ac-8e3c-2ff5fda7f956" />
 								</node>
 								<node id="Tag">
@@ -159,6 +162,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="90101158-141e-4896-8e60-f8db03f6dde3" />
 								</node>
 								<node id="Tag">
@@ -255,7 +261,7 @@
 					</children>
 				</node>
 		<!-- 3. Team Trajectile Event #1 -->
-			<!-- Mikey "Wiggles" Pridgen -->g
+			<!-- Mikey "Wiggles" Pridgen -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
 					<attribute id="Archetype" type="FixedString" value="melee_smart" />
@@ -313,7 +319,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="ItemList">
 							<children>
 								<node id="Item">
@@ -424,7 +436,13 @@
 						<node id="LayerList" />
 						<node id="LocomotionParams" />
 						<node id="SkillList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -633,7 +651,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -727,6 +751,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="5f38a755-e386-4a3a-a145-d22c9d6bf6b7" />
 								</node>
 							</children>
@@ -796,6 +823,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="5f38a755-e386-4a3a-a145-d22c9d6bf6b7" />
 								</node>
 							</children>
@@ -829,7 +859,13 @@
 					<children>
 						<node id="LocomotionParams" />
 						<node id="SkillList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures" />
 						<node id="Treasures">
 							<children>
@@ -979,6 +1015,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="693d950b-2617-43ac-8e3c-2ff5fda7f956" />
 								</node>
 								<node id="Tag">
@@ -1123,6 +1162,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="693d950b-2617-43ac-8e3c-2ff5fda7f956" />
 								</node>
 								<node id="Tag">
@@ -1264,6 +1306,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="8f74d144-041e-4035-a9ac-72f41fc32de7" />
 								</node>
@@ -1952,6 +1997,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -2124,6 +2172,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -2298,6 +2349,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -2470,6 +2524,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -2644,6 +2701,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -2816,6 +2876,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -2990,6 +3053,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -3162,6 +3228,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -3336,6 +3405,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -3509,6 +3581,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -3558,6 +3633,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403209024" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="EquipmentTypes">
 							<children>
 								<node id="">
@@ -3643,6 +3725,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403209024" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="EquipmentTypes">
 							<children>
 								<node id="">
@@ -3725,6 +3814,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403209024" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="EquipmentTypes">
 							<children>
 								<node id="">
@@ -3838,7 +3934,13 @@
 						<node id="LocomotionParams" />
 						<node id="ScriptConfigGlobalParameters" />
 						<node id="SkillList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">
@@ -4002,7 +4104,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -4262,7 +4370,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -4722,6 +4836,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403209024" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LocomotionParams">
 							<attribute id="MaxDashDistance" type="float" value="2" />
 							<attribute id="MovementSpeedDash" type="float" value="6" />
@@ -5020,6 +5141,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="801bd716-0666-4dd5-b449-45ffa9a52a0f" />
 								</node>
@@ -6157,7 +6281,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -6488,7 +6618,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -6623,7 +6759,13 @@
 							</children>
 						</node>
 						<node id="SkillList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -6783,7 +6925,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -6848,7 +6996,13 @@
 						<node id="LayerList" />
 						<node id="LocomotionParams" />
 						<node id="SkillList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -7065,7 +7219,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -7624,7 +7784,13 @@
 							</children>
 						</node>
 						<node id="SkillList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -7877,7 +8043,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -8044,6 +8216,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="33c625aa-6982-4c27-904f-e47029a9b140" />
 								</node>
 							</children>
@@ -8105,6 +8280,9 @@
 						<node id="SkillList" />
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="33c625aa-6982-4c27-904f-e47029a9b140" />
 								</node>
@@ -8168,6 +8346,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="33c625aa-6982-4c27-904f-e47029a9b140" />
 								</node>
 							</children>
@@ -8229,6 +8410,9 @@
 						<node id="SkillList" />
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="33c625aa-6982-4c27-904f-e47029a9b140" />
 								</node>
@@ -8292,6 +8476,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="33c625aa-6982-4c27-904f-e47029a9b140" />
 								</node>
 							</children>
@@ -8354,6 +8541,9 @@
 						<node id="SkillList" />
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="33c625aa-6982-4c27-904f-e47029a9b140" />
 								</node>
@@ -9466,6 +9656,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -9639,6 +9832,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -9810,6 +10006,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -9983,6 +10182,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -10154,6 +10356,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -10327,6 +10532,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -10498,6 +10706,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -10671,6 +10882,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -10842,6 +11056,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -11015,6 +11232,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -11186,6 +11406,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -11359,6 +11582,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -11530,6 +11756,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -11704,6 +11933,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -11875,6 +12107,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -12048,6 +12283,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -12219,6 +12457,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -12392,6 +12633,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -12563,6 +12807,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -12736,6 +12983,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -12907,6 +13157,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -13080,6 +13333,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -13251,6 +13507,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
@@ -13424,6 +13683,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -13596,6 +13858,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="10a24282-b306-40f8-9e44-410799dc21cd" />
 								</node>
 							</children>
@@ -13647,6 +13912,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115196665790466" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="GameMaster" />
 						<node id="LocomotionParams" />
 						<node id="ItemList">
@@ -13921,6 +14193,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="0ef7a827-b872-4c8c-85f0-2a2b516439c4" />
 								</node>
 							</children>
@@ -13977,6 +14252,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403208706" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LocomotionParams" />
 						<node id="ItemList">
 							<children>
@@ -14164,6 +14446,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144537400540922158" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LayerList" />
 						<node id="ItemList">
 							<children>
@@ -14392,6 +14681,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144537400540922158" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LayerList" />
 						<node id="ItemList">
 							<children>
@@ -14620,6 +14916,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144537400540922158" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LayerList" />
 						<node id="ItemList">
 							<children>
@@ -14993,6 +15296,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="53c3304c-032d-4c49-86df-00b3b03a6b13" />
 								</node>
 								<node id="Tag">
@@ -15027,7 +15333,7 @@
 						</node>
 					</children>
 				</node>
-		<!-- 35. Zhentarim in the storage area, same faction as the Zhentarim in the hideout. -->
+		<!-- 35. Zhentarim in the storage area, same faction as the Zhentarim in the hideout- Not given the NOT_MESSING_AROUND tag because it's not just a murder hobo encounter -->
 			<!-- Alister -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
@@ -15215,6 +15521,9 @@
 						<node id="StatusList" />
 						<node id="Tags">
 							<children>
+								<!-- <node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node> -->
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="91f4b379-63a2-40e9-a509-7b9b2f90e4c8" />
 								</node>
@@ -15404,6 +15713,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<!-- <node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node> -->
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="91f4b379-63a2-40e9-a509-7b9b2f90e4c8" />
 								</node>
@@ -15587,6 +15899,9 @@
 						<node id="StatusList" />
 						<node id="Tags">
 							<children>
+								<!-- <node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node> -->
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="91f4b379-63a2-40e9-a509-7b9b2f90e4c8" />
 								</node>
@@ -15743,6 +16058,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<!-- <node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node> -->
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="91f4b379-63a2-40e9-a509-7b9b2f90e4c8" />
 								</node>
@@ -15854,6 +16172,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<!-- <node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node> -->
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="1902723d-dd16-4e7a-87d6-7b07f63add79" />
 								</node>
@@ -17230,7 +17551,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -17479,7 +17806,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -17780,7 +18113,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -18120,7 +18459,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -18408,7 +18753,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -18657,7 +19008,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -18932,6 +19289,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
 								<node id="Tag">
@@ -19114,6 +19474,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
@@ -19298,6 +19661,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
 								<node id="Tag">
@@ -19480,6 +19846,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
@@ -19664,6 +20033,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
 								<node id="Tag">
@@ -19846,6 +20218,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
@@ -20030,6 +20405,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
 								<node id="Tag">
@@ -20212,6 +20590,9 @@
 						</node>
 						<node id="Tags">
 							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
 								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
@@ -20396,6 +20777,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="6d60bed7-10cc-4b52-8fb7-baa75181cd49" />
 								</node>
 								<node id="Tag">
@@ -20436,6 +20820,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403209024" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LayerList">
 							<children>
 								<node id="Layers">
@@ -20557,6 +20948,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144115207403209024" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LayerList">
 							<children>
 								<node id="Layers">
@@ -20908,6 +21306,9 @@
 						<node id="Tags">
 							<children>
 								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+								<node id="Tag">
 									<attribute id="Object" type="guid" value="04a90774-cd81-4173-8918-1c0f7dc8ec2a" />
 								</node>
 							</children>
@@ -20951,6 +21352,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144818875517632912" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LocomotionParams" />
 						<node id="OnDeathActions" />
 						<node id="SkillList">
@@ -21043,6 +21451,13 @@
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="_OriginalFileVersion_" type="int64" value="144818875517632912" />
 					<children>
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="LocomotionParams" />
 						<node id="OnDeathActions" />
 						<node id="SkillList">
@@ -21664,7 +22079,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
@@ -21854,7 +22275,13 @@
 							</children>
 						</node>
 						<node id="StatusList" />
-						<node id="Tags" />
+						<node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">

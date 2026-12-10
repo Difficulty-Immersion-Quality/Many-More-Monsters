@@ -529,7 +529,10 @@ Encounters.All = {
             Prisoner3 = "MMM_GITHPRISONER_4c962fec-81ef-4565-8984-9fc663696b05",
         },
         vanilla = {
-            CrecheCheckpoint = "S_CRE_MainCheckpointMainGuard_161701af-17b7-4def-b378-5f24e95d667f",
+            CrecheCheckpoint  = "S_CRE_MainCheckpointMainGuard_161701af-17b7-4def-b378-5f24e95d667f",    -- Gish Far'aag
+            CheckpointRaider  = "S_CRE_CrecheGuard01_5a5c5878-fd9f-41c0-9c8c-b74cea0e3fd9",              -- Raider Ra'gur
+            CheckpointArdent  = "S_CRE_CrecheGuard02_99439816-fcaa-4167-a20a-8f3dfff4e345",              -- Ardent Lin'a'an
+            CheckpointWarrior = "S_CRE_MainCheckpointWarningGuard_a6c0d21e-ce59-4dbb-9f64-1ec80b95c838", -- Warrior Khunaruth
         },
     },
     CRE_11 = {
@@ -867,6 +870,7 @@ Encounters.All = {
 local levels = {}
 
 -- Everything on a level by name, e.g. local E = Encounters.Level("WLD") then E.Oof
+-- Stored as bare UUIDs so level files can compare UUID(object) == E.Oof without cutting both sides every time because osiris accepts either in this context
 -- Log warnings for doing table lookup of something that doesn't exist
 function Encounters.Level(code)
     if not levels[code] then
@@ -874,13 +878,13 @@ function Encounters.Level(code)
         for id, encounter in pairs(Encounters.All) do
             if string.sub(id, 1, 4) == code .. "_" then
                 for name, uuid in pairs(encounter.entities or {}) do
-                    names[name] = uuid
+                    names[name] = UUID(uuid)
                 end
                 for name, uuid in pairs(encounter.vanilla or {}) do
-                    names[name] = uuid
+                    names[name] = UUID(uuid)
                 end
                 for name, uuid in pairs(encounter.templates or {}) do
-                    names[name] = uuid
+                    names[name] = UUID(uuid)
                 end
             end
         end

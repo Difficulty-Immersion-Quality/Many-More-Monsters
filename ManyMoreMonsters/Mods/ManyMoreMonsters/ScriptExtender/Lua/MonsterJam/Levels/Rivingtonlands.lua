@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("BGO_Main_A")
 local EncounterOn   = Encounters.EncounterOn("BGO")
 local Log           = Helpers.Logger("BGO")
@@ -75,7 +77,7 @@ end
 -- ==================================== 1. Team Trajectile event #4 ====================================
 
 function BGO.TrajectileFight(object)
-    if UUID(object) == UUID(E.Adam3) then
+    if UUID(object) == E.Adam3 then
         Log("Team Trajectile fight started")
         SpeakOverhead(E.Adam3, "MMM_ADAMCOMBAT")
     end
@@ -109,7 +111,7 @@ local function HillGiantAttack()
 end
 
 function BGO.ChickenLooted(lootedCharacter)
-    if UUID(lootedCharacter) == UUID(E.RivingtonDeadChicken) then
+    if UUID(lootedCharacter) == E.RivingtonDeadChicken then
         HillGiantAttack()
     end
 end
@@ -213,7 +215,7 @@ end
 
 -- Read the book and something comes out of it
 function BGO.BodeClosed(item, character)
-    if UUID(item) == UUID(E.BODE) and EncounterOn(6) then
+    if UUID(item) == E.BODE and EncounterOn(6) then
         Log("BODE read by %n", character)
         for _, player in ipairs(PlayersNear(character, 10)) do
             Osi.RequestPassiveRoll(player, Null, "", "Arcana", DCs.Act3Challenging, 0, "BODERoll")
@@ -240,7 +242,7 @@ end
 -- ==================================== 7. Githyanki patrol ====================================
 
 function BGO.PatrolSeen(character, targetcharacter)
-    if UUID(character) == UUID(E.RivingtonPatrol1) and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == E.RivingtonPatrol1 and Osi.IsPlayer(targetcharacter) == 1 then
         Log("Githyanki patrol spotted %n", targetcharacter)
         SpeakOverhead(E.RivingtonPatrol1, "MMM_RIVINGTONPATROLSPEAK")
     end

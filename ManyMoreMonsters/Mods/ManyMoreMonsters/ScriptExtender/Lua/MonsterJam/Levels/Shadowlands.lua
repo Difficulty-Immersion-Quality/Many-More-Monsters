@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
@@ -109,7 +111,7 @@ end
 
 -- Open the door on him and he's not happy about it
 function SCL.ToiletDoorUsed(character, item)
-    if UUID(item) == UUID(E.ShadowToiletDoor) and EncounterOn(2) and Osi.IsDead(E.ShadowToiletGuy) == 0 then
+    if UUID(item) == E.ShadowToiletDoor and EncounterOn(2) and Osi.IsDead(E.ShadowToiletGuy) == 0 then
         Log("Toilet door opened, he's not happy")
         Ext.Timer.WaitFor(2000, function()
             Osi.SetHostileAndEnterCombat(Factions.ShadowCreature, Factions.Player, E.ShadowToiletGuy, character)
@@ -211,7 +213,7 @@ local function ChildWraithSpotted()
 end
 
 function SCL.ChildWraithSeen(character, targetcharacter)
-    if UUID(character) == UUID(E.ChildWraithKid) and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == E.ChildWraithKid and Osi.IsPlayer(targetcharacter) == 1 then
         ChildWraithSpotted()
     end
 end
@@ -252,7 +254,7 @@ end
 
 -- Opened or broken
 function SCL.SquirrelChest(item)
-    if UUID(item) == UUID(E.SquirrelChest) then
+    if UUID(item) == E.SquirrelChest then
         CrazedSquirrelEvent()
     end
 end
@@ -281,13 +283,13 @@ end
 
 -- Put it back in her grave and she thanks you
 function SCL.RingReturned(object, inventoryHolder)
-    if UUID(object) == UUID(E.RobberWifeRing) and UUID(inventoryHolder) == UUID(E.RobberWifeGrave) and EncounterOn(10) then
+    if UUID(object) == E.RobberWifeRing and UUID(inventoryHolder) == E.RobberWifeGrave and EncounterOn(10) then
         ReturnRingEvent()
     end
 end
 
 function SCL.EllieMayTalk(target, player)
-    if UUID(target) == UUID(E.EllieMay) then
+    if UUID(target) == E.EllieMay then
         Log("Talked to Ellie May, blessing given")
         Osi.ApplyStatus(player, "MMM_ELLIEMAYBLESSING", -1, 1)
         Osi.SetOnStage(E.EllieMay, 0)
@@ -386,14 +388,14 @@ SCL.RelightGraveyardTorches = RelightGraveyardTorches
 
 -- He's not there to fight, hitting him just loses you your turn
 function SCL.BalthazarAttacked(defender, attackerOwner)
-    if UUID(defender) == UUID(E.BalthazarEvent1) then
+    if UUID(defender) == E.BalthazarEvent1 then
         Log("%n attacked Balthazar and loses their turn", attackerOwner)
         Osi.UseSpell(E.BalthazarEvent1, "CURSE_SKIP_TURN", attackerOwner)
     end
 end
 
 function SCL.ZombieChatterFight(object)
-    if UUID(object) == UUID(E.BalthazarZombie1) then
+    if UUID(object) == E.BalthazarZombie1 then
         StartZombieChatter()
     end
 end
@@ -451,21 +453,20 @@ local function SpiderKingTurn()
             SummonTinySpiders(2)
         end
     end
-    -- Bug Fix: Moved into SpiderKingTransform() so the spider also spawns if Plouf is killed before his turn
     if Osi.GetHitpoints(E.SpiderKing) <= 100 then
         SpiderKingTransform()
     end
 end
 
 function SCL.SpiderKingTurnStarted(object)
-    if UUID(object) == UUID(E.SpiderKing) then
+    if UUID(object) == E.SpiderKing then
         SpiderKingTurn()
     end
 end
 
 --Spider King killed outright
 function SCL.SpiderKingDied(character)
-    if UUID(character) == UUID(E.SpiderKing) then
+    if UUID(character) == E.SpiderKing then
         SpiderKingTransform()
     end
 end
@@ -493,7 +494,7 @@ local function BalthazarEventMausoleum()
                     Ext.Timer.WaitFor(100, function()
                         Osi.SetOnStage(E.BalthazarSkeletonBoss, 1)
                         Osi.PlayEffect(E.BalthazarSkeletonBoss, ZombieRiseEffect, "", 4)
-                        Osi.CharacterMoveToPosition(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505, 62.25838470459, "Walk", "", 0)
+                        MoveTo(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505, 62.25838470459, "Walk")
                         Ext.Timer.WaitFor(3000, function()
                             Osi.StopLoopEffect(SkeletonSpawnAura)
                             Osi.SetCanFight(E.BalthazarSkeletonBoss, 1)
@@ -507,7 +508,7 @@ end
 
 -- When the trigger spots a party member
 function SCL.MausoleumSeen(character, targetcharacter)
-    if UUID(character) == UUID(E.BalthazerTrigger2) and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == E.BalthazerTrigger2 and Osi.IsPlayer(targetcharacter) == 1 then
         BalthazarEventMausoleum()
     end
 end
@@ -623,7 +624,7 @@ local StatusHandlers = {
     MMM_DETECTION_MEAZELS        = function() SCL.MeazelsAmbush() end,      -- 6
     MMM_DETECTION_BALTHAZAR      = function() SCL.BalthazarEventTown() end, -- 11
     MMM_DETECTION_THIEFTRIOPIXIE = function(object)                         -- 14
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             SCL.ThiefPixieLeaves()
         end
     end,

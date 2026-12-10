@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
 local EncounterOn   = Encounters.EncounterOn("CRE")
 local Log           = Helpers.Logger("CRE")
@@ -91,13 +93,6 @@ local function HostileGith()
     end
 end
 
--- Sends each dude to their own spot, { character, x, y, z }
-local function MoveEach(moves, speed)
-    for _, move in ipairs(moves) do
-        Osi.CharacterMoveToPosition(move[1], move[2], move[3], move[4], speed, "", 0)
-    end
-end
-
 -- ==================================== 1. Mountain goblins ====================================
 
 local MountainChickenTracker = 0
@@ -153,7 +148,7 @@ end
 
 -- The chicken bolts once they're in a fight
 function CRE.MountainChickenFight(object)
-    if UUID(object) == UUID(E.MountainGob1) then
+    if UUID(object) == E.MountainGob1 then
         MountainChickenTracker = MountainChickenTracker + 1;
         Log("Mountain goblins in combat, chicken bolts")
         Osi.CharacterMoveToPosition(E.MountainChicken, -103.09066009521, 67.4404296875, -203.5530090332, "Sprint", "", 0)
@@ -187,8 +182,7 @@ local function MountainArmyMarch()
     Log("Gith troops march on the Death Shepherd")
     Osi.SetOnStage(E.MountainTrigger1, 0)
     Osi.SetOnStage(E.MountainTrigger2, 0)
-    MoveEach(GithTroopsCharge, "Sprint")
-    Ext.Timer.WaitFor(2000, function()
+    MarchIn(GithTroopsCharge, "Sprint", function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
     end)
@@ -201,8 +195,7 @@ local function AbsoluteMarch()
     end
     running.AbsoluteMarch = true
     Log("Absolute troops join on round 3")
-    MoveEach(AbsoluteTroopsCharge, "Run")
-    Ext.Timer.WaitFor(3000, function()
+    MarchIn(AbsoluteTroopsCharge, "Run", function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
     end)
@@ -216,7 +209,7 @@ CRE.AbsoluteMarch = AbsoluteMarch
 
 function CRE.ShadowKnightDoor()
     Log("Shadow knight comes through the door")
-    Osi.CharacterMoveToPosition(E.ShadowSpawnDoor, -142.17744445801, 51.1376953125, -142.08139038086, "Walk", "", 0)
+    MoveTo(E.ShadowSpawnDoor, -142.17744445801, 51.1376953125, -142.08139038086, "Walk")
     Osi.SetOnStage(E.MountainTriggerDoor, 0)
 end
 
@@ -238,7 +231,9 @@ local function GondolaDisembark()
     end
     Ext.Timer.WaitFor(19000, function()
         if Osi.IsInCombat(E.GithGondola1) == 0 then
-            MoveEach(GondolaGithSpots, "Walk")
+            for _, spot in ipairs(GondolaGithSpots) do
+                MoveTo(spot[1], spot[2], spot[3], spot[4], "Walk")
+            end
         end
     end)
 end
@@ -256,15 +251,17 @@ local function GondolaArrives()
     end)
 end
 
+local FerryActive = UUID(Flags.FerryActive)
+
 function CRE.FerryFlagSet(flag)
-    if UUID(flag) == UUID(Flags.FerryActive) then
+    if UUID(flag) == FerryActive then
         GondolaArrives()
     end
 end
 
 --Gondola Flag Set
 function CRE.GondolaFight(object)
-    if UUID(object) == UUID(E.GithGondola1) then
+    if UUID(object) == E.GithGondola1 then
         Log("Gondola gith in combat")
         Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
     end
@@ -351,7 +348,7 @@ end
 -- Try to steal the Blood of Lathander and find out
 function CRE.LathanderRoll(rollsubject, resultType, isActiveRoll)
     --Stealing Blood of Lathander thing
-    if UUID(rollsubject) == UUID(E.WeaponsPuzzleDoor) and
+    if UUID(rollsubject) == E.WeaponsPuzzleDoor and
         resultType == 1 and
         isActiveRoll == 1 and
         EncounterOn(9) and
@@ -362,8 +359,9 @@ end
 
 -- They vanish when killed
 function CRE.SpiritualWeaponDied(character)
+    local uuid = UUID(character)
     for _, weapon in ipairs(SpiritualWeapons) do
-        if UUID(character) == UUID(weapon) then
+        if uuid == weapon then
             Osi.PlayEffect(weapon, LathanderPoof, "", 2)
             Osi.SetOnStage(weapon, 0)
         end
@@ -374,19 +372,48 @@ end
 
 local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
--- They join in when the checkpoint fight kicks off, once
-function CRE.PrisonBreakFight(object)
-    if UUID(object) == UUID(E.CrecheCheckpoint) and EncounterOn(10) and not GetEventState("PrisonBreak") then
-        SetEventState("PrisonBreak", true)
-        Log("Checkpoint fight, gith prisoners break out")
-        for _, prisoner in ipairs(GithPrisoners) do
-            Osi.SetFaction(prisoner, Factions.AbsoluteUndead)
+local CheckpointGith = { E.CrecheCheckpoint, E.CheckpointRaider, E.CheckpointArdent, E.CheckpointWarrior }
+
+local function Fighting(characters, combatGuid)
+    for _, character in ipairs(characters) do
+        if Osi.CombatGetGuidFor(character) == combatGuid then
+            return true
         end
-        for _, prisoner in ipairs(GithPrisoners) do
-            Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, prisoner, E.CrecheCheckpoint)
-        end
-        SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
     end
+    return false
+end
+
+-- If the gith are chill and the prisoners are attacked the gith will help you kill them
+-- TODO: Gith should be unhappy with this, temporary hostile and shit, or at the very least have dead body loot be stealing?
+function CRE.PrisonBreakFight(combatGuid)
+    if not EncounterOn(10) or GetEventState("PrisonBreak") then
+        return
+    end
+    if not Fighting(CheckpointGith, combatGuid) and not Fighting(GithPrisoners, combatGuid) then
+        return
+    end
+    -- Any living checkpoint gith will do, so it still counts if the main guard gets nuked before combat
+    local gith
+    for _, character in ipairs(CheckpointGith) do
+        if Osi.IsDead(character) == 0 then
+            gith = character
+            break
+        end
+    end
+    if not gith then
+        return
+    end
+    SetEventState("PrisonBreak", true)
+    Log("Checkpoint fight, gith prisoners break out")
+    for _, prisoner in ipairs(GithPrisoners) do
+        Osi.SetFaction(prisoner, Factions.AbsoluteUndead)
+    end
+    Ext.Timer.WaitFor(100, function()
+        for _, prisoner in ipairs(GithPrisoners) do
+            Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, prisoner, gith)
+        end
+    end)
+    SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
 end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
@@ -422,7 +449,7 @@ CRE.MadHandPunRound = MadHandPunRound
 -- TODO: When she runs out of puns, clear the 0s but don't allow the extra hands to SetOnStage... or do allow it?
 -- TODO: Actually, make a pool and have them used randomly.
 function CRE.MadHandTurn(object)
-    if UUID(object) ~= UUID(E.MadHandSorc) then
+    if UUID(object) ~= E.MadHandSorc then
         return
     end
     local queued = {}
@@ -550,10 +577,12 @@ function CRE.DawnmasterTrigger()
 end
 
 function CRE.DawnmasterTurn(object)
-    if UUID(object) == UUID(E.Dawnmaster) then
-        Log("Dawnmaster's turn: %s HP, called on Lathander: %s", Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled") or false)
+    if UUID(object) ~= E.Dawnmaster then
+        return
     end
-    if UUID(object) == UUID(E.Dawnmaster) and Osi.GetHitpoints(E.Dawnmaster) <= 200 and not GetEventState("DawnmasterCalled") then
+    local hp, called = Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled")
+    Log("Dawnmaster's turn: %s HP, called on Lathander: %s", hp, called or false)
+    if hp <= 200 and not called then
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
@@ -591,7 +620,7 @@ local function DeleteDawnmasterHelpers()
 end
 
 function CRE.DawnmasterStrike(object)
-    if UUID(object) ~= UUID(E.Dawnmaster) then
+    if UUID(object) ~= E.Dawnmaster then
         return
     end
     local strike = GetEventState("DawnmasterStrike")
@@ -623,7 +652,7 @@ function CRE.DawnmasterTargeting(object, event)
 end
 
 function CRE.DawnmasterDied(character)
-    if UUID(character) == UUID(E.Dawnmaster) then
+    if UUID(character) == E.Dawnmaster then
         Log("Dawnmaster died")
         Osi.PlayEffect(E.Dawnmaster, LathanderPoof, "", 2)
         Osi.SetOnStage(E.Dawnmaster, 0)
@@ -656,7 +685,7 @@ end
 function CRE.OnEnteredCombat(object, combat)
     CRE.MountainChickenFight(object) -- 1
     CRE.GondolaFight(object)         -- 4
-    CRE.PrisonBreakFight(object)     -- 10
+    CRE.PrisonBreakFight(combat)     -- 10
 end
 
 function CRE.OnCombatRoundStarted(combatGuid, round)

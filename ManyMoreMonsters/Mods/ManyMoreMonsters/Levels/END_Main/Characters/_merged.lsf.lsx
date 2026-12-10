@@ -6,7 +6,7 @@
 			<children>
 <!-- Upper City -->
 	<!-- Team Trajectile - Finale -->
-		<!-- 3. Team Trajectile Event #7 -->
+		<!-- 3. Team Trajectile Event #7 - Not given the NOT_MESSING_AROUND tag because it's not just a murder hobo encounter -->
 			<!-- Mikey "Wiggles" Pridgen -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
@@ -65,7 +65,13 @@
 								</node>
 							</children>
 						</node>
-						<node id="Tags" />
+						<!-- <node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node> -->
 						<node id="ItemList">
 							<children>
 								<node id="Item">
@@ -176,7 +182,13 @@
 						<node id="LayerList" />
 						<node id="LocomotionParams" />
 						<node id="SkillList" />
-						<node id="Tags" />
+						<!-- <node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node> -->
 						<node id="StatusList">
 							<children>
 								<node id="Status">
@@ -254,7 +266,13 @@
 						<node id="LayerList" />
 						<node id="LocomotionParams" />
 						<node id="SkillList" />
-						<node id="Tags" />
+						<!-- <node id="Tags">
+							<children>
+								<node id="Tag">
+									<attribute id="Object" type="guid" value="542b58f0-42ad-4157-a28e-27434e0e7b18" />
+								</node>
+							</children>
+						</node> -->
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">

@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("CTY_Main_A")
 local EncounterOn   = Encounters.EncounterOn("CTY")
 local Log           = Helpers.Logger("CTY")
@@ -89,10 +91,7 @@ end
 
 -- The trio bail once any of them starts a turn under 50 HP.
 local function TeamTrajectileLoss(character)
-    if running.Leaving or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 then
-        return
-    end
-    if not InList(BossTrio, character) then
+    if running.Leaving or not InList(BossTrio, character) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 then
         return
     end
     if Osi.GetHitpoints(character) > 50 then
@@ -157,7 +156,7 @@ CTY.TeamTrajectileLoss = TeamTrajectileLoss
 CTY.TrajectileJailTaunt = TrajectileJailTaunt
 
 function CTY.PrisonDoorOpened(item)
-    if UUID(item) == UUID(E.PrisonDoor) then
+    if UUID(item) == E.PrisonDoor then
         PrisonBreak()
     end
 end
@@ -170,12 +169,12 @@ end
 
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOBOSS = function(object) -- 1
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             CTY.TeamTrajectileBoss()
         end
     end,
     MMM_DETECTION_THIEFTRIOJAIL = function(object) -- 1
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             CTY.TrajectileJailTaunt()
         end
     end,
