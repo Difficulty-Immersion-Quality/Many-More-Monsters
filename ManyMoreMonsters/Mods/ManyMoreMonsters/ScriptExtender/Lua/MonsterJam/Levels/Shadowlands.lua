@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
@@ -492,7 +494,7 @@ local function BalthazarEventMausoleum()
                     Ext.Timer.WaitFor(100, function()
                         Osi.SetOnStage(E.BalthazarSkeletonBoss, 1)
                         Osi.PlayEffect(E.BalthazarSkeletonBoss, ZombieRiseEffect, "", 4)
-                        Osi.CharacterMoveToPosition(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505, 62.25838470459, "Walk", "", 0)
+                        MoveTo(E.BalthazarSkeletonBoss, -155.67816162109, 31.529359817505, 62.25838470459, "Walk")
                         Ext.Timer.WaitFor(3000, function()
                             Osi.StopLoopEffect(SkeletonSpawnAura)
                             Osi.SetCanFight(E.BalthazarSkeletonBoss, 1)

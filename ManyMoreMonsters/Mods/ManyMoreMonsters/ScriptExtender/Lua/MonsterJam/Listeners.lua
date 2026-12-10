@@ -189,6 +189,7 @@ Ext.Osiris.RegisterListener("FlagSet", 3, "after", function(flag, speaker, dialo
 end)
 
 Ext.Osiris.RegisterListener("EntityEvent", 2, "before", function(object, event)
+    Patrols.MoveDone(object, event)
     Dispatch("OnEntityEvent", object, event)
 end)
 

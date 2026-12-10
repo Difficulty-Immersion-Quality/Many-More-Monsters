@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local EncounterOn   = Encounters.EncounterOn("WLD")
 local Log           = Helpers.Logger("WLD")
@@ -208,24 +210,15 @@ end
 
 -- ==================================== 9. Oof the clumsy ogre ====================================
 
-local OofDestination = { 190.48854064941, 23.5986328125, 416.283203125 }
+local OofMarch = { { E.Oof, 190.48854064941, 23.5986328125, 416.283203125 } }
 
 -- Runs to the edge of the fight out of combat so he isn't teleported, then gets pulled in
 local function OofRunsIn()
     Log("Oof running in")
-    Osi.CharacterMoveToPosition(E.Oof, OofDestination[1], OofDestination[2], OofDestination[3], "Run", "", 0)
-    local function WaitForOof()
-        if Osi.IsDead(E.Oof) == 1 or Osi.IsOnStage(E.Oof) == 0 then
-            return
-        end
-        if Osi.GetDistanceToPosition(E.Oof, OofDestination[1], OofDestination[2], OofDestination[3]) < 3 then
-            Log("Oof arrived, pulling him into combat")
-            Osi.SetHostileAndEnterCombat(Factions.GoblinRaiders, Factions.Zevlor, E.Oof, E.Zevlor)
-            return
-        end
-        Ext.Timer.WaitFor(1000, WaitForOof)
-    end
-    Ext.Timer.WaitFor(1000, WaitForOof)
+    MarchIn(OofMarch, "Run", function()
+        Log("Oof arrived, pulling him into combat")
+        Osi.SetHostileAndEnterCombat(Factions.GoblinRaiders, Factions.Zevlor, E.Oof, E.Zevlor)
+    end)
 end
 
 --Spawn Oof, once, only after Za'krug's horn
@@ -348,6 +341,8 @@ end
 -- ==================================== 21. It's Complicated ====================================
 
 -- TODO: Funny dialogue for ex boyfriend and maybe the vanilla characters too?
+local BogsnapMarch = { { E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625 } }
+
 --Ex walks over to fight, ex and bf hate each other
 local function ItsComplicated()
     if not EncounterOn(21) then
@@ -358,8 +353,9 @@ local function ItsComplicated()
         Log("It's Complicated: Bogsnap turns up")
         Osi.AppearOutOfSightToPosition(E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "West", 0, "", "", 0)
         Ext.Timer.WaitFor(1000, function()
-            Osi.CharacterMoveToPosition(E.Bogsnap, 32.818363189697, 33.46484375, 468.50390625, "Run", "", 0)
-            Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.SexCouple, E.Bogsnap, E.Grukkoh)
+            MarchIn(BogsnapMarch, "Run", function()
+                Osi.SetHostileAndEnterCombat(Factions.Evil, Factions.SexCouple, E.Bogsnap, E.Grukkoh)
+            end)
         end)
     end
 end
@@ -470,7 +466,7 @@ local function SpiderHorde(wave, number)
             local hole = SpiderHoles[math.ceil(i / 4)]
             Osi.AppearAtPosition(spider, hole.out[1], hole.out[2], hole.out[3], 1, SpiderSpawnAnim, "", 0)
             Osi.SetOnStage(spider, 1)
-            Osi.CharacterMoveToPosition(spider, hole.to[1], hole.to[2], hole.to[3], "Run", "", 0)
+            MoveTo(spider, hole.to[1], hole.to[2], hole.to[3], "Run")
         end
     end
 end
@@ -506,15 +502,15 @@ function WLD.GnollBackdoorSpotted(character, targetcharacter)
         Osi.IsPlayer(character) == 1 and
         Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         running.GnollBackdoor = true
-        Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 49.923347473145, 28.5263671875, 563.97900390625, "Walk", "", 0)
+        MoveTo(E.BackdoorGnoll3, 49.923347473145, 28.5263671875, 563.97900390625, "Walk")
         Log("Gnoll backdoor: they're breaking in")
         Ext.Timer.WaitFor(4000, function()
             Osi.Attack(E.BackdoorGnoll3, E.BackdoorBarricade, 1)
             Osi.ApplyDamage(E.BackdoorBarricade, 25, "Bludgeoning", E.BackdoorGnoll3)
             Ext.Timer.WaitFor(2000, function()
-                Osi.CharacterMoveToPosition(E.BackdoorGnoll1, 50.958168029785, 30.1865234375, 591.98620605469, "Walk", "", 0)
-                Osi.CharacterMoveToPosition(E.BackdoorGnoll2, 49.56689453125, 29.6904296875, 588.1772460937, "Walk", "", 0)
-                Osi.CharacterMoveToPosition(E.BackdoorGnoll3, 52.401023864746, 29.3310546875, 587.01403808594, "Walk", "", 0)
+                MoveTo(E.BackdoorGnoll1, 50.958168029785, 30.1865234375, 591.98620605469, "Walk")
+                MoveTo(E.BackdoorGnoll2, 49.56689453125, 29.6904296875, 588.1772460937, "Walk")
+                MoveTo(E.BackdoorGnoll3, 52.401023864746, 29.3310546875, 587.01403808594, "Walk")
             end)
         end)
     end
@@ -804,7 +800,7 @@ function WLD.MithralVeinBroken(item)
     if UUID(item) == E.MithralVein and EncounterOn(41) then
         Osi.SetOnStage(E.LavaElemental, 1)
         Log("Mithral vein broken, lava elemental out")
-        Osi.CharacterMoveToPosition(E.LavaElemental, -633.51263427734, 10.690246582031, 258.11077880859, "Run", "", 0)
+        MoveTo(E.LavaElemental, -633.51263427734, 10.690246582031, 258.11077880859, "Run")
     end
 end
 

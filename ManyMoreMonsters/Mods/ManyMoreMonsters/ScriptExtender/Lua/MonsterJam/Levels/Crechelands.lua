@@ -27,6 +27,8 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local MoveTo        = Patrols.MoveTo
+local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
 local EncounterOn   = Encounters.EncounterOn("CRE")
 local Log           = Helpers.Logger("CRE")
@@ -88,13 +90,6 @@ local function HostileGith()
         for _, gith in ipairs(CrecheGith) do
             Osi.SetFaction(gith, Factions.HostileGith)
         end
-    end
-end
-
--- Sends each dude to their own spot, { character, x, y, z }
-local function MoveEach(moves, speed)
-    for _, move in ipairs(moves) do
-        Osi.CharacterMoveToPosition(move[1], move[2], move[3], move[4], speed, "", 0)
     end
 end
 
@@ -187,8 +182,7 @@ local function MountainArmyMarch()
     Log("Gith troops march on the Death Shepherd")
     Osi.SetOnStage(E.MountainTrigger1, 0)
     Osi.SetOnStage(E.MountainTrigger2, 0)
-    MoveEach(GithTroopsCharge, "Sprint")
-    Ext.Timer.WaitFor(2000, function()
+    MarchIn(GithTroopsCharge, "Sprint", function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
     end)
@@ -201,8 +195,7 @@ local function AbsoluteMarch()
     end
     running.AbsoluteMarch = true
     Log("Absolute troops join on round 3")
-    MoveEach(AbsoluteTroopsCharge, "Run")
-    Ext.Timer.WaitFor(3000, function()
+    MarchIn(AbsoluteTroopsCharge, "Run", function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
     end)
@@ -216,7 +209,7 @@ CRE.AbsoluteMarch = AbsoluteMarch
 
 function CRE.ShadowKnightDoor()
     Log("Shadow knight comes through the door")
-    Osi.CharacterMoveToPosition(E.ShadowSpawnDoor, -142.17744445801, 51.1376953125, -142.08139038086, "Walk", "", 0)
+    MoveTo(E.ShadowSpawnDoor, -142.17744445801, 51.1376953125, -142.08139038086, "Walk")
     Osi.SetOnStage(E.MountainTriggerDoor, 0)
 end
 
@@ -238,7 +231,9 @@ local function GondolaDisembark()
     end
     Ext.Timer.WaitFor(19000, function()
         if Osi.IsInCombat(E.GithGondola1) == 0 then
-            MoveEach(GondolaGithSpots, "Walk")
+            for _, spot in ipairs(GondolaGithSpots) do
+                MoveTo(spot[1], spot[2], spot[3], spot[4], "Walk")
+            end
         end
     end)
 end

@@ -1,9 +1,8 @@
 -- ==================================== Patrols ====================================
 -- Patrols walk from destination to destination. If one gets stuck for 5 seconds, they skip that destination and head for the next.
--- When a fight starts they stop patrolling, otherwise the engine just teleports they asses to their destination.
--- When they leave combat they just resume what they were doing without issue.
--- The destination they're heading to gets saved and they'll continue from where they left off. 
--- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load.
+-- When a fight starts they stop patrolling/marching/moving, otherwise the engine just teleports they asses to their destination.
+-- When they leave combat patrols just resume what they were doing without issue, destinations get saved and they'll continue from where they left off.
+-- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load via Osi.PurgeOsirisQueue.
 
 local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
@@ -339,6 +338,7 @@ local patrolProgressMin = 0.5
 local activePatrols      = {}
 local activeDestinations = {}
 local patrolRuns         = {}
+local moving             = {} -- Count each dude's queued moves, they can overlap. MMM_MoveDone removes one
 
 -- TODO: This blacklisting needs to be much more robust. Just check for Player?
 local function CanPatrol(patrol)
@@ -380,6 +380,58 @@ local function StorePatrolDestination(patrol, index)
     local saved = vars.PatrolNext or {}
     saved[UUID(patrol.members[1])] = index
     vars.PatrolNext = saved
+end
+
+-- ==================================== Runner - Scripted moves
+-- Everything moves through MoveTo, patrols too, so combat can purge anyone mid-move instead of them teleporting
+
+local function MoveTo(character, x, y, z, speed)
+    local uuid   = UUID(character)
+    moving[uuid] = (moving[uuid] or 0) + 1
+    Osi.CharacterMoveToPosition(character, x, y, z, speed, "MMM_MoveDone", 0)
+end
+
+Patrols.MoveTo = MoveTo
+
+-- Sends each dude to their spot, { character, x, y, z }, then runs marchFinished once they're all there
+-- marchFinished runs early if anyone in the march gets pulled into combat, or after 15 seconds if anyone's stuck
+function Patrols.MarchIn(moves, speed, marchFinished)
+    local leader = moves[1][1]
+    Log("March starting, led by %n", leader)
+    for _, move in ipairs(moves) do
+        MoveTo(move[1], move[2], move[3], move[4], speed)
+    end
+    local checks = 0
+    local function WaitForArrival()
+        local marching = false
+        checks         = checks + 1
+        for _, move in ipairs(moves) do
+            local character = move[1]
+            if Osi.IsDead(character) == 0 and Osi.IsOnStage(character) == 1 then
+                if Osi.IsInCombat(character) == 1 then
+                    Log("March led by %n cut short, %n got pulled into combat", leader, character)
+                    marchFinished()
+                    return
+                end
+                marching = true
+                local distance = Osi.GetDistanceToPosition(character, move[2], move[3], move[4])
+                if distance and distance > 3 then
+                    if checks < 15 then
+                        Ext.Timer.WaitFor(1000, WaitForArrival)
+                        return
+                    end
+                    Log("March led by %n gave up waiting, %n stuck %s away", leader, character, distance)
+                end
+            end
+        end
+        if marching then
+            Log("March led by %n finished", leader)
+            marchFinished()
+        else
+            Log("March led by %n, nobody left standing so nothing happens", leader)
+        end
+    end
+    Ext.Timer.WaitFor(1000, WaitForArrival)
 end
 
 -- ==================================== Runner - Core
@@ -430,6 +482,7 @@ end
 
 local function PatrolDeezNuts(patrol, index)
     if not KeepPatrolling(patrol) then
+        Log("Patrol %n can't patrol right now, stopping", patrol.members[1])
         return
     end
     local destination = patrol.destinations[index]
@@ -439,7 +492,7 @@ local function PatrolDeezNuts(patrol, index)
     StorePatrolDestination(patrol, index)
     for i, character in ipairs(patrol.members) do
         local pos = PatrolLocation(destination, i)
-        Osi.CharacterMoveToPosition(character, pos[1], pos[2], pos[3], destination.speed or patrol.speed, "", 0)
+        MoveTo(character, pos[1], pos[2], pos[3], destination.speed or patrol.speed)
     end
     local stalled = 0
     local lastLeft = nil
@@ -484,6 +537,7 @@ local function StopAllPatrols()
     activePatrols      = {}
     activeDestinations = {}
     patrolRuns         = {}
+    moving             = {}
 end
 
 -- For more dynamic patrolling that can react to something in a level file, e.g. a trigger sending them toward the party
@@ -557,11 +611,15 @@ Patrols.LevelUnloading = StopAllPatrols
 
 -- Has to run before combat starts, otherwise the queued move gets finished with a teleport
 function Patrols.EnteredCombat(object)
-    local patrol = activePatrols[UUID(object)]
+    local uuid = UUID(object)
+    local patrol = activePatrols[uuid]
     if patrol then
         Log("Patrol %n in combat, stopping", object)
-        CancelScriptedMove(object)
         StopPatrol(patrol)
+    end
+    if moving[uuid] then
+        moving[uuid] = nil
+        CancelScriptedMove(object)
     end
 end
 
@@ -587,6 +645,7 @@ end
 function Patrols.Died(character)
     local patrol = activePatrols[UUID(character)]
     if patrol then
+        Log("Patrol %n died, stopping", character)
         StopPatrol(patrol)
     end
 end
@@ -595,9 +654,25 @@ function Patrols.WentOnStage(object, isOnStageNow)
     if isOnStageNow == 0 then
         local patrol = activePatrols[UUID(object)]
         if patrol then
+            Log("Patrol %n went off stage, stopping", object)
             StopPatrol(patrol)
         end
     end
+end
+
+-- ==================================== Listeners - Scripted moves
+
+function Patrols.MoveDone(object, event)
+    if event ~= "MMM_MoveDone" then
+        return
+    end
+    local uuid = UUID(object)
+    local left = moving[uuid]
+    if not left then
+        return
+    end
+    -- Log("%n arrived, %s move(s) left", object, left - 1)
+    moving[uuid] = left > 1 and left - 1 or nil
 end
 
 -- ==================================== Return ====================================
