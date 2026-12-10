@@ -2533,14 +2533,14 @@
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
-									<attribute id="Object" type="FixedString" value="empty" />
+									<attribute id="Object" type="FixedString" value="Empty" />
 								</node>
 							</children>
 						</node>
 						<node id="Treasures">
 							<children>
 								<node id="TreasureItem">
-									<attribute id="Object" type="FixedString" value="empty" />
+									<attribute id="Object" type="FixedString" value="Empty" />
 								</node>
 							</children>
 						</node>
@@ -3332,7 +3332,7 @@
 						<node id="Treasures">
 							<children>
 								<node id="TreasureItem">
-									<attribute id="Object" type="FixedString" value="empty" />
+									<attribute id="Object" type="FixedString" value="Empty" />
 								</node>
 							</children>
 						</node>
@@ -5538,7 +5538,7 @@
 					</children>
 				</node>
 	<!-- Inside Creche -->
-		<!-- 10. The Gith actualy have some prisoners in the prisons. -->
+		<!-- 10. The Gith actually have some prisoners in the prisons. -->
 			<!-- Yani -->
 				<node id="GameObjects">
 					<attribute id="Archetype" type="FixedString" value="mage_smart" />
@@ -6164,14 +6164,14 @@
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
-									<attribute id="Object" type="FixedString" value="empty" />
+									<attribute id="Object" type="FixedString" value="Empty" />
 								</node>
 							</children>
 						</node>
 						<node id="Treasures">
 							<children>
 								<node id="TreasureItem">
-									<attribute id="Object" type="FixedString" value="empty" />
+									<attribute id="Object" type="FixedString" value="Empty" />
 								</node>
 							</children>
 						</node>
@@ -7273,8 +7273,7 @@
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
 					<attribute id="Archetype" type="FixedString" value="melee_smart" />
-                    <!-- TODO: He has a different portrait to his head, and then his face does turns black at a distance. -->
-                    <!-- Salo looks cooler, just fully helmeted, but Flaming Fist visuals for both of them is a bit, eh? -->
+					<!-- TODO: He has a different portrait to his head? Salo looks cooler, just fully helmeted, but Flaming Fist visuals for both of them is a bit, eh? -->
 					<attribute id="CharacterVisualResourceID" type="FixedString" value="6c2a9da5-9be5-7c68-a4af-8eece742a053" />
 					<attribute id="DisplayName" type="TranslatedString" handle="hb7382d23ge4f1g4fefg899bgdc356c10a036" version="1" />
 					<attribute id="Equipment" type="FixedString" value="EQP_Greatsword_ScaleMail" />

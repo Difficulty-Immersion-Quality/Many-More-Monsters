@@ -6,7 +6,7 @@
 			<children>
 <!-- Surface -->
 	<!-- Ravaged Beach -->
-		<!-- 1. Lost Intellect Devourer, breadcrumb for people who didn't realize the cliff was there, will join in fight with other intellect devourers. -->
+		<!-- 1. Lost Intellect Devourer, breadcrumb for people who didn't realise the cliff was there, will join in fight with other intellect devourers. -->
 			<!-- Lost Intellect Devourer -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="IntellectDevourer" />
@@ -6221,7 +6221,7 @@
 					</children>
 				</node>
 		<!-- 16. Commander of harper lookout group. -->
-			<!-- Bug: can cause Raphael's dialogue to get cooked. Removed the two additional Goblin Tracker's and merged the Hobgoblin with encounter 15. -->
+			<!-- Bug: can cause Raphael's dialogue to get cooked. Removed the two additional Goblin Trackers and merged the Hobgoblin with encounter 15. -->
 			<!-- TODO: Don't comment out, use SetOnStage shit in SE - cleaner. -->
 			<!-- Hobgoblin -->
 				<node id="GameObjects">
@@ -7028,7 +7028,7 @@
 					</children>
 				</node>
 	<!-- Blighted Village -->
-		<!-- 21. Buthirs jealous ex Bogsnap is looking for her, and is there a suspicious sound coming from one of those barrels? -->
+		<!-- 21. Buthir's jealous ex Bogsnap is looking for her, and is there a suspicious sound coming from one of those barrels? -->
 			<!-- Bogsnap -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
@@ -7904,7 +7904,7 @@
 						</node>
 					</children>
 				</node>
-		<!-- 24. Mama bear and baby bear crossing log, breadcrumb for people who didn't realize there's a passage there. -->
+		<!-- 24. Mama bear and baby bear crossing log, breadcrumb for people who didn't realise there's a passage there. -->
 			<!-- TODO: She can't get onto the log, and even destroying the log while a player is on there just teleports them. Could force her to jump to X and destroy it or something. -->
 			<!-- Mama Bear -->
 				<node id="GameObjects">
@@ -8580,7 +8580,7 @@
 						</node>
 					</children>
 				</node>
-		<!-- 27. Kuotoa on beach behind hags house. -->
+		<!-- 27. Kuotoa on beach behind hag's house. -->
 			<!-- Kuo-toa - 5 -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultMonster" />
@@ -15333,7 +15333,7 @@
 						</node>
 					</children>
 				</node>
-		<!-- 35. Zhentarim in the storage area, same faction as the Zhentarim in the hideout- Not given the NOT_MESSING_AROUND tag because it's not just a murder hobo encounter -->
+		<!-- 35. Zhentarim in the storage area, same faction as the Zhentarim in the hideout - Not given the NOT_MESSING_AROUND tag because it's not just a murder hobo encounter -->
 			<!-- Alister -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
@@ -19045,7 +19045,7 @@
 						</node>
 					</children>
 				</node>
-		<!-- 39. Bulette Nest.  Fun fact, baby bulette's kill and eat their mother. -->
+		<!-- 39. Bulette Nest.  Fun fact, baby bulettes kill and eat their mother. -->
 			<!-- Trigger Point -->
 				<node id="GameObjects">
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCharacter" />
@@ -21412,7 +21412,7 @@
 									<attribute id="Object" type="FixedString" value="GHOST_FX" />
 								</node>
 								<node id="Status">
-									<attribute id="Object" type="FixedString" value="INUVLNERABLE" />
+									<attribute id="Object" type="FixedString" value="INVULNERABLE" />
 								</node>
 								<node id="Status">
 									<attribute id="Object" type="FixedString" value="DISINTEGRATE_DEATH" />
@@ -21511,7 +21511,7 @@
 									<attribute id="Object" type="FixedString" value="GHOST_FX" />
 								</node>
 								<node id="Status">
-									<attribute id="Object" type="FixedString" value="INUVLNERABLE" />
+									<attribute id="Object" type="FixedString" value="INVULNERABLE" />
 								</node>
 								<node id="Status">
 									<attribute id="Object" type="FixedString" value="DISINTEGRATE_DEATH" />
