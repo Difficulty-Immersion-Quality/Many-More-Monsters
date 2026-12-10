@@ -4123,7 +4123,7 @@
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultMonster" />
 					<attribute id="Archetype" type="FixedString" value="melee" />
 					<attribute id="CharacterVisualResourceID" type="FixedString" value="ee9ba200-9d3d-890a-ae00-e62bb9e80974" />
-					<attribute id="Faction" type="guid" value="18480833-e11e-4043-9375-ea4199861e4c" />
+					<attribute id="Faction" type="guid" value="0bff51b4-8ced-434a-9061-244eb64f700c" />
 					<attribute id="CombatGroupID" type="FixedString" value="4509c126-e070-4850-87d0-7659a0543d11" />
 					<attribute id="DisplayName" type="TranslatedString" handle="h5a0606bega98dg4be0g8436g8e1fe6fbf688" version="1" />
 					<attribute id="Equipment" type="FixedString" value="EQP_Dagger" />
@@ -4218,7 +4218,7 @@
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultMonster" />
 					<attribute id="Archetype" type="FixedString" value="melee" />
 					<attribute id="CharacterVisualResourceID" type="FixedString" value="ee9ba200-9d3d-890a-ae00-e62bb9e80974" />
-					<attribute id="Faction" type="guid" value="18480833-e11e-4043-9375-ea4199861e4c" />
+					<attribute id="Faction" type="guid" value="0bff51b4-8ced-434a-9061-244eb64f700c" />
 					<attribute id="CombatGroupID" type="FixedString" value="4509c126-e070-4850-87d0-7659a0543d11" />
 					<attribute id="DisplayName" type="TranslatedString" handle="h99526adfgbd9cg4f9cg850dga2e19ba818f3" version="1" />
 					<attribute id="Equipment" type="FixedString" value="EQP_Dagger" />
