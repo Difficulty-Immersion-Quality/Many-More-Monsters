@@ -1004,6 +1004,7 @@ data "DamageType" "Force"
 
 // Spirits of the Forge...
 
+// Note: entry name change would break exclusion list entry in Valkrana's Skeletal Challenge.
 new entry "MMM_GHOSTINITIATIVE"
 type "PassiveData"
 // Ambusher
