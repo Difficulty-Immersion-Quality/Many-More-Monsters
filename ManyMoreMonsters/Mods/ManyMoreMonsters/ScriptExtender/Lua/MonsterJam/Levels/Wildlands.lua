@@ -318,11 +318,21 @@ local function BugbearInvulnerable()
     end
 end
 
+-- Only counts as their fight if one of Aradin's lot is actually in it, otherwise he's just a regular bugbear
+local function AudienceFighting(combat)
+    for _, character in ipairs(BugbearAudience) do
+        if Osi.CombatGetGuidFor(character) == combat then
+            return true
+        end
+    end
+    return false
+end
+
 function WLD.BugbearChampionFight(object, combat)
     if UUID(object) == E.BugbearChallenger then
         local players = Osi.CombatGetInvolvedPlayersCount(combat)
         Log("Bugbear champion fight, %s players involved", players)
-        if players == 0 then
+        if players == 0 and AudienceFighting(combat) then
             BugbearInvulnerable()
         end
     end
@@ -1031,12 +1041,15 @@ end
 
 -- ==================================== Events ====================================
 
--- Timers don't survive a load, so saving partway through an event leaves it started but never finished.
+-- Timers don't survive a load, so saving partway through an event leaves it started but never finished
 -- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
-    if Osi.IsInCombat(E.BugbearChallenger) == 1 and Osi.CombatGetInvolvedPlayersCount(Osi.CombatGetGuidFor(E.BugbearChallenger)) == 0 then
-        Log("Bugbear champion fight still going, invulnerable again")
-        BugbearInvulnerable()
+    if Osi.IsInCombat(E.BugbearChallenger) == 1 then
+        local bugbearCombat = Osi.CombatGetGuidFor(E.BugbearChallenger)
+        if Osi.CombatGetInvolvedPlayersCount(bugbearCombat) == 0 and AudienceFighting(bugbearCombat) then
+            Log("Bugbear champion fight still going, invulnerable again")
+            BugbearInvulnerable()
+        end
     end
     CheckSpiderWave2()
     StartGreggEvent()
