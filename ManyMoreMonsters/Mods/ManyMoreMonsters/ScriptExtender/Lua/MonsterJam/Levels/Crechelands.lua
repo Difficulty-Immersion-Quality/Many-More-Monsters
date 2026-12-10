@@ -372,19 +372,48 @@ end
 
 local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
--- They join in when the checkpoint fight kicks off, once
-function CRE.PrisonBreakFight(object)
-    if UUID(object) == E.CrecheCheckpoint and EncounterOn(10) and not GetEventState("PrisonBreak") then
-        SetEventState("PrisonBreak", true)
-        Log("Checkpoint fight, gith prisoners break out")
-        for _, prisoner in ipairs(GithPrisoners) do
-            Osi.SetFaction(prisoner, Factions.AbsoluteUndead)
+local CheckpointGith = { E.CrecheCheckpoint, E.CheckpointRaider, E.CheckpointArdent, E.CheckpointWarrior }
+
+local function Fighting(characters, combatGuid)
+    for _, character in ipairs(characters) do
+        if Osi.CombatGetGuidFor(character) == combatGuid then
+            return true
         end
-        for _, prisoner in ipairs(GithPrisoners) do
-            Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, prisoner, E.CrecheCheckpoint)
-        end
-        SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
     end
+    return false
+end
+
+-- If the gith are chill and the prisoners are attacked the gith will help you kill them
+-- TODO: Gith should be unhappy with this, temporary hostile and shit, or at the very least have dead body loot be stealing?
+function CRE.PrisonBreakFight(combatGuid)
+    if not EncounterOn(10) or GetEventState("PrisonBreak") then
+        return
+    end
+    if not Fighting(CheckpointGith, combatGuid) and not Fighting(GithPrisoners, combatGuid) then
+        return
+    end
+    -- Any living checkpoint gith will do, so it still counts if the main guard gets nuked before combat
+    local gith
+    for _, character in ipairs(CheckpointGith) do
+        if Osi.IsDead(character) == 0 then
+            gith = character
+            break
+        end
+    end
+    if not gith then
+        return
+    end
+    SetEventState("PrisonBreak", true)
+    Log("Checkpoint fight, gith prisoners break out")
+    for _, prisoner in ipairs(GithPrisoners) do
+        Osi.SetFaction(prisoner, Factions.AbsoluteUndead)
+    end
+    Ext.Timer.WaitFor(100, function()
+        for _, prisoner in ipairs(GithPrisoners) do
+            Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, Factions.NeutralGith, prisoner, gith)
+        end
+    end)
+    SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
 end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
@@ -656,7 +685,7 @@ end
 function CRE.OnEnteredCombat(object, combat)
     CRE.MountainChickenFight(object) -- 1
     CRE.GondolaFight(object)         -- 4
-    CRE.PrisonBreakFight(object)     -- 10
+    CRE.PrisonBreakFight(combat)     -- 10
 end
 
 function CRE.OnCombatRoundStarted(combatGuid, round)
