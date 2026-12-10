@@ -1842,7 +1842,7 @@
 					</children>
 				</node>
 		<!-- 7. A lost child. -->
-			<!-- Andi -->
+			<!-- Andi (human) -->
 				<node id="GameObjects">
 					<attribute id="CharacterVisualResourceID" type="FixedString" value="faa0692e-a5a6-4a7c-8ec6-f6740fe71b66" />
 					<attribute id="DisplayName" type="TranslatedString" handle="h6fac55bag750ag499dg905fgc8c572ae9f53" version="1" />
@@ -1899,14 +1899,14 @@
 						</node>
 					</children>
 				</node>
-			<!-- Andi -->
+			<!-- Andi (wraith) -->
 				<node id="GameObjects">
 					<attribute id="AnimationSetResourceID" type="FixedString" value="f0e7b822-4421-fe91-b07c-613259e14c69" />
 					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
 					<attribute id="Archetype" type="FixedString" value="shadow_parents" />
 					<attribute id="CombatGroupID" type="FixedString" value="5b322295-ed45-4fa2-a250-2185c3b9c82a" />
 					<attribute id="DisplayName" type="TranslatedString" handle="h664cccc3gfba2g4429g8c58g7a1bf26442db" version="1" />
-					<attribute id="Faction" type="guid" value="97a33208-3c6b-4240-82fb-266706789df6" />
+					<attribute id="Faction" type="guid" value="64321d50-d516-b1b2-cfac-2eb773de1ff6" />
 					<attribute id="Flag" type="int32" value="1" />
 					<attribute id="LevelName" type="FixedString" value="SCL_Main_A" />
 					<attribute id="MapKey" type="FixedString" value="dff8911e-f42c-4825-854c-8f6793ab78a7" />
