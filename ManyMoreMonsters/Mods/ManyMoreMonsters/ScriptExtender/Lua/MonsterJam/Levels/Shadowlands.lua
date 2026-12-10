@@ -213,7 +213,7 @@ local function ChildWraithSpotted()
 end
 
 function SCL.ChildWraithSeen(character, targetcharacter)
-    if UUID(character) == E.ChildWraithKid and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == E.ChildWraithKid and Osi.IsPlayer(targetcharacter) == 1 then
         ChildWraithSpotted()
     end
 end
@@ -508,7 +508,7 @@ end
 
 -- When the trigger spots a party member
 function SCL.MausoleumSeen(character, targetcharacter)
-    if UUID(character) == E.BalthazerTrigger2 and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == E.BalthazerTrigger2 and Osi.IsPlayer(targetcharacter) == 1 then
         BalthazarEventMausoleum()
     end
 end
@@ -624,7 +624,7 @@ local StatusHandlers = {
     MMM_DETECTION_MEAZELS        = function() SCL.MeazelsAmbush() end,      -- 6
     MMM_DETECTION_BALTHAZAR      = function() SCL.BalthazarEventTown() end, -- 11
     MMM_DETECTION_THIEFTRIOPIXIE = function(object)                         -- 14
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             SCL.ThiefPixieLeaves()
         end
     end,

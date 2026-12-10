@@ -94,7 +94,7 @@ end
 
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOEND = function(object) -- 2
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             END.TrioArrives(object)
         end
     end,

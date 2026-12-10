@@ -169,12 +169,12 @@ end
 
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOBOSS = function(object) -- 1
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             CTY.TeamTrajectileBoss()
         end
     end,
     MMM_DETECTION_THIEFTRIOJAIL = function(object) -- 1
-        if Osi.IsTagged(object, Tags.Player) == 1 then
+        if Osi.IsPlayer(object) == 1 then
             CTY.TrajectileJailTaunt()
         end
     end,

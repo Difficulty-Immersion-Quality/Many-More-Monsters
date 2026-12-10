@@ -86,7 +86,7 @@ Data.Flags = {
 }
 
 Data.Tags = {
-    Player       = "PLAYER_9f55390e-06b7-4f43-9b20-c96b7ee8462e",
+    Player       = "PLAYER_9f55390e-06b7-4f43-9b20-c96b7ee8462e", -- yeah nah just Osi.IsPlayer
     SporeServant = "CREATURE_SPORE_SERVANT_e45d5440-4a29-42e1-845d-890ae8e82a63",
 
     GoblinCrash  = "MMM_Act1_GoblinCrash_8869085a-bea0-42b6-972d-0701c0365bd0",

@@ -1168,7 +1168,7 @@ data "StatusType" "BOOST"
 using "AI_HELPER_AVOIDAREA_RADIUS6"
 
 // ==================================== Shadow Cursed Lands - Lastlight Side ====================================
-// 2. Shadowcursed on the toilet. 
+// 2. Shadowcursed on the toilet.
 
 new entry "MMM_SHADOW_CURSE_UNDEAD_CONTROL"
 type "StatusData"

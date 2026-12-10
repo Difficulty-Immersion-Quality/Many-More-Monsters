@@ -242,7 +242,7 @@ end
 -- ==================================== 7. Githyanki patrol ====================================
 
 function BGO.PatrolSeen(character, targetcharacter)
-    if UUID(character) == E.RivingtonPatrol1 and Osi.IsTagged(targetcharacter, Tags.Player) == 1 then
+    if UUID(character) == E.RivingtonPatrol1 and Osi.IsPlayer(targetcharacter) == 1 then
         Log("Githyanki patrol spotted %n", targetcharacter)
         SpeakOverhead(E.RivingtonPatrol1, "MMM_RIVINGTONPATROLSPEAK")
     end
