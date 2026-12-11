@@ -988,6 +988,30 @@ function Encounters.Hide(code)
     end
 end
 
+-- Added: for encounters a level gets rid of for good, like the backdoor gnolls after a front door fight. Takes them off stage
+-- and crosses them off what Hide wrote down, otherwise turning the encounter back on would bring them back anyway.
+function Encounters.Remove(id, entities)
+    local gone = {}
+    for _, entity in ipairs(entities) do
+        Osi.SetOnStage(entity, 0)
+        gone[UUID(entity)] = true
+    end
+    local hidden = GetHidden(id)
+    if not hidden then
+        return
+    end
+    -- Hide writes down the full names from Encounters.All, levels pass bare UUIDs, so compare the UUIDs.
+    local kept = {}
+    for _, entity in ipairs(hidden) do
+        if not gone[UUID(entity)] then
+            table.insert(kept, entity)
+        end
+    end
+    if #kept < #hidden then
+        SetHidden(id, #kept > 0 and kept or nil)
+    end
+end
+
 -- ==================================== Return ====================================
 
 return Encounters

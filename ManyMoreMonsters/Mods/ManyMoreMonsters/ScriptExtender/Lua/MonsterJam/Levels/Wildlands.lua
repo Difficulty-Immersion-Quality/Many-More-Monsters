@@ -532,9 +532,9 @@ end
 function WLD.GnollBackdoorCancel(object)
     if UUID(object) == E.Flind and Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         Log("Gnoll backdoor: front door fight started, backdoor gnolls removed")
-        for _, gnoll in ipairs(BackdoorGnolls) do
-            Osi.SetOnStage(gnoll, 0)
-        end
+        -- Changed: was a SetOnStage loop. If 31 was off they were already hidden and written down, so ticking it back on
+        -- brought them back after the front door fight. Remove takes them off stage and crosses them off that list too.
+        Encounters.Remove("WLD_31", BackdoorGnolls)
     end
 end
 
