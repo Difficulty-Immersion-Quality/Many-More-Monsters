@@ -149,12 +149,12 @@ end
 Logger:ClearLogFile()
 
 if Ext.IsClient() then
-    -- The bits of a Noesis element the search below uses. The IDE helpers' Child and GetProperty take an extra argument that isn't there.
+    -- The bits of a Noesis element the search below uses. The IDE helpers' Child takes an extra argument that isn't there.
     ---@class MMMNoesisNode
+    ---@field Name string
     ---@field ChildrenCount integer
     ---@field DataContext table
     ---@field Child fun(self: MMMNoesisNode, index: integer): MMMNoesisNode
-    ---@field GetProperty fun(self: MMMNoesisNode, name: string): any
 
     -- Walks the whole UI tree for the element with that Name. Pass path to get the child indexes leading to it.
     ---@param parent MMMNoesisNode
@@ -162,8 +162,10 @@ if Ext.IsClient() then
     ---@param path integer[]?
     ---@return MMMNoesisNode?
     local function FindNodeByName(parent, nodeName, path)
+        -- Reading .Name instead of GetProperty("Name"): GetProperty spams "has no property named 'Name'" in the console
+        -- for every node that hasn't got one, and pcall can't stop that. .Name just errors, which pcall eats quietly.
         local hasName, name = pcall(function()
-            return parent:GetProperty("Name")
+            return parent.Name
         end)
         if hasName and name == nodeName then
             return parent
