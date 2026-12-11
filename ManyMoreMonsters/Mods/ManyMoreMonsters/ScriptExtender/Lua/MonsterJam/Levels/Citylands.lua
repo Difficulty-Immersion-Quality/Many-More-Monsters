@@ -208,6 +208,9 @@ function CTY.Load()
     ModifyMonstersCity()
 end
 
+-- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+CTY.OnSettingSaved = ModifyMonstersCity
+
 -- ==================================== Return ====================================
 
 return CTY

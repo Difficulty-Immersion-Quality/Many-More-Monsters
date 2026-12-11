@@ -27,6 +27,7 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
@@ -52,18 +53,27 @@ local function InitiateMonstersCreche()
     end
 end
 
-local TrajectileTrio = { E.Adam1b, E.Liam1b, E.Mike1b }
+-- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam1b, flag = Flags.Act1bAdam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam1b, flag = Flags.Act1bLiam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike1b, flag = Flags.Act1bMike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
+}
 
+-- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
+-- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
+-- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
 local function ModifyMonstersCreche()
     local trioOut = EncounterOn(5) and
         Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act1Mike, Null) == 1 and
-        Osi.GetFlag(Flags.Act1Liam, Null) == 1 and
-        Osi.GetFlag(Flags.Act1bAdam, Null) == 0 and
-        Osi.GetFlag(Flags.Act1bLiam, Null) == 0 and
-        Osi.GetFlag(Flags.Act1bMike, Null) == 0
-    for _, thief in ipairs(TrajectileTrio) do
-        Osi.SetOnStage(thief, trioOut and 1 or 0)
+        Osi.GetFlag(Flags.Act1Liam, Null) == 1
+    for _, member in ipairs(Trio) do
+        if not trioOut then
+            Osi.SetOnStage(member.thief, 0)
+        elseif Osi.GetFlag(member.flag, Null) == 0 then
+            Osi.SetOnStage(member.thief, 1)
+        end
     end
 end
 
@@ -110,25 +120,35 @@ local ChickenKicks = {
 local KickAnimation = "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df"
 
 --Chicken Event 2
-local function MountainChickenSoccer()
-    if not OnLevel() then
+-- Added a running guard like ChickenKillTimer's: the kicking loop below clears it when it stops, and
+-- MountainChickenSoccer won't start a second loop while one's going. Kicks the same as before.
+local function KickChicken()
+    if not OnLevel() or
+        MountainChickenTracker ~= 0 or
+        Osi.IsDead(E.MountainGob1) == 1 or
+        Osi.IsDead(E.MountainChicken) == 1 or
+        Osi.IsOnStage(E.MountainChicken) == 0 then
+        running.ChickenSoccer = nil
         return
     end
-    if MountainChickenTracker == 0 and
-        Osi.IsDead(E.MountainGob1) == 0 and
-        Osi.IsDead(E.MountainChicken) == 0 and
-        Osi.IsOnStage(E.MountainChicken) == 1 then
-        Ext.Timer.WaitFor(1000, function()
-            local kick = ChickenKicks[Ext.Math.Random(1, #ChickenKicks)]
-            Osi.CharacterMoveToPosition(E.MountainChicken, kick[1], kick[2], kick[3], "Sprint", "", 0)
-            MountainChickenSoccer()
-            if kick.kicker then
-                Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(kick.kicker, KickAnimation, "")
-                end)
-            end
-        end)
+    Ext.Timer.WaitFor(1000, function()
+        local kick = ChickenKicks[Ext.Math.Random(1, #ChickenKicks)]
+        Osi.CharacterMoveToPosition(E.MountainChicken, kick[1], kick[2], kick[3], "Sprint", "", 0)
+        KickChicken()
+        if kick.kicker then
+            Ext.Timer.WaitFor(600, function()
+                Osi.PlayAnimation(kick.kicker, KickAnimation, "")
+            end)
+        end
+    end)
+end
+
+local function MountainChickenSoccer()
+    if running.ChickenSoccer then
+        return
     end
+    running.ChickenSoccer = true
+    KickChicken()
 end
 
 --Chicken Kill Timer
@@ -144,6 +164,14 @@ local function ChickenKillTimer()
                 Osi.ApplyDamage(E.MountainChicken, 40, "Piercing", E.MountainGob1)
             end
         end)
+    end
+end
+
+-- Added: pulled out of Load so OnSettingSaved can start it too.
+local function ChickenEvents()
+    if EncounterOn(1) then
+        MountainChickenSoccer()
+        ChickenKillTimer()
     end
 end
 
@@ -283,12 +311,7 @@ end
 
 -- ==================================== 5. Team Trajectile event #2 ====================================
 
--- They get knocked down, get back up and run for it
-local Trio = {
-    { thief = E.Adam1b, flag = Flags.Act1bAdam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
-    { thief = E.Liam1b, flag = Flags.Act1bLiam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
-    { thief = E.Mike1b, flag = Flags.Act1bMike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
-}
+-- Trio's up top now, ModifyMonstersCreche needs it.
 local TrioEscape = { 92.672912597656, -7.9482421875, -12.47047328949 }
 
 function CRE.TrajectileDied(character)
@@ -693,6 +716,8 @@ local function ResumeInterruptedEvents()
     if Osi.GetFlag(Flags.FerryActive, Null) == 1 and Osi.IsDead(E.GithGondola1) == 0 then
         GondolaDisembark()
     end
+    -- Added: Team Trajectile, one got saved halfway through running off.
+    TrioResume(Trio, TrioEscape, Log)
 end
 
 
@@ -776,12 +801,16 @@ function CRE.Load()
     end
     ModifyMonstersCreche()
     HostileGith()
-    if EncounterOn(1) then
-        MountainChickenSoccer()
-        ChickenKillTimer()
-    end
+    ChickenEvents()
     -- Pick up anything a save cut off halfway
     ResumeInterruptedEvents()
+end
+
+-- Added: runs when an MCM setting's saved, so ticking Team Trajectile or the mountain goblins back on mid-level
+-- starts them straight away. Both are safe to run again, the chicken ones won't double up.
+function CRE.OnSettingSaved()
+    ModifyMonstersCreche()
+    ChickenEvents()
 end
 
 -- ==================================== Return ====================================

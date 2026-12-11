@@ -27,6 +27,7 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("WLD_Main_A")
@@ -1048,6 +1049,17 @@ end
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished
 -- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
+    -- Added: Team Trajectile, one got saved halfway through running off. With it turned off they just go off stage,
+    -- otherwise Hide writes them down and re-ticking it brings them back stuck.
+    if EncounterOn(3) then
+        TrioResume(Trio, TrioEscape, Log)
+    else
+        for _, member in ipairs(Trio) do
+            if Osi.GetFlag(member.flag, Null) == 1 then
+                Osi.SetOnStage(member.thief, 0)
+            end
+        end
+    end
     if Osi.IsInCombat(E.BugbearChallenger) == 1 then
         local bugbearCombat = Osi.CombatGetGuidFor(E.BugbearChallenger)
         if Osi.CombatGetInvolvedPlayersCount(bugbearCombat) == 0 and AudienceFighting(bugbearCombat) then

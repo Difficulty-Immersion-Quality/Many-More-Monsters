@@ -27,6 +27,7 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("BGO_Main_A")
@@ -59,18 +60,27 @@ local function InitiateMonstersRivingtonlands()
     end
 end
 
-local TrajectileTrio = { E.Adam3, E.Liam3, E.Mike3 }
+-- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
+}
 
+-- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
+-- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
+-- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
 local function ModifyMonstersRivington()
     local trioOut = EncounterOn(1) and
         Osi.GetFlag(Flags.Act2Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act2Mike, Null) == 1 and
-        Osi.GetFlag(Flags.Act2Liam, Null) == 1 and
-        Osi.GetFlag(Flags.Act3Adam, Null) == 0 and
-        Osi.GetFlag(Flags.Act3Mike, Null) == 0 and
-        Osi.GetFlag(Flags.Act3Liam, Null) == 0
-    for _, thief in ipairs(TrajectileTrio) do
-        Osi.SetOnStage(thief, trioOut and 1 or 0)
+        Osi.GetFlag(Flags.Act2Liam, Null) == 1
+    for _, member in ipairs(Trio) do
+        if not trioOut then
+            Osi.SetOnStage(member.thief, 0)
+        elseif Osi.GetFlag(member.flag, Null) == 0 then
+            Osi.SetOnStage(member.thief, 1)
+        end
     end
 end
 
@@ -83,12 +93,7 @@ function BGO.TrajectileFight(object)
     end
 end
 
--- They get knocked down, get back up and run for it
-local Trio = {
-    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
-    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
-    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
-}
+-- Trio's up top now, ModifyMonstersRivington needs it.
 local TrioEscape = { 66.855728149414, 54.294921875, -138.26065063477 }
 
 function BGO.TrajectileDied(character)
@@ -257,6 +262,8 @@ local function ResumeInterruptedEvents()
             SeaCreatureAmbush(ambush)
         end
     end
+    -- Added: Team Trajectile, one got saved halfway through running off.
+    TrioResume(Trio, TrioEscape, Log)
 end
 
 -- ==================================== Listeners ====================================
@@ -322,6 +329,9 @@ function BGO.Load()
     -- GithPatrolReset()
     -- GithPatrolRouteA()
 end
+
+-- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+BGO.OnSettingSaved = ModifyMonstersRivington
 
 -- ==================================== Return ====================================
 

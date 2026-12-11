@@ -27,6 +27,7 @@ local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("SCL_Main_A")
@@ -59,18 +60,27 @@ local function InitiateMonstersShadowlands()
     end
 end
 
-local TrajectileTrio = { E.Adam2, E.Liam2, E.Mike2 }
+-- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
+}
 
+-- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
+-- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
+-- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
 local function ModifyMonstersShadowlands()
     local trioOut = EncounterOn(14) and
         Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
         Osi.GetFlag(Flags.Act1bMike, Null) == 1 and
-        Osi.GetFlag(Flags.Act1bLiam, Null) == 1 and
-        Osi.GetFlag(Flags.Act2Adam, Null) == 0 and
-        Osi.GetFlag(Flags.Act2Mike, Null) == 0 and
-        Osi.GetFlag(Flags.Act2Liam, Null) == 0
-    for _, thief in ipairs(TrajectileTrio) do
-        Osi.SetOnStage(thief, trioOut and 1 or 0)
+        Osi.GetFlag(Flags.Act1bLiam, Null) == 1
+    for _, member in ipairs(Trio) do
+        if not trioOut then
+            Osi.SetOnStage(member.thief, 0)
+        elseif Osi.GetFlag(member.flag, Null) == 0 then
+            Osi.SetOnStage(member.thief, 1)
+        end
     end
     -- TODO: Restore this pixie for the thief trio? For now they're just arbitrarily immune to the shadowcurse directly in their stat entries.
     -- if trioOut then
@@ -548,12 +558,7 @@ end
 
 SCL.ThiefPixieLeaves = ThiefPixieLeaves
 
--- They get knocked down, get back up and run for it
-local Trio = {
-    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
-    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
-    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
-}
+-- Trio's up top now, ModifyMonstersShadowlands needs it.
 local TrioEscape = { -279.90866088867, -31.235313415527, -888.38409423828 }
 
 function SCL.TrajectileDied(character)
@@ -592,6 +597,8 @@ local function ResumeInterruptedEvents()
     if Osi.IsOnStage(E.EllieMay) == 1 then
         Osi.SetHasDialog(E.EllieMay, 1)
     end
+    -- Added: Team Trajectile, one got saved halfway through running off.
+    TrioResume(Trio, TrioEscape, Log)
 end
 
 -- ==================================== Listeners ====================================
@@ -680,6 +687,15 @@ function SCL.Load()
     ToiletGuyTrigger()
     -- PixieTalking()
     ResumeInterruptedEvents()
+end
+
+-- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+-- The toilet guy only gets sat down when his own box changes, nobody's checked what Use does if he's already sat there.
+function SCL.OnSettingSaved(settingId)
+    ModifyMonstersShadowlands()
+    if settingId == "SCL_2" then
+        ToiletGuyTrigger()
+    end
 end
 
 -- ==================================== Return ====================================

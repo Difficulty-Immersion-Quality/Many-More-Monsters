@@ -74,6 +74,9 @@ if Ext.ModEvents.BG3MCM then
         Log("MCM %s set to %s", payload.settingId, tostring(payload.value))
         local code = string.sub(level, 1, 3)
         Encounters.Restore(code)
+        -- Added: some encounters only get set on stage (or started) in the level's Load, like Team Trajectile. If it was off
+        -- when the level loaded, Hide never wrote it down, so Restore had nothing to bring back. Same order as loading.
+        Dispatch("OnSettingSaved", payload.settingId)
         Encounters.Hide(code)
         Ext.Timer.WaitFor(500, Patrols.Restart)
     end)
