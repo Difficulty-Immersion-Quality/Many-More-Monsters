@@ -547,9 +547,9 @@ SCL.ThiefPixieLeaves = ThiefPixieLeaves
 
 -- They get knocked down, get back up and run for it
 local Trio = {
-    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam" },
-    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam" },
-    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike" },
+    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
 }
 local TrioEscape = { -279.90866088867, -31.235313415527, -888.38409423828 }
 

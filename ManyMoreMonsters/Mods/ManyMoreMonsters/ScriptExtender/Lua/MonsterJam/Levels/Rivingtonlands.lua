@@ -85,9 +85,9 @@ end
 
 -- They get knocked down, get back up and run for it
 local Trio = {
-    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam" },
-    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam" },
-    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike" },
+    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
 }
 local TrioEscape = { 66.855728149414, 54.294921875, -138.26065063477 }
 

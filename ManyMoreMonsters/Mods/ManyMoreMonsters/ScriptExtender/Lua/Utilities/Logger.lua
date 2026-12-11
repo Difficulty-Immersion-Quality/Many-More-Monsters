@@ -3,12 +3,8 @@
 ---@class Logger
 Logger = {}
 
-Logger.fileName = "log.txt"
 Logger.logBuffer = {}
 Logger.timer = nil
-Logger.prefix = true
----@type "buffer"|"timer"
-Logger.mode = "buffer"
 
 Logger.PrintTypes = {
     TRACE = 5,
@@ -25,103 +21,48 @@ Logger.PrintTypes = {
     [0] = "OFF",
 }
 
-local TEXT_COLORS = {
+-- BRITISH SPELLING.
+local TEXT_COLOURS = {
     black = 30,
     red = 31,
     green = 32,
     yellow = 33,
-    cyan = 34,
+    blue = 34,
     magenta = 35,
-    blue = 36,
+    cyan = 36,
     white = 37,
 }
 
--- The two functions from the old FileUtils the logger used, nothing else in the mod needed the rest.
---- Builds the absolute file path to the mod's ScriptExtender directory
----@param filepath string
----@return string
-local function BuildAbsoluteFileTargetPath(filepath)
-    return Ext.Mod.GetMod(ModuleUUID).Info.Directory .. "/" .. filepath
-end
+-- These take any number of values, the IDE helpers just say they take none.
+---@type fun(...)
+local Print = Ext.Log.Print
+---@type fun(...)
+local PrintWarning = Ext.Log.PrintWarning
+---@type fun(...)
+local PrintError = Ext.Log.PrintError
 
---- Loads a file under the mod's ScriptExtender directory
----@param filepath string relative to the mod directory
----@return string|nil
-local function LoadFile(filepath)
-    local success, result = xpcall(function()
-        return Ext.IO.LoadFile(BuildAbsoluteFileTargetPath(filepath))
-    end, debug.traceback)
-
-    if not success then
-        if result then
-            Logger:BasicError("Failed to load %s due to error\n\t%s",
-                BuildAbsoluteFileTargetPath(filepath),
-                result)
-        end
-    else
-        return result
-    end
-end
-
----@return Logger
-function Logger:new(fileName, prefix)
-    ---@type Logger
-    local instance = {}
-
-    setmetatable(instance, self)
-    self.__index = self
-
-    instance.fileName = fileName or self.fileName
-    instance.logBuffer = {}
-    instance.prefix = prefix == nil and true or prefix
-
-    return instance
-end
+-- Same for every line, so worked out once
+local LogPath = Ext.Mod.GetMod(ModuleUUID).Info.Directory .. "/log.txt"
+local ModName = Ext.Mod.GetMod(ModuleUUID).Info.Name
+local ConsolePrefix = ModName .. string.rep(" ", 15 - #ModName) .. "  "
+local Side = Ext.IsClient() and "C" or "S"
+local BufferLimit = 50
 
 local function GetTimestamp()
     local time = Ext.Timer.MonotonicTime()
-    local milliseconds = time % 1000
-    local seconds = math.floor(time / 1000) % 60
-    local minutes = math.floor((time / 1000) / 60) % 60
-    local hours = math.floor(((time / 1000) / 60) / 60) % 24
-    return string.format("[%02d:%02d:%02d.%03d]",
-        hours, minutes, seconds, milliseconds)
+    local seconds = time // 1000
+    return string.format("[%02d:%02d:%02d.%03d]", seconds // 3600 % 24, seconds // 60 % 60, seconds % 60, time % 1000)
 end
 
-local function ConcatPrefix(prefix, message)
-    local paddedPrefix = prefix .. string.rep(" ", 25 - #prefix) .. " : "
-
-    if type(message) == "table" then
-        local serializedMessage = Ext.Json.Stringify(message)
-        return paddedPrefix .. serializedMessage
-    else
-        return paddedPrefix .. tostring(message)
-    end
-end
-
-local function ConcatOutput(...)
-    local varArgs = { ... }
-    local outStr = ""
-    local firstDone = false
-    for _, v in pairs(varArgs) do
-        if not firstDone then
-            firstDone = true
-            outStr = tostring(v)
-        else
-            outStr = outStr .. " " .. tostring(v)
+-- Tables go in as JSON, everything else as is
+local function stringifyTableArgs(...)
+    local args = table.pack(...)
+    for i = 1, args.n do
+        if type(args[i]) == "table" then
+            args[i] = Ext.Json.Stringify(args[i])
         end
     end
-    return outStr
-end
-local function GetRainbowText(text)
-    local colors = { "31", "33", "32", "36", "35", "34" } -- Red, Yellow, Green, Cyan, Magenta, Blue
-    local coloredText = ""
-    for i = 1, #text do
-        local char = text:sub(i, i)
-        local color = colors[i % #colors + 1]
-        coloredText = coloredText .. string.format("\x1b[%sm%s\x1b[0m", color, char)
-    end
-    return coloredText
+    return table.unpack(args, 1, args.n)
 end
 
 -- Debug on/off. On by default without MCM
@@ -129,174 +70,142 @@ function Logger:IsLogLevelEnabled(logLevel)
     return logLevel <= self.PrintTypes.INFO or MCM == nil or MCM.Get("debug")
 end
 
---- Function to print text with custom colors, message type, custom prefix, rainbowText, and prefix length
-function Logger:BasicPrint(content, messageType, textColor, customPrefix, rainbowText, prefixLength)
-    prefixLength = self.prefix and (prefixLength or 15) or 0
-    messageType = messageType or self.PrintTypes.INFO
-    local textColorCode = textColor or TEXT_COLORS.cyan -- Default to cyan
-
-    customPrefix = customPrefix or Ext.Mod.GetMod(ModuleUUID).Info.Name
-    local padding = string.rep(" ", prefixLength - #customPrefix)
-    local message = ConcatOutput(ConcatPrefix(customPrefix .. padding .. "  [" .. self.PrintTypes[messageType] .. "]" .. " (" .. (Ext.IsClient() and "C" or "S") .. ")", content))
-
-    if self.prefix then
-        self:LogMessage(ConcatOutput("[" .. self.PrintTypes[messageType] .. "]" .. " (" .. (Ext.IsClient() and "C" or "S") .. ")", content))
-    else
-        self:LogMessage(content)
+-- Everything goes to log.txt, INFO and up go to the console too
+function Logger:BasicPrint(content, messageType, textColor)
+    local tag = "[" .. self.PrintTypes[messageType] .. "] (" .. Side .. ")"
+    self:LogMessage(tag .. " " .. content)
+    if messageType > self.PrintTypes.INFO then
+        return
     end
-    if messageType <= self.PrintTypes.INFO then
-        local coloredMessage = rainbowText and GetRainbowText(message) or
-            string.format("\x1b[%dm%s\x1b[0m", textColorCode, message)
-        if messageType == self.PrintTypes.ERROR then
-            Ext.Log.PrintError(coloredMessage)
-        elseif messageType == self.PrintTypes.WARNING then
-            Ext.Log.PrintWarning(coloredMessage)
-        else
-            Ext.Log.Print(coloredMessage)
-        end
+    local prefix = ConsolePrefix .. tag
+    local message = string.format("\x1b[%dm%s%s : %s\x1b[0m", textColor or TEXT_COLOURS.cyan, prefix, string.rep(" ", 25 - #prefix), content)
+    if messageType == self.PrintTypes.ERROR then
+        PrintError(message)
+    elseif messageType == self.PrintTypes.WARNING then
+        PrintWarning(message)
+    else
+        Print(message)
     end
 end
 
--- Dropped the entity/userdata serialising here, the mod only ever logs text and plain tables
-local function stringifyTableArgs(...)
-    local args = { ... }
-    for i, val in ipairs(args) do
-        if type(val) == "table" then
-            args[i] = Ext.Json.Stringify(val, {
-                AvoidRecursion = true,
-                IterateUserdata = true,
-                StringifyInternalTypes = true
-            })
-        end
+local function PrintAt(logger, messageType, textColor, content, ...)
+    if logger:IsLogLevelEnabled(messageType) then
+        logger:BasicPrint(string.format(content, stringifyTableArgs(...)), messageType, textColor)
     end
-
-    return table.unpack(args)
 end
 
 function Logger:BasicError(content, ...)
-    if self:IsLogLevelEnabled(self.PrintTypes.ERROR) then
-        self:BasicPrint(string.format(content, stringifyTableArgs(...)), self.PrintTypes.ERROR, TEXT_COLORS.red)
-    end
+    PrintAt(self, self.PrintTypes.ERROR, TEXT_COLOURS.red, content, ...)
 end
 
 function Logger:BasicWarning(content, ...)
-    if self:IsLogLevelEnabled(self.PrintTypes.WARNING) then
-        self:BasicPrint(string.format(content, stringifyTableArgs(...)), self.PrintTypes.WARNING, TEXT_COLORS.yellow)
-    end
-end
-
-function Logger:BasicDebug(content, ...)
-    if self:IsLogLevelEnabled(self.PrintTypes.DEBUG) then
-        self:BasicPrint(string.format(content, stringifyTableArgs(...)), self.PrintTypes.DEBUG)
-    end
-end
-
-function Logger:BasicTrace(content, ...)
-    if self:IsLogLevelEnabled(self.PrintTypes.TRACE) then
-        self:BasicPrint(string.format(content, stringifyTableArgs(...)), self.PrintTypes.TRACE)
-    end
+    PrintAt(self, self.PrintTypes.WARNING, TEXT_COLOURS.yellow, content, ...)
 end
 
 function Logger:BasicInfo(content, ...)
-    if self:IsLogLevelEnabled(self.PrintTypes.INFO) then
-        self:BasicPrint(string.format(content, stringifyTableArgs(...)), self.PrintTypes.INFO)
-    end
+    PrintAt(self, self.PrintTypes.INFO, nil, content, ...)
 end
 
-local bufferLimit = 50
+function Logger:BasicDebug(content, ...)
+    PrintAt(self, self.PrintTypes.DEBUG, nil, content, ...)
+end
 
+function Logger:BasicTrace(content, ...)
+    PrintAt(self, self.PrintTypes.TRACE, nil, content, ...)
+end
+
+-- Appends to log.txt instead of re-reading the whole file and rewriting it every time.
 function Logger:FlushLogBuffer()
-    if #self.logBuffer == 0 then return end
-    local fileContent = LoadFile(self.fileName) or ""
-    local logMessages = table.concat(self.logBuffer, "\n")
-    Ext.IO.SaveFile(BuildAbsoluteFileTargetPath(self.fileName), fileContent .. logMessages .. "\n")
+    if #self.logBuffer == 0 then
+        return
+    end
+    Ext.IO.AppendFile(LogPath, table.concat(self.logBuffer, "\n") .. "\n")
     self.logBuffer = {}
 end
 
+-- Lines get written in one go once things go quiet for half a second, or once 50 have piled up.
 function Logger:LogMessage(message)
-    local logMessage = (self.prefix and (GetTimestamp() .. " ") or "") .. message
-    table.insert(self.logBuffer, logMessage)
-
-    if self.mode == "buffer" then
-        if self.timer then
-            Ext.Timer.Cancel(self.timer)
-            self.timer = nil
-        end
-
-        if #self.logBuffer >= bufferLimit then
-            self:FlushLogBuffer()
-        else
-            self.timer = Ext.Timer.WaitFor(500, function()
-                self:FlushLogBuffer()
-                self.timer = nil
-            end)
-        end
+    table.insert(self.logBuffer, GetTimestamp() .. " " .. message)
+    if self.timer then
+        Ext.Timer.Cancel(self.timer)
+        self.timer = nil
+    end
+    if #self.logBuffer >= BufferLimit then
+        self:FlushLogBuffer()
     else
-        if not self.timer then
-            self.timer = Ext.Timer.WaitFor(3000, function()
-                self:FlushLogBuffer()
-                self.timer = nil
-            end)
-        end
+        self.timer = Ext.Timer.WaitFor(500, function()
+            self.timer = nil
+            self:FlushLogBuffer()
+        end)
     end
 end
 
 function Logger:ClearLogFile()
-    if LoadFile(self.fileName) then
-        Ext.IO.SaveFile(BuildAbsoluteFileTargetPath(self.fileName), "")
+    if Ext.IO.LoadFile(LogPath) then
+        Ext.IO.SaveFile(LogPath, "")
     end
 end
 
 Logger:ClearLogFile()
 
 if Ext.IsClient() then
-    local childPath = {}
+    -- The bits of a Noesis element the search below uses. The IDE helpers' Child and GetProperty take an extra argument that isn't there.
+    ---@class MMMNoesisNode
+    ---@field ChildrenCount integer
+    ---@field DataContext table
+    ---@field Child fun(self: MMMNoesisNode, index: integer): MMMNoesisNode
+    ---@field GetProperty fun(self: MMMNoesisNode, name: string): any
 
-    ---@param parent NoesisBaseComponent
-    ---@return NoesisBaseComponent?
-    local function recursiveFindForHitChance(parent, nodeName)
-        local success, name = pcall(function(...)
+    -- Walks the whole UI tree for the element with that Name. Pass path to get the child indexes leading to it.
+    ---@param parent MMMNoesisNode
+    ---@param nodeName string
+    ---@param path integer[]?
+    ---@return MMMNoesisNode?
+    local function FindNodeByName(parent, nodeName, path)
+        local hasName, name = pcall(function()
             return parent:GetProperty("Name")
         end)
-
-        if success and name == nodeName then
+        if hasName and name == nodeName then
             return parent
-        else
-            local success, childrenCount = pcall(function(...)
-                return parent.ChildrenCount
-            end)
-            if success and childrenCount then
-                for i = 1, childrenCount do
-                    local node = recursiveFindForHitChance(parent:Child(i), nodeName)
-                    if node then
-                        table.insert(childPath, 1, i)
-                        return node
-                    end
+        end
+        local hasChildren, childrenCount = pcall(function()
+            return parent.ChildrenCount
+        end)
+        if not (hasChildren and childrenCount) then
+            return nil
+        end
+        for i = 1, childrenCount do
+            local node = FindNodeByName(parent:Child(i), nodeName, path)
+            if node then
+                if path then
+                    table.insert(path, 1, i)
                 end
+                return node
             end
         end
+        return nil
     end
 
-    -- UI stuff goes through Ext.UI.Defer since SE v33, touching it outside that can crash the game
-    Ext.RegisterConsoleCommand("Lab_FindNode", function(cmd, ...)
-        local nodeName = ({ ... })[1]
+    -- UI stuff goes through Ext.UI.Defer since SE v33, touching it outside that can crash the game.
+    Ext.RegisterConsoleCommand("Lab_FindNode", function(_, nodeName)
         Ext.UI.Defer(function()
-            local root = recursiveFindForHitChance(Ext.UI.GetRoot():Child(1):Child(1), nodeName)
-            Logger:BasicInfo("%s", root and childPath or "Not Found")
+            local root = Ext.UI.GetRoot() --[[@as MMMNoesisNode]]
+            local path = {}
+            local node = FindNodeByName(root:Child(1):Child(1), nodeName, path)
+            Logger:BasicInfo("%s", node and path or "Not Found")
         end)
     end)
 
-    Channels.LogToPlayerOverhead:SetHandler(function(message, user)
+    Channels.LogToPlayerOverhead:SetHandler(function(message)
         Ext.UI.Defer(function()
-            local print_info                         = { Duration = 6, Text = message}
-
-            local root                               = recursiveFindForHitChance(Ext.UI.GetRoot(), "OverheadInfo")
-            -- A UI mod can swap the overhead out, so don't blow up if it's not there
-            if not root then
+            local root = Ext.UI.GetRoot() --[[@as MMMNoesisNode]]
+            local overhead = FindNodeByName(root, "OverheadInfo")
+            -- A UI mod can swap the overhead out, so don't blow up if it's not there.
+            if not overhead then
                 return
             end
-            root.DataContext.CurrentSubtitleDuration = print_info.Duration
-            root.DataContext.CurrentSubtitle         = print_info.Text
+            overhead.DataContext.CurrentSubtitleDuration = 6
+            overhead.DataContext.CurrentSubtitle = message
         end)
     end)
 end
