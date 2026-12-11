@@ -390,7 +390,10 @@ SCL.RelightGraveyardTorches = RelightGraveyardTorches
 function SCL.BalthazarAttacked(defender, attackerOwner)
     if UUID(defender) == E.BalthazarEvent1 then
         Log("%n attacked Balthazar and loses their turn", attackerOwner)
-        Osi.UseSpell(E.BalthazarEvent1, "CURSE_SKIP_TURN", attackerOwner)
+        -- Was UseSpell with CURSE_SKIP_TURN, but that's a status, not a spell, so nothing happened. CURSE_SKIP_TURN itself
+        -- only makes you save every turn, CURSE_SKIPPED_TURN is the one that actually takes your turn.
+		  -- Note that CURSE_SKIPPED_TURN runs BreakConcentration(), in case you don't want that.
+        Osi.ApplyStatus(attackerOwner, "CURSE_SKIPPED_TURN", 6, 1, E.BalthazarEvent1)
     end
 end
 

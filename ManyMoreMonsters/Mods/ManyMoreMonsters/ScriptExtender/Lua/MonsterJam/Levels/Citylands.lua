@@ -167,6 +167,12 @@ function CTY.OnTurnStarted(object)
     CTY.TeamTrajectileLoss(object) -- 1
 end
 
+-- Added: the bail only got checked on turn start, so killing one outright before their turn skipped it
+-- and they just stayed dead. Dead is 0 HP, so this sends them to the cell the same way.
+function CTY.OnDied(character)
+    CTY.TeamTrajectileLoss(character) -- 1
+end
+
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOBOSS = function(object) -- 1
         if Osi.IsPlayer(object) == 1 then

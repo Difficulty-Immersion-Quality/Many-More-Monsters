@@ -589,13 +589,23 @@ function CRE.DawnmasterTurn(object)
     local hp, called = Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled")
     Log("Dawnmaster's turn: %s HP, called on Lathander: %s", hp, called or false)
     if hp <= 200 and not called then
+        local rollers = {}
+        for _, player in ipairs(PlayersNear(E.Dawnmaster, 30)) do
+            if Osi.IsDead(player) == 0 then
+                rollers[#rollers + 1] = player
+            end
+        end
+        -- Nobody within 30m means nobody rolls, and the strike only gets set up from a roll.
+        -- So don't save it as called yet, he tries again next turn.
+        if #rollers == 0 then
+            Log("No one in range to roll. Trying again next turn")
+            return
+        end
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
-        for _, player in ipairs(PlayersNear(E.Dawnmaster, 30)) do
-            if Osi.IsDead(player) == 0 then
-                Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana", DCs.Act1Challenging, 0, "DawnmasterRoll")
-            end
+        for _, player in ipairs(rollers) do
+            Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana", DCs.Act1Challenging, 0, "DawnmasterRoll")
         end
     end
 end

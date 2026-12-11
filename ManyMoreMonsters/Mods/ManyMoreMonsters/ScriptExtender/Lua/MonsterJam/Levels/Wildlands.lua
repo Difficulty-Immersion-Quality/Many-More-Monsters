@@ -373,9 +373,10 @@ end
 -- Bogsnap turns up on round 2, and the voyeur's hiding in a barrel
 WLD.ItsComplicated = ItsComplicated
 
+-- Added the EncounterOn(21) checks on both barrel ones, they started the event even with It's Complicated turned off
 function WLD.VoyeurBarrelOpened(item)
     --Destroy voyeur barrel when opening
-    if UUID(item) == E.VoyeurBarrel then
+    if UUID(item) == E.VoyeurBarrel and EncounterOn(21) then
         Osi.ApplyDamage(E.VoyeurBarrel, 20, "Bludgeoning", "")
         Log("Voyeur barrel opened, breaking it")
     end
@@ -383,7 +384,7 @@ end
 
 function WLD.VoyeurBarrelBroken(item)
     --Put voyeur on stage
-    if UUID(item) == E.VoyeurBarrel then
+    if UUID(item) == E.VoyeurBarrel and EncounterOn(21) then
         local x, y, z = Osi.GetPosition(E.VoyeurBarrel)
         Osi.AppearAtPosition(E.Slegbezzle, x, y, z, 1, "", "", 0)
         Osi.SetOnStage(E.Slegbezzle, 1)
@@ -838,13 +839,14 @@ function WLD.BossMarkerUsed(character, item)
     end
 end
 
+-- Added the EncounterOn(33) and (43) checks, breaking a tombstone let its boss out even with that boss turned off.
 function WLD.BossMarkerBroken(item)
     local uuid = UUID(item)
-    if uuid == E.RedDragonBossMarker then
+    if uuid == E.RedDragonBossMarker and EncounterOn(33) then
         Osi.SetOnStage(E.JuvDragon, 1)
         DragonFollowsGith()
         Log("Dragon tombstone broken, dragon released")
-    elseif uuid == E.GrymBossMarker then
+    elseif uuid == E.GrymBossMarker and EncounterOn(43) then
         Osi.SetFlag(Flags.Grym, Null, 0, 1)
         Log("Grym tombstone broken")
     end
