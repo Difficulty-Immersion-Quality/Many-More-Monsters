@@ -4,7 +4,7 @@
 -- templates: spawned with CreateAt, not removed by toggling an encounter off after spawning
 -- toggle: uses the name given instead of the usual encounter name, false for non-configurable dudes added by the mod
 
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers = Ext.Require("Utilities/Helpers.lua")
 local Config  = Ext.Require("MonsterJam/Common/Config.lua")
 local UUID    = Helpers.UUID
 local Log     = Helpers.Logger("Encounters")
@@ -572,11 +572,12 @@ Encounters.All = {
         entities = {
             EstherMerc1    = "MMM_ESTHERMERC_54ce2dee-7a19-4192-8687-b1d3a84b8c9e",
             EstherMerc2    = "MMM_ESTHERMERC_b3d4d2e6-a6fe-4860-a951-3f893633f716",
-            GithCathGuard1 = "MMM_GITHCATHGUARD_144dd936-a4b9-4ce3-902c-585a840bef62",
-            GithCathGuard2 = "MMM_GITHCATHGUARD_fd1482cb-11f7-436d-96c2-a902f29a16b6",
-            GithCathGuard3 = "MMM_GITHCATHGUARD_52afecd6-334f-4614-8f41-506565755629",
-            GithCathGuard4 = "MMM_GITHCATHGUARD_95577b02-a6d7-4002-af8d-480eb0630bac",
-            GithCathGuard5 = "MMM_GITHCATHGUARD_28d28e15-7e69-4bd9-83fd-c191cd5f53b9",
+            -- These guards aren't in any of the level files, so commented out until they're placed again.
+            -- GithCathGuard1 = "MMM_GITHCATHGUARD_144dd936-a4b9-4ce3-902c-585a840bef62",
+            -- GithCathGuard2 = "MMM_GITHCATHGUARD_fd1482cb-11f7-436d-96c2-a902f29a16b6",
+            -- GithCathGuard3 = "MMM_GITHCATHGUARD_52afecd6-334f-4614-8f41-506565755629",
+            -- GithCathGuard4 = "MMM_GITHCATHGUARD_95577b02-a6d7-4002-af8d-480eb0630bac",
+            -- GithCathGuard5 = "MMM_GITHCATHGUARD_28d28e15-7e69-4bd9-83fd-c191cd5f53b9",
         },
         vanilla = {
             GondolaLever   = "S_CRE_ElevatorUpLever_000_c4d746c1-22e4-4dfd-9be9-33e40428850a",

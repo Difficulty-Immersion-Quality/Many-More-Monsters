@@ -1,6 +1,6 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
@@ -631,12 +631,13 @@ function WLD.DuergarMarch(which, cause)
 end
 
 -- Either roll shuts off both auras. Spotting them from further along the route gives longer to prepare
-function WLD.DuergarRollResult(which, resultType)
-    Log("Duergar roll %s: %s", which, resultType == 1 and "heard them" or "missed")
+function WLD.DuergarRollResult(which, roller, resultType)
+    Log("Duergar roll %s by %n: %s", which, roller, resultType == 1 and "heard them" or "missed")
     Osi.RemoveStatus(E.DuergarTrigger1, "MMM_DETECTION_DUERGAR1_AURA", "")
     Osi.RemoveStatus(E.DuergarTrigger2, "MMM_DETECTION_DUERGAR2_AURA", "")
     if resultType == 1 then
-        Notify(Osi.GetHostCharacter(), Text.DuergarFootsteps)
+        -- Whoever heard them gets the message, not just the host
+        Notify(roller, Text.DuergarFootsteps)
         PreparedBoost(DuergarTriggers[which].prepared)
     end
 end
@@ -669,10 +670,11 @@ function WLD.CaveInRockBroken(item, character)
     end
 end
 
-function WLD.CaveInRollResult(resultType)
-    Log("Cave-in roll: %s", resultType == 1 and "heard it" or "missed")
+function WLD.CaveInRollResult(roller, resultType)
+    Log("Cave-in roll by %n: %s", roller, resultType == 1 and "heard it" or "missed")
     if resultType == 1 then
-        Notify(Osi.GetHostCharacter(), Text.CaveIn)
+        -- Whoever heard it gets the message, not just the host
+        Notify(roller, Text.CaveIn)
         PreparedBoost(24)
         Ext.Timer.WaitFor(6000, function()
             CaveIn()
@@ -1139,9 +1141,9 @@ local RollHandlers = {
     DROWROLL1    = function(_, resultType) WLD.DrowAmbushRollResult(1, resultType) end, -- 32
     DROWROLL2    = function(_, resultType) WLD.DrowAmbushRollResult(2, resultType) end,
     DROWROLL3    = function(_, resultType) WLD.DrowAmbushRollResult(3, resultType) end,
-    DUERGARROLL1 = function(_, resultType) WLD.DuergarRollResult(1, resultType) end,    -- 36
-    DUERGARROLL2 = function(_, resultType) WLD.DuergarRollResult(2, resultType) end,
-    CAVEINROLL   = function(_, resultType) WLD.CaveInRollResult(resultType) end,        -- 37
+    DUERGARROLL1 = function(roller, resultType) WLD.DuergarRollResult(1, roller, resultType) end, -- 36
+    DUERGARROLL2 = function(roller, resultType) WLD.DuergarRollResult(2, roller, resultType) end,
+    CAVEINROLL   = function(roller, resultType) WLD.CaveInRollResult(roller, resultType) end,    -- 37
 }
 
 function WLD.OnRollResult(eventName, roller, rollsubject, resultType)

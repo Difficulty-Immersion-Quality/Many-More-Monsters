@@ -1,5 +1,3 @@
-Ext.Require("Utilities/Advanced/_CustomEntitySerializer.lua")
-
 -- Largely stolen from Auto_Sell_Loot - https://www.nexusmods.com/baldursgate3/mods/2435 Thx m8 (｡･∀･)ﾉﾞ
 
 ---@class Logger
@@ -37,6 +35,33 @@ local TEXT_COLORS = {
     blue = 36,
     white = 37,
 }
+
+-- The two functions from the old FileUtils the logger used, nothing else in the mod needed the rest.
+--- Builds the absolute file path to the mod's ScriptExtender directory
+---@param filepath string
+---@return string
+local function BuildAbsoluteFileTargetPath(filepath)
+    return Ext.Mod.GetMod(ModuleUUID).Info.Directory .. "/" .. filepath
+end
+
+--- Loads a file under the mod's ScriptExtender directory
+---@param filepath string relative to the mod directory
+---@return string|nil
+local function LoadFile(filepath)
+    local success, result = xpcall(function()
+        return Ext.IO.LoadFile(BuildAbsoluteFileTargetPath(filepath))
+    end, debug.traceback)
+
+    if not success then
+        if result then
+            Logger:BasicError("Failed to load %s due to error\n\t%s",
+                BuildAbsoluteFileTargetPath(filepath),
+                result)
+        end
+    else
+        return result
+    end
+end
 
 ---@return Logger
 function Logger:new(fileName, prefix)
@@ -132,18 +157,10 @@ function Logger:BasicPrint(content, messageType, textColor, customPrefix, rainbo
     end
 end
 
+-- Dropped the entity/userdata serialising here, the mod only ever logs text and plain tables
 local function stringifyTableArgs(...)
     local args = { ... }
     for i, val in ipairs(args) do
-        if type(val) == "userdata" then
-            if Ext.Types.GetObjectType(val) == "Entity" then
-                val = val:GetAllComponents()
-            else
-                val = { val }
-            end
-            val = CustomEntitySerializer:recursiveSerialization(val, nil, {})
-        end
-
         if type(val) == "table" then
             args[i] = Ext.Json.Stringify(val, {
                 AvoidRecursion = true,
@@ -190,9 +207,9 @@ local bufferLimit = 50
 
 function Logger:FlushLogBuffer()
     if #self.logBuffer == 0 then return end
-    local fileContent = FileUtils:LoadFile(self.fileName) or ""
+    local fileContent = LoadFile(self.fileName) or ""
     local logMessages = table.concat(self.logBuffer, "\n")
-    Ext.IO.SaveFile(FileUtils:BuildAbsoluteFileTargetPath(self.fileName), fileContent .. logMessages .. "\n")
+    Ext.IO.SaveFile(BuildAbsoluteFileTargetPath(self.fileName), fileContent .. logMessages .. "\n")
     self.logBuffer = {}
 end
 
@@ -225,8 +242,8 @@ function Logger:LogMessage(message)
 end
 
 function Logger:ClearLogFile()
-    if FileUtils:LoadFile(self.fileName) then
-        Ext.IO.SaveFile(FileUtils:BuildAbsoluteFileTargetPath(self.fileName), "")
+    if LoadFile(self.fileName) then
+        Ext.IO.SaveFile(BuildAbsoluteFileTargetPath(self.fileName), "")
     end
 end
 
@@ -260,16 +277,26 @@ if Ext.IsClient() then
         end
     end
 
+    -- UI stuff goes through Ext.UI.Defer since SE v33, touching it outside that can crash the game
     Ext.RegisterConsoleCommand("Lab_FindNode", function(cmd, ...)
-        local root = recursiveFindForHitChance(Ext.UI.GetRoot():Child(1):Child(1), ({ ... })[1])
-        Logger:BasicInfo("%s", root and childPath or "Not Found")
+        local nodeName = ({ ... })[1]
+        Ext.UI.Defer(function()
+            local root = recursiveFindForHitChance(Ext.UI.GetRoot():Child(1):Child(1), nodeName)
+            Logger:BasicInfo("%s", root and childPath or "Not Found")
+        end)
     end)
 
     Channels.LogToPlayerOverhead:SetHandler(function(message, user)
-        local print_info                         = { Duration = 6, Text = message}
+        Ext.UI.Defer(function()
+            local print_info                         = { Duration = 6, Text = message}
 
-        local root                               = recursiveFindForHitChance(Ext.UI.GetRoot(), "OverheadInfo")
-        root.DataContext.CurrentSubtitleDuration = print_info.Duration
-        root.DataContext.CurrentSubtitle         = print_info.Text
+            local root                               = recursiveFindForHitChance(Ext.UI.GetRoot(), "OverheadInfo")
+            -- A UI mod can swap the overhead out, so don't blow up if it's not there
+            if not root then
+                return
+            end
+            root.DataContext.CurrentSubtitleDuration = print_info.Duration
+            root.DataContext.CurrentSubtitle         = print_info.Text
+        end)
     end)
 end

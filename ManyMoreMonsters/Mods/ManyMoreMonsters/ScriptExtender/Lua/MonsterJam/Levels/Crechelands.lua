@@ -1,6 +1,6 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
@@ -80,7 +80,8 @@ end
 local CrecheGith = {
     E.GithTroop1, E.GithTroop2, E.GithTroop3, E.GithTroop4, E.GithTroop5,
     E.GithGondola1, E.GithGondola2, E.GithGondola3, E.GithGondola4, E.GithGondola5,
-    E.GithCathGuard1, E.GithCathGuard2, E.GithCathGuard3, E.GithCathGuard4, E.GithCathGuard5,
+    -- GithCathGuards aren't placed anywhere, see Encounters.lua
+    -- E.GithCathGuard1, E.GithCathGuard2, E.GithCathGuard3, E.GithCathGuard4, E.GithCathGuard5,
 }
 
 --If Gith are hostile
@@ -238,7 +239,7 @@ local function GondolaDisembark()
     end)
 end
 
--- Gondola gith get off once the ferry first goes up, and the host gets a roll to spot them
+-- Gondola gith get off once the ferry first goes up, and everyone near the lever gets a roll to spot them
 local function GondolaArrives()
     if not EncounterOn(4) or Osi.GetFlag(Flags.GithGondola, Null) == 1 then
         return
@@ -247,7 +248,11 @@ local function GondolaArrives()
     GondolaDisembark()
     Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
-        Osi.RequestPassiveRoll(Osi.GetHostCharacter(), E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
+        -- Used to be the host only, now it's everyone close by like the other ambushes
+        for _, player in ipairs(PlayersNear(E.GondolaLever, 30)) do
+            Log("%n rolls Perception for the gondola gith", player)
+            Osi.RequestPassiveRoll(player, E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
+        end
     end)
 end
 
@@ -267,10 +272,11 @@ function CRE.GondolaFight(object)
     end
 end
 
-function CRE.GondolaRollResult(resultType)
-    Log("Gondola roll: %s", resultType == 1 and "spotted" or "missed")
+function CRE.GondolaRollResult(roller, resultType)
+    Log("Gondola roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        Channels.LogToPlayerOverhead:Broadcast(Ext.Loca.GetTranslatedString(Text.GondolaGith))
+        -- Only whoever spotted them gets the line now, same as Gish'ra
+        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), Osi.GetReservedUserID(roller))
         PreparedBoost(30)
     end
 end
@@ -726,7 +732,7 @@ function CRE.OnStatusApplied(object, status, cause)
 end
 
 local RollHandlers = {
-    GondolaRoll      = function(_, resultType) CRE.GondolaRollResult(resultType) end,             -- 4
+    GondolaRoll      = function(roller, resultType) CRE.GondolaRollResult(roller, resultType) end, -- 4
     GishraDetectRoll = function(roller, resultType) CRE.GishraRollResult(roller, resultType) end, -- 8
     DawnmasterRoll   = function(_, resultType) CRE.DawnmasterRollResult(resultType) end,          -- 12
 }

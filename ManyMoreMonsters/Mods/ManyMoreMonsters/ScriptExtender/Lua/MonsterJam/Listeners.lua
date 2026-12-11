@@ -2,7 +2,7 @@
 -- Every Osiris event the mod cares about, registered once for the whole mod.
 
 local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Log        = Helpers.Logger("Listeners")
@@ -63,6 +63,9 @@ Ext.Osiris.RegisterListener("LevelUnloading", 1, "before", function(level_name)
 end)
 
 -- Immediate disabling/enabling of encounters, no loading required
+-- Heads up: turning an encounter off halfway through its event doesn't stop the event's timers, so anything
+-- they put on stage afterwards (bulette hatchlings, Lolth's drow, Balthazar's zombies...) still shows up.
+-- Hide catches them on the next level load, it's just not immediate for those.
 if Ext.ModEvents.BG3MCM then
     Ext.ModEvents.BG3MCM["MCM_Setting_Saved"]:Subscribe(function(payload)
         if payload.modUUID ~= ModuleUUID or not level then

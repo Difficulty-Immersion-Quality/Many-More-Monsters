@@ -5,7 +5,7 @@
 -- TODO: Some chests are smaller than the mimic, so it looks oversized and can get nudged off the chest position
 
 local Null    = Ext.Require("MonsterJam/Common/Data.lua").Null
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers = Ext.Require("Utilities/Helpers.lua")
 
 local UUID   = Helpers.UUID
 local Log    = Helpers.Logger("Mimics")

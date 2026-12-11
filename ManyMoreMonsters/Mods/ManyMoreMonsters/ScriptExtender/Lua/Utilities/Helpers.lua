@@ -1,5 +1,5 @@
 -- ==================================== Helpers ====================================
--- Load with: local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+-- Load with: local Helpers = Ext.Require("Utilities/Helpers.lua")
 
 local Data = Ext.Require("MonsterJam/Common/Data.lua")
 

@@ -1,6 +1,5 @@
-Ext.Require("Utilities/Networking/Channels.lua")
-Ext.Require("Utilities/Common/_Index.lua")
-Ext.Require("Utilities/Advanced/_ECSPrinter.lua")
+Ext.Require("Utilities/Channels.lua")
+Ext.Require("Utilities/Logger.lua")
 
 Ext.Require("MonsterJam/_Init.lua")
 
