@@ -497,7 +497,7 @@ local function BalthazarEventMausoleum()
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(E.BalthazarEvent2, 1)
         Osi.PlayEffect(E.BalthazarEvent2, RiseEffect, "", 4)
-        local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324, 31.7490234375, 70.596000671387, 1)
+        local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324, 31.7490234375, 70.596000671387, 1) --[[@as INTEGER64]]
         Ext.Timer.WaitFor(3000, function()
             SpeakOverhead(E.BalthazarEvent2, "MMM_BALTHAZARSPEAK2")
             Ext.Timer.WaitFor(4000, function()
@@ -629,6 +629,7 @@ function SCL.OnSaw(character, targetcharacter)
     SCL.MausoleumSeen(character, targetcharacter)   -- 13
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_UNDEADDRUIDS   = function() SCL.RaiseDruids() end,        -- 4
     MMM_DETECTION_MEAZELS        = function() SCL.MeazelsAmbush() end,      -- 6

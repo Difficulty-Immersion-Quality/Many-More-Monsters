@@ -96,7 +96,8 @@ local CrecheGith = {
 
 --If Gith are hostile
 local function HostileGith()
-    if (Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
+    local host = Osi.GetHostCharacter() --[[@as CHARACTER]]
+    if (Osi.QuestUpdateIsUnlocked(host, "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
         Log("Gith are hostile, switching factions")
         for _, gith in ipairs(CrecheGith) do
             Osi.SetFaction(gith, Factions.HostileGith)
@@ -304,7 +305,8 @@ function CRE.GondolaRollResult(roller, resultType)
     Log("Gondola roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
         -- Only whoever spotted them gets the line now, same as Gish'ra
-        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), Osi.GetReservedUserID(roller))
+        local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
+        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), userID)
         PreparedBoost(30)
     end
 end
@@ -347,7 +349,8 @@ CRE.GishraAmbush = GishraAmbush
 function CRE.GishraRollResult(roller, resultType)
     Log("Gish'ra roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), Osi.GetReservedUserID(roller))
+        local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
+        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), userID)
         PreparedBoost(18)
         for _, gishra in ipairs(Gishras) do
             Osi.RemoveStatus(gishra, "INVISIBLE", "")
@@ -403,6 +406,8 @@ local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
 local CheckpointGith = { E.CrecheCheckpoint, E.CheckpointRaider, E.CheckpointArdent, E.CheckpointWarrior }
 
+-- Changed: nothing uses this any more, see PrisonBreakFight below. Safe to delete.
+--[[
 local function Fighting(characters, combatGuid)
     for _, character in ipairs(characters) do
         if Osi.CombatGetGuidFor(character) == combatGuid then
@@ -410,17 +415,25 @@ local function Fighting(characters, combatGuid)
         end
     end
     return false
+end]]
+
+-- Changed: this used to run for everyone entering any fight on the level, asking MCM, the save and up to seven
+-- Osiris queries each time. Now it only goes past one table lookup when it's one of the checkpoint gith or prisoners
+-- themselves, and since they're the ones entering, the fight's theirs without checking. For 10 getting ticked on
+-- while they're already fighting, PrisonBreakResume catches it on the tick (OnSettingSaved) or on load.
+local PrisonBreakers = {
+    [E.CrecheCheckpoint] = true, [E.CheckpointRaider] = true, [E.CheckpointArdent] = true, [E.CheckpointWarrior] = true,
+    [E.Prisoner1] = true, [E.Prisoner2] = true, [E.Prisoner3] = true,
+}
+
+-- The save's checked first, once they've broken out it's set for good and it's cheaper than asking MCM
+local function PrisonBreakPending()
+    return not GetEventState("PrisonBreak") and EncounterOn(10)
 end
 
 -- If the gith are chill and the prisoners are attacked the gith will help you kill them
 -- TODO: Gith should be unhappy with this, temporary hostile and shit, or at the very least have dead body loot be stealing?
-function CRE.PrisonBreakFight(combatGuid)
-    if not EncounterOn(10) or GetEventState("PrisonBreak") then
-        return
-    end
-    if not Fighting(CheckpointGith, combatGuid) and not Fighting(GithPrisoners, combatGuid) then
-        return
-    end
+local function GithPrisonBreak()
     -- Any living checkpoint gith will do, so it still counts if the main guard gets nuked before combat
     local gith
     for _, character in ipairs(CheckpointGith) do
@@ -443,6 +456,25 @@ function CRE.PrisonBreakFight(combatGuid)
         end
     end)
     SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
+end
+
+function CRE.PrisonBreakFight(object)
+    if PrisonBreakers[UUID(object)] and PrisonBreakPending() then
+        GithPrisonBreak()
+    end
+end
+
+-- 10 ticked on while one of them's already fighting
+local function PrisonBreakResume()
+    if not PrisonBreakPending() then
+        return
+    end
+    for character in pairs(PrisonBreakers) do
+        if Osi.IsInCombat(character) == 1 then
+            GithPrisonBreak()
+            return
+        end
+    end
 end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
@@ -520,7 +552,10 @@ local DawnmasterJudgements = {
     { "Dror Ragzlin", 1, function() return Osi.IsDead(E.DrorRagzlin) == 0 end },
     { "Hag, Mayrina died", 1, function() return Osi.GetFlag(Flags.MayrinaDied, Osi.GetHostCharacter()) == 1 end },
     { "Hag, Mayrina taken", 1, function() return Osi.GetFlag(Flags.HagTookMother, Osi.GetHostCharacter()) == 1 end },
-    { "Gith peaceful", -1, function() return Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 1 end },
+    { "Gith peaceful", -1, function()
+        local host = Osi.GetHostCharacter() --[[@as CHARACTER]]
+        return Osi.QuestUpdateIsUnlocked(host, "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 1
+    end },
     { "Myconids", 1, function() return Osi.IsDead(E.MyconidSovereign) == 1 end },
     { "Noblestalk", 1, function() return Osi.GetFlag(Flags.AteMushroom, Osi.GetHostCharacter()) == 1 end },
     { "Nere", 1, function() return Osi.GetFlag(Flags.SidedDrow, Osi.GetHostCharacter()) == 1 end },
@@ -718,6 +753,8 @@ local function ResumeInterruptedEvents()
     end
     -- Added: Team Trajectile, one got saved halfway through running off.
     TrioResume(Trio, TrioEscape, Log)
+    -- Added: gith prisoners, 10 got ticked on between the save and the load while the checkpoint fight was going.
+    PrisonBreakResume()
 end
 
 
@@ -726,7 +763,9 @@ end
 function CRE.OnEnteredCombat(object, combat)
     CRE.MountainChickenFight(object) -- 1
     CRE.GondolaFight(object)         -- 4
-    CRE.PrisonBreakFight(combat)     -- 10
+    -- Changed: gets who's entering now, not the fight.
+    -- CRE.PrisonBreakFight(combat)     -- 10
+    CRE.PrisonBreakFight(object)     -- 10
 end
 
 function CRE.OnCombatRoundStarted(combatGuid, round)
@@ -751,6 +790,7 @@ function CRE.OnDied(character)
     CRE.DawnmasterDied(character)      -- 12
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_MOUNTAINBATTLEFIELD  = function() CRE.MountainArmyMarch() end, -- 2
     MMM_DETECTION_MOUNTAINBATTLEFIELD2 = function() CRE.MountainArmyMarch() end,
@@ -808,9 +848,13 @@ end
 
 -- Added: runs when an MCM setting's saved, so ticking Team Trajectile or the mountain goblins back on mid-level
 -- starts them straight away. Both are safe to run again, the chicken ones won't double up.
-function CRE.OnSettingSaved()
+-- Ticking the gith prisoners on while the checkpoint fight's going breaks them out on the spot.
+function CRE.OnSettingSaved(settingId)
     ModifyMonstersCreche()
     ChickenEvents()
+    if settingId == "CRE_10" then
+        PrisonBreakResume()
+    end
 end
 
 -- ==================================== Return ====================================

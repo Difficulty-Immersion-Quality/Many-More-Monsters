@@ -198,8 +198,22 @@ function WLD.GoblinAmbushRollResult(resultType)
 end
 
 -- Not spotted, so whoever sees a player first jumps them
+-- Changed: OnSaw hands over bare UUIDs now, so a set lookup does it. InList cut every goblin's UUID on every Saw.
+--[[ 
 function WLD.GoblinAmbushSpring(character, targetcharacter)
     if InList(AmbushGoblins, character) then
+        if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
+           Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
+           Log("Goblin ambush sprung on %n", targetcharacter)
+           Osi.ApplyStatus(targetcharacter, "SURPRISED", 6, 0, character)
+           RevealGoblins()
+        end
+    end
+end]]
+local IsAmbushGoblin = { [E.AmbushGob1] = true, [E.AmbushGob2] = true, [E.AmbushGob3] = true }
+
+function WLD.GoblinAmbushSpring(character, targetcharacter)
+    if IsAmbushGoblin[character] then
         if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
             Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
             Log("Goblin ambush sprung on %n", targetcharacter)
@@ -227,7 +241,9 @@ local function SpawnOof()
     if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 or not NeverAppeared(E.Oof) then
         return
     end
-    if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
+    -- Changed: dropped the IsDead check, it's dead code and safe to delete. NeverAppeared just above already bailed if he's dead.
+    -- if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
+    if Osi.IsInCombat(E.Zevlor) == 1 then
         running.Oof = true
         Log("Oof joins the fight")
         Osi.SetOnStage(E.Oof, 1)
@@ -443,8 +459,10 @@ local function ChickenKiller()
 end
 
 -- Starts when you see the guard, cleared up if you get to the trader first
-function WLD.ChickenRunSpotted(character, targetcharacter)
-    local target = UUID(targetcharacter)
+-- Changed: OnSaw hands over bare UUIDs now, so the target doesn't need cutting here.
+-- function WLD.ChickenRunSpotted(character, targetcharacter)
+--     local target = UUID(targetcharacter)
+function WLD.ChickenRunSpotted(character, target)
     if target ~= E.Chickenguard and target ~= E.FestivitiesTrader or Osi.IsPlayer(character) == 0 then
         return
     end
@@ -509,7 +527,9 @@ local BackdoorGnolls = { E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3 }
 
 -- They walk in and set off the trap, unless you went in the front
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
-    if UUID(targetcharacter) == E.BackdoorGnoll3 and
+    -- Changed: OnSaw hands over bare UUIDs now, so no cutting here.
+    -- if UUID(targetcharacter) == E.BackdoorGnoll3 and
+    if targetcharacter == E.BackdoorGnoll3 and
         not running.GnollBackdoor and
         Osi.IsPlayer(character) == 1 and
         Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
@@ -565,9 +585,11 @@ end
 
 -- Not spotted, so they jump the first player they see
 function WLD.DrowAmbushSpring(character, targetcharacter)
-    local uuid = UUID(character)
+    -- Changed: OnSaw hands over bare UUIDs now, so no cutting here.
+    -- local uuid = UUID(character)
     for _, drow in ipairs(DrowAssassins) do
-        if uuid == drow.assassin then
+        -- if uuid == drow.assassin then
+        if character == drow.assassin then
             if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
                 Osi.UseSpell(character, "Projectile_SneakAttack", targetcharacter)
                 Log("Drow assassin ambush sprung on %n", targetcharacter)
@@ -891,7 +913,7 @@ end
 --Throw shoe full of Bailey's to bait player
 local function ThrowShoe()
     Log("Ol' Gregg: shoe thrown")
-    local BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "")
+    local BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "") --[[@as GUIDSTRING]]
     Ext.Timer.WaitFor(100, function()
         Log("Shoe spawned: %n", BaileyShoe)
         Osi.ItemDragToPosition(BaileyShoe, -443.29486083984, 27.8359375, -523.27209472656)
@@ -1007,8 +1029,11 @@ local function LolthArrives()
             return
         end
         Log("Servants of Lolth go for %n, %sm away", target, string.format("%.1f", distance))
+        -- Changed: the target's faction is the same for all three, so it's looked up once instead of every loop.
+        local targetFaction = Osi.GetFaction(target) --[[@as FACTION]]
         for _, perch in ipairs(LolthPerches) do
-            Osi.SetHostileAndEnterCombat(Osi.GetFaction(perch.drow), Osi.GetFaction(target), perch.drow, target)
+            local drowFaction = Osi.GetFaction(perch.drow) --[[@as FACTION]]
+            Osi.SetHostileAndEnterCombat(drowFaction, targetFaction, perch.drow, target)
         end
     end)
 end
@@ -1061,7 +1086,7 @@ local function ResumeInterruptedEvents()
         end
     end
     if Osi.IsInCombat(E.BugbearChallenger) == 1 then
-        local bugbearCombat = Osi.CombatGetGuidFor(E.BugbearChallenger)
+        local bugbearCombat = Osi.CombatGetGuidFor(E.BugbearChallenger) --[[@as GUIDSTRING]]
         if Osi.CombatGetInvolvedPlayersCount(bugbearCombat) == 0 and AudienceFighting(bugbearCombat) then
             Log("Bugbear champion fight still going, invulnerable again")
             BugbearInvulnerable()
@@ -1125,11 +1150,21 @@ function WLD.OnDied(character)
     WLD.GreggDied(character)       -- Boss 1
 end
 
+-- Changed: Saw fires every time anyone sees anyone, so both UUIDs get cut once here instead of in each handler.
+-- Osi calls and the logs take bare UUIDs fine.
+--[[
 function WLD.OnSaw(character, targetcharacter)
     WLD.GoblinAmbushSpring(character, targetcharacter)   -- 6
     WLD.ChickenRunSpotted(character, targetcharacter)    -- 28
     WLD.GnollBackdoorSpotted(character, targetcharacter) -- 31
     WLD.DrowAmbushSpring(character, targetcharacter)     -- 32
+end]]
+function WLD.OnSaw(character, targetcharacter)
+    local seer, seen = UUID(character), UUID(targetcharacter)
+    WLD.GoblinAmbushSpring(seer, seen)   -- 6
+    WLD.ChickenRunSpotted(seer, seen)    -- 28
+    WLD.GnollBackdoorSpotted(seer, seen) -- 31
+    WLD.DrowAmbushSpring(seer, seen)     -- 32
 end
 
 local StatusHandlers = {

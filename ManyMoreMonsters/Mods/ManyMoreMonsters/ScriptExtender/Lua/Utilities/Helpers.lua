@@ -227,7 +227,9 @@ function Helpers.Logger(tag)
                 return tostring(args[i])
             end)
         end
-        Logger:BasicDebug("%s", "[" .. tag .. "] " .. text)
+        -- Changed: was Logger:BasicDebug("%s", ...), which asks MCM about debug a second time and formats the line again.
+        -- The check's already done above, so it goes straight to the printing.
+        Logger:BasicPrint("[" .. tag .. "] " .. text, Logger.PrintTypes.DEBUG)
     end
 end
 

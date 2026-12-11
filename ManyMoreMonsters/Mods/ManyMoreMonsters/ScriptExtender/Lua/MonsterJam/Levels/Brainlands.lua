@@ -92,6 +92,7 @@ end
 
 -- ==================================== Listeners ====================================
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOEND = function(object) -- 2
         if Osi.IsPlayer(object) == 1 then

@@ -123,20 +123,24 @@ function Logger:FlushLogBuffer()
     self.logBuffer = {}
 end
 
--- Lines get written in one go once things go quiet for half a second, or once 50 have piled up.
+-- Lines get written in one go half a second after the first one, or once 50 have piled up.
+-- One timer per batch, rather than cancelling and making a new one (and a new function) for every line.
+local function FlushLater()
+    Logger.timer = nil
+    Logger:FlushLogBuffer()
+end
+
 function Logger:LogMessage(message)
-    table.insert(self.logBuffer, GetTimestamp() .. " " .. message)
-    if self.timer then
-        Ext.Timer.Cancel(self.timer)
-        self.timer = nil
-    end
-    if #self.logBuffer >= BufferLimit then
-        self:FlushLogBuffer()
-    else
-        self.timer = Ext.Timer.WaitFor(500, function()
+    local buffer = self.logBuffer
+    buffer[#buffer + 1] = GetTimestamp() .. " " .. message
+    if #buffer >= BufferLimit then
+        if self.timer then
+            Ext.Timer.Cancel(self.timer)
             self.timer = nil
-            self:FlushLogBuffer()
-        end)
+        end
+        self:FlushLogBuffer()
+    elseif not self.timer then
+        self.timer = Ext.Timer.WaitFor(500, FlushLater)
     end
 end
 
@@ -156,6 +160,17 @@ if Ext.IsClient() then
     ---@field DataContext table
     ---@field Child fun(self: MMMNoesisNode, index: integer): MMMNoesisNode
 
+    -- Made once up here and handed to pcall, instead of two new functions for every node in the tree.
+    ---@param node MMMNoesisNode
+    local function ReadName(node)
+        return node.Name
+    end
+
+    ---@param node MMMNoesisNode
+    local function ReadChildrenCount(node)
+        return node.ChildrenCount
+    end
+
     -- Walks the whole UI tree for the element with that Name. Pass path to get the child indexes leading to it.
     ---@param parent MMMNoesisNode
     ---@param nodeName string
@@ -164,15 +179,11 @@ if Ext.IsClient() then
     local function FindNodeByName(parent, nodeName, path)
         -- Reading .Name instead of GetProperty("Name"): GetProperty spams "has no property named 'Name'" in the console
         -- for every node that hasn't got one, and pcall can't stop that. .Name just errors, which pcall eats quietly.
-        local hasName, name = pcall(function()
-            return parent.Name
-        end)
+        local hasName, name = pcall(ReadName, parent)
         if hasName and name == nodeName then
             return parent
         end
-        local hasChildren, childrenCount = pcall(function()
-            return parent.ChildrenCount
-        end)
+        local hasChildren, childrenCount = pcall(ReadChildrenCount, parent)
         if not (hasChildren and childrenCount) then
             return nil
         end

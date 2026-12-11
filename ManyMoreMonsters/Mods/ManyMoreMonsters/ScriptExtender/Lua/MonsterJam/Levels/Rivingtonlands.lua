@@ -227,9 +227,9 @@ function BGO.BodeClosed(item, character)
         end
         Osi.Die(E.BODE, 0, E.BODE, 0, 1, 500)
         Ext.Timer.WaitFor(3000, function()
-            local RaunchySuc = Osi.CreateAtObject(E.SuccubusRoot, character, 0, 1, "", 0)
+            local RaunchySuc = Osi.CreateAtObject(E.SuccubusRoot, character, 0, 1, "", 0) --[[@as GUIDSTRING]]
             Osi.SetCombatGroupID(RaunchySuc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
-            local RandyInc = Osi.CreateAtObject(E.IncubusRoot, character, 0, 1, "", 0)
+            local RandyInc = Osi.CreateAtObject(E.IncubusRoot, character, 0, 1, "", 0) --[[@as GUIDSTRING]]
             Osi.SetCombatGroupID(RandyInc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
             Log("BODE demons are out: %n, %n", RaunchySuc, RandyInc)
         end)
@@ -280,6 +280,7 @@ function BGO.OnSaw(character, targetcharacter)
     BGO.PatrolSeen(character, targetcharacter) -- 7
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_SAHUAGIN1 = function() BGO.SeaCreatureAmbush1() end, -- 3
     MMM_DETECTION_SAHUAGIN2 = function() BGO.SeaCreatureAmbush2() end, -- 4

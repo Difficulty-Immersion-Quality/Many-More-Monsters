@@ -173,6 +173,7 @@ function CTY.OnDied(character)
     CTY.TeamTrajectileLoss(character) -- 1
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOBOSS = function(object) -- 1
         if Osi.IsPlayer(object) == 1 then
