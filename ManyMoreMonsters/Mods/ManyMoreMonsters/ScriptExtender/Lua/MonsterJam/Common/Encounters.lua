@@ -930,6 +930,15 @@ end
 
 local GetHidden, SetHidden = Helpers.EventState("HiddenEncounters", Log)
 
+-- Added: IsDead gives nil on items, broken or not, so Hide never hid the barrel, the tombstones, the cave-in rock or
+-- BODE. Turning their encounter off left them out, and breaking one then lost that encounter for good. Items use IsDestroyed.
+local function Gone(entity)
+    if Osi.IsItem(entity) == 1 then
+        return Osi.IsDestroyed(entity) == 1
+    end
+    return Osi.IsDead(entity) == 1
+end
+
 function Encounters.On(id)
     local encounter = Encounters.All[id]
     if not encounter then
@@ -958,7 +967,8 @@ function Encounters.Restore(code)
                 Log("%s %s turned back on, bringing back %s", code, encounter.name, #hidden)
                 for _, entity in ipairs(hidden) do
                     -- Encounter scripts (chicken killer) can kill dudes while they're hidden, leave off stage corpses off stage
-                    if Osi.IsDead(entity) == 0 then
+                    -- Changed: was IsDead, Gone covers broken items too.
+                    if not Gone(entity) then
                         Osi.SetOnStage(entity, 1)
                     end
                 end
@@ -975,7 +985,8 @@ function Encounters.Hide(code)
             local hidden = GetHidden(id) or {}
             local before = #hidden
             for _, entity in pairs(encounter.entities or {}) do
-                if Osi.IsOnStage(entity) == 1 and Osi.IsDead(entity) == 0 then
+                -- Changed: was IsDead, which skipped every item.
+                if Osi.IsOnStage(entity) == 1 and not Gone(entity) then
                     Osi.SetOnStage(entity, 0)
                     table.insert(hidden, entity)
                 end
@@ -991,10 +1002,10 @@ end
 -- Added: for encounters a level gets rid of for good, like the backdoor gnolls after a front door fight. Takes them off stage
 -- and crosses them off what Hide wrote down, otherwise turning the encounter back on would bring them back anyway.
 function Encounters.Remove(id, entities)
-    local gone = {}
+    local removed = {}
     for _, entity in ipairs(entities) do
         Osi.SetOnStage(entity, 0)
-        gone[UUID(entity)] = true
+        removed[UUID(entity)] = true
     end
     local hidden = GetHidden(id)
     if not hidden then
@@ -1003,7 +1014,7 @@ function Encounters.Remove(id, entities)
     -- Hide writes down the full names from Encounters.All, levels pass bare UUIDs, so compare the UUIDs.
     local kept = {}
     for _, entity in ipairs(hidden) do
-        if not gone[UUID(entity)] then
+        if not removed[UUID(entity)] then
             table.insert(kept, entity)
         end
     end
