@@ -13,24 +13,24 @@ local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
-local SpeakOverhead = Helpers.SpeakOverhead
+-- local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
 local CountDead     = Helpers.CountDead
-local AllDead       = Helpers.AllDead
+-- local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
-local MessageBox    = Helpers.MessageBox
+-- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
 local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
-local OnLevel       = Helpers.OnLevel("WLD_Main_A")
+-- local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local EncounterOn   = Encounters.EncounterOn("WLD")
 local Log           = Helpers.Logger("WLD")
 
@@ -1131,7 +1131,14 @@ function WLD.OnEnteredCombat(object, combat)
     WLD.DuergarMarchFight(object)            -- 36
 end
 
+--[[
 function WLD.OnCombatRoundStarted(combatGuid, round)
+    if round == 2 then
+        WLD.ZakrugReinforcements() -- 9
+        WLD.ItsComplicated()       -- 21
+    end
+end]]
+function WLD.OnCombatRoundStarted(_, round)
     if round == 2 then
         WLD.ZakrugReinforcements() -- 9
         WLD.ItsComplicated()       -- 21
@@ -1195,7 +1202,14 @@ local RollHandlers = {
     CAVEINROLL   = function(roller, resultType) WLD.CaveInRollResult(roller, resultType) end,    -- 37
 }
 
+--[[
 function WLD.OnRollResult(eventName, roller, rollsubject, resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
+    end
+end]]
+function WLD.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
         handler(roller, resultType)
@@ -1217,7 +1231,13 @@ function WLD.OnDestroyedBy(item, destroyer)
     WLD.MithralVeinBroken(item)           -- 41
 end
 
+--[[
 function WLD.OnUsingSpellOnTarget(caster, target, spell)
+    if spell == "MMM_Target_CONSUMEBULETTE" then
+        WLD.ConsumeBulette(target) -- 39
+    end
+end]]
+function WLD.OnUsingSpellOnTarget(_, target, spell)
     if spell == "MMM_Target_CONSUMEBULETTE" then
         WLD.ConsumeBulette(target) -- 39
     end

@@ -9,7 +9,7 @@ local E        = Encounters.Level("SCL")
 local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
-local Tags     = Data.Tags
+-- local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
@@ -17,20 +17,20 @@ local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead     = Helpers.CountDead
+-- local CountDead     = Helpers.CountDead
 local AllDead       = Helpers.AllDead
-local InList        = Helpers.InList
+-- local InList        = Helpers.InList
 local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
 local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
-local MarchIn       = Patrols.MarchIn
-local OnLevel       = Helpers.OnLevel("SCL_Main_A")
+-- local MarchIn       = Patrols.MarchIn
+-- local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
 
@@ -603,7 +603,11 @@ end
 
 -- ==================================== Listeners ====================================
 
+--[[
 function SCL.OnEnteredCombat(object, combat)
+    SCL.ZombieChatterFight(object) -- 11
+end]]
+function SCL.OnEnteredCombat(object)
     SCL.ZombieChatterFight(object) -- 11
 end
 
@@ -615,7 +619,11 @@ function SCL.OnAttackedBy(defender, attackerOwner)
     SCL.BalthazarAttacked(defender, attackerOwner) -- 11
 end
 
+--[[
 function SCL.OnCombatEnded(combatGuid)
+    SCL.RelightGraveyardTorches() -- 11
+end]]
+function SCL.OnCombatEnded()
     SCL.RelightGraveyardTorches() -- 11
 end
 
@@ -652,7 +660,14 @@ local RollHandlers = {
     ChildWrathRoll = function(roller, resultType) SCL.ChildWraithRollResult(roller, resultType) end, -- 7
 }
 
+--[[
 function SCL.OnRollResult(eventName, roller, rollsubject, resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
+    end
+end]]
+function SCL.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
         handler(roller, resultType)
@@ -664,7 +679,11 @@ function SCL.OnUseStarted(character, item)
     SCL.SquirrelChest(item)             -- 8
 end
 
+--[[
 function SCL.OnDestroyedBy(item, destroyer)
+    SCL.SquirrelChest(item) -- 8
+end]]
+function SCL.OnDestroyedBy(item)
     SCL.SquirrelChest(item) -- 8
 end
 

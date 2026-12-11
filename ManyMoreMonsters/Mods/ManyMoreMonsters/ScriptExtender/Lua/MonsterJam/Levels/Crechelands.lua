@@ -9,7 +9,7 @@ local E        = Encounters.Level("CRE")
 local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
-local Tags     = Data.Tags
+-- local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
@@ -17,15 +17,15 @@ local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead     = Helpers.CountDead
-local AllDead       = Helpers.AllDead
-local InList        = Helpers.InList
+-- local CountDead     = Helpers.CountDead
+-- local AllDead       = Helpers.AllDead
+-- local InList        = Helpers.InList
 local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
-local MessageBox    = Helpers.MessageBox
+-- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
 local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
@@ -760,7 +760,15 @@ end
 
 -- ==================================== Listeners ====================================
 
+--[[
 function CRE.OnEnteredCombat(object, combat)
+    CRE.MountainChickenFight(object) -- 1
+    CRE.GondolaFight(object)         -- 4
+    -- Changed: gets who's entering now, not the fight.
+    -- CRE.PrisonBreakFight(combat)     -- 10
+    CRE.PrisonBreakFight(object)     -- 10
+end]]
+function CRE.OnEnteredCombat(object)
     CRE.MountainChickenFight(object) -- 1
     CRE.GondolaFight(object)         -- 4
     -- Changed: gets who's entering now, not the fight.
