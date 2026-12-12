@@ -20,6 +20,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
+local NotifyAll     = Helpers.NotifyAll
 local MessageBox    = Helpers.MessageBox
 local Log           = Helpers.Logger("GLO")
 

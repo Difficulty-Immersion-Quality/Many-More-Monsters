@@ -25,6 +25,8 @@ local PlayersNear   = Helpers.PlayersNear
 -- local DisplayName   = Helpers.DisplayName
 -- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
+-- local NotifyAll     = Helpers.NotifyAll
+-- local Notification  = Helpers.Notification
 -- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
 local TrioResume    = Helpers.TrioResume
@@ -455,8 +457,7 @@ end
 function CRE.GondolaRollResult(roller, resultType)
     Log("Gondola roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
-        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), userID)
+        Notify(roller, Text.GondolaGith)
         SetEventState("GondolaSpotted", true)
     end
 end
@@ -498,8 +499,7 @@ CRE.GishraAmbush = GishraAmbush
 function CRE.GishraRollResult(roller, resultType)
     Log("Gish'ra roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
-        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), userID)
+        Notify(roller, Text.GishraEyes)
         PreparedBoost(12)
         for _, gishra in ipairs(Gishras) do
             Osi.RemoveStatus(gishra, "INVISIBLE", "")
@@ -513,11 +513,9 @@ local SpiritualWeapons = { E.SpiritualMonestary1, E.SpiritualMonestary2, E.Spiri
 local LathanderPoof    = "b21ec9bd-5f35-446e-cc8f-5458962c118e"
 
 --Lathander Stealing Summon Spiritweapons
-local function LathanderStealing()
+local function LathanderStealing(thief)
     Log("Blood of Lathander stolen, spiritual weapons summoned")
-    for _, player in ipairs(Players()) do
-        Notify(player, Text.LathanderTheft)
-    end
+    Notify(thief, Text.LathanderTheft)
     Ext.Timer.WaitFor(2000, function()
         Osi.PlayEffectAtPosition(LathanderPoof, 74, 23.5, 72, 10)
         for _, weapon in ipairs(SpiritualWeapons) do
@@ -527,14 +525,14 @@ local function LathanderStealing()
 end
 
 -- Try to steal the Blood of Lathander and find out
-function CRE.LathanderRoll(rollsubject, resultType, isActiveRoll)
+function CRE.LathanderRoll(roller, rollsubject, resultType, isActiveRoll)
     --Stealing Blood of Lathander thing
     if UUID(rollsubject) == E.WeaponsPuzzleDoor and
         resultType == 1 and
         isActiveRoll == 1 and
         EncounterOn(9) and
         NeverAppeared(E.SpiritualMonestary1) then
-        LathanderStealing()
+        LathanderStealing(roller)
     end
 end
 
@@ -694,7 +692,7 @@ local DawnmasterJudgements = {
 }
 
 --Dawnmaster Check
-local function DawnmasterCheck()
+local function DawnmasterCheck(character)
     for _, judgement in ipairs(DawnmasterJudgements) do
         if judgement[3]() then
             DawnmasterTally = DawnmasterTally + judgement[2]
@@ -706,10 +704,8 @@ local function DawnmasterCheck()
         Log("Dawnmaster tally: %s, 4 or more and he fights", DawnmasterTally)
         local unworthy = DawnmasterTally >= 4
         Ext.Timer.WaitFor(100, function()
-            -- Everyone gets told, but the verdict only happens once
-            for _, player in ipairs(Players()) do
-                Notify(player, unworthy and Text.DawnmasterUnworthy or Text.DawnmasterWorthy)
-            end
+            -- Whoever walked in gets told, the verdict only happens once
+            Notify(character, unworthy and Text.DawnmasterUnworthy or Text.DawnmasterWorthy)
             if unworthy then
                 Ext.Timer.WaitFor(2000, function()
                     Osi.SetFaction(E.Dawnmaster, Factions.Evil)
@@ -759,13 +755,13 @@ local function DawnmasterExecution()
 end
 
 -- Judges you when you walk in, and calls on Lathander at half HP
-function CRE.DawnmasterTrigger()
+function CRE.DawnmasterTrigger(object)
     if running.DawnmasterJudged then
         return
     end
     running.DawnmasterJudged = true
     Log("Walked in on the Dawnmaster, judging")
-    DawnmasterCheck()
+    DawnmasterCheck(object)
     -- print("Entered dawnmaster checker")
     Osi.RemoveStatus(E.Dawnmaster, "MMM_DETECTION_DAWNMASTER_AURA", "")
 end
@@ -925,7 +921,11 @@ local StatusHandlers = {
     MMM_DETECTION_MOUNTAINBATTLEFIELD2 = function() CRE.MountainArmyMarch() end,
     MMM_DETECTION_MOUNTAINSHADOWCURSED = function() CRE.ShadowKnightDoor() end,  -- 3
     MMM_DETECTION_GISHRA               = function() CRE.GishraAmbush() end,      -- 8
-    MMM_DETECTION_DAWNMASTER           = function() CRE.DawnmasterTrigger() end, -- 12
+    MMM_DETECTION_DAWNMASTER           = function(object)                        -- 12
+        if Osi.IsPlayer(object) == 1 then
+            CRE.DawnmasterTrigger(object)
+        end
+    end,
 }
 
 function CRE.OnStatusApplied(object, status, cause)
@@ -948,7 +948,7 @@ function CRE.OnRollResult(eventName, roller, rollsubject, resultType, isActiveRo
     end
 
     -- Vanilla roll on the hidden door, so it's matched on what was rolled against rather than the name
-    CRE.LathanderRoll(rollsubject, resultType, isActiveRoll) -- 9
+    CRE.LathanderRoll(roller, rollsubject, resultType, isActiveRoll) -- 9
 end
 
 function CRE.OnFlagSet(flag)

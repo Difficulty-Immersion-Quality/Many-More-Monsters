@@ -121,10 +121,24 @@ end
 
 -- ==================================== Helpers - Text
 
+-- Shows in the subtitle slot like dialogue
 function Helpers.Notify(character, handle)
+    local userID = Osi.GetReservedUserID(character) --[[@as integer]]
+    Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(handle), userID)
+end
+
+-- Send Notify to all clients
+function Helpers.NotifyAll(handle)
+    Channels.LogToPlayerOverhead:Broadcast(Ext.Loca.GetTranslatedString(handle))
+end
+
+-- Gross ass popup box
+-- TODO: It doesn't show on screen for long enough really
+function Helpers.Notification(character, handle)
     Osi.ShowNotification(character, Ext.Loca.GetTranslatedString(handle))
 end
 
+-- For big text boxes with a confirm
 function Helpers.MessageBox(character, handle)
     Osi.OpenMessageBox(character, Ext.Loca.GetTranslatedString(handle))
 end

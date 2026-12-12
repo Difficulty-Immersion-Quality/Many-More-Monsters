@@ -25,6 +25,8 @@ local PlayersNear   = Helpers.PlayersNear
 -- local DisplayName   = Helpers.DisplayName
 -- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
+-- local NotifyAll     = Helpers.NotifyAll
+local Notification  = Helpers.Notification
 -- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
 local TrioResume    = Helpers.TrioResume
@@ -249,7 +251,7 @@ local function ZakrugReinforcements()
     Osi.SetFlag(Flags.Oof, Null, 0, 1)
     Osi.PlaySound(E.Zakrug, "II_Quest_DEN_BattleHorn")
     Osi.PlayEffect(E.Zakrug, "a5b7b36f-8033-c0cb-4767-801ab6214323", "", 2)
-    Notify(Osi.GetHostCharacter(), Text.ZakrugHorn)
+    Notification(Osi.GetHostCharacter(), Text.ZakrugHorn)
     -- Oof comes running once the horn's had a sec to play
     Ext.Timer.WaitFor(2000, SpawnOof)
 end
@@ -883,7 +885,7 @@ end
 
 -- ==================================== Boss #1. Ol' Gregg ====================================
 
---Throw shoe full of Bailey's to bait player
+--Throw shoe full of Baileys to bait player
 local function ThrowShoe()
     Log("Ol' Gregg: shoe thrown")
     local BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "") --[[@as GUIDSTRING]]
