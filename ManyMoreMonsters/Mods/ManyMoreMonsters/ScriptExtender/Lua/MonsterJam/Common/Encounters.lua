@@ -4,7 +4,7 @@
 -- templates: spawned with CreateAt, not removed by toggling an encounter off after spawning
 -- toggle: uses the name given instead of the usual encounter name, false for non-configurable dudes added by the mod
 
-local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers = Ext.Require("Utilities/Helpers.lua")
 local Config  = Ext.Require("MonsterJam/Common/Config.lua")
 local UUID    = Helpers.UUID
 local Log     = Helpers.Logger("Encounters")
@@ -457,7 +457,13 @@ Encounters.All = {
             AbsoluteTroop3   = "MMM_ABSOLUTETROOPS_c4697028-cf81-4bcf-97d5-4ac54a90bc39",
         },
         vanilla = {
-            DeathShephard = "S_CRE_CultistsUndead_GiantSkeleton_000_09f52656-f262-48a2-bdbb-949264077dc4",
+            DeathShephard  = "S_CRE_CultistsUndead_GiantSkeleton_000_09f52656-f262-48a2-bdbb-949264077dc4",
+            DeathShephard2 = "S_CRE_CultistsUndead_GiantSkeleton_001_d5aec90b-aa86-4c8a-b27d-53002d0f659e",
+            MountainGhast  = "S_CRE_CultistsUndead_Ghast_000_9487bdb9-54b1-4e13-88cd-55340c8369d4",
+            MountainGhoul1 = "S_CRE_CultistsUndead_Ghoul_000_88ac37a0-e51b-49e6-9b71-148a02dd5b70",
+            MountainGhoul2 = "S_CRE_CultistsUndead_Ghoul_001_d216757b-b7aa-43c1-b2bb-729db5694fbd",
+            MountainGhoul3 = "S_CRE_CultistsUndead_Ghoul_002_eb2b5dd7-578a-4724-ade5-a1f462dcf6da",
+            MountainGhoul4 = "S_CRE_CultistsUndead_Ghoul_003_f8faf06b-f2af-4b33-a4fd-4aa1027e7545",
         },
     },
     CRE_3 = {
@@ -475,6 +481,11 @@ Encounters.All = {
             GithGondola3 = "MMM_GITHGONDOLA_2c3b16ad-77d1-42b9-8a46-0e52069917fb",
             GithGondola4 = "MMM_GITHGONDOLA_1c4b58c5-ab99-4f8c-b028-48dabff63df2",
             GithGondola5 = "MMM_GITHGONDOLA_9a2c3864-736f-4260-bfa3-c59c49d5938c",
+        },
+        vanilla = {
+            GondolaLever    = "S_CRE_ElevatorUpLever_000_c4d746c1-22e4-4dfd-9be9-33e40428850a",
+            GondolaPlatform = "S_LTN_PLT_CRE_RailLift_000_70bb740a-76eb-4255-b607-e2dcad69dbeb",
+            GondolaTop      = "S_CRE_RailLift000_Up_c44a85bd-ff13-4c4d-bb29-553327c99d69",
         },
     },
     CRE_5 = {
@@ -572,20 +583,20 @@ Encounters.All = {
         entities = {
             EstherMerc1    = "MMM_ESTHERMERC_54ce2dee-7a19-4192-8687-b1d3a84b8c9e",
             EstherMerc2    = "MMM_ESTHERMERC_b3d4d2e6-a6fe-4860-a951-3f893633f716",
-            GithCathGuard1 = "MMM_GITHCATHGUARD_144dd936-a4b9-4ce3-902c-585a840bef62",
-            GithCathGuard2 = "MMM_GITHCATHGUARD_fd1482cb-11f7-436d-96c2-a902f29a16b6",
-            GithCathGuard3 = "MMM_GITHCATHGUARD_52afecd6-334f-4614-8f41-506565755629",
-            GithCathGuard4 = "MMM_GITHCATHGUARD_95577b02-a6d7-4002-af8d-480eb0630bac",
-            GithCathGuard5 = "MMM_GITHCATHGUARD_28d28e15-7e69-4bd9-83fd-c191cd5f53b9",
+            -- Not placed in any level file
+            -- GithCathGuard1 = "MMM_GITHCATHGUARD_144dd936-a4b9-4ce3-902c-585a840bef62",
+            -- GithCathGuard2 = "MMM_GITHCATHGUARD_fd1482cb-11f7-436d-96c2-a902f29a16b6",
+            -- GithCathGuard3 = "MMM_GITHCATHGUARD_52afecd6-334f-4614-8f41-506565755629",
+            -- GithCathGuard4 = "MMM_GITHCATHGUARD_95577b02-a6d7-4002-af8d-480eb0630bac",
+            -- GithCathGuard5 = "MMM_GITHCATHGUARD_28d28e15-7e69-4bd9-83fd-c191cd5f53b9",
         },
         vanilla = {
-            GondolaLever   = "S_CRE_ElevatorUpLever_000_c4d746c1-22e4-4dfd-9be9-33e40428850a",
-            MountainMine1  = "PUZ_CONST_GTY_Mine_A_000_7d81e391-6328-4d08-bad1-a5c233d4f8fa",
-            MountainMine2  = "PUZ_CONST_GTY_Mine_A_001_59e7a534-fc60-4419-b9aa-edc2e5abc43a",
-            MountainMine3  = "PUZ_CONST_GTY_Mine_A_002_8b1c284a-3c0b-41ed-b9eb-e1a6de1f742e",
-            MountainMine4  = "PUZ_CONST_GTY_Mine_A_003_136ae96b-cf0a-4a4e-b9aa-f3a75aeebeee",
-            MountainMine5  = "PUZ_CONST_GTY_Mine_A_004_072acd27-f11d-400a-a0f5-b8dc01cbdf58",
-            MountainMine6  = "PUZ_CONST_GTY_Mine_A_005_e823c684-aab4-435b-8a11-6e90dd57652b",
+            MountainMine1 = "PUZ_CONST_GTY_Mine_A_000_7d81e391-6328-4d08-bad1-a5c233d4f8fa",
+            MountainMine2 = "PUZ_CONST_GTY_Mine_A_001_59e7a534-fc60-4419-b9aa-edc2e5abc43a",
+            MountainMine3 = "PUZ_CONST_GTY_Mine_A_002_8b1c284a-3c0b-41ed-b9eb-e1a6de1f742e",
+            MountainMine4 = "PUZ_CONST_GTY_Mine_A_003_136ae96b-cf0a-4a4e-b9aa-f3a75aeebeee",
+            MountainMine5 = "PUZ_CONST_GTY_Mine_A_004_072acd27-f11d-400a-a0f5-b8dc01cbdf58",
+            MountainMine6 = "PUZ_CONST_GTY_Mine_A_005_e823c684-aab4-435b-8a11-6e90dd57652b",
         },
     },
 
@@ -929,6 +940,14 @@ end
 
 local GetHidden, SetHidden = Helpers.EventState("HiddenEncounters", Log)
 
+-- IsDead doesn't work on items
+local function Gone(entity)
+    if Osi.IsItem(entity) == 1 then
+        return Osi.IsDestroyed(entity) == 1
+    end
+    return Osi.IsDead(entity) == 1
+end
+
 function Encounters.On(id)
     local encounter = Encounters.All[id]
     if not encounter then
@@ -957,7 +976,7 @@ function Encounters.Restore(code)
                 Log("%s %s turned back on, bringing back %s", code, encounter.name, #hidden)
                 for _, entity in ipairs(hidden) do
                     -- Encounter scripts (chicken killer) can kill dudes while they're hidden, leave off stage corpses off stage
-                    if Osi.IsDead(entity) == 0 then
+                    if not Gone(entity) then
                         Osi.SetOnStage(entity, 1)
                     end
                 end
@@ -974,7 +993,7 @@ function Encounters.Hide(code)
             local hidden = GetHidden(id) or {}
             local before = #hidden
             for _, entity in pairs(encounter.entities or {}) do
-                if Osi.IsOnStage(entity) == 1 and Osi.IsDead(entity) == 0 then
+                if Osi.IsOnStage(entity) == 1 and not Gone(entity) then
                     Osi.SetOnStage(entity, 0)
                     table.insert(hidden, entity)
                 end
@@ -984,6 +1003,29 @@ function Encounters.Hide(code)
                 SetHidden(id, hidden)
             end
         end
+    end
+end
+
+-- For dudes a level gets rid of for good, crosses them off what Hide wrote down so turning it back on doesn't bring them back
+function Encounters.Remove(id, entities)
+    local removed = {}
+    for _, entity in ipairs(entities) do
+        Osi.SetOnStage(entity, 0)
+        removed[UUID(entity)] = true
+    end
+    local hidden = GetHidden(id)
+    if not hidden then
+        return
+    end
+    -- Hide writes down the full names from Encounters.All, levels pass bare UUIDs, so compare the UUIDs.
+    local kept = {}
+    for _, entity in ipairs(hidden) do
+        if not removed[UUID(entity)] then
+            table.insert(kept, entity)
+        end
+    end
+    if #kept < #hidden then
+        SetHidden(id, #kept > 0 and kept or nil)
     end
 end
 

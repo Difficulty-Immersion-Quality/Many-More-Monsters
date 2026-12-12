@@ -1082,7 +1082,7 @@
 							</children>
 						</node>
 						<node id="Transform">
-							<attribute id="Position" type="fvec3" value="-56.78309 58.84375 -128.8436" />
+							<attribute id="Position" type="fvec3" value="-49.359592 53.066704 -114.506516" />
 							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="0.01" />
 						</node>
@@ -6186,7 +6186,7 @@
 		<!-- 11. Let's just say this fight is... hands on. -->
 			<!-- Vinly Desh -->
 				<node id="GameObjects">
-					<attribute id="AnubisConfigName" type="FixedString" value="MOO_PrisonGuard_5" />
+					<attribute id="AnubisConfigName" type="FixedString" value="DefaultCombat" />
 					<attribute id="Archetype" type="FixedString" value="mage" />
 					<attribute id="CharacterVisualResourceID" type="FixedString" value="2e8d1053-44dc-f647-2731-cab6bc21a3b1" />
 					<attribute id="CombatGroupID" type="FixedString" value="ae77700f-7f00-4c91-ab30-147de14f7f4c" />

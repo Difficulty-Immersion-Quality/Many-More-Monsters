@@ -1,6 +1,6 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 
 local Null     = Data.Null
@@ -20,6 +20,7 @@ local InList        = Helpers.InList
 local DisplayName   = Helpers.DisplayName
 local Print         = Helpers.Print
 local Notify        = Helpers.Notify
+local NotifyAll     = Helpers.NotifyAll
 local MessageBox    = Helpers.MessageBox
 local Log           = Helpers.Logger("GLO")
 

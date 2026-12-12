@@ -2,7 +2,7 @@
 -- Every Osiris event the mod cares about, registered once for the whole mod.
 
 local Mimics     = Ext.Require("MonsterJam/Common/Mimics.lua")
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Log        = Helpers.Logger("Listeners")
@@ -46,7 +46,7 @@ Ext.Events.SessionLoaded:Subscribe(function()
     Log("Session loaded")
 end)
 
-Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name, is_editor_mode)
+Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_name)
     Patrols.LevelStarted(level_name)
     level = level_name
     current = LEVEL_MODULES[level_name] or {}
@@ -58,11 +58,12 @@ Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(level_n
     Encounters.Hide(code)
 end)
 
-Ext.Osiris.RegisterListener("LevelUnloading", 1, "before", function(level_name)
+Ext.Osiris.RegisterListener("LevelUnloading", 1, "before", function()
     Patrols.LevelUnloading()
 end)
 
 -- Immediate disabling/enabling of encounters, no loading required
+-- Note: turning one off mid-event doesn't stop its timers, whatever they put out gets hidden on the next load
 if Ext.ModEvents.BG3MCM then
     Ext.ModEvents.BG3MCM["MCM_Setting_Saved"]:Subscribe(function(payload)
         if payload.modUUID ~= ModuleUUID or not level then
@@ -71,6 +72,8 @@ if Ext.ModEvents.BG3MCM then
         Log("MCM %s set to %s", payload.settingId, tostring(payload.value))
         local code = string.sub(level, 1, 3)
         Encounters.Restore(code)
+        -- For stuff that's only put out in the level's Load, like Team Trajectile
+        Dispatch("OnSettingSaved", payload.settingId)
         Encounters.Hide(code)
         Ext.Timer.WaitFor(500, Patrols.Restart)
     end)
@@ -79,7 +82,7 @@ end
 -- ==================================== Combat ====================================
 
 -- Patrols need to drop their moves before the fight starts
-Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object, combat)
+Ext.Osiris.RegisterListener("EnteredCombat", 2, "before", function(object)
     Patrols.EnteredCombat(object)
 end)
 
@@ -101,12 +104,12 @@ Ext.Osiris.RegisterListener("TurnStarted", 1, "after", function(object)
     Dispatch("OnTurnStartedAfter", object)
 end)
 
-Ext.Osiris.RegisterListener("AttackedBy", 7, "after", function(defender, attackerOwner, attacker2, damageType, damageAmount, damageCause, storyActionID)
+Ext.Osiris.RegisterListener("AttackedBy", 7, "after", function(defender, attackerOwner)
     Mimics.TurnIntoMimic(defender, attackerOwner)
     Dispatch("OnAttackedBy", defender, attackerOwner)
 end)
 
-Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object, combatGuid)
+Ext.Osiris.RegisterListener("LeftCombat", 2, "after", function(object)
     Patrols.LeftCombat(object)
 end)
 
@@ -126,16 +129,16 @@ end)
 
 -- ==================================== Seeing things ====================================
 
-Ext.Osiris.RegisterListener("Saw", 3, "after", function(character, targetcharacter, targetwassneaking)
+Ext.Osiris.RegisterListener("Saw", 3, "after", function(character, targetcharacter)
     Dispatch("OnSaw", character, targetcharacter)
 end)
 
 -- Fires for every status on everything, so each level only checks its own statuses
-Ext.Osiris.RegisterListener("StatusApplied", 4, "before", function(object, status, cause, storyActionID)
+Ext.Osiris.RegisterListener("StatusApplied", 4, "before", function(object, status, cause)
     Dispatch("OnStatusApplied", object, status, cause)
 end)
 
-Ext.Osiris.RegisterListener("RollResult", 6, "after", function(eventName, roller, rollsubject, resultType, isActiveRoll, criticality)
+Ext.Osiris.RegisterListener("RollResult", 6, "after", function(eventName, roller, rollsubject, resultType, isActiveRoll)
     Dispatch("OnRollResult", eventName, roller, rollsubject, resultType, isActiveRoll)
 end)
 
@@ -157,12 +160,12 @@ Ext.Osiris.RegisterListener("UseStarted", 2, "after", function(character, item)
     Dispatch("OnUseStarted", character, item)
 end)
 
-Ext.Osiris.RegisterListener("DestroyedBy", 4, "before", function(item, destroyer, destroyerOwner, storyActionID)
+Ext.Osiris.RegisterListener("DestroyedBy", 4, "before", function(item, destroyer)
     Mimics.TurnIntoMimic(item, destroyer)
     Dispatch("OnDestroyedBy", item, destroyer)
 end)
 
-Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(object, inventoryHolder, addType)
+Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(object, inventoryHolder)
     Dispatch("OnAddedTo", object, inventoryHolder)
 end)
 
@@ -174,8 +177,12 @@ Ext.Osiris.RegisterListener("GameBookInterfaceClosed", 2, "after", function(item
     Dispatch("OnGameBookInterfaceClosed", item, character)
 end)
 
-Ext.Osiris.RegisterListener("UsingSpellOnTarget", 6, "after", function(caster, target, spell, spellType, spellElement, storyActionID)
+Ext.Osiris.RegisterListener("UsingSpellOnTarget", 6, "after", function(caster, target, spell)
     Dispatch("OnUsingSpellOnTarget", caster, target, spell)
+end)
+
+Ext.Osiris.RegisterListener("CastedSpell", 5, "after", function(caster, spell)
+    Dispatch("OnCastedSpell", caster, spell)
 end)
 
 -- ==================================== Everything else ====================================
@@ -184,8 +191,12 @@ Ext.Osiris.RegisterListener("DialogStartRequested", 2, "after", function(target,
     Dispatch("OnDialogStartRequested", target, player)
 end)
 
-Ext.Osiris.RegisterListener("FlagSet", 3, "after", function(flag, speaker, dialogInstance)
+Ext.Osiris.RegisterListener("FlagSet", 3, "after", function(flag)
     Dispatch("OnFlagSet", flag)
+end)
+
+Ext.Osiris.RegisterListener("PlatformMovementFinished", 2, "after", function(platform, event)
+    Dispatch("OnPlatformMovementFinished", platform, event)
 end)
 
 Ext.Osiris.RegisterListener("EntityEvent", 2, "before", function(object, event)

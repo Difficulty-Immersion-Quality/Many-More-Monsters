@@ -168,7 +168,7 @@ new entry "MMM_DETECTION_MOUNTAINBATTLEFIELD2_AURA"
 type "StatusData"
 data "StatusType" "BOOST"
 using "MMM_DETECTION_TEMPLATE_AURA"
-data "AuraRadius" "6"
+data "AuraRadius" "20"
 data "AuraStatuses" "TARGET:IF(Character() and Enemy() and not Dead()):ApplyStatus(MMM_DETECTION_MOUNTAINBATTLEFIELD2,100,1)"
 
 new entry "MMM_DETECTION_MOUNTAINBATTLEFIELD2"

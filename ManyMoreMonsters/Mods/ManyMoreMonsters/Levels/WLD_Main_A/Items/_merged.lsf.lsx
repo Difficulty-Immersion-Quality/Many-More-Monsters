@@ -687,7 +687,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="173.75 63.937607 -246.25" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -781,7 +781,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="-42.48253 42.276367 -270.3474" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -828,7 +828,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="-584.25 18.999023 399.25" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -1016,7 +1016,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="113.75 37.90049 576.25" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -1110,7 +1110,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="251.56746 40.984375 30.75" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -1298,7 +1298,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="-655.25 -1.5087891 -356.75" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>

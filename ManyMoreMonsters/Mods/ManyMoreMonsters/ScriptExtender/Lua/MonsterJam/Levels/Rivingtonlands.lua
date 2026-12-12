@@ -1,15 +1,15 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
-local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
+-- local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 
 local E        = Encounters.Level("BGO")
 local Null     = Data.Null
-local Factions = Data.Factions
+-- local Factions = Data.Factions
 local Flags    = Data.Flags
-local Tags     = Data.Tags
+-- local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
@@ -17,19 +17,22 @@ local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead     = Helpers.CountDead
-local AllDead       = Helpers.AllDead
-local InList        = Helpers.InList
-local Players       = Helpers.Players
+-- local CountDead     = Helpers.CountDead
+-- local AllDead       = Helpers.AllDead
+-- local InList        = Helpers.InList
+-- local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
-local MessageBox    = Helpers.MessageBox
+-- local NotifyAll     = Helpers.NotifyAll
+-- local Notification  = Helpers.Notification
+-- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
-local MoveTo        = Patrols.MoveTo
-local MarchIn       = Patrols.MarchIn
-local OnLevel       = Helpers.OnLevel("BGO_Main_A")
+local TrioResume    = Helpers.TrioResume
+-- local MoveTo        = Patrols.MoveTo
+-- local MarchIn       = Patrols.MarchIn
+-- local OnLevel       = Helpers.OnLevel("BGO_Main_A")
 local EncounterOn   = Encounters.EncounterOn("BGO")
 local Log           = Helpers.Logger("BGO")
 
@@ -59,18 +62,25 @@ local function InitiateMonstersRivingtonlands()
     end
 end
 
-local TrajectileTrio = { E.Adam3, E.Liam3, E.Mike3 }
+-- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
+}
 
+-- Each goes by their own flag. Flagged ones are left alone, they're gone or ResumeInterruptedEvents finishes them off
 local function ModifyMonstersRivington()
     local trioOut = EncounterOn(1) and
         Osi.GetFlag(Flags.Act2Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act2Mike, Null) == 1 and
-        Osi.GetFlag(Flags.Act2Liam, Null) == 1 and
-        Osi.GetFlag(Flags.Act3Adam, Null) == 0 and
-        Osi.GetFlag(Flags.Act3Mike, Null) == 0 and
-        Osi.GetFlag(Flags.Act3Liam, Null) == 0
-    for _, thief in ipairs(TrajectileTrio) do
-        Osi.SetOnStage(thief, trioOut and 1 or 0)
+        Osi.GetFlag(Flags.Act2Liam, Null) == 1
+    for _, member in ipairs(Trio) do
+        if not trioOut then
+            Osi.SetOnStage(member.thief, 0)
+        elseif Osi.GetFlag(member.flag, Null) == 0 then
+            Osi.SetOnStage(member.thief, 1)
+        end
     end
 end
 
@@ -83,12 +93,6 @@ function BGO.TrajectileFight(object)
     end
 end
 
--- They get knocked down, get back up and run for it
-local Trio = {
-    { thief = E.Adam3, flag = Flags.Act3Adam, name = "Adam" },
-    { thief = E.Liam3, flag = Flags.Act3Liam, name = "Liam" },
-    { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike" },
-}
 local TrioEscape = { 66.855728149414, 54.294921875, -138.26065063477 }
 
 function BGO.TrajectileDied(character)
@@ -222,9 +226,9 @@ function BGO.BodeClosed(item, character)
         end
         Osi.Die(E.BODE, 0, E.BODE, 0, 1, 500)
         Ext.Timer.WaitFor(3000, function()
-            local RaunchySuc = Osi.CreateAtObject(E.SuccubusRoot, character, 0, 1, "", 0)
+            local RaunchySuc = Osi.CreateAtObject(E.SuccubusRoot, character, 0, 1, "", 0) --[[@as GUIDSTRING]]
             Osi.SetCombatGroupID(RaunchySuc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
-            local RandyInc = Osi.CreateAtObject(E.IncubusRoot, character, 0, 1, "", 0)
+            local RandyInc = Osi.CreateAtObject(E.IncubusRoot, character, 0, 1, "", 0) --[[@as GUIDSTRING]]
             Osi.SetCombatGroupID(RandyInc, "1ae7a736-97c6-4cac-a8b8-d3636c35555a")
             Log("BODE demons are out: %n, %n", RaunchySuc, RandyInc)
         end)
@@ -257,11 +261,13 @@ local function ResumeInterruptedEvents()
             SeaCreatureAmbush(ambush)
         end
     end
+    -- Team Trajectile saved mid run-off
+    TrioResume(Trio, TrioEscape, Log)
 end
 
 -- ==================================== Listeners ====================================
 
-function BGO.OnEnteredCombat(object, combat)
+function BGO.OnEnteredCombat(object)
     BGO.TrajectileFight(object) -- 1
 end
 
@@ -273,6 +279,7 @@ function BGO.OnSaw(character, targetcharacter)
     BGO.PatrolSeen(character, targetcharacter) -- 7
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_SAHUAGIN1 = function() BGO.SeaCreatureAmbush1() end, -- 3
     MMM_DETECTION_SAHUAGIN2 = function() BGO.SeaCreatureAmbush2() end, -- 4
@@ -291,14 +298,14 @@ local RollHandlers = {
     BODERoll         = function(roller, resultType) BGO.BodeRollResult(roller, resultType) end,        -- 6
 }
 
-function BGO.OnRollResult(eventName, roller, rollsubject, resultType)
+function BGO.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
         handler(roller, resultType)
     end
 end
 
-function BGO.OnCharacterLootedCharacter(player, lootedCharacter)
+function BGO.OnCharacterLootedCharacter(_, lootedCharacter)
     BGO.ChickenLooted(lootedCharacter) -- 2
 end
 
@@ -322,6 +329,9 @@ function BGO.Load()
     -- GithPatrolReset()
     -- GithPatrolRouteA()
 end
+
+-- MCM setting saved mid-level
+BGO.OnSettingSaved = ModifyMonstersRivington
 
 -- ==================================== Return ====================================
 

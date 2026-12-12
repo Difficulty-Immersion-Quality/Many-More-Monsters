@@ -1,35 +1,37 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
-local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
+-- local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 
 local E        = Encounters.Level("END")
 local Null     = Data.Null
-local Factions = Data.Factions
+-- local Factions = Data.Factions
 local Flags    = Data.Flags
-local Tags     = Data.Tags
-local DCs      = Data.DCs
+-- local Tags     = Data.Tags
+-- local DCs      = Data.DCs
 local Text     = Data.Text
 
-local SpeakOverhead = Helpers.SpeakOverhead
+-- local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
-local PreparedBoost = Helpers.PreparedBoost
-local NeverAppeared = Helpers.NeverAppeared
-local CountDead     = Helpers.CountDead
-local AllDead       = Helpers.AllDead
-local InList        = Helpers.InList
-local Players       = Helpers.Players
-local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
-local Notify        = Helpers.Notify
+-- local PreparedBoost = Helpers.PreparedBoost
+-- local NeverAppeared = Helpers.NeverAppeared
+-- local CountDead     = Helpers.CountDead
+-- local AllDead       = Helpers.AllDead
+-- local InList        = Helpers.InList
+-- local Players       = Helpers.Players
+-- local PlayersNear   = Helpers.PlayersNear
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
+-- local Notify        = Helpers.Notify
+-- local NotifyAll     = Helpers.NotifyAll
+-- local Notification  = Helpers.Notification
 local MessageBox    = Helpers.MessageBox
-local TrioRunsOff   = Helpers.TrioRunsOff
-local MoveTo        = Patrols.MoveTo
-local MarchIn       = Patrols.MarchIn
-local OnLevel       = Helpers.OnLevel("END_Main")
+-- local TrioRunsOff   = Helpers.TrioRunsOff
+-- local MoveTo        = Patrols.MoveTo
+-- local MarchIn       = Patrols.MarchIn
+-- local OnLevel       = Helpers.OnLevel("END_Main")
 local EncounterOn   = Encounters.EncounterOn("END")
 local Log           = Helpers.Logger("END")
 
@@ -92,6 +94,7 @@ end
 
 -- ==================================== Listeners ====================================
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_THIEFTRIOEND = function(object) -- 2
         if Osi.IsPlayer(object) == 1 then
@@ -116,6 +119,9 @@ end
 function END.Load()
     InitiateMonstersBrainlands()
 end
+
+-- MCM setting saved mid-level
+END.OnSettingSaved = InitiateMonstersBrainlands
 
 -- ==================================== Return ====================================
 
