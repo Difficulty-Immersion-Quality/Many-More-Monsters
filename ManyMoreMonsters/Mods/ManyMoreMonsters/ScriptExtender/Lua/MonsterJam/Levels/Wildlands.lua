@@ -198,18 +198,6 @@ function WLD.GoblinAmbushRollResult(resultType)
 end
 
 -- Not spotted, so whoever sees a player first jumps them
--- Changed: OnSaw hands over bare UUIDs now, so a set lookup does it. InList cut every goblin's UUID on every Saw.
---[[ 
-function WLD.GoblinAmbushSpring(character, targetcharacter)
-    if InList(AmbushGoblins, character) then
-        if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
-           Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
-           Log("Goblin ambush sprung on %n", targetcharacter)
-           Osi.ApplyStatus(targetcharacter, "SURPRISED", 6, 0, character)
-           RevealGoblins()
-        end
-    end
-end]]
 local IsAmbushGoblin = { [E.AmbushGob1] = true, [E.AmbushGob2] = true, [E.AmbushGob3] = true }
 
 function WLD.GoblinAmbushSpring(character, targetcharacter)
@@ -241,8 +229,6 @@ local function SpawnOof()
     if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 or not NeverAppeared(E.Oof) then
         return
     end
-    -- Changed: dropped the IsDead check, it's dead code and safe to delete. NeverAppeared just above already bailed if he's dead.
-    -- if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
     if Osi.IsInCombat(E.Zevlor) == 1 then
         running.Oof = true
         Log("Oof joins the fight")
@@ -390,7 +376,6 @@ end
 -- Bogsnap turns up on round 2, and the voyeur's hiding in a barrel
 WLD.ItsComplicated = ItsComplicated
 
--- Added the EncounterOn(21) checks on both barrel ones, they started the event even with It's Complicated turned off
 function WLD.VoyeurBarrelOpened(item)
     --Destroy voyeur barrel when opening
     if UUID(item) == E.VoyeurBarrel and EncounterOn(21) then
@@ -459,9 +444,6 @@ local function ChickenKiller()
 end
 
 -- Starts when you see the guard, cleared up if you get to the trader first
--- Changed: OnSaw hands over bare UUIDs now, so the target doesn't need cutting here.
--- function WLD.ChickenRunSpotted(character, targetcharacter)
---     local target = UUID(targetcharacter)
 function WLD.ChickenRunSpotted(character, target)
     if target ~= E.Chickenguard and target ~= E.FestivitiesTrader or Osi.IsPlayer(character) == 0 then
         return
@@ -527,8 +509,6 @@ local BackdoorGnolls = { E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3 }
 
 -- They walk in and set off the trap, unless you went in the front
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
-    -- Changed: OnSaw hands over bare UUIDs now, so no cutting here.
-    -- if UUID(targetcharacter) == E.BackdoorGnoll3 and
     if targetcharacter == E.BackdoorGnoll3 and
         not running.GnollBackdoor and
         Osi.IsPlayer(character) == 1 and
@@ -552,8 +532,7 @@ end
 function WLD.GnollBackdoorCancel(object)
     if UUID(object) == E.Flind and Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         Log("Gnoll backdoor: front door fight started, backdoor gnolls removed")
-        -- Changed: was a SetOnStage loop. If 31 was off they were already hidden and written down, so ticking it back on
-        -- brought them back after the front door fight. Remove takes them off stage and crosses them off that list too.
+        -- Remove instead of SetOnStage, otherwise re-ticking 31 brings them back
         Encounters.Remove("WLD_31", BackdoorGnolls)
     end
 end
@@ -585,10 +564,7 @@ end
 
 -- Not spotted, so they jump the first player they see
 function WLD.DrowAmbushSpring(character, targetcharacter)
-    -- Changed: OnSaw hands over bare UUIDs now, so no cutting here.
-    -- local uuid = UUID(character)
     for _, drow in ipairs(DrowAssassins) do
-        -- if uuid == drow.assassin then
         if character == drow.assassin then
             if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
                 Osi.UseSpell(character, "Projectile_SneakAttack", targetcharacter)
@@ -660,7 +636,6 @@ function WLD.DuergarRollResult(which, roller, resultType)
     Osi.RemoveStatus(E.DuergarTrigger1, "MMM_DETECTION_DUERGAR1_AURA", "")
     Osi.RemoveStatus(E.DuergarTrigger2, "MMM_DETECTION_DUERGAR2_AURA", "")
     if resultType == 1 then
-        -- Whoever heard them gets the message, not just the host
         Notify(roller, Text.DuergarFootsteps)
         PreparedBoost(DuergarTriggers[which].prepared)
     end
@@ -861,7 +836,6 @@ function WLD.BossMarkerUsed(character, item)
     end
 end
 
--- Added the EncounterOn(33) and (43) checks, breaking a tombstone let its boss out even with that boss turned off.
 function WLD.BossMarkerBroken(item)
     local uuid = UUID(item)
     if uuid == E.RedDragonBossMarker and EncounterOn(33) then
@@ -1028,7 +1002,6 @@ local function LolthArrives()
             return
         end
         Log("Servants of Lolth go for %n, %sm away", target, string.format("%.1f", distance))
-        -- Changed: the target's faction is the same for all three, so it's looked up once instead of every loop.
         local targetFaction = Osi.GetFaction(target) --[[@as FACTION]]
         for _, perch in ipairs(LolthPerches) do
             local drowFaction = Osi.GetFaction(perch.drow) --[[@as FACTION]]
@@ -1070,11 +1043,9 @@ end
 
 -- ==================================== Events ====================================
 
--- Timers don't survive a load, so saving partway through an event leaves it started but never finished
 -- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
-    -- Added: Team Trajectile, one got saved halfway through running off. With it turned off they just go off stage,
-    -- otherwise Hide writes them down and re-ticking it brings them back stuck.
+    -- Team Trajectile saved mid run-off. Turned off they just go, otherwise Hide writes them down and they come back stuck
     if EncounterOn(3) then
         TrioResume(Trio, TrioEscape, Log)
     else
@@ -1130,13 +1101,6 @@ function WLD.OnEnteredCombat(object, combat)
     WLD.DuergarMarchFight(object)            -- 36
 end
 
---[[
-function WLD.OnCombatRoundStarted(combatGuid, round)
-    if round == 2 then
-        WLD.ZakrugReinforcements() -- 9
-        WLD.ItsComplicated()       -- 21
-    end
-end]]
 function WLD.OnCombatRoundStarted(_, round)
     if round == 2 then
         WLD.ZakrugReinforcements() -- 9
@@ -1156,15 +1120,7 @@ function WLD.OnDied(character)
     WLD.GreggDied(character)       -- Boss 1
 end
 
--- Changed: Saw fires every time anyone sees anyone, so both UUIDs get cut once here instead of in each handler.
--- Osi calls and the logs take bare UUIDs fine.
---[[
-function WLD.OnSaw(character, targetcharacter)
-    WLD.GoblinAmbushSpring(character, targetcharacter)   -- 6
-    WLD.ChickenRunSpotted(character, targetcharacter)    -- 28
-    WLD.GnollBackdoorSpotted(character, targetcharacter) -- 31
-    WLD.DrowAmbushSpring(character, targetcharacter)     -- 32
-end]]
+-- Saw fires constantly, so the UUIDs get cut once here and the handlers get them bare
 function WLD.OnSaw(character, targetcharacter)
     local seer, seen = UUID(character), UUID(targetcharacter)
     WLD.GoblinAmbushSpring(seer, seen)   -- 6
@@ -1201,13 +1157,6 @@ local RollHandlers = {
     CAVEINROLL   = function(roller, resultType) WLD.CaveInRollResult(roller, resultType) end,    -- 37
 }
 
---[[
-function WLD.OnRollResult(eventName, roller, rollsubject, resultType)
-    local handler = RollHandlers[eventName]
-    if handler then
-        handler(roller, resultType)
-    end
-end]]
 function WLD.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
@@ -1230,12 +1179,6 @@ function WLD.OnDestroyedBy(item, destroyer)
     WLD.MithralVeinBroken(item)           -- 41
 end
 
---[[
-function WLD.OnUsingSpellOnTarget(caster, target, spell)
-    if spell == "MMM_Target_CONSUMEBULETTE" then
-        WLD.ConsumeBulette(target) -- 39
-    end
-end]]
 function WLD.OnUsingSpellOnTarget(_, target, spell)
     if spell == "MMM_Target_CONSUMEBULETTE" then
         WLD.ConsumeBulette(target) -- 39

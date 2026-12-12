@@ -60,9 +60,7 @@ local Trio = {
     { thief = E.Mike1b, flag = Flags.Act1bMike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
 }
 
--- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
--- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
--- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
+-- Each goes by their own flag. Flagged ones are left alone, they're gone or ResumeInterruptedEvents finishes them off
 local function ModifyMonstersCreche()
     local trioOut = EncounterOn(5) and
         Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
@@ -90,7 +88,6 @@ end
 local CrecheGith = {
     E.GithTroop1, E.GithTroop2, E.GithTroop3, E.GithTroop4, E.GithTroop5,
     E.GithGondola1, E.GithGondola2, E.GithGondola3, E.GithGondola4, E.GithGondola5,
-    -- GithCathGuards aren't placed anywhere, see Encounters.lua
     -- E.GithCathGuard1, E.GithCathGuard2, E.GithCathGuard3, E.GithCathGuard4, E.GithCathGuard5,
 }
 
@@ -120,9 +117,8 @@ local ChickenKicks = {
 }
 local KickAnimation = "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df"
 
---Chicken Event 2
--- Added a running guard like ChickenKillTimer's: the kicking loop below clears it when it stops, and
--- MountainChickenSoccer won't start a second loop while one's going. Kicks the same as before.
+-- Chicken Event 2
+-- MountainChickenSoccer won't start a second loop while one's going
 local function KickChicken()
     if not OnLevel() or
         MountainChickenTracker ~= 0 or
@@ -168,7 +164,6 @@ local function ChickenKillTimer()
     end
 end
 
--- Added: pulled out of Load so OnSettingSaved can start it too.
 local function ChickenEvents()
     if EncounterOn(1) then
         MountainChickenSoccer()
@@ -367,7 +362,6 @@ end
 
 -- ==================================== 5. Team Trajectile event #2 ====================================
 
--- Trio's up top now, ModifyMonstersCreche needs it.
 local TrioEscape = { 92.672912597656, -7.9482421875, -12.47047328949 }
 
 function CRE.TrajectileDied(character)
@@ -460,27 +454,12 @@ local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
 local CheckpointGith = { E.CrecheCheckpoint, E.CheckpointRaider, E.CheckpointArdent, E.CheckpointWarrior }
 
--- Changed: nothing uses this any more, see PrisonBreakFight below. Safe to delete.
---[[
-local function Fighting(characters, combatGuid)
-    for _, character in ipairs(characters) do
-        if Osi.CombatGetGuidFor(character) == combatGuid then
-            return true
-        end
-    end
-    return false
-end]]
-
--- Changed: this used to run for everyone entering any fight on the level, asking MCM, the save and up to seven
--- Osiris queries each time. Now it only goes past one table lookup when it's one of the checkpoint gith or prisoners
--- themselves, and since they're the ones entering, the fight's theirs without checking. For 10 getting ticked on
--- while they're already fighting, PrisonBreakResume catches it on the tick (OnSettingSaved) or on load.
+-- Only the checkpoint gith and prisoners themselves entering combat set it off
 local PrisonBreakers = {
     [E.CrecheCheckpoint] = true, [E.CheckpointRaider] = true, [E.CheckpointArdent] = true, [E.CheckpointWarrior] = true,
     [E.Prisoner1] = true, [E.Prisoner2] = true, [E.Prisoner3] = true,
 }
 
--- The save's checked first, once they've broken out it's set for good and it's cheaper than asking MCM
 local function PrisonBreakPending()
     return not GetEventState("PrisonBreak") and EncounterOn(10)
 end
@@ -787,7 +766,6 @@ end
 
 -- ==================================== Events ====================================
 
--- Timers don't survive a load, so saving partway through an event leaves it started but never finished
 local function ResumeInterruptedEvents()
     -- Mountain gith: the triggers go off the moment they march but the fight only starts 2s later.
     -- Checked here rather than in MountainArmyMarch in case they count as enemies before the march
@@ -804,28 +782,17 @@ local function ResumeInterruptedEvents()
         -- Saved mid-ride, check for if they were attacked by players
         GondolaGithCanFight(GetEventState("GondolaAttacked") and 1 or 0)
     end
-    -- Added: Team Trajectile, one got saved halfway through running off.
+    -- Team Trajectile: saved mid run-off
     TrioResume(Trio, TrioEscape, Log)
-    -- Added: gith prisoners, 10 got ticked on between the save and the load while the checkpoint fight was going.
     PrisonBreakResume()
 end
 
 
 -- ==================================== Listeners ====================================
 
---[[
-function CRE.OnEnteredCombat(object, combat)
-    CRE.MountainChickenFight(object) -- 1
-    CRE.GondolaFight(object)         -- 4
-    -- Changed: gets who's entering now, not the fight.
-    -- CRE.PrisonBreakFight(combat)     -- 10
-    CRE.PrisonBreakFight(object)     -- 10
-end]]
 function CRE.OnEnteredCombat(object)
     CRE.MountainChickenFight(object) -- 1
     CRE.GondolaFight(object)         -- 4
-    -- Changed: gets who's entering now, not the fight.
-    -- CRE.PrisonBreakFight(combat)     -- 10
     CRE.PrisonBreakFight(object)     -- 10
 end
 
@@ -915,9 +882,7 @@ function CRE.Load()
     ResumeInterruptedEvents()
 end
 
--- Added: runs when an MCM setting's saved, so ticking Team Trajectile or the mountain goblins back on mid-level
--- starts them straight away. Both are safe to run again, the chicken ones won't double up.
--- Ticking the gith prisoners on while the checkpoint fight's going breaks them out on the spot.
+-- MCM setting saved mid-level
 function CRE.OnSettingSaved(settingId)
     ModifyMonstersCreche()
     ChickenEvents()

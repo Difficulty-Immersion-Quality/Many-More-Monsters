@@ -527,12 +527,6 @@ end
 
 -- ==================================== Runner - Start & Stop
 
--- Changed: reads the saved destination once instead of twice.
---[[
-local function StartPatrol(patrol)
-    Log("Patrol starting: %n, heading for destination %s", patrol.members[1], StoredPatrolDestination(patrol))
-    PatrolDeezNuts(patrol, StoredPatrolDestination(patrol))
-end]]
 local function StartPatrol(patrol)
     local index = StoredPatrolDestination(patrol)
     Log("Patrol starting: %n, heading for destination %s", patrol.members[1], index)

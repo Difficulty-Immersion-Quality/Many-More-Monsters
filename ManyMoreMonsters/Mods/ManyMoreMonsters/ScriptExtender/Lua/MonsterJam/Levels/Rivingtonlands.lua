@@ -67,9 +67,7 @@ local Trio = {
     { thief = E.Mike3, flag = Flags.Act3Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
 }
 
--- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
--- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
--- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
+-- Each goes by their own flag. Flagged ones are left alone, they're gone or ResumeInterruptedEvents finishes them off
 local function ModifyMonstersRivington()
     local trioOut = EncounterOn(1) and
         Osi.GetFlag(Flags.Act2Adam, Null) == 1 and
@@ -93,7 +91,6 @@ function BGO.TrajectileFight(object)
     end
 end
 
--- Trio's up top now, ModifyMonstersRivington needs it.
 local TrioEscape = { 66.855728149414, 54.294921875, -138.26065063477 }
 
 function BGO.TrajectileDied(character)
@@ -262,16 +259,12 @@ local function ResumeInterruptedEvents()
             SeaCreatureAmbush(ambush)
         end
     end
-    -- Added: Team Trajectile, one got saved halfway through running off.
+    -- Team Trajectile saved mid run-off
     TrioResume(Trio, TrioEscape, Log)
 end
 
 -- ==================================== Listeners ====================================
 
---[[
-function BGO.OnEnteredCombat(object, combat)
-    BGO.TrajectileFight(object) -- 1
-end]]
 function BGO.OnEnteredCombat(object)
     BGO.TrajectileFight(object) -- 1
 end
@@ -303,13 +296,6 @@ local RollHandlers = {
     BODERoll         = function(roller, resultType) BGO.BodeRollResult(roller, resultType) end,        -- 6
 }
 
---[[
-function BGO.OnRollResult(eventName, roller, rollsubject, resultType)
-    local handler = RollHandlers[eventName]
-    if handler then
-        handler(roller, resultType)
-    end
-end]]
 function BGO.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
@@ -317,10 +303,6 @@ function BGO.OnRollResult(eventName, roller, _, resultType)
     end
 end
 
---[[
-function BGO.OnCharacterLootedCharacter(player, lootedCharacter)
-    BGO.ChickenLooted(lootedCharacter) -- 2
-end]]
 function BGO.OnCharacterLootedCharacter(_, lootedCharacter)
     BGO.ChickenLooted(lootedCharacter) -- 2
 end
@@ -346,7 +328,7 @@ function BGO.Load()
     -- GithPatrolRouteA()
 end
 
--- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+-- MCM setting saved mid-level
 BGO.OnSettingSaved = ModifyMonstersRivington
 
 -- ==================================== Return ====================================

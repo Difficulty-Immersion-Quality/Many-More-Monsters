@@ -67,9 +67,7 @@ local Trio = {
     { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
 }
 
--- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
--- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
--- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
+-- Each goes by their own flag. Flagged ones are left alone, they're gone or ResumeInterruptedEvents finishes them off
 local function ModifyMonstersShadowlands()
     local trioOut = EncounterOn(14) and
         Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
@@ -400,9 +398,7 @@ SCL.RelightGraveyardTorches = RelightGraveyardTorches
 function SCL.BalthazarAttacked(defender, attackerOwner)
     if UUID(defender) == E.BalthazarEvent1 then
         Log("%n attacked Balthazar and loses their turn", attackerOwner)
-        -- Was UseSpell with CURSE_SKIP_TURN, but that's a status, not a spell, so nothing happened. CURSE_SKIP_TURN itself
-        -- only makes you save every turn, CURSE_SKIPPED_TURN is the one that actually takes your turn.
-		  -- Note that CURSE_SKIPPED_TURN runs BreakConcentration(), in case you don't want that.
+        -- CURSE_SKIPPED_TURN takes the turn and breaks concentration
         Osi.ApplyStatus(attackerOwner, "CURSE_SKIPPED_TURN", 6, 1, E.BalthazarEvent1)
     end
 end
@@ -558,7 +554,6 @@ end
 
 SCL.ThiefPixieLeaves = ThiefPixieLeaves
 
--- Trio's up top now, ModifyMonstersShadowlands needs it.
 local TrioEscape = { -279.90866088867, -31.235313415527, -888.38409423828 }
 
 function SCL.TrajectileDied(character)
@@ -597,16 +592,12 @@ local function ResumeInterruptedEvents()
     if Osi.IsOnStage(E.EllieMay) == 1 then
         Osi.SetHasDialog(E.EllieMay, 1)
     end
-    -- Added: Team Trajectile, one got saved halfway through running off.
+    -- Team Trajectile: saved mid run-off
     TrioResume(Trio, TrioEscape, Log)
 end
 
 -- ==================================== Listeners ====================================
 
---[[
-function SCL.OnEnteredCombat(object, combat)
-    SCL.ZombieChatterFight(object) -- 11
-end]]
 function SCL.OnEnteredCombat(object)
     SCL.ZombieChatterFight(object) -- 11
 end
@@ -619,10 +610,6 @@ function SCL.OnAttackedBy(defender, attackerOwner)
     SCL.BalthazarAttacked(defender, attackerOwner) -- 11
 end
 
---[[
-function SCL.OnCombatEnded(combatGuid)
-    SCL.RelightGraveyardTorches() -- 11
-end]]
 function SCL.OnCombatEnded()
     SCL.RelightGraveyardTorches() -- 11
 end
@@ -660,13 +647,6 @@ local RollHandlers = {
     ChildWrathRoll = function(roller, resultType) SCL.ChildWraithRollResult(roller, resultType) end, -- 7
 }
 
---[[
-function SCL.OnRollResult(eventName, roller, rollsubject, resultType)
-    local handler = RollHandlers[eventName]
-    if handler then
-        handler(roller, resultType)
-    end
-end]]
 function SCL.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
@@ -679,10 +659,6 @@ function SCL.OnUseStarted(character, item)
     SCL.SquirrelChest(item)             -- 8
 end
 
---[[
-function SCL.OnDestroyedBy(item, destroyer)
-    SCL.SquirrelChest(item) -- 8
-end]]
 function SCL.OnDestroyedBy(item)
     SCL.SquirrelChest(item) -- 8
 end
@@ -709,8 +685,7 @@ function SCL.Load()
     ResumeInterruptedEvents()
 end
 
--- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
--- The toilet guy only gets sat down when his own box changes, nobody's checked what Use does if he's already sat there.
+-- MCM setting saved mid-level
 function SCL.OnSettingSaved(settingId)
     ModifyMonstersShadowlands()
     if settingId == "SCL_2" then

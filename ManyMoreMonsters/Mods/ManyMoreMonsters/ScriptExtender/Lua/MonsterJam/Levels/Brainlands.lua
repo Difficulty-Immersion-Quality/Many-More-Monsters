@@ -118,7 +118,7 @@ function END.Load()
     InitiateMonstersBrainlands()
 end
 
--- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+-- MCM setting saved mid-level
 END.OnSettingSaved = InitiateMonstersBrainlands
 
 -- ==================================== Return ====================================

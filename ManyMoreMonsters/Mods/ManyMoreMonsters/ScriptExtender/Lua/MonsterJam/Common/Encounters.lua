@@ -934,8 +934,7 @@ end
 
 local GetHidden, SetHidden = Helpers.EventState("HiddenEncounters", Log)
 
--- Added: IsDead gives nil on items, broken or not, so Hide never hid the barrel, the tombstones, the cave-in rock or
--- BODE. Turning their encounter off left them out, and breaking one then lost that encounter for good. Items use IsDestroyed.
+-- IsDead doesn't work on items
 local function Gone(entity)
     if Osi.IsItem(entity) == 1 then
         return Osi.IsDestroyed(entity) == 1
@@ -971,7 +970,6 @@ function Encounters.Restore(code)
                 Log("%s %s turned back on, bringing back %s", code, encounter.name, #hidden)
                 for _, entity in ipairs(hidden) do
                     -- Encounter scripts (chicken killer) can kill dudes while they're hidden, leave off stage corpses off stage
-                    -- Changed: was IsDead, Gone covers broken items too.
                     if not Gone(entity) then
                         Osi.SetOnStage(entity, 1)
                     end
@@ -989,7 +987,6 @@ function Encounters.Hide(code)
             local hidden = GetHidden(id) or {}
             local before = #hidden
             for _, entity in pairs(encounter.entities or {}) do
-                -- Changed: was IsDead, which skipped every item.
                 if Osi.IsOnStage(entity) == 1 and not Gone(entity) then
                     Osi.SetOnStage(entity, 0)
                     table.insert(hidden, entity)
@@ -1003,8 +1000,7 @@ function Encounters.Hide(code)
     end
 end
 
--- Added: for encounters a level gets rid of for good, like the backdoor gnolls after a front door fight. Takes them off stage
--- and crosses them off what Hide wrote down, otherwise turning the encounter back on would bring them back anyway.
+-- For dudes a level gets rid of for good, crosses them off what Hide wrote down so turning it back on doesn't bring them back
 function Encounters.Remove(id, entities)
     local removed = {}
     for _, entity in ipairs(entities) do

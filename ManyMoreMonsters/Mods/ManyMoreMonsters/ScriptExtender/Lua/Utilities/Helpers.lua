@@ -134,7 +134,6 @@ end
 
 local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
 
--- Added: the getting up and legging it half of TrioRunsOff, split out so TrioResume can finish one a save cut off.
 local function RunForIt(member, escape)
     local thief = member.thief
     Ext.Timer.WaitFor(2000, function()
@@ -170,8 +169,6 @@ function Helpers.TrioRunsOff(character, trio, escape, log)
     end
 end
 
--- Added, for ResumeInterruptedEvents: the run-off's timers don't survive a load, so one saved halfway through has
--- their flag set but is still out. Not fighting and invulnerable again (same as the bugbear's resume), then off they go.
 function Helpers.TrioResume(trio, escape, log)
     for _, member in ipairs(trio) do
         local thief = member.thief
@@ -227,8 +224,7 @@ function Helpers.Logger(tag)
                 return tostring(args[i])
             end)
         end
-        -- Changed: was Logger:BasicDebug("%s", ...), which asks MCM about debug a second time and formats the line again.
-        -- The check's already done above, so it goes straight to the printing.
+        -- Logger:BasicDebug("%s", ...) asks MCM about debug a second time and formats the line again
         Logger:BasicPrint("[" .. tag .. "] " .. text, Logger.PrintTypes.DEBUG)
     end
 end
