@@ -253,19 +253,75 @@ local GondolaGithSpots = {
     { E.GithGondola5, -46.64875793457, 51.216796875, -75.075157165527 },
 }
 
----Gondola Disembark
--- Started from the ferry flag, and again on load if a save cut it off. Walking to where they already are does nothing
-local function GondolaDisembark()
-    if not EncounterOn(4) then
+local GondolaGith = {}
+for _, spot in ipairs(GondolaGithSpots) do
+    GondolaGith[spot[1]] = true
+end
+
+-- Gith won't start combat unless the player attacks them or the gondola docks
+local function GondolaGithCanFight(canFight)
+    for gith in pairs(GondolaGith) do
+        Osi.SetCanJoinCombat(gith, canFight)
+    end
+end
+
+-- Vanilla's DBs for where the lift's headed and if it's still going
+local function GondolaAtTop()
+    return #Osi.DB_CRE_Dungeon_ElevatorPosition:Get(nil, E.GondolaTop, "Up") > 0 and #Osi.DB_CRE_Dungeon_ElevatorMoving:Get(nil) == 0
+end
+
+-- Prepared before combat so it's present for initiative rolls
+local function GondolaPrepared()
+    if not GetEventState("GondolaSpotted") then
         return
     end
-    Ext.Timer.WaitFor(19000, function()
-        if Osi.IsInCombat(E.GithGondola1) == 0 then
-            for _, spot in ipairs(GondolaGithSpots) do
-                MoveTo(spot[1], spot[2], spot[3], spot[4], "Walk")
+    SetEventState("GondolaSpotted", nil)
+    Log("Gondola gith were spotted, party's prepared")
+    PreparedBoost(12)
+end
+
+---Gondola Disembark
+local function GondolaDisembark()
+    if not GetEventState("GondolaRiding") then
+        return
+    end
+    GondolaPrepared()
+    Ext.Timer.WaitFor(100, function()
+        SetEventState("GondolaRiding", nil)
+        SetEventState("GondolaAttacked", nil)
+        GondolaGithCanFight(1)
+        if not EncounterOn(4) then
+            return
+        end
+        for gith in pairs(GondolaGith) do
+            if Osi.IsInCombat(gith) == 1 then
+                Log("Gondola's at the top, gith are already fighting so they stay put")
+                return
             end
         end
+        Log("Gondola's at the top, gith getting off")
+        for _, spot in ipairs(GondolaGithSpots) do
+            MoveTo(spot[1], spot[2], spot[3], spot[4], "Walk")
+        end
     end)
+end
+
+-- Hit on the way up, they fight back from the gondola (in reality combat just starts but waits on the gondola finishing its arrival)
+function CRE.GondolaAttacked(defender)
+    if GetEventState("GondolaRiding") and not GetEventState("GondolaAttacked") and GondolaGith[UUID(defender)] then
+        SetEventState("GondolaAttacked", true)
+        Log("Gondola gith attacked on the way up, they can fight now")
+        GondolaPrepared()
+        Ext.Timer.WaitFor(100, function()
+            GondolaGithCanFight(1)
+        end)
+    end
+end
+
+function CRE.GondolaDocked(platform, event)
+    if event == "CRE_Dungeon_ElevatorMoved" and UUID(platform) == E.GondolaPlatform and #Osi.DB_CRE_Dungeon_ElevatorPosition:Get(nil, E.GondolaTop, "Up") > 0 then
+        GondolaDisembark()
+    end
 end
 
 -- Gondola gith get off once the ferry first goes up, and everyone near the lever gets a roll to spot them
@@ -274,15 +330,13 @@ local function GondolaArrives()
         return
     end
     Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
-    GondolaDisembark()
-    Log("Ferry went up, gondola gith getting off")
-    Ext.Timer.WaitFor(9000, function()
-        -- Used to be the host only, now it's everyone close by like the other ambushes
-        for _, player in ipairs(PlayersNear(E.GondolaLever, 30)) do
-            Log("%n rolls Perception for the gondola gith", player)
-            Osi.RequestPassiveRoll(player, E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
-        end
-    end)
+    SetEventState("GondolaRiding", true)
+    GondolaGithCanFight(0)
+    Log("Ferry went up, gondola gith riding up")
+    for _, player in ipairs(PlayersNear(E.GondolaLever, 30)) do
+        Log("%n rolls Perception for the gondola gith", player)
+        Osi.RequestPassiveRoll(player, E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
+    end
 end
 
 local FerryActive = UUID(Flags.FerryActive)
@@ -295,19 +349,19 @@ end
 
 --Gondola Flag Set
 function CRE.GondolaFight(object)
-    if UUID(object) == E.GithGondola1 then
+    if GondolaGith[UUID(object)] then
         Log("Gondola gith in combat")
         Osi.SetFlag(Flags.GithGondola, Null, 0, 1)
+        GondolaPrepared()
     end
 end
 
 function CRE.GondolaRollResult(roller, resultType)
     Log("Gondola roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        -- Only whoever spotted them gets the line now, same as Gish'ra
         local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
         Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), userID)
-        PreparedBoost(12)
+        SetEventState("GondolaSpotted", true)
     end
 end
 
@@ -743,9 +797,12 @@ local function ResumeInterruptedEvents()
         and Osi.IsEnemy(E.GithTroop1, E.DeathShephard) == 0 then
         MountainArmyMarch()
     end
-    -- Gondola gith: ferry went up but the save happened before they walked off
-    if Osi.GetFlag(Flags.FerryActive, Null) == 1 and Osi.IsDead(E.GithGondola1) == 0 then
+    -- Gondola gith: saved after it got to the top but before they got off
+    if GetEventState("GondolaRiding") and GondolaAtTop() then
         GondolaDisembark()
+    elseif GetEventState("GondolaRiding") then
+        -- Saved mid-ride, check for if they were attacked by players
+        GondolaGithCanFight(GetEventState("GondolaAttacked") and 1 or 0)
     end
     -- Added: Team Trajectile, one got saved halfway through running off.
     TrioResume(Trio, TrioEscape, Log)
@@ -770,6 +827,10 @@ function CRE.OnEnteredCombat(object)
     -- Changed: gets who's entering now, not the fight.
     -- CRE.PrisonBreakFight(combat)     -- 10
     CRE.PrisonBreakFight(object)     -- 10
+end
+
+function CRE.OnAttackedBy(defender)
+    CRE.GondolaAttacked(defender) -- 4
 end
 
 function CRE.OnCombatRoundStarted(combatGuid, round)
@@ -828,6 +889,10 @@ end
 
 function CRE.OnFlagSet(flag)
     CRE.FerryFlagSet(flag) -- 4
+end
+
+function CRE.OnPlatformMovementFinished(platform, event)
+    CRE.GondolaDocked(platform, event) -- 4
 end
 
 function CRE.OnEntityEvent(object, event)
