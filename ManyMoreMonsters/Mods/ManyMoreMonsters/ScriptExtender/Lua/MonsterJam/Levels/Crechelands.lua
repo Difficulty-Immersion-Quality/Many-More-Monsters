@@ -479,9 +479,9 @@ end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
 
--- What she says on each round's turn, in order. Round 2 calls in more hands
-local MadHandPunLines = { "MMM_HANDPUN5", "MMM_20MOREHANDS", "MMM_HANDPUN1", "MMM_HANDPUN2", "MMM_HANDPUN3", "MMM_HANDPUN4", "MMM_HANDPUN6" }
-local MadHandPuns = {} -- rounds with a pun waiting to be said
+-- One random pun on each of her turns, no repeats till she's said them all. The extra hands line gets its own turn on round 2
+local MadHandPunLines = { "MMM_HANDPUN1", "MMM_HANDPUN2", "MMM_HANDPUN3", "MMM_HANDPUN4", "MMM_HANDPUN5", "MMM_HANDPUN6" }
+local MadHandPunsLeft = {}
 
 -- The hands running about are in Common/Patrols.lua
 
@@ -499,39 +499,35 @@ local function MadHandPunRound(combatGuid, round)
     if Osi.CombatGetGuidFor(E.MadHandSorc) ~= combatGuid then
         return
     end
-    if MadHandPunLines[round] then
-        MadHandPuns[round] = true
+    -- No extra hands if she joins the ongoing three way because it's massive as is
+    if round == 1 then
+        running.MadHandFromStart = true
+    elseif round == 2 and running.MadHandFromStart then
+        running.MoreHands = true
     end
 end
 
 CRE.MadHandPunRound = MadHandPunRound
 
--- TODO: Check if silenced and then don't set the pun to 0
--- TODO: When she runs out of puns, clear the 0s but don't allow the extra hands to SetOnStage... or do allow it?
--- TODO: Actually, make a pool and have them used randomly.
 function CRE.MadHandTurn(object)
     if UUID(object) ~= E.MadHandSorc then
         return
     end
-    local queued = {}
-    for round = 1, #MadHandPunLines do
-        if MadHandPuns[round] then
-            table.insert(queued, round)
-        end
-    end
-    Log("Mad Hand's turn, puns queued for rounds: %s", #queued > 0 and table.concat(queued, ", ") or "none")
-    -- Says the earliest one waiting
-    local round = queued[1]
-    if not round then
+    if running.MoreHands then
+        running.MoreHands = nil
+        Log("Mad Hand calls in more hands")
+        SpeakOverhead(E.MadHandSorc, "MMM_20MOREHANDS")
+        Ext.Timer.WaitFor(3000, MadHandSummon)
         return
     end
-    SpeakOverhead(E.MadHandSorc, MadHandPunLines[round])
-    Ext.Timer.WaitFor(3000, function()
-        if round == 2 then
-            MadHandSummon()
+    if #MadHandPunsLeft == 0 then
+        for i, line in ipairs(MadHandPunLines) do
+            MadHandPunsLeft[i] = line
         end
-        MadHandPuns[round] = nil
-    end)
+    end
+    local line = table.remove(MadHandPunsLeft, Ext.Math.Random(1, #MadHandPunsLeft))
+    Log("Mad Hand's turn: %s, %s left", line, #MadHandPunsLeft)
+    SpeakOverhead(E.MadHandSorc, line)
 end
 
 -- ==================================== 12. Dawnmaster Vaseid ====================================

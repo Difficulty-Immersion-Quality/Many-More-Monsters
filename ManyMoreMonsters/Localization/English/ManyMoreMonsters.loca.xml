@@ -208,6 +208,9 @@
 	<!-- "MMM_Shout_MassDimensionDoor" --> <content contentuid="h685ff502g32cbg47b2g8a69ga9eeff1a6669" version="1">Mass Dimension Door</content>
 	<!-- "MMM_Shout_MassDimensionDoor" --> <content contentuid="he30eef3fg2928g459bg87d1gc5fb3822eb7e" version="1">The best way to run away.</content>
 
+    <!-- "MMM_Shout_AwakenClaws" --> 	   <content contentuid="h3785058agb7c8g41fag9811gcaa2b415be62" version="1">Still Thy Hands</content>
+	<!-- "MMM_Shout_AwakenClaws" --> 	   <content contentuid="h743f069dg7727g4a22gb58cg7d46fa7a2fed" version="1">&lt;LSTag Type="Status" Tooltip="STUNNED"&gt;Stun&lt;/LSTag&gt; enemies within [1].</content>
+
 	<!-- "MMM_Zone_MindBlast_MindFlayer_Weakened" --> 	<content contentuid="h29594e08gc49bg4558ga2bfg863f2ed53f86" version="1">Weakened Mind Blast</content>
 	<!-- "MMM_Zone_MindBlast_MindFlayer_Weakened" --> 	<content contentuid="h7f32d08dgdf62g4edagacccg9a3f88aaa0a5" version="1">Spew forth a conical wave of psychic energy.</content>
 	<!-- "MMM_Target_Tentacles_MindFlayer_Weakened" --> <content contentuid="h5cf1cc21g530cg4683ga782g7cf06e38fdfb" version="1">Weakened Tentacle Whip</content>
