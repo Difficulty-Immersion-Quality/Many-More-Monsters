@@ -4,7 +4,7 @@
 -- When they leave combat patrols just resume what they were doing without issue, destinations get saved and they'll continue from where they left off.
 -- The game itself tries to continue their movement and it's wonky AF (e.g. rubber banding/teleporitng/walking very fast), so it gets wiped on load via Osi.PurgeOsirisQueue.
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
 local UUID       = Helpers.UUID
@@ -527,9 +527,16 @@ end
 
 -- ==================================== Runner - Start & Stop
 
+-- Changed: reads the saved destination once instead of twice.
+--[[
 local function StartPatrol(patrol)
     Log("Patrol starting: %n, heading for destination %s", patrol.members[1], StoredPatrolDestination(patrol))
     PatrolDeezNuts(patrol, StoredPatrolDestination(patrol))
+end]]
+local function StartPatrol(patrol)
+    local index = StoredPatrolDestination(patrol)
+    Log("Patrol starting: %n, heading for destination %s", patrol.members[1], index)
+    PatrolDeezNuts(patrol, index)
 end
 
 -- Yeet all

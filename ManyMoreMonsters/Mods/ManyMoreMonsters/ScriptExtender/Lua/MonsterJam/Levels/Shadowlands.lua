@@ -1,6 +1,6 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
@@ -9,7 +9,7 @@ local E        = Encounters.Level("SCL")
 local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
-local Tags     = Data.Tags
+-- local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
@@ -17,19 +17,20 @@ local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead     = Helpers.CountDead
+-- local CountDead     = Helpers.CountDead
 local AllDead       = Helpers.AllDead
-local InList        = Helpers.InList
+-- local InList        = Helpers.InList
 local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
 local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
-local MarchIn       = Patrols.MarchIn
-local OnLevel       = Helpers.OnLevel("SCL_Main_A")
+-- local MarchIn       = Patrols.MarchIn
+-- local OnLevel       = Helpers.OnLevel("SCL_Main_A")
 local EncounterOn   = Encounters.EncounterOn("SCL")
 local Log           = Helpers.Logger("SCL")
 
@@ -59,18 +60,27 @@ local function InitiateMonstersShadowlands()
     end
 end
 
-local TrajectileTrio = { E.Adam2, E.Liam2, E.Mike2 }
+-- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
+}
 
+-- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
+-- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
+-- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
 local function ModifyMonstersShadowlands()
     local trioOut = EncounterOn(14) and
         Osi.GetFlag(Flags.Act1bAdam, Null) == 1 and
         Osi.GetFlag(Flags.Act1bMike, Null) == 1 and
-        Osi.GetFlag(Flags.Act1bLiam, Null) == 1 and
-        Osi.GetFlag(Flags.Act2Adam, Null) == 0 and
-        Osi.GetFlag(Flags.Act2Mike, Null) == 0 and
-        Osi.GetFlag(Flags.Act2Liam, Null) == 0
-    for _, thief in ipairs(TrajectileTrio) do
-        Osi.SetOnStage(thief, trioOut and 1 or 0)
+        Osi.GetFlag(Flags.Act1bLiam, Null) == 1
+    for _, member in ipairs(Trio) do
+        if not trioOut then
+            Osi.SetOnStage(member.thief, 0)
+        elseif Osi.GetFlag(member.flag, Null) == 0 then
+            Osi.SetOnStage(member.thief, 1)
+        end
     end
     -- TODO: Restore this pixie for the thief trio? For now they're just arbitrarily immune to the shadowcurse directly in their stat entries.
     -- if trioOut then
@@ -390,7 +400,10 @@ SCL.RelightGraveyardTorches = RelightGraveyardTorches
 function SCL.BalthazarAttacked(defender, attackerOwner)
     if UUID(defender) == E.BalthazarEvent1 then
         Log("%n attacked Balthazar and loses their turn", attackerOwner)
-        Osi.UseSpell(E.BalthazarEvent1, "CURSE_SKIP_TURN", attackerOwner)
+        -- Was UseSpell with CURSE_SKIP_TURN, but that's a status, not a spell, so nothing happened. CURSE_SKIP_TURN itself
+        -- only makes you save every turn, CURSE_SKIPPED_TURN is the one that actually takes your turn.
+		  -- Note that CURSE_SKIPPED_TURN runs BreakConcentration(), in case you don't want that.
+        Osi.ApplyStatus(attackerOwner, "CURSE_SKIPPED_TURN", 6, 1, E.BalthazarEvent1)
     end
 end
 
@@ -484,7 +497,7 @@ local function BalthazarEventMausoleum()
     Ext.Timer.WaitFor(500, function()
         Osi.SetOnStage(E.BalthazarEvent2, 1)
         Osi.PlayEffect(E.BalthazarEvent2, RiseEffect, "", 4)
-        local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324, 31.7490234375, 70.596000671387, 1)
+        local SkeletonSpawnAura = Osi.PlayLoopEffectAtPosition("05e6b214-4477-644e-5c88-ac9a488bdc1e", -155.55741882324, 31.7490234375, 70.596000671387, 1) --[[@as INTEGER64]]
         Ext.Timer.WaitFor(3000, function()
             SpeakOverhead(E.BalthazarEvent2, "MMM_BALTHAZARSPEAK2")
             Ext.Timer.WaitFor(4000, function()
@@ -545,12 +558,7 @@ end
 
 SCL.ThiefPixieLeaves = ThiefPixieLeaves
 
--- They get knocked down, get back up and run for it
-local Trio = {
-    { thief = E.Adam2, flag = Flags.Act2Adam, name = "Adam" },
-    { thief = E.Liam2, flag = Flags.Act2Liam, name = "Liam" },
-    { thief = E.Mike2, flag = Flags.Act2Mike, name = "Mike" },
-}
+-- Trio's up top now, ModifyMonstersShadowlands needs it.
 local TrioEscape = { -279.90866088867, -31.235313415527, -888.38409423828 }
 
 function SCL.TrajectileDied(character)
@@ -589,11 +597,17 @@ local function ResumeInterruptedEvents()
     if Osi.IsOnStage(E.EllieMay) == 1 then
         Osi.SetHasDialog(E.EllieMay, 1)
     end
+    -- Added: Team Trajectile, one got saved halfway through running off.
+    TrioResume(Trio, TrioEscape, Log)
 end
 
 -- ==================================== Listeners ====================================
 
+--[[
 function SCL.OnEnteredCombat(object, combat)
+    SCL.ZombieChatterFight(object) -- 11
+end]]
+function SCL.OnEnteredCombat(object)
     SCL.ZombieChatterFight(object) -- 11
 end
 
@@ -605,7 +619,11 @@ function SCL.OnAttackedBy(defender, attackerOwner)
     SCL.BalthazarAttacked(defender, attackerOwner) -- 11
 end
 
+--[[
 function SCL.OnCombatEnded(combatGuid)
+    SCL.RelightGraveyardTorches() -- 11
+end]]
+function SCL.OnCombatEnded()
     SCL.RelightGraveyardTorches() -- 11
 end
 
@@ -619,6 +637,7 @@ function SCL.OnSaw(character, targetcharacter)
     SCL.MausoleumSeen(character, targetcharacter)   -- 13
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_UNDEADDRUIDS   = function() SCL.RaiseDruids() end,        -- 4
     MMM_DETECTION_MEAZELS        = function() SCL.MeazelsAmbush() end,      -- 6
@@ -641,7 +660,14 @@ local RollHandlers = {
     ChildWrathRoll = function(roller, resultType) SCL.ChildWraithRollResult(roller, resultType) end, -- 7
 }
 
+--[[
 function SCL.OnRollResult(eventName, roller, rollsubject, resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
+    end
+end]]
+function SCL.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
         handler(roller, resultType)
@@ -653,7 +679,11 @@ function SCL.OnUseStarted(character, item)
     SCL.SquirrelChest(item)             -- 8
 end
 
+--[[
 function SCL.OnDestroyedBy(item, destroyer)
+    SCL.SquirrelChest(item) -- 8
+end]]
+function SCL.OnDestroyedBy(item)
     SCL.SquirrelChest(item) -- 8
 end
 
@@ -677,6 +707,15 @@ function SCL.Load()
     ToiletGuyTrigger()
     -- PixieTalking()
     ResumeInterruptedEvents()
+end
+
+-- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+-- The toilet guy only gets sat down when his own box changes, nobody's checked what Use does if he's already sat there.
+function SCL.OnSettingSaved(settingId)
+    ModifyMonstersShadowlands()
+    if settingId == "SCL_2" then
+        ToiletGuyTrigger()
+    end
 end
 
 -- ==================================== Return ====================================

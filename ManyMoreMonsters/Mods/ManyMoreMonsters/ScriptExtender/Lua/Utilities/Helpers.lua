@@ -1,5 +1,5 @@
 -- ==================================== Helpers ====================================
--- Load with: local Helpers = Ext.Require("MonsterJam/Common/Helpers.lua")
+-- Load with: local Helpers = Ext.Require("Utilities/Helpers.lua")
 
 local Data = Ext.Require("MonsterJam/Common/Data.lua")
 
@@ -32,8 +32,8 @@ Helpers.UUID = UUID
 -- Gives the party MMM_PREPARED for the given number of turns, for when they spot an ambush coming
 
 function Helpers.PreparedBoost(duration)
-    for _, row in ipairs(Osi.DB_Players:Get(nil)) do
-        Osi.ApplyStatus(row[1], "MMM_PREPARED", duration, 1, row[1])
+    for _, player in ipairs(Helpers.Players()) do
+        Osi.ApplyStatus(player, "MMM_PREPARED", duration, 1, player)
     end
 end
 
@@ -60,7 +60,7 @@ end
 function Helpers.InList(list, character)
     local id = UUID(character)
     for i = 1, #list do
-        if sub(list[i], -36) == id then
+        if UUID(list[i]) == id then
             return true
         end
     end
@@ -79,10 +79,10 @@ end
 
 function Helpers.PlayersNear(object, range)
     local near = {}
-    for _, row in ipairs(Osi.DB_Players:Get(nil)) do
-        local distance = Osi.GetDistanceTo(object, row[1])
+    for _, player in ipairs(Helpers.Players()) do
+        local distance = Osi.GetDistanceTo(object, player)
         if distance and distance <= range then
-            near[#near + 1] = row[1]
+            near[#near + 1] = player
         end
     end
     return near
@@ -92,7 +92,8 @@ end
 
 function Helpers.OnLevel(level)
     return function()
-        return Osi.GetRegion(Osi.GetHostCharacter()) == level
+        local host = Osi.GetHostCharacter() --[[@as GUIDSTRING]]
+        return Osi.GetRegion(host) == level
     end
 end
 
@@ -133,6 +134,26 @@ end
 
 local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
 
+-- Added: the getting up and legging it half of TrioRunsOff, split out so TrioResume can finish one a save cut off.
+local function RunForIt(member, escape)
+    local thief = member.thief
+    Ext.Timer.WaitFor(2000, function()
+        Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
+        Helpers.SpeakOverhead(thief, member.bark)
+        Osi.ApplyStatus(thief, "MMM_IGNOREAOO", 60, 1, "")
+        Ext.Timer.WaitFor(2500, function()
+            -- Second nudge in case the first move got interrupted
+            Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
+            Ext.Timer.WaitFor(4000, function()
+                Osi.PlayEffect(thief, TrioPoof, "", 1)
+                Ext.Timer.WaitFor(500, function()
+                    Osi.SetOnStage(thief, 0)
+                end)
+            end)
+        end)
+    end)
+end
+
 function Helpers.TrioRunsOff(character, trio, escape, log)
     local uuid = UUID(character)
     for _, member in ipairs(trio) do
@@ -143,22 +164,22 @@ function Helpers.TrioRunsOff(character, trio, escape, log)
             Osi.SetCanFight(thief, 0)
             Osi.Resurrect(thief, "", 0)
             Osi.AddBoosts(thief, "Invulnerable", "", thief)
-            Ext.Timer.WaitFor(2000, function()
-                Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
-                Helpers.SpeakOverhead(thief, "MMM_" .. string.upper(member.name) .. "RUNAWAY1")
-                Osi.ApplyStatus(thief, "MMM_IGNOREAOO", 60, 1, "")
-                Ext.Timer.WaitFor(2500, function()
-                    -- Second nudge in case the first move got interrupted
-                    Osi.CharacterMoveToPosition(thief, escape[1], escape[2], escape[3], "Sprint", "", 0)
-                    Ext.Timer.WaitFor(4000, function()
-                        Osi.PlayEffect(thief, TrioPoof, "", 1)
-                        Ext.Timer.WaitFor(500, function()
-                            Osi.SetOnStage(thief, 0)
-                        end)
-                    end)
-                end)
-            end)
+            RunForIt(member, escape)
             return
+        end
+    end
+end
+
+-- Added, for ResumeInterruptedEvents: the run-off's timers don't survive a load, so one saved halfway through has
+-- their flag set but is still out. Not fighting and invulnerable again (same as the bugbear's resume), then off they go.
+function Helpers.TrioResume(trio, escape, log)
+    for _, member in ipairs(trio) do
+        local thief = member.thief
+        if Osi.GetFlag(member.flag, Data.Null) == 1 and Osi.IsOnStage(thief) == 1 then
+            log("Team Trajectile: %s got saved mid run-off, finishing it", member.name)
+            Osi.SetCanFight(thief, 0)
+            Osi.AddBoosts(thief, "Invulnerable", "", thief)
+            RunForIt(member, escape)
         end
     end
 end
@@ -206,7 +227,9 @@ function Helpers.Logger(tag)
                 return tostring(args[i])
             end)
         end
-        Logger:BasicDebug("%s", "[" .. tag .. "] " .. text)
+        -- Changed: was Logger:BasicDebug("%s", ...), which asks MCM about debug a second time and formats the line again.
+        -- The check's already done above, so it goes straight to the printing.
+        Logger:BasicPrint("[" .. tag .. "] " .. text, Logger.PrintTypes.DEBUG)
     end
 end
 

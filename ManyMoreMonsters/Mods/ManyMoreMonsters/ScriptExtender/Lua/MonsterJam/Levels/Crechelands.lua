@@ -1,6 +1,6 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
@@ -9,7 +9,7 @@ local E        = Encounters.Level("CRE")
 local Null     = Data.Null
 local Factions = Data.Factions
 local Flags    = Data.Flags
-local Tags     = Data.Tags
+-- local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
@@ -17,16 +17,17 @@ local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
-local CountDead     = Helpers.CountDead
-local AllDead       = Helpers.AllDead
-local InList        = Helpers.InList
+-- local CountDead     = Helpers.CountDead
+-- local AllDead       = Helpers.AllDead
+-- local InList        = Helpers.InList
 local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
-local MessageBox    = Helpers.MessageBox
+-- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
 local OnLevel       = Helpers.OnLevel("CRE_Main_A")
@@ -52,18 +53,27 @@ local function InitiateMonstersCreche()
     end
 end
 
-local TrajectileTrio = { E.Adam1b, E.Liam1b, E.Mike1b }
+-- They get knocked down, get back up and run for it
+local Trio = {
+    { thief = E.Adam1b, flag = Flags.Act1bAdam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam1b, flag = Flags.Act1bLiam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike1b, flag = Flags.Act1bMike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
+}
 
+-- Changed: each one now goes by their own flag. Before, one of them running off hid all three on the next load,
+-- with the other two's flags never set, so the next act's trio never showed up. One whose flag's set gets left
+-- alone: they've either gone already, or a save cut their run-off short and ResumeInterruptedEvents finishes it.
 local function ModifyMonstersCreche()
     local trioOut = EncounterOn(5) and
         Osi.GetFlag(Flags.Act1Adam, Null) == 1 and
         Osi.GetFlag(Flags.Act1Mike, Null) == 1 and
-        Osi.GetFlag(Flags.Act1Liam, Null) == 1 and
-        Osi.GetFlag(Flags.Act1bAdam, Null) == 0 and
-        Osi.GetFlag(Flags.Act1bLiam, Null) == 0 and
-        Osi.GetFlag(Flags.Act1bMike, Null) == 0
-    for _, thief in ipairs(TrajectileTrio) do
-        Osi.SetOnStage(thief, trioOut and 1 or 0)
+        Osi.GetFlag(Flags.Act1Liam, Null) == 1
+    for _, member in ipairs(Trio) do
+        if not trioOut then
+            Osi.SetOnStage(member.thief, 0)
+        elseif Osi.GetFlag(member.flag, Null) == 0 then
+            Osi.SetOnStage(member.thief, 1)
+        end
     end
 end
 
@@ -80,12 +90,14 @@ end
 local CrecheGith = {
     E.GithTroop1, E.GithTroop2, E.GithTroop3, E.GithTroop4, E.GithTroop5,
     E.GithGondola1, E.GithGondola2, E.GithGondola3, E.GithGondola4, E.GithGondola5,
-    E.GithCathGuard1, E.GithCathGuard2, E.GithCathGuard3, E.GithCathGuard4, E.GithCathGuard5,
+    -- GithCathGuards aren't placed anywhere, see Encounters.lua
+    -- E.GithCathGuard1, E.GithCathGuard2, E.GithCathGuard3, E.GithCathGuard4, E.GithCathGuard5,
 }
 
 --If Gith are hostile
 local function HostileGith()
-    if (Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
+    local host = Osi.GetHostCharacter() --[[@as CHARACTER]]
+    if (Osi.QuestUpdateIsUnlocked(host, "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 0) then
         Log("Gith are hostile, switching factions")
         for _, gith in ipairs(CrecheGith) do
             Osi.SetFaction(gith, Factions.HostileGith)
@@ -109,25 +121,35 @@ local ChickenKicks = {
 local KickAnimation = "CMBT_Melee_RHand_01_Attack_f4ac302b-1569-404f-bd52-1fe443e265df"
 
 --Chicken Event 2
-local function MountainChickenSoccer()
-    if not OnLevel() then
+-- Added a running guard like ChickenKillTimer's: the kicking loop below clears it when it stops, and
+-- MountainChickenSoccer won't start a second loop while one's going. Kicks the same as before.
+local function KickChicken()
+    if not OnLevel() or
+        MountainChickenTracker ~= 0 or
+        Osi.IsDead(E.MountainGob1) == 1 or
+        Osi.IsDead(E.MountainChicken) == 1 or
+        Osi.IsOnStage(E.MountainChicken) == 0 then
+        running.ChickenSoccer = nil
         return
     end
-    if MountainChickenTracker == 0 and
-        Osi.IsDead(E.MountainGob1) == 0 and
-        Osi.IsDead(E.MountainChicken) == 0 and
-        Osi.IsOnStage(E.MountainChicken) == 1 then
-        Ext.Timer.WaitFor(1000, function()
-            local kick = ChickenKicks[Ext.Math.Random(1, #ChickenKicks)]
-            Osi.CharacterMoveToPosition(E.MountainChicken, kick[1], kick[2], kick[3], "Sprint", "", 0)
-            MountainChickenSoccer()
-            if kick.kicker then
-                Ext.Timer.WaitFor(600, function()
-                    Osi.PlayAnimation(kick.kicker, KickAnimation, "")
-                end)
-            end
-        end)
+    Ext.Timer.WaitFor(1000, function()
+        local kick = ChickenKicks[Ext.Math.Random(1, #ChickenKicks)]
+        Osi.CharacterMoveToPosition(E.MountainChicken, kick[1], kick[2], kick[3], "Sprint", "", 0)
+        KickChicken()
+        if kick.kicker then
+            Ext.Timer.WaitFor(600, function()
+                Osi.PlayAnimation(kick.kicker, KickAnimation, "")
+            end)
+        end
+    end)
+end
+
+local function MountainChickenSoccer()
+    if running.ChickenSoccer then
+        return
     end
+    running.ChickenSoccer = true
+    KickChicken()
 end
 
 --Chicken Kill Timer
@@ -143,6 +165,14 @@ local function ChickenKillTimer()
                 Osi.ApplyDamage(E.MountainChicken, 40, "Piercing", E.MountainGob1)
             end
         end)
+    end
+end
+
+-- Added: pulled out of Load so OnSettingSaved can start it too.
+local function ChickenEvents()
+    if EncounterOn(1) then
+        MountainChickenSoccer()
+        ChickenKillTimer()
     end
 end
 
@@ -238,7 +268,7 @@ local function GondolaDisembark()
     end)
 end
 
--- Gondola gith get off once the ferry first goes up, and the host gets a roll to spot them
+-- Gondola gith get off once the ferry first goes up, and everyone near the lever gets a roll to spot them
 local function GondolaArrives()
     if not EncounterOn(4) or Osi.GetFlag(Flags.GithGondola, Null) == 1 then
         return
@@ -247,7 +277,11 @@ local function GondolaArrives()
     GondolaDisembark()
     Log("Ferry went up, gondola gith getting off")
     Ext.Timer.WaitFor(9000, function()
-        Osi.RequestPassiveRoll(Osi.GetHostCharacter(), E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
+        -- Used to be the host only, now it's everyone close by like the other ambushes
+        for _, player in ipairs(PlayersNear(E.GondolaLever, 30)) do
+            Log("%n rolls Perception for the gondola gith", player)
+            Osi.RequestPassiveRoll(player, E.GithGondola1, "SkillCheckRoll", "Perception", DCs.Act1VeryHard, 0, "GondolaRoll")
+        end
     end)
 end
 
@@ -267,22 +301,19 @@ function CRE.GondolaFight(object)
     end
 end
 
-function CRE.GondolaRollResult(resultType)
-    Log("Gondola roll: %s", resultType == 1 and "spotted" or "missed")
+function CRE.GondolaRollResult(roller, resultType)
+    Log("Gondola roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        Channels.LogToPlayerOverhead:Broadcast(Ext.Loca.GetTranslatedString(Text.GondolaGith))
+        -- Only whoever spotted them gets the line now, same as Gish'ra
+        local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
+        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), userID)
         PreparedBoost(30)
     end
 end
 
 -- ==================================== 5. Team Trajectile event #2 ====================================
 
--- They get knocked down, get back up and run for it
-local Trio = {
-    { thief = E.Adam1b, flag = Flags.Act1bAdam, name = "Adam" },
-    { thief = E.Liam1b, flag = Flags.Act1bLiam, name = "Liam" },
-    { thief = E.Mike1b, flag = Flags.Act1bMike, name = "Mike" },
-}
+-- Trio's up top now, ModifyMonstersCreche needs it.
 local TrioEscape = { 92.672912597656, -7.9482421875, -12.47047328949 }
 
 function CRE.TrajectileDied(character)
@@ -318,7 +349,8 @@ CRE.GishraAmbush = GishraAmbush
 function CRE.GishraRollResult(roller, resultType)
     Log("Gish'ra roll by %n: %s", roller, resultType == 1 and "spotted" or "missed")
     if resultType == 1 then
-        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), Osi.GetReservedUserID(roller))
+        local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
+        Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), userID)
         PreparedBoost(18)
         for _, gishra in ipairs(Gishras) do
             Osi.RemoveStatus(gishra, "INVISIBLE", "")
@@ -374,6 +406,8 @@ local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
 local CheckpointGith = { E.CrecheCheckpoint, E.CheckpointRaider, E.CheckpointArdent, E.CheckpointWarrior }
 
+-- Changed: nothing uses this any more, see PrisonBreakFight below. Safe to delete.
+--[[
 local function Fighting(characters, combatGuid)
     for _, character in ipairs(characters) do
         if Osi.CombatGetGuidFor(character) == combatGuid then
@@ -381,17 +415,25 @@ local function Fighting(characters, combatGuid)
         end
     end
     return false
+end]]
+
+-- Changed: this used to run for everyone entering any fight on the level, asking MCM, the save and up to seven
+-- Osiris queries each time. Now it only goes past one table lookup when it's one of the checkpoint gith or prisoners
+-- themselves, and since they're the ones entering, the fight's theirs without checking. For 10 getting ticked on
+-- while they're already fighting, PrisonBreakResume catches it on the tick (OnSettingSaved) or on load.
+local PrisonBreakers = {
+    [E.CrecheCheckpoint] = true, [E.CheckpointRaider] = true, [E.CheckpointArdent] = true, [E.CheckpointWarrior] = true,
+    [E.Prisoner1] = true, [E.Prisoner2] = true, [E.Prisoner3] = true,
+}
+
+-- The save's checked first, once they've broken out it's set for good and it's cheaper than asking MCM
+local function PrisonBreakPending()
+    return not GetEventState("PrisonBreak") and EncounterOn(10)
 end
 
 -- If the gith are chill and the prisoners are attacked the gith will help you kill them
 -- TODO: Gith should be unhappy with this, temporary hostile and shit, or at the very least have dead body loot be stealing?
-function CRE.PrisonBreakFight(combatGuid)
-    if not EncounterOn(10) or GetEventState("PrisonBreak") then
-        return
-    end
-    if not Fighting(CheckpointGith, combatGuid) and not Fighting(GithPrisoners, combatGuid) then
-        return
-    end
+local function GithPrisonBreak()
     -- Any living checkpoint gith will do, so it still counts if the main guard gets nuked before combat
     local gith
     for _, character in ipairs(CheckpointGith) do
@@ -414,6 +456,25 @@ function CRE.PrisonBreakFight(combatGuid)
         end
     end)
     SpeakOverhead(E.Prisoner1, "MMM_CRECHEPRISONBREAK")
+end
+
+function CRE.PrisonBreakFight(object)
+    if PrisonBreakers[UUID(object)] and PrisonBreakPending() then
+        GithPrisonBreak()
+    end
+end
+
+-- 10 ticked on while one of them's already fighting
+local function PrisonBreakResume()
+    if not PrisonBreakPending() then
+        return
+    end
+    for character in pairs(PrisonBreakers) do
+        if Osi.IsInCombat(character) == 1 then
+            GithPrisonBreak()
+            return
+        end
+    end
 end
 
 -- ==================================== 11. Mad Hand sorcerer ====================================
@@ -491,7 +552,10 @@ local DawnmasterJudgements = {
     { "Dror Ragzlin", 1, function() return Osi.IsDead(E.DrorRagzlin) == 0 end },
     { "Hag, Mayrina died", 1, function() return Osi.GetFlag(Flags.MayrinaDied, Osi.GetHostCharacter()) == 1 end },
     { "Hag, Mayrina taken", 1, function() return Osi.GetFlag(Flags.HagTookMother, Osi.GetHostCharacter()) == 1 end },
-    { "Gith peaceful", -1, function() return Osi.QuestUpdateIsUnlocked(Osi.GetHostCharacter(), "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 1 end },
+    { "Gith peaceful", -1, function()
+        local host = Osi.GetHostCharacter() --[[@as CHARACTER]]
+        return Osi.QuestUpdateIsUnlocked(host, "ORI_Avatar_Laezel", "ResolvedPeaceCreche") == 1
+    end },
     { "Myconids", 1, function() return Osi.IsDead(E.MyconidSovereign) == 1 end },
     { "Noblestalk", 1, function() return Osi.GetFlag(Flags.AteMushroom, Osi.GetHostCharacter()) == 1 end },
     { "Nere", 1, function() return Osi.GetFlag(Flags.SidedDrow, Osi.GetHostCharacter()) == 1 end },
@@ -583,13 +647,23 @@ function CRE.DawnmasterTurn(object)
     local hp, called = Osi.GetHitpoints(E.Dawnmaster), GetEventState("DawnmasterCalled")
     Log("Dawnmaster's turn: %s HP, called on Lathander: %s", hp, called or false)
     if hp <= 200 and not called then
+        local rollers = {}
+        for _, player in ipairs(PlayersNear(E.Dawnmaster, 30)) do
+            if Osi.IsDead(player) == 0 then
+                rollers[#rollers + 1] = player
+            end
+        end
+        -- Nobody within 30m means nobody rolls, and the strike only gets set up from a roll.
+        -- So don't save it as called yet, he tries again next turn.
+        if #rollers == 0 then
+            Log("No one in range to roll. Trying again next turn")
+            return
+        end
         SetEventState("DawnmasterCalled", true)
         Log("Dawnmaster at half HP, calling on Lathander")
         Osi.ApplyStatus(E.Dawnmaster, "MMM_LATHANDERSBLESSING", 12, 1, E.Dawnmaster)
-        for _, player in ipairs(PlayersNear(E.Dawnmaster, 30)) do
-            if Osi.IsDead(player) == 0 then
-                Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana", DCs.Act1Challenging, 0, "DawnmasterRoll")
-            end
+        for _, player in ipairs(rollers) do
+            Osi.RequestPassiveRoll(player, E.Dawnmaster, "", "Arcana", DCs.Act1Challenging, 0, "DawnmasterRoll")
         end
     end
 end
@@ -677,15 +751,29 @@ local function ResumeInterruptedEvents()
     if Osi.GetFlag(Flags.FerryActive, Null) == 1 and Osi.IsDead(E.GithGondola1) == 0 then
         GondolaDisembark()
     end
+    -- Added: Team Trajectile, one got saved halfway through running off.
+    TrioResume(Trio, TrioEscape, Log)
+    -- Added: gith prisoners, 10 got ticked on between the save and the load while the checkpoint fight was going.
+    PrisonBreakResume()
 end
 
 
 -- ==================================== Listeners ====================================
 
+--[[
 function CRE.OnEnteredCombat(object, combat)
     CRE.MountainChickenFight(object) -- 1
     CRE.GondolaFight(object)         -- 4
-    CRE.PrisonBreakFight(combat)     -- 10
+    -- Changed: gets who's entering now, not the fight.
+    -- CRE.PrisonBreakFight(combat)     -- 10
+    CRE.PrisonBreakFight(object)     -- 10
+end]]
+function CRE.OnEnteredCombat(object)
+    CRE.MountainChickenFight(object) -- 1
+    CRE.GondolaFight(object)         -- 4
+    -- Changed: gets who's entering now, not the fight.
+    -- CRE.PrisonBreakFight(combat)     -- 10
+    CRE.PrisonBreakFight(object)     -- 10
 end
 
 function CRE.OnCombatRoundStarted(combatGuid, round)
@@ -710,6 +798,7 @@ function CRE.OnDied(character)
     CRE.DawnmasterDied(character)      -- 12
 end
 
+---@type table<string, fun(object: string, cause: string)>
 local StatusHandlers = {
     MMM_DETECTION_MOUNTAINBATTLEFIELD  = function() CRE.MountainArmyMarch() end, -- 2
     MMM_DETECTION_MOUNTAINBATTLEFIELD2 = function() CRE.MountainArmyMarch() end,
@@ -726,7 +815,7 @@ function CRE.OnStatusApplied(object, status, cause)
 end
 
 local RollHandlers = {
-    GondolaRoll      = function(_, resultType) CRE.GondolaRollResult(resultType) end,             -- 4
+    GondolaRoll      = function(roller, resultType) CRE.GondolaRollResult(roller, resultType) end, -- 4
     GishraDetectRoll = function(roller, resultType) CRE.GishraRollResult(roller, resultType) end, -- 8
     DawnmasterRoll   = function(_, resultType) CRE.DawnmasterRollResult(resultType) end,          -- 12
 }
@@ -760,12 +849,20 @@ function CRE.Load()
     end
     ModifyMonstersCreche()
     HostileGith()
-    if EncounterOn(1) then
-        MountainChickenSoccer()
-        ChickenKillTimer()
-    end
+    ChickenEvents()
     -- Pick up anything a save cut off halfway
     ResumeInterruptedEvents()
+end
+
+-- Added: runs when an MCM setting's saved, so ticking Team Trajectile or the mountain goblins back on mid-level
+-- starts them straight away. Both are safe to run again, the chicken ones won't double up.
+-- Ticking the gith prisoners on while the checkpoint fight's going breaks them out on the spot.
+function CRE.OnSettingSaved(settingId)
+    ModifyMonstersCreche()
+    ChickenEvents()
+    if settingId == "CRE_10" then
+        PrisonBreakResume()
+    end
 end
 
 -- ==================================== Return ====================================

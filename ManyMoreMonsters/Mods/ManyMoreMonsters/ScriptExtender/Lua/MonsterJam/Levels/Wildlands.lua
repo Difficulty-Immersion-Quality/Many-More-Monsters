@@ -1,6 +1,6 @@
 -- ==================================== Helpers ====================================
 
-local Helpers    = Ext.Require("MonsterJam/Common/Helpers.lua")
+local Helpers    = Ext.Require("Utilities/Helpers.lua")
 local Encounters = Ext.Require("MonsterJam/Common/Encounters.lua")
 local Patrols    = Ext.Require("MonsterJam/Common/Patrols.lua")
 local Data       = Ext.Require("MonsterJam/Common/Data.lua")
@@ -13,23 +13,24 @@ local Tags     = Data.Tags
 local DCs      = Data.DCs
 local Text     = Data.Text
 
-local SpeakOverhead = Helpers.SpeakOverhead
+-- local SpeakOverhead = Helpers.SpeakOverhead
 local UUID          = Helpers.UUID
 local PreparedBoost = Helpers.PreparedBoost
 local NeverAppeared = Helpers.NeverAppeared
 local CountDead     = Helpers.CountDead
-local AllDead       = Helpers.AllDead
+-- local AllDead       = Helpers.AllDead
 local InList        = Helpers.InList
 local Players       = Helpers.Players
 local PlayersNear   = Helpers.PlayersNear
-local DisplayName   = Helpers.DisplayName
-local Print         = Helpers.Print
+-- local DisplayName   = Helpers.DisplayName
+-- local Print         = Helpers.Print
 local Notify        = Helpers.Notify
-local MessageBox    = Helpers.MessageBox
+-- local MessageBox    = Helpers.MessageBox
 local TrioRunsOff   = Helpers.TrioRunsOff
+local TrioResume    = Helpers.TrioResume
 local MoveTo        = Patrols.MoveTo
 local MarchIn       = Patrols.MarchIn
-local OnLevel       = Helpers.OnLevel("WLD_Main_A")
+-- local OnLevel       = Helpers.OnLevel("WLD_Main_A")
 local EncounterOn   = Encounters.EncounterOn("WLD")
 local Log           = Helpers.Logger("WLD")
 
@@ -141,9 +142,9 @@ end
 
 -- They get knocked down, get back up and run for it
 local Trio = {
-    { thief = E.Adam1, flag = Flags.Act1Adam, name = "Adam" },
-    { thief = E.Liam1, flag = Flags.Act1Liam, name = "Liam" },
-    { thief = E.Mike1, flag = Flags.Act1Mike, name = "Mike" },
+    { thief = E.Adam1, flag = Flags.Act1Adam, name = "Adam", bark = "MMM_ADAMRUNAWAY1" },
+    { thief = E.Liam1, flag = Flags.Act1Liam, name = "Liam", bark = "MMM_LIAMRUNAWAY1" },
+    { thief = E.Mike1, flag = Flags.Act1Mike, name = "Mike", bark = "MMM_MIKERUNAWAY1" },
 }
 local TrioEscape = { 166.20626831055, 4.8772296905518, 265.26229858398 }
 
@@ -197,8 +198,22 @@ function WLD.GoblinAmbushRollResult(resultType)
 end
 
 -- Not spotted, so whoever sees a player first jumps them
+-- Changed: OnSaw hands over bare UUIDs now, so a set lookup does it. InList cut every goblin's UUID on every Saw.
+--[[ 
 function WLD.GoblinAmbushSpring(character, targetcharacter)
     if InList(AmbushGoblins, character) then
+        if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
+           Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
+           Log("Goblin ambush sprung on %n", targetcharacter)
+           Osi.ApplyStatus(targetcharacter, "SURPRISED", 6, 0, character)
+           RevealGoblins()
+        end
+    end
+end]]
+local IsAmbushGoblin = { [E.AmbushGob1] = true, [E.AmbushGob2] = true, [E.AmbushGob3] = true }
+
+function WLD.GoblinAmbushSpring(character, targetcharacter)
+    if IsAmbushGoblin[character] then
         if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
             Osi.UseSpell(character, "Projectile_EnsnaringStrike", targetcharacter)
             Log("Goblin ambush sprung on %n", targetcharacter)
@@ -226,7 +241,9 @@ local function SpawnOof()
     if not EncounterOn(9) or running.Oof or Osi.GetFlag(Flags.Oof, Null) == 0 or not NeverAppeared(E.Oof) then
         return
     end
-    if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
+    -- Changed: dropped the IsDead check, it's dead code and safe to delete. NeverAppeared just above already bailed if he's dead.
+    -- if (Osi.IsDead(E.Oof) == 0) and (Osi.IsInCombat(E.Zevlor) == 1) then
+    if Osi.IsInCombat(E.Zevlor) == 1 then
         running.Oof = true
         Log("Oof joins the fight")
         Osi.SetOnStage(E.Oof, 1)
@@ -373,9 +390,10 @@ end
 -- Bogsnap turns up on round 2, and the voyeur's hiding in a barrel
 WLD.ItsComplicated = ItsComplicated
 
+-- Added the EncounterOn(21) checks on both barrel ones, they started the event even with It's Complicated turned off
 function WLD.VoyeurBarrelOpened(item)
     --Destroy voyeur barrel when opening
-    if UUID(item) == E.VoyeurBarrel then
+    if UUID(item) == E.VoyeurBarrel and EncounterOn(21) then
         Osi.ApplyDamage(E.VoyeurBarrel, 20, "Bludgeoning", "")
         Log("Voyeur barrel opened, breaking it")
     end
@@ -383,7 +401,7 @@ end
 
 function WLD.VoyeurBarrelBroken(item)
     --Put voyeur on stage
-    if UUID(item) == E.VoyeurBarrel then
+    if UUID(item) == E.VoyeurBarrel and EncounterOn(21) then
         local x, y, z = Osi.GetPosition(E.VoyeurBarrel)
         Osi.AppearAtPosition(E.Slegbezzle, x, y, z, 1, "", "", 0)
         Osi.SetOnStage(E.Slegbezzle, 1)
@@ -441,8 +459,10 @@ local function ChickenKiller()
 end
 
 -- Starts when you see the guard, cleared up if you get to the trader first
-function WLD.ChickenRunSpotted(character, targetcharacter)
-    local target = UUID(targetcharacter)
+-- Changed: OnSaw hands over bare UUIDs now, so the target doesn't need cutting here.
+-- function WLD.ChickenRunSpotted(character, targetcharacter)
+--     local target = UUID(targetcharacter)
+function WLD.ChickenRunSpotted(character, target)
     if target ~= E.Chickenguard and target ~= E.FestivitiesTrader or Osi.IsPlayer(character) == 0 then
         return
     end
@@ -507,7 +527,9 @@ local BackdoorGnolls = { E.BackdoorGnoll1, E.BackdoorGnoll2, E.BackdoorGnoll3 }
 
 -- They walk in and set off the trap, unless you went in the front
 function WLD.GnollBackdoorSpotted(character, targetcharacter)
-    if UUID(targetcharacter) == E.BackdoorGnoll3 and
+    -- Changed: OnSaw hands over bare UUIDs now, so no cutting here.
+    -- if UUID(targetcharacter) == E.BackdoorGnoll3 and
+    if targetcharacter == E.BackdoorGnoll3 and
         not running.GnollBackdoor and
         Osi.IsPlayer(character) == 1 and
         Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
@@ -530,9 +552,9 @@ end
 function WLD.GnollBackdoorCancel(object)
     if UUID(object) == E.Flind and Osi.IsDestroyed(E.BackdoorBarricade) == 0 then
         Log("Gnoll backdoor: front door fight started, backdoor gnolls removed")
-        for _, gnoll in ipairs(BackdoorGnolls) do
-            Osi.SetOnStage(gnoll, 0)
-        end
+        -- Changed: was a SetOnStage loop. If 31 was off they were already hidden and written down, so ticking it back on
+        -- brought them back after the front door fight. Remove takes them off stage and crosses them off that list too.
+        Encounters.Remove("WLD_31", BackdoorGnolls)
     end
 end
 
@@ -563,9 +585,11 @@ end
 
 -- Not spotted, so they jump the first player they see
 function WLD.DrowAmbushSpring(character, targetcharacter)
-    local uuid = UUID(character)
+    -- Changed: OnSaw hands over bare UUIDs now, so no cutting here.
+    -- local uuid = UUID(character)
     for _, drow in ipairs(DrowAssassins) do
-        if uuid == drow.assassin then
+        -- if uuid == drow.assassin then
+        if character == drow.assassin then
             if ((Osi.HasActiveStatus(character, "INVISIBLE") == 1) and (Osi.IsPlayer(targetcharacter) == 1)) then
                 Osi.UseSpell(character, "Projectile_SneakAttack", targetcharacter)
                 Log("Drow assassin ambush sprung on %n", targetcharacter)
@@ -631,12 +655,13 @@ function WLD.DuergarMarch(which, cause)
 end
 
 -- Either roll shuts off both auras. Spotting them from further along the route gives longer to prepare
-function WLD.DuergarRollResult(which, resultType)
-    Log("Duergar roll %s: %s", which, resultType == 1 and "heard them" or "missed")
+function WLD.DuergarRollResult(which, roller, resultType)
+    Log("Duergar roll %s by %n: %s", which, roller, resultType == 1 and "heard them" or "missed")
     Osi.RemoveStatus(E.DuergarTrigger1, "MMM_DETECTION_DUERGAR1_AURA", "")
     Osi.RemoveStatus(E.DuergarTrigger2, "MMM_DETECTION_DUERGAR2_AURA", "")
     if resultType == 1 then
-        Notify(Osi.GetHostCharacter(), Text.DuergarFootsteps)
+        -- Whoever heard them gets the message, not just the host
+        Notify(roller, Text.DuergarFootsteps)
         PreparedBoost(DuergarTriggers[which].prepared)
     end
 end
@@ -669,10 +694,11 @@ function WLD.CaveInRockBroken(item, character)
     end
 end
 
-function WLD.CaveInRollResult(resultType)
-    Log("Cave-in roll: %s", resultType == 1 and "heard it" or "missed")
+function WLD.CaveInRollResult(roller, resultType)
+    Log("Cave-in roll by %n: %s", roller, resultType == 1 and "heard it" or "missed")
     if resultType == 1 then
-        Notify(Osi.GetHostCharacter(), Text.CaveIn)
+        -- Whoever heard it gets the message, not just the host
+        Notify(roller, Text.CaveIn)
         PreparedBoost(24)
         Ext.Timer.WaitFor(6000, function()
             CaveIn()
@@ -836,13 +862,14 @@ function WLD.BossMarkerUsed(character, item)
     end
 end
 
+-- Added the EncounterOn(33) and (43) checks, breaking a tombstone let its boss out even with that boss turned off.
 function WLD.BossMarkerBroken(item)
     local uuid = UUID(item)
-    if uuid == E.RedDragonBossMarker then
+    if uuid == E.RedDragonBossMarker and EncounterOn(33) then
         Osi.SetOnStage(E.JuvDragon, 1)
         DragonFollowsGith()
         Log("Dragon tombstone broken, dragon released")
-    elseif uuid == E.GrymBossMarker then
+    elseif uuid == E.GrymBossMarker and EncounterOn(43) then
         Osi.SetFlag(Flags.Grym, Null, 0, 1)
         Log("Grym tombstone broken")
     end
@@ -886,7 +913,7 @@ end
 --Throw shoe full of Bailey's to bait player
 local function ThrowShoe()
     Log("Ol' Gregg: shoe thrown")
-    local BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "")
+    local BaileyShoe = Osi.CreateAt("c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d", -436.75, 28.685546875, -523.25, 0, 1, "") --[[@as GUIDSTRING]]
     Ext.Timer.WaitFor(100, function()
         Log("Shoe spawned: %n", BaileyShoe)
         Osi.ItemDragToPosition(BaileyShoe, -443.29486083984, 27.8359375, -523.27209472656)
@@ -1002,8 +1029,11 @@ local function LolthArrives()
             return
         end
         Log("Servants of Lolth go for %n, %sm away", target, string.format("%.1f", distance))
+        -- Changed: the target's faction is the same for all three, so it's looked up once instead of every loop.
+        local targetFaction = Osi.GetFaction(target) --[[@as FACTION]]
         for _, perch in ipairs(LolthPerches) do
-            Osi.SetHostileAndEnterCombat(Osi.GetFaction(perch.drow), Osi.GetFaction(target), perch.drow, target)
+            local drowFaction = Osi.GetFaction(perch.drow) --[[@as FACTION]]
+            Osi.SetHostileAndEnterCombat(drowFaction, targetFaction, perch.drow, target)
         end
     end)
 end
@@ -1044,8 +1074,19 @@ end
 -- Timers don't survive a load, so saving partway through an event leaves it started but never finished
 -- Every event function skips whatever's already done or turned off, so this just kicks off the ones that had started
 local function ResumeInterruptedEvents()
+    -- Added: Team Trajectile, one got saved halfway through running off. With it turned off they just go off stage,
+    -- otherwise Hide writes them down and re-ticking it brings them back stuck.
+    if EncounterOn(3) then
+        TrioResume(Trio, TrioEscape, Log)
+    else
+        for _, member in ipairs(Trio) do
+            if Osi.GetFlag(member.flag, Null) == 1 then
+                Osi.SetOnStage(member.thief, 0)
+            end
+        end
+    end
     if Osi.IsInCombat(E.BugbearChallenger) == 1 then
-        local bugbearCombat = Osi.CombatGetGuidFor(E.BugbearChallenger)
+        local bugbearCombat = Osi.CombatGetGuidFor(E.BugbearChallenger) --[[@as GUIDSTRING]]
         if Osi.CombatGetInvolvedPlayersCount(bugbearCombat) == 0 and AudienceFighting(bugbearCombat) then
             Log("Bugbear champion fight still going, invulnerable again")
             BugbearInvulnerable()
@@ -1090,7 +1131,14 @@ function WLD.OnEnteredCombat(object, combat)
     WLD.DuergarMarchFight(object)            -- 36
 end
 
+--[[
 function WLD.OnCombatRoundStarted(combatGuid, round)
+    if round == 2 then
+        WLD.ZakrugReinforcements() -- 9
+        WLD.ItsComplicated()       -- 21
+    end
+end]]
+function WLD.OnCombatRoundStarted(_, round)
     if round == 2 then
         WLD.ZakrugReinforcements() -- 9
         WLD.ItsComplicated()       -- 21
@@ -1109,11 +1157,21 @@ function WLD.OnDied(character)
     WLD.GreggDied(character)       -- Boss 1
 end
 
+-- Changed: Saw fires every time anyone sees anyone, so both UUIDs get cut once here instead of in each handler.
+-- Osi calls and the logs take bare UUIDs fine.
+--[[
 function WLD.OnSaw(character, targetcharacter)
     WLD.GoblinAmbushSpring(character, targetcharacter)   -- 6
     WLD.ChickenRunSpotted(character, targetcharacter)    -- 28
     WLD.GnollBackdoorSpotted(character, targetcharacter) -- 31
     WLD.DrowAmbushSpring(character, targetcharacter)     -- 32
+end]]
+function WLD.OnSaw(character, targetcharacter)
+    local seer, seen = UUID(character), UUID(targetcharacter)
+    WLD.GoblinAmbushSpring(seer, seen)   -- 6
+    WLD.ChickenRunSpotted(seer, seen)    -- 28
+    WLD.GnollBackdoorSpotted(seer, seen) -- 31
+    WLD.DrowAmbushSpring(seer, seen)     -- 32
 end
 
 local StatusHandlers = {
@@ -1139,12 +1197,19 @@ local RollHandlers = {
     DROWROLL1    = function(_, resultType) WLD.DrowAmbushRollResult(1, resultType) end, -- 32
     DROWROLL2    = function(_, resultType) WLD.DrowAmbushRollResult(2, resultType) end,
     DROWROLL3    = function(_, resultType) WLD.DrowAmbushRollResult(3, resultType) end,
-    DUERGARROLL1 = function(_, resultType) WLD.DuergarRollResult(1, resultType) end,    -- 36
-    DUERGARROLL2 = function(_, resultType) WLD.DuergarRollResult(2, resultType) end,
-    CAVEINROLL   = function(_, resultType) WLD.CaveInRollResult(resultType) end,        -- 37
+    DUERGARROLL1 = function(roller, resultType) WLD.DuergarRollResult(1, roller, resultType) end, -- 36
+    DUERGARROLL2 = function(roller, resultType) WLD.DuergarRollResult(2, roller, resultType) end,
+    CAVEINROLL   = function(roller, resultType) WLD.CaveInRollResult(roller, resultType) end,    -- 37
 }
 
+--[[
 function WLD.OnRollResult(eventName, roller, rollsubject, resultType)
+    local handler = RollHandlers[eventName]
+    if handler then
+        handler(roller, resultType)
+    end
+end]]
+function WLD.OnRollResult(eventName, roller, _, resultType)
     local handler = RollHandlers[eventName]
     if handler then
         handler(roller, resultType)
@@ -1166,7 +1231,13 @@ function WLD.OnDestroyedBy(item, destroyer)
     WLD.MithralVeinBroken(item)           -- 41
 end
 
+--[[
 function WLD.OnUsingSpellOnTarget(caster, target, spell)
+    if spell == "MMM_Target_CONSUMEBULETTE" then
+        WLD.ConsumeBulette(target) -- 39
+    end
+end]]
+function WLD.OnUsingSpellOnTarget(_, target, spell)
     if spell == "MMM_Target_CONSUMEBULETTE" then
         WLD.ConsumeBulette(target) -- 39
     end
