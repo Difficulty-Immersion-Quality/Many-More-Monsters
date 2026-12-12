@@ -145,7 +145,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="-92.26261 -0.83496094 101.62943" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>

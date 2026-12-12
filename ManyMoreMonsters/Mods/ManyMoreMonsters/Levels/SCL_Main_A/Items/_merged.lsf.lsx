@@ -140,7 +140,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="117.75 2.3224037 -724.25" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -187,7 +187,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="106.26703 4 -682" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
@@ -281,7 +281,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="-87.81315 28.056858 -71.229836" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>

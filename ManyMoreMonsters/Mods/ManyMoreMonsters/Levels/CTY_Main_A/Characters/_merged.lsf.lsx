@@ -233,7 +233,7 @@
 						</node>
 						<node id="Transform">
 							<attribute id="Position" type="fvec3" value="3.8066335 25.21875 778.6293" />
-							<attribute id="RotationQuat" type="fvec4" value="0 0 0 0" />
+							<attribute id="RotationQuat" type="fvec4" value="0 0 0 1" />
 							<attribute id="Scale" type="float" value="1" />
 						</node>
 					</children>
