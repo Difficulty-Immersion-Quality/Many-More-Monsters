@@ -198,32 +198,133 @@ local AbsoluteTroopsCharge = {
     { E.AbsoluteTroop3, -89.532600402832, 65.25390625, -116.68051147461 },
 }
 
---Gith Troops, either trigger starts it
-local function MountainArmyMarch()
-    if not EncounterOn(2) or running.MountainMarch then
-        return
+local GithTroops = {}
+for _, charge in ipairs(GithTroopsCharge) do
+    GithTroops[charge[1]] = true
+end
+
+-- Hostile gith would turn on you instead of running up the hill, so no give them chill pill until arrival or attacked
+local function GithTroopsCanFight(canFight)
+    for gith in pairs(GithTroops) do
+        Osi.SetCanJoinCombat(gith, canFight)
     end
-    running.MountainMarch = true
-    Log("Gith troops march on the Death Shepherd")
-    Osi.SetOnStage(E.MountainTrigger1, 0)
-    Osi.SetOnStage(E.MountainTrigger2, 0)
-    MarchIn(GithTroopsCharge, "Sprint", function()
+end
+
+local function GithTroopsArrive()
+    SetEventState("GithArrived", true)
+    GithTroopsCanFight(1)
+    Ext.Timer.WaitFor(100, function()
         Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
         Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.DeathShephard)
     end)
 end
 
---Absolute Troops join on round 3 of the Death Shepherd fight
-local function AbsoluteMarch()
-    if not EncounterOn(2) or running.AbsoluteMarch or Osi.IsInCombat(E.DeathShephard) == 0 then
+local function GithTroopsMarch()
+    Log("Gith troops march on the Death Shepherd")
+    GithTroopsCanFight(0)
+    MarchIn(GithTroopsCharge, "Sprint", GithTroopsArrive)
+end
+
+-- Hit before they finished marching
+function CRE.GithTroopsAttacked(defender)
+    if GithTroops[UUID(defender)] and GetEventState("MountainMarch") and not GetEventState("GithArrived") and not GetEventState("GithAttacked") then
+        SetEventState("GithAttacked", true)
+        Log("Gith troops attacked before they got there, they can fight now")
+        GithTroopsCanFight(1)
+    end
+end
+
+-- Gith Troops not sent twice on load
+local function MountainArmyMarch()
+    if not EncounterOn(2) or GetEventState("MountainMarch") then
         return
     end
-    running.AbsoluteMarch = true
+    SetEventState("MountainMarch", true)
+    Osi.SetOnStage(E.MountainTrigger1, 0)
+    Osi.SetOnStage(E.MountainTrigger2, 0)
+    GithTroopsMarch()
+end
+
+-- Only relevant entities are checked
+local BattlefieldStarters = {
+    [E.GithTroop1] = true, [E.GithTroop2] = true, [E.GithTroop3] = true, [E.GithTroop4] = true, [E.GithTroop5] = true,
+    [E.DeathShephard] = true, [E.DeathShephard2] = true, [E.MountainGhast] = true,
+    [E.MountainGhoul1] = true, [E.MountainGhoul2] = true, [E.MountainGhoul3] = true, [E.MountainGhoul4] = true,
+}
+
+function CRE.BattlefieldFight(object, combat)
+    if BattlefieldStarters[UUID(object)] and EncounterOn(2) and GetEventState("BattlefieldCombat") ~= combat then
+        SetEventState("BattlefieldCombat", combat)
+    end
+end
+
+-- Absolute dudes start shit with the players present in the combat if the gith are dead
+local function AbsoluteTarget(combatGuid)
+    for _, charge in ipairs(GithTroopsCharge) do
+        if Osi.IsDead(charge[1]) == 0 and Osi.CombatGetGuidFor(charge[1]) == combatGuid then
+            return charge[1], true
+        end
+    end
+    for _, player in ipairs(Players()) do
+        if Osi.IsDead(player) == 0 and Osi.CombatGetGuidFor(player) == combatGuid then
+            return player, false
+        end
+    end
+end
+
+local function AbsoluteJoin(combatGuid)
+    local target, isGith = AbsoluteTarget(combatGuid)
+    if not target then
+        Log("Absolute troops arrived but nobody's left fighting")
+        return
+    end
+    if isGith then
+        Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, target, E.AbsoluteTroop1)
+        Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, target, E.AbsoluteTroop1)
+    else
+        local targetFaction = Osi.GetFaction(target) --[[@as FACTION]]
+        Osi.SetHostileAndEnterCombat(Factions.AbsoluteUndead, targetFaction, E.AbsoluteTroop1, target)
+    end
+    Log("Absolute troops join, going for %n", target)
+end
+
+-- Absolute Troops join on round 3 of the three way
+local function AbsoluteMarch(combatGuid)
+    if not EncounterOn(2) or GetEventState("AbsoluteMarch") or combatGuid ~= GetEventState("BattlefieldCombat") then
+        return
+    end
+    SetEventState("AbsoluteMarch", true)
     Log("Absolute troops join on round 3")
+    -- Target's picked on arrival, whoever was fighting on round 3 might be dead by then
     MarchIn(AbsoluteTroopsCharge, "Run", function()
-        Osi.SetHostileAndEnterCombat(Factions.NeutralGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
-        Osi.SetHostileAndEnterCombat(Factions.HostileGith, Factions.AbsoluteUndead, E.GithTroop1, E.AbsoluteTroop1)
+        AbsoluteJoin(combatGuid)
     end)
+end
+
+-- Saved while either lot was still marching in
+local function BattlefieldResume()
+    if not EncounterOn(2) then
+        return
+    end
+    -- Gith troops
+    if GetEventState("MountainMarch") and not GetEventState("GithArrived") then
+        if GetEventState("GithAttacked") then
+            GithTroopsArrive()
+        else
+            Log("Gith troops got saved mid march, sending them again")
+            GithTroopsMarch()
+        end
+    end
+    -- Absolute troops
+    local combatGuid = GetEventState("BattlefieldCombat")
+    if GetEventState("AbsoluteMarch")
+        and combatGuid
+        and Osi.IsDead(E.AbsoluteTroop1) == 0
+        and Osi.IsInCombat(E.AbsoluteTroop1) == 0
+        and AbsoluteTarget(combatGuid) then
+        Log("Absolute troops got saved mid march, pulling them in")
+        AbsoluteJoin(combatGuid)
+    end
 end
 
 -- Gith march in from either trigger, absolute troops join on round 3
@@ -454,7 +555,7 @@ local GithPrisoners = { E.Prisoner1, E.Prisoner2, E.Prisoner3 }
 
 local CheckpointGith = { E.CrecheCheckpoint, E.CheckpointRaider, E.CheckpointArdent, E.CheckpointWarrior }
 
--- Only the checkpoint gith and prisoners themselves entering combat set it off
+-- Only relevant entities are checked
 local PrisonBreakers = {
     [E.CrecheCheckpoint] = true, [E.CheckpointRaider] = true, [E.CheckpointArdent] = true, [E.CheckpointWarrior] = true,
     [E.Prisoner1] = true, [E.Prisoner2] = true, [E.Prisoner3] = true,
@@ -767,14 +868,8 @@ end
 -- ==================================== Events ====================================
 
 local function ResumeInterruptedEvents()
-    -- Mountain gith: the triggers go off the moment they march but the fight only starts 2s later.
-    -- Checked here rather than in MountainArmyMarch in case they count as enemies before the march
-    if Osi.IsOnStage(E.MountainTrigger1) == 0
-        and Osi.IsDead(E.GithTroop1) == 0
-        and Osi.IsDead(E.DeathShephard) == 0
-        and Osi.IsEnemy(E.GithTroop1, E.DeathShephard) == 0 then
-        MountainArmyMarch()
-    end
+    -- Gith and Absolute troops: held back or saved while they were marching in
+    BattlefieldResume()
     -- Gondola gith: saved after it got to the top but before they got off
     if GetEventState("GondolaRiding") and GondolaAtTop() then
         GondolaDisembark()
@@ -790,19 +885,21 @@ end
 
 -- ==================================== Listeners ====================================
 
-function CRE.OnEnteredCombat(object)
-    CRE.MountainChickenFight(object) -- 1
-    CRE.GondolaFight(object)         -- 4
-    CRE.PrisonBreakFight(object)     -- 10
+function CRE.OnEnteredCombat(object, combat)
+    CRE.MountainChickenFight(object)      -- 1
+    CRE.BattlefieldFight(object, combat)  -- 2
+    CRE.GondolaFight(object)              -- 4
+    CRE.PrisonBreakFight(object)          -- 10
 end
 
 function CRE.OnAttackedBy(defender)
-    CRE.GondolaAttacked(defender) -- 4
+    CRE.GithTroopsAttacked(defender) -- 2
+    CRE.GondolaAttacked(defender)    -- 4
 end
 
 function CRE.OnCombatRoundStarted(combatGuid, round)
     if round == 3 then
-        CRE.AbsoluteMarch()    -- 2
+        CRE.AbsoluteMarch(combatGuid) -- 2
     end
     CRE.MadHandPunRound(combatGuid, round) -- 11
 end

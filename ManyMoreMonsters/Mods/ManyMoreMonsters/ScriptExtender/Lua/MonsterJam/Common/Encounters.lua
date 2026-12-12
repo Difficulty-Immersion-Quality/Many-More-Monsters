@@ -457,7 +457,13 @@ Encounters.All = {
             AbsoluteTroop3   = "MMM_ABSOLUTETROOPS_c4697028-cf81-4bcf-97d5-4ac54a90bc39",
         },
         vanilla = {
-            DeathShephard = "S_CRE_CultistsUndead_GiantSkeleton_000_09f52656-f262-48a2-bdbb-949264077dc4",
+            DeathShephard  = "S_CRE_CultistsUndead_GiantSkeleton_000_09f52656-f262-48a2-bdbb-949264077dc4",
+            DeathShephard2 = "S_CRE_CultistsUndead_GiantSkeleton_001_d5aec90b-aa86-4c8a-b27d-53002d0f659e",
+            MountainGhast  = "S_CRE_CultistsUndead_Ghast_000_9487bdb9-54b1-4e13-88cd-55340c8369d4",
+            MountainGhoul1 = "S_CRE_CultistsUndead_Ghoul_000_88ac37a0-e51b-49e6-9b71-148a02dd5b70",
+            MountainGhoul2 = "S_CRE_CultistsUndead_Ghoul_001_d216757b-b7aa-43c1-b2bb-729db5694fbd",
+            MountainGhoul3 = "S_CRE_CultistsUndead_Ghoul_002_eb2b5dd7-578a-4724-ade5-a1f462dcf6da",
+            MountainGhoul4 = "S_CRE_CultistsUndead_Ghoul_003_f8faf06b-f2af-4b33-a4fd-4aa1027e7545",
         },
     },
     CRE_3 = {
