@@ -1,4 +1,4 @@
-// ==================================== Abmushing Characters ====================================
+// ==================================== Ambushing Characters ====================================
 
 new entry "MMM_AMBUSHING"
 type "StatusData"
@@ -362,7 +362,7 @@ data "Icon" "Spell_Transmutation_Regenerate"
 data "Properties" "Highlighted"
 
 // ==================================== Blighted Village ====================================
-// 21. Buthirs jealous ex Bogsnap is looking for her, and is there a suspicious sound coming from one of those barrels?
+// 21. Buthir's jealous ex Bogsnap is looking for her, and is there a suspicious sound coming from one of those barrels?
 
 new entry "MMM_JEALOUSEX"
 type "StatusData"
@@ -372,7 +372,7 @@ data "DisplayName" "hb7d4ce2eg02ecg4c15g91d9g337811359364;1"
 data "StackId" "MMM_JEALOUSEX"
 
 // ==================================== Blighted Village
-// 24. Mama bear and baby bear crossing log, breadcrumb for people who didn't realize there's a passage there.
+// 24. Mama bear and baby bear crossing log, breadcrumb for people who didn't realise there's a passage there.
 
 new entry "MMM_Shout_Bear_Enraged"
 type "SpellData"
@@ -416,7 +416,7 @@ data "Boosts" "GameplayLight(3,false,0.1)"
 data "StatusPropertyFlags" "DisableCombatlog;DisablePortraitIndicator;DisableOverhead;IgnoreResting;ApplyToDead"
 data "StatusEffect" "4769bddd-bb59-4861-bb7f-b7ef1f28888d"
 
-// TODO: Regular invis is a target, no clean inheritence to be had.
+// TODO: Regular invis is a target, no clean inheritance to be had.
 new entry "MMM_Shout_WISPINVIS"
 type "SpellData"
 data "SpellType" "Shout"
@@ -464,7 +464,7 @@ data "TargetConditions" "Character() and not Dead() and (HasStatus('DOWNED') or 
 data "DisplayName" "h46580d81gd418g4a86gb260gae11d8393cde;1"
 // Try to extract the brain of a Stunned or Unconscious creature.
 // data "Description" "hdccfcac3g7a8dg45e8gb683g9ffc48c4a1c7;3"
-// Try to consume what's left of a targets life essence.
+// Try to consume what's left of a target's life essence.
 data "Description" "hce513b30g93c9g4387gbac6gaff3bd113aaf;1"
 // data "TooltipDamageList" "DealDamage(10d10+UnarmedMeleeAbilityModifier,Piercing);RegainHitPoints(6d6)"
 data "TooltipDamageList" "DealDamage(10d10,Lightning);RegainHitPoints(3d6)"
@@ -759,14 +759,14 @@ data "TooltipStatusApply" "ApplyStatus(SLEEP,100,2)"
 data "RechargeValues" "5-6"
 
 // ==================================== Underdark
-// 39. Bulette Nest.  Fun fact, baby bulette's kill and eat their mother.
+// 39. Bulette Nest. Fun fact, baby bulettes kill and eat their mother.
 
 new entry "MMM_MATRIPHAGY"
 type "StatusData"
 data "StatusType" "BOOST"
 // Matriphagy
 data "DisplayName" "h8e3dbb89gff86g4e25gbab2gb3c07ea8fcd7;1"
-// Baby bulette's kill their mother and eat her after birth.
+// Baby bulettes kill their mother and eat her after birth.
 data "Description" "h897abff9g3dfag4b99gb37fg84d3b6a5306b;1"
 data "Icon" "Action_VampireBite"
 data "StackId" "MMM_MATRIPHAGY"
@@ -809,7 +809,7 @@ data "TooltipDamageList" "DealDamage(1d8+3,Acid)"
 // Baby Bulettes - Survival of the Fittest...
 
 // TODO: "IsTargetableCorpse()" with "FreshCorpse" too restrictive?
-// TODO: Inheritence here is meh.
+// TODO: Inheritance here is meh.
 new entry "MMM_Target_CONSUMEBULETTE"
 type "SpellData"
 data "SpellType" "Target"
@@ -1080,7 +1080,7 @@ data "OnRemoveFunctors" "IF(RemoveCause(StatusRemoveCause.Death) and not Summon(
 
 // ==================================== Mountain Pass
 // 11. Let's just say this fight is... hands on.
-// 10. The Gith actualy have some prisoners in the prisons.
+// 10. The Gith actually have some prisoners in the prisons.
 
 new entry "MMM_ChaosMagic"
 type "PassiveData"
@@ -1094,10 +1094,10 @@ data "StatsFunctorContext" "OnCast"
 data "Conditions" "not IsCantrip() and HasSpellFlag(SpellFlags.Spell)"
 data "StatsFunctors" "TriggerRandomCast(1,,WildMagic)"
 
-// ==================================== Githyanki Crecke - Dawnmaster Vaseid ====================================
+// ==================================== Githyanki Creche - Dawnmaster Vaseid ====================================
 // B. Boss Battle 
 // Dawnmaster Vaseid gave his life to protect the Blood of Lathander, now he'll judge you if you're worthy or not.
-// A check is preformed when you approach him based on how many good vs evil acts you've done to this point.
+// A check is performed when you approach him based on how many good vs evil acts you've done to this point.
 // Low enough score (aka Good) he will let you pass, grants full exp.
 // Too high of score (Neutral into Evil) and he won't let you pass.  At half hp Lathander will bless him to cast one of two massive spells.  A successful Arcana check will show you what spell it is and where it's targeted, otherwise better heal up!
 // TODO: Confirm the VFX works, looks like it's for a cast and not a continuous visual.
