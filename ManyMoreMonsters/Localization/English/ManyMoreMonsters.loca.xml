@@ -263,8 +263,8 @@
 	<!-- "ef81ed44-57a8-4b5b-a9c3-c93be743c0ad" --> <content contentuid="hebaab843gf038g414ag966fg3e492b60d084" version="1">Questionably Soggy Towel</content>
 	<!-- "ef81ed44-57a8-4b5b-a9c3-c93be743c0ad" --> <content contentuid="h5f851559g3dd2g4df3g9631geb1d9aa0bb08" version="1">This towel is a bit soggy and has an... odd... smell...</content>
 	<!-- "c1525d16-e04a-4020-aacf-1793ce7bad0a", "MMM_BULETTEEGG_CONTAINER" --> <content contentuid="h20841457g8aaeg4f3ega84ag2416da7dfefc" version="1">Bulette Egg</content>
-	<!-- "c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d" --> <content contentuid="hef693685gd587g4c8eg8bc8g4817c000fec6" version="1">Shoe Full of Bailey's</content>
-	<!-- "c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d" --> <content contentuid="h22f52608gfce7g430fg8783g9b8e185d8c05" version="1">A shoe full of Bailey's liqueur, have you ever drank it this way?</content>
+	<!-- "c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d" --> <content contentuid="hef693685gd587g4c8eg8bc8g4817c000fec6" version="1">Shoe Full of Baileys</content>
+	<!-- "c4fe6d69-b19a-40e6-b01f-f2e7e3fdec9d" --> <content contentuid="h22f52608gfce7g430fg8783g9b8e185d8c05" version="1">A shoe full of Baileys liqueur. Have you ever drunk it this way?</content>
 	<!-- "269f30ee-fad4-4632-aec3-68fc7b6d1176" --> <content contentuid="h560467efgc5bfg4e8dgb926gcedf66587d33" version="1">Wooden Chest with a Hole Gnawed in the Corner</content>
 
 	<!-- "60a347be-473c-4b4f-b7a1-7622961e8659" --> <content contentuid="hb90411f4g08beg467dg8825g77b572340d90" version="1">Summon Juvenile Dragon</content>
@@ -352,12 +352,12 @@
 	<!-- "WLD.DuergarRollResult()" --> <content contentuid="h180bbdb2g9355g4482gbbf3gf2e494e7d649" version="1">You hear heavy footsteps approaching.</content>
 	<!-- "WLD.CaveInRollResult()" --> <content contentuid="he5c68072g5717g4058g98f6gf8ff803bd4ad" version="1">You hear something approaching, get ready!</content>
 	<!-- "OlGreggAppears()" --> <content contentuid="heaabda15gc321g44fbg9b7dgcf45c39ba9a5" version="1">I'm Ol' Gregg!</content>
-	<!-- "StartGreggEvent()" --> <content contentuid="hfe1c7dffg007dg4e90g93d7g6599449db603" version="1">You ever drink Bailey's from a shoe..?</content>
+	<!-- "StartGreggEvent()" --> <content contentuid="hfe1c7dffg007dg4e90g93d7g6599449db603" version="1">You ever drink Baileys from a shoe...?</content>
 	<!-- "LolthEvent()" --> <content contentuid="h519d2423g8cdfg4200g8d84g6a8866079522" version="1">You dare to call upon Lolth?</content>
 
 	<!-- "LathanderStealing()" --> <content contentuid="h982be68cgcc53g4c64gb197g762bba4c4fec" version="1">You think you can just steal the Blood of Lathander?</content>
-	<!-- "DawnmasterCheck()" --> <content contentuid="h13d0990eg3c9dg4b35gbd07g81b16b812e63" version="1">You are not worthy to gaze upon the Blood of Lathander</content>
-	<!-- "DawnmasterCheck()" --> <content contentuid="hfd2be88dg35f5g45f2g98b5ga0f789752fe5" version="1">You are worthy of the Blood of Lathander</content>
+	<!-- "DawnmasterCheck()" --> <content contentuid="h13d0990eg3c9dg4b35gbd07g81b16b812e63" version="1">You are not worthy to gaze upon the Blood of Lathander.</content>
+	<!-- "DawnmasterCheck()" --> <content contentuid="hfd2be88dg35f5g45f2g98b5ga0f789752fe5" version="1">You are worthy of the Blood of Lathander.</content>
 
 	<!-- ==================================== Utility ==================================== -->
 
