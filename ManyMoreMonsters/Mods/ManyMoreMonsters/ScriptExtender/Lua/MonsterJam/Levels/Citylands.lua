@@ -43,6 +43,7 @@ local running = {}
 local BossTrio = { E.Adam3b, E.Liam3b, E.Mike3b }
 local JailTrio = { E.Adam3j, E.Liam3j, E.Mike3j }
 local CellSpot = { -1.0690089464188, 24.9501953125, 777.80303955078 }
+local TrioPoof = "1b923cb2-133a-25bd-6cbf-f808ca1cb8d2"
 local JailExit = { -1256.0815429688, 5.4235373681877, 742.35620117188 }
 
 --On Load
@@ -89,37 +90,83 @@ local function TeamTrajectileBoss()
     end)
 end
 
--- The trio bail once any of them starts a turn under 50 HP.
-local function TeamTrajectileLoss(character)
-    if running.Leaving or not InList(BossTrio, character) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 then
+-- Hidden and swapped for the cell trio
+local function ThrownInCell()
+    if not GetEventState("BossLeaving") then
+        return
+    end
+    SetEventState("BossLeaving", nil)
+    for _, trio in ipairs(BossTrio) do
+        Osi.SetOnStage(trio, 0)
+    end
+    Osi.SetFlag(Flags.Act3TrajectileBoss, Null, 0, 1)
+    Log("Team Trajectile thrown in the cell")
+    for _, trio in ipairs(JailTrio) do
+        Osi.SetOnStage(trio, 1)
+    end
+    Osi.Close(E.PrisonDoor)
+    Osi.Lock(E.PrisonDoor, "")
+end
+
+-- Wiggles calls the retreat and casts it
+local function TeamTrajectileEscape()
+    SpeakOverhead(E.Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
+    Ext.Timer.WaitFor(3200, function()
+        Osi.UseSpellAtPosition(E.Mike3b, "MMM_Shout_MassDimensionDoor", CellSpot[1], CellSpot[2], CellSpot[3], 1)
+        -- Failsafe if the cast never goes off
+        Ext.Timer.WaitFor(10000, ThrownInCell)
+    end)
+end
+
+-- Time to poof outta here
+function CTY.TeamTrajectileCasted(caster, spell)
+    if spell ~= "MMM_Shout_MassDimensionDoor" or UUID(caster) ~= E.Mike3b or not GetEventState("BossLeaving") then
+        return
+    end
+    Log("Team Trajectile door cast, poofing out")
+    for _, trio in ipairs(BossTrio) do
+        if trio ~= E.Mike3b then
+            Osi.PlayEffect(trio, TrioPoof, "", 1)
+        end
+    end
+    Ext.Timer.WaitFor(500, ThrownInCell)
+end
+
+-- Revive and exit combat
+local function TeamTrajectileBail(character)
+    SetEventState("BossLeaving", true)
+    Log("%n under 50 HP or killed, Team Trajectile bail", character)
+    for _, trio in ipairs(BossTrio) do
+        if Osi.IsDead(trio) == 1 then
+            Osi.Resurrect(trio, "", 0)
+        end
+        Osi.SetCanFight(trio, 0)
+        Osi.AddBoosts(trio, "Invulnerable", "", trio)
+    end
+end
+
+-- Dip if under 50% HP
+local function TeamTrajectileTurn(character)
+    if not InList(BossTrio, character) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 or GetEventState("BossLeaving") then
         return
     end
     if Osi.GetHitpoints(character) > 50 then
         return
     end
-    running.Leaving = true
-    Log("%n under 50 HP, Team Trajectile bail", character)
-    SpeakOverhead(E.Mike3b, "MMM_TRAJECTILEBOSSSPEAK3")
-    Ext.Timer.WaitFor(3200, function()
-        for _, trio in ipairs(BossTrio) do
-            Osi.UseSpellAtPosition(trio, "MMM_Shout_MassDimensionDoor", CellSpot[1], CellSpot[2], CellSpot[3], 1)
-        end
-        Ext.Timer.WaitFor(1200, function()
-            for _, trio in ipairs(BossTrio) do
-                Osi.SetOnStage(trio, 0)
-            end
-            Osi.SetFlag(Flags.Act3TrajectileBoss, Null, 0, 1)
-            Log("Team Trajectile thrown in the cell")
-            for _, trio in ipairs(JailTrio) do
-                Osi.SetOnStage(trio, 1)
-            end
-            Osi.Close(E.PrisonDoor)
-            Osi.Lock(E.PrisonDoor, "")
-        end)
-    end)
+    TeamTrajectileBail(character)
+    TeamTrajectileEscape()
 end
 
---Prison Break, first time the cell door gets opened once they're in it.
+-- Dip if dedge
+local function TeamTrajectileDied(character)
+    if not InList(BossTrio, character) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 1 or GetEventState("BossLeaving") then
+        return
+    end
+    TeamTrajectileBail(character)
+    TeamTrajectileEscape()
+end
+
+-- Prison Break, first time the cell door gets opened once they're in it.
 local function PrisonBreak()
     if not EncounterOn(1) or Osi.GetFlag(Flags.Act3TrajectileBoss, Null) == 0 or Osi.GetFlag(Flags.Act3TrajectileJail, Null) == 1 then
         return
@@ -152,7 +199,8 @@ end
 
 -- The boss fight, then they get thrown in a cell you can break them out of.
 CTY.TeamTrajectileBoss = TeamTrajectileBoss
-CTY.TeamTrajectileLoss = TeamTrajectileLoss
+CTY.TeamTrajectileTurn = TeamTrajectileTurn
+CTY.TeamTrajectileDied = TeamTrajectileDied
 CTY.TrajectileJailTaunt = TrajectileJailTaunt
 
 function CTY.PrisonDoorOpened(item)
@@ -161,16 +209,27 @@ function CTY.PrisonDoorOpened(item)
     end
 end
 
+-- ==================================== Events ====================================
+
+local function ResumeInterruptedEvents()
+    -- Team Trajectile saved mid escape
+    if GetEventState("BossLeaving") then
+        ThrownInCell()
+    end
+end
+
 -- ==================================== Listeners ====================================
 
 function CTY.OnTurnStarted(object)
-    CTY.TeamTrajectileLoss(object) -- 1
+    CTY.TeamTrajectileTurn(object) -- 1
 end
 
--- Added: the bail only got checked on turn start, so killing one outright before their turn skipped it
--- and they just stayed dead. Dead is 0 HP, so this sends them to the cell the same way.
 function CTY.OnDied(character)
-    CTY.TeamTrajectileLoss(character) -- 1
+    CTY.TeamTrajectileDied(character) -- 1
+end
+
+function CTY.OnCastedSpell(caster, spell)
+    CTY.TeamTrajectileCasted(caster, spell) -- 1
 end
 
 ---@type table<string, fun(object: string, cause: string)>
@@ -198,6 +257,11 @@ function CTY.OnOpened(item)
     CTY.PrisonDoorOpened(item) -- 1
 end
 
+function CTY.OnDestroyedBy(item)
+    -- Breaking the door counts as opening it
+    CTY.PrisonDoorOpened(item) -- 1
+end
+
 -- ==================================== Load ====================================
 
 function CTY.Load()
@@ -207,9 +271,11 @@ function CTY.Load()
         -- InitiateMonstersCitylands()
     end
     ModifyMonstersCity()
+    -- Pick up anything a save cut off halfway
+    ResumeInterruptedEvents()
 end
 
--- Added: runs when an MCM setting's saved, so ticking Team Trajectile back on mid-level brings them out straight away.
+-- MCM setting saved mid-level
 CTY.OnSettingSaved = ModifyMonstersCity
 
 -- ==================================== Return ====================================

@@ -181,6 +181,10 @@ Ext.Osiris.RegisterListener("UsingSpellOnTarget", 6, "after", function(caster, t
     Dispatch("OnUsingSpellOnTarget", caster, target, spell)
 end)
 
+Ext.Osiris.RegisterListener("CastedSpell", 5, "after", function(caster, spell)
+    Dispatch("OnCastedSpell", caster, spell)
+end)
+
 -- ==================================== Everything else ====================================
 
 Ext.Osiris.RegisterListener("DialogStartRequested", 2, "after", function(target, player)

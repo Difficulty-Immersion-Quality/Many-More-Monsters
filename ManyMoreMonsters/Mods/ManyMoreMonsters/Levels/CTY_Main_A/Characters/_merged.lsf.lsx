@@ -570,6 +570,13 @@
 								</node>
 							</children>
 						</node> -->
+						<node id="StatusList">
+							<children>
+								<node id="Status">
+									<attribute id="Object" type="FixedString" value="MMM_DETECTION_THIEFTRIOJAIL_AURA" />
+								</node>
+							</children>
+						</node>
 						<node id="TradeTreasures">
 							<children>
 								<node id="TreasureItem">
