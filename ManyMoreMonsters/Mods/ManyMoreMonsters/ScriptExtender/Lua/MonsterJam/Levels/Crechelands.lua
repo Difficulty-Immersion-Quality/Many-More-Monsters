@@ -307,7 +307,7 @@ function CRE.GondolaRollResult(roller, resultType)
         -- Only whoever spotted them gets the line now, same as Gish'ra
         local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
         Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GondolaGith), userID)
-        PreparedBoost(30)
+        PreparedBoost(12)
     end
 end
 
@@ -351,7 +351,7 @@ function CRE.GishraRollResult(roller, resultType)
     if resultType == 1 then
         local userID = Osi.GetReservedUserID(roller) --[[@as integer]]
         Channels.LogToPlayerOverhead:SendToClient(Ext.Loca.GetTranslatedString(Text.GishraEyes), userID)
-        PreparedBoost(18)
+        PreparedBoost(12)
         for _, gishra in ipairs(Gishras) do
             Osi.RemoveStatus(gishra, "INVISIBLE", "")
         end

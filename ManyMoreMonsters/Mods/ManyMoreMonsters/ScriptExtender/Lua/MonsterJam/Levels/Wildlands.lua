@@ -697,9 +697,8 @@ end
 function WLD.CaveInRollResult(roller, resultType)
     Log("Cave-in roll by %n: %s", roller, resultType == 1 and "heard it" or "missed")
     if resultType == 1 then
-        -- Whoever heard it gets the message, not just the host
         Notify(roller, Text.CaveIn)
-        PreparedBoost(24)
+        PreparedBoost(12)
         Ext.Timer.WaitFor(6000, function()
             CaveIn()
         end)
