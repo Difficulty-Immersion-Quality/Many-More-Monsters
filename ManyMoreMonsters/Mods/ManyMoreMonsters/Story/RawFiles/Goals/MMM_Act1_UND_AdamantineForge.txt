@@ -465,7 +465,6 @@ GetFlag(MMM_Act1_Grym_b9e53cf7-82ad-4717-8584-dcf83c8deec2, NULL_00000000-0000-0
 THEN
 PROC_UND_AdamantineGolem_Spawn_MMM();
 
-// TODO: Fucking Grym 2.0 still just loves to walk around on the stage while the cutscene is playing lmao.
 PROC
 PROC_UND_AdamantineGolem_Spawn_MMM()
 THEN

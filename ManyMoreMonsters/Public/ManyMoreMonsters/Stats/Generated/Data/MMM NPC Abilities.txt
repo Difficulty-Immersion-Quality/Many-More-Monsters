@@ -635,7 +635,7 @@ data "RechargeValues" ""
 
 // ==================================== Underdark ====================================
 // 37. Clear the cave-in to reveal a damaged beholder.
-// TODO: Is "RechargeValues" always just a D6 roll per spell? Because if so the way they're set up here is kinda pointless, benign, but pointless.
+// Is "RechargeValues" always just a D6 roll per spell? Because if so the way they were set up here is kinda pointless, benign, but pointless.
 // TODO: Different coloured beams and shit.
 
 new entry "MMM_Projectile_LEVITATE"
